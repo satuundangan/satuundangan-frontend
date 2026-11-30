@@ -1103,13 +1103,13 @@
                 </div>
               </div>
 
-              <!-- Custom Subdomain (Tier Eksklusif only) -->
-              <div v-if="formData.package === 'eksklusif'" class="bg-white p-5 md:p-8 rounded-[2rem] shadow-sm border border-gray-100 space-y-4 animate-fade-in">
+              <!-- Custom Subdomain (Premium & Eksklusif, per PACKAGE_FEATURES) -->
+              <div v-if="pkgFeatures.subdomain" class="bg-white p-5 md:p-8 rounded-[2rem] shadow-sm border border-gray-100 space-y-4 animate-fade-in">
                 <div class="flex items-center justify-between border-b border-gray-50 pb-3">
                   <h3 class="font-bold text-dark text-sm flex items-center gap-2">
                     <i class="fa-solid fa-globe text-mocha/60"></i> Subdomain Custom
                   </h3>
-                  <span class="text-[9px] font-black uppercase tracking-wider bg-amber-100 text-amber-700 px-2 py-1 rounded-full">Eksklusif</span>
+                  <span class="text-[9px] font-black uppercase tracking-wider bg-amber-100 text-amber-700 px-2 py-1 rounded-full">{{ formData.package === 'eksklusif' ? 'Eksklusif' : 'Premium' }}</span>
                 </div>
                 <p class="text-[11px] text-slate-400 leading-relaxed">
                   Alamat khusus undangan kamu. Kosongkan kalau mau pakai link biasa.
