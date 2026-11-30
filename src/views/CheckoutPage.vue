@@ -243,31 +243,60 @@
                   :key="pkg.id"
                   type="button"
                   @click="selectedPackage = pkg.id"
-                  class="w-full flex items-center justify-between px-4 py-3 rounded-xl border-2 transition-all text-left"
+                  class="w-full block px-4 py-3 rounded-xl border-2 transition-all text-left"
                   :class="
                     selectedPackage === pkg.id
                       ? 'border-mocha bg-mocha/5 shadow-sm'
                       : 'border-gray-100 hover:border-mocha/30'
                   "
                 >
-                  <span class="flex items-center gap-3">
-                    <span
-                      class="w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0"
-                      :class="selectedPackage === pkg.id ? 'border-mocha' : 'border-gray-300'"
-                    >
-                      <span v-if="selectedPackage === pkg.id" class="w-2 h-2 rounded-full bg-mocha"></span>
-                    </span>
-                    <span>
-                      <span class="font-bold text-gray-800 text-sm">{{ pkg.label }}</span>
+                  <span class="flex items-center justify-between">
+                    <span class="flex items-center gap-3">
                       <span
-                        v-if="pkg.id === 'premium'"
-                        class="ml-2 text-[9px] font-black uppercase tracking-wider bg-mocha text-white px-1.5 py-0.5 rounded"
-                        >Best Seller</span
+                        class="w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0"
+                        :class="selectedPackage === pkg.id ? 'border-mocha' : 'border-gray-300'"
                       >
+                        <span v-if="selectedPackage === pkg.id" class="w-2 h-2 rounded-full bg-mocha"></span>
+                      </span>
+                      <span>
+                        <span class="font-bold text-gray-800 text-sm">{{ pkg.label }}</span>
+                        <span
+                          v-if="pkg.id === 'premium'"
+                          class="ml-2 text-[9px] font-black uppercase tracking-wider bg-mocha text-white px-1.5 py-0.5 rounded"
+                          >Best Seller</span
+                        >
+                      </span>
+                    </span>
+                    <span class="font-bold text-mocha text-sm">{{ formatCurrency(pkg.price) }}</span>
+                  </span>
+                  <!-- Key differences between tiers, from backend PACKAGE_FEATURES -->
+                  <span class="mt-2 ml-7 grid grid-cols-1 gap-y-1">
+                    <span
+                      v-for="item in packageHighlights(pkg)"
+                      :key="item.text"
+                      class="flex items-center gap-2 text-xs"
+                      :class="item.included ? 'text-gray-600' : 'text-gray-300 line-through'"
+                    >
+                      <i
+                        class="fa-solid text-[10px]"
+                        :class="item.included ? 'fa-check text-sage' : 'fa-xmark'"
+                      ></i>
+                      {{ item.text }}
                     </span>
                   </span>
-                  <span class="font-bold text-mocha text-sm">{{ formatCurrency(pkg.price) }}</span>
                 </button>
+
+                <!-- Draft content that this tier cannot fully serve -->
+                <div
+                  v-if="packageWarnings.length"
+                  class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900 space-y-1"
+                >
+                  <p class="font-bold">
+                    <i class="fa-solid fa-triangle-exclamation mr-1"></i>
+                    Isi undanganmu melebihi paket {{ planName }}
+                  </p>
+                  <p v-for="warning in packageWarnings" :key="warning">• {{ warning }}</p>
+                </div>
               </div>
 
               <div class="space-y-6 mb-8">
@@ -518,6 +547,41 @@ const currentPackage = computed(
 )
 const planName = computed(() => currentPackage.value?.label || 'Paket')
 const planPrice = computed(() => currentPackage.value?.price ?? 0)
+
+// Tier differences shown under each radio. Source: features from GET /payment/packages.
+function packageHighlights(pkg) {
+  const f = pkg?.features
+  if (!f) return []
+  return [
+    { text: `Galeri hingga ${f.galleryLimit} foto`, included: f.gallery && f.galleryLimit > 0 },
+    { text: 'Upload musik MP3 sendiri', included: !!f.customMusic },
+    { text: 'Tanpa watermark SatuUndangan', included: !f.watermark },
+    { text: 'Subdomain custom (nama.satuundangan.id)', included: !!f.subdomain },
+  ]
+}
+
+// Warn when the draft holds more than the selected tier can serve (e.g. user
+// built the invitation on a bigger tier, then downgrades at checkout).
+const packageWarnings = computed(() => {
+  const f = currentPackage.value?.features
+  const inv = invitation.value
+  if (!f || !inv) return []
+  const content = inv.content || {}
+  const warnings = []
+  const photos = Array.isArray(content.galleryImages) ? content.galleryImages.length : 0
+  if (photos > f.galleryLimit) {
+    warnings.push(
+      `Galeri berisi ${photos} foto, paket ${planName.value} hanya menampilkan ${f.galleryLimit} foto pertama.`,
+    )
+  }
+  if (content.isCustomMusic && !f.customMusic) {
+    warnings.push('Musik MP3 buatanmu tidak akan diputar, diganti tanpa musik kustom.')
+  }
+  if (inv.subdomain && !f.subdomain) {
+    warnings.push(`Subdomain ${inv.subdomain}.satuundangan.id tidak aktif di paket ini.`)
+  }
+  return warnings
+})
 
 // Promo Code
 const promoCode = ref('')
