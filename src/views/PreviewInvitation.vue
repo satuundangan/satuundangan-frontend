@@ -118,6 +118,7 @@ const isActionBarVisible = ref(true)
 
 function goBack() {
    const id = invitationId.value || route.query.id
+   analytics.trackAction('Preview - Edit Clicked', { invitation_id: Number(id) || undefined })
    router.push(id ? `/invitation/${id}/edit` : '/invitations')
 }
 
@@ -134,9 +135,11 @@ function toggleFullscreen() {
 }
 
 import { getMyInvitationBySlug } from '@/api/invitation'
+import { analytics } from '@/api/analytics'
 
 const handlePublish = async () => {
   if (!userName.value) {
+    analytics.trackAction('Preview - Login Prompted')
     showLogin.value = true
     return
   }
@@ -154,6 +157,9 @@ const handlePublish = async () => {
        return
     }
 
+    analytics.trackAction('Preview - Proceed to Checkout', {
+      invitation_id: Number(invitationId.value || route.query.id) || undefined,
+    })
     router.push(isPublished.value ? '/invitations' : `/checkout?slug=${slug}`)
   } catch (error) {
     console.error('Publish error:', error)

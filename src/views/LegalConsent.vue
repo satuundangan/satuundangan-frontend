@@ -66,10 +66,11 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { useAuthStore } from '@/stores/auth'
 import { useRouter } from 'vue-router'
 import { useToast } from 'vue-toastification'
+import { analytics } from '@/api/analytics'
 
 const auth = useAuthStore()
 const router = useRouter()
@@ -87,14 +88,20 @@ const submitConsent = async () => {
       privacy_version: 'v2026.1'
     })
 
+    analytics.trackAction('Legal Consent - Accepted')
     toast.success('Persetujuan berhasil dicatat!')
     router.push({ name: 'dashboard' })
 
   } catch (error) {
+    analytics.trackAction('Legal Consent - Failed', { error_code: 'consent_error' })
     toast.error('Gagal mencatat persetujuan. Silakan coba lagi.')
     console.error(error)
   } finally {
     loading.value = false
   }
 }
+
+onMounted(() => {
+  analytics.trackAction('Legal Consent - Viewed')
+})
 </script>

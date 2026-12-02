@@ -136,6 +136,7 @@ import BottomNav from "@/components/dashboard/BottomNav.vue"
 import { getTemplateDesigns } from '@/api/templateDesign'
 import { getCategories } from '@/api/category'
 import { resolveTemplateThumbnail } from '@/utils/templateRegistry'
+import { analytics } from '@/api/analytics'
 import { useDashboardSidebar } from "@/composables/useDashboardSidebar"
 
 const router = useRouter()
@@ -195,6 +196,11 @@ function resolveImageUrl(url, item = null) {
 }
 
 function goToCreate(item) {
+  analytics.trackAction('Template - Selected', {
+    template_id: item.id,
+    package: 'premium',
+    source: 'templates_catalog',
+  })
   localStorage.setItem('selectedTemplate', JSON.stringify(item))
   // Keep direct template selection consistent with the normal checkout path.
   localStorage.setItem('selectedPackage', 'premium')

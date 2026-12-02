@@ -392,7 +392,7 @@ const router = createRouter({
       component: () => import('@/views/admin/AdminLogs.vue'),
       meta: { requiresAuth: true, requiresAdmin: true, title: 'Activity & Error Logs' },
     },
-    { path: '/guests', name: 'Guests', component: () => import('@/views/dashboard/GuestsView.vue') },
+    { path: '/guests', name: 'Guests', component: () => import('@/views/dashboard/GuestsView.vue'), meta: { requiresAuth: true, requiresApproval: true } },
     {
       path: '/tema',
       redirect: '/templates',
