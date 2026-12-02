@@ -254,6 +254,7 @@ import { useToast } from 'vue-toastification'
 import { BASE_URL } from '@/api/client'
 import { useRouter } from 'vue-router'
 import { forgotPassword } from '@/api/auth'
+import { analytics } from '@/api/analytics'
 import TurnstileWidget from '@/components/TurnstileWidget.vue'
 
 const props = defineProps({
@@ -347,6 +348,7 @@ function handleSubmit() {
 
 const handleLogin = async () => {
   if (!email.value || !password.value) {
+    analytics.trackAction('Login Failed', { method: 'password', reason: 'empty_fields' })
     toast.warning('Email dan Password wajib diisi')
     return
   }
@@ -354,17 +356,20 @@ const handleLogin = async () => {
   // Email regex validation
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
   if (!emailRegex.test(email.value)) {
+    analytics.trackAction('Login Failed', { method: 'password', reason: 'invalid_email' })
     toast.warning('Format email tidak valid (contoh: nama@email.com)')
     return
   }
 
   // Password length validation
   if (password.value.length < 6) {
+    analytics.trackAction('Login Failed', { method: 'password', reason: 'short_password' })
     toast.warning('Password minimal 6 karakter')
     return
   }
 
   if (turnstileEnabled && !turnstileToken.value) {
+    analytics.trackAction('Login Failed', { method: 'password', reason: 'turnstile_incomplete' })
     toast.warning('Selesaikan verifikasi keamanan terlebih dahulu')
     return
   }
@@ -401,6 +406,10 @@ const handleLogin = async () => {
     }
     // Else: Stay on current page
   } catch (e) {
+    analytics.trackAction('Login Failed', {
+      method: 'password',
+      error_code: String(e?.response?.status || e?.status || 'auth_failed'),
+    })
     toast.error('Login gagal! Periksa email dan password.')
     console.error(e)
   } finally {
@@ -411,12 +420,14 @@ const handleLogin = async () => {
 
 const handleRegister = async () => {
   if (!name.value || !email.value || !password.value) {
+    analytics.trackAction('Registration Failed', { method: 'password', reason: 'empty_fields' })
     toast.warning('Semua data wajib diisi')
     return
   }
 
   // Name validation
   if (name.value.trim().length < 3) {
+    analytics.trackAction('Registration Failed', { method: 'password', reason: 'short_name' })
     toast.warning('Nama lengkap minimal 3 karakter')
     return
   }
@@ -424,23 +435,27 @@ const handleRegister = async () => {
   // Email regex validation
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
   if (!emailRegex.test(email.value)) {
+    analytics.trackAction('Registration Failed', { method: 'password', reason: 'invalid_email' })
     toast.warning('Format email tidak valid (contoh: nama@email.com)')
     return
   }
 
   // Password length validation
   if (password.value.length < 6) {
+    analytics.trackAction('Registration Failed', { method: 'password', reason: 'short_password' })
     toast.warning('Password minimal 6 karakter')
     return
   }
 
   // Terms agreement validation
   if (!agreedToTerms.value) {
+    analytics.trackAction('Registration Failed', { method: 'password', reason: 'terms_unchecked' })
     toast.warning('Anda harus menyetujui Syarat dan Ketentuan')
     return
   }
 
   if (turnstileEnabled && !turnstileToken.value) {
+    analytics.trackAction('Registration Failed', { method: 'password', reason: 'turnstile_incomplete' })
     toast.warning('Selesaikan verifikasi keamanan terlebih dahulu')
     return
   }
@@ -459,6 +474,10 @@ const handleRegister = async () => {
     toast.success('Akun berhasil dibuat. Silakan cek email untuk verifikasi.')
     if (!devVerificationUrl.value) emit('close')
   } catch (e) {
+    analytics.trackAction('Registration Failed', {
+      method: 'password',
+      error_code: String(e?.response?.status || e?.status || 'register_failed'),
+    })
     toast.error(e.response?.data?.message || 'Registrasi gagal. Email mungkin sudah terdaftar.')
     console.error(e)
   } finally {
@@ -466,6 +485,16 @@ const handleRegister = async () => {
     resetTurnstile()
   }
 }
+
+watch(
+  () => props.show,
+  (isOpen) => {
+    if (isOpen) {
+      analytics.trackAction('Auth Modal - Opened', { method: props.authMode })
+    }
+  },
+  { immediate: true },
+)
 
 const handleForgotPassword = async () => {
   if (!email.value) {

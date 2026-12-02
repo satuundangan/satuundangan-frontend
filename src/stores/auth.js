@@ -5,6 +5,24 @@ import { fetchAdminSecurity } from '@/api/adminSecurity'
 import axios from 'axios'
 import { analytics } from '@/api/analytics'
 
+function trackSignIn(user, method) {
+  if (!user) return
+  analytics.identify(user.id, {
+    $email: user.email,
+    $name: user.name,
+    role: user.isAdmin ? 'admin' : 'user',
+  })
+  analytics.trackAction('Login Success', { method })
+}
+
+function trackSignUp(user, method) {
+  if (!user) return
+  analytics.alias(user.id)
+  analytics.identify(user.id, { $email: user.email, $name: user.name, role: 'user' })
+  analytics.setOnce({ 'Signup Date': new Date().toISOString() })
+  analytics.trackAction('Registration Success', { method })
+}
+
 export const useAuthStore = defineStore('auth', {
   state: () => ({
     user: null,
@@ -30,15 +48,7 @@ export const useAuthStore = defineStore('auth', {
       localStorage.setItem('token', res.access_token)
       axios.defaults.headers.common['Authorization'] = `Bearer ${res.access_token}`
       await this.fetchProfile()
-
-      if (this.user) {
-        analytics.identify(this.user.id, {
-          $email: this.user.email,
-          $name: this.user.name,
-          role: this.user.isAdmin ? 'admin' : 'user',
-        })
-        analytics.trackAction('Login Success')
-      }
+      trackSignIn(this.user, 'password')
     },
     async register(payload) {
       const res = await register(payload)
@@ -46,20 +56,7 @@ export const useAuthStore = defineStore('auth', {
       localStorage.setItem('token', res.access_token)
       axios.defaults.headers.common['Authorization'] = `Bearer ${res.access_token}`
       await this.fetchProfile()
-
-      if (this.user) {
-        analytics.alias(this.user.id)
-        analytics.identify(this.user.id, {
-          $email: this.user.email,
-          $name: this.user.name,
-          role: 'user',
-        })
-        analytics.setOnce({
-          'Signup Date': new Date().toISOString(),
-        })
-        analytics.trackAction('Registration Success')
-      }
-
+      trackSignUp(this.user, 'password')
       return res
     },
     async loadAdminAccess(force = false) {
@@ -89,8 +86,10 @@ export const useAuthStore = defineStore('auth', {
         throw error
       }
     },
-    logout() {
-      analytics.trackAction('Logout')
+    // Only a logout the user chose is tracked; automatic ones (expired token, failed profile
+    // load, non-admin on the admin login) would otherwise inflate the Logout event.
+    logout({ userInitiated = false } = {}) {
+      if (userInitiated) analytics.trackAction('Logout')
       analytics.reset()
       this.token = null
       this.user = null
@@ -111,12 +110,15 @@ export const useAuthStore = defineStore('auth', {
         }
       }
     },
-    async handleLoginWithToken(token) {
+    // Google OAuth lands here via /auth/callback; isNewUser comes from the backend's new=1 flag.
+    async handleLoginWithToken(token, { isNewUser = false } = {}) {
       if (!token) return
       this.token = token
       localStorage.setItem('token', token)
       axios.defaults.headers.common['Authorization'] = `Bearer ${token}`
       await this.fetchProfile()
+      if (isNewUser) trackSignUp(this.user, 'google')
+      else trackSignIn(this.user, 'google')
     },
     async recordConsent(payload) {
       const res = await recordConsent(payload)

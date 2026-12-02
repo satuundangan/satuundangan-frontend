@@ -390,7 +390,7 @@ const handleLogout = async () => {
   })
 
   if (result.isConfirmed) {
-    auth.logout()
+    auth.logout({ userInitiated: true })
     toast.success('Berhasil logout')
     router.push('/')
   }

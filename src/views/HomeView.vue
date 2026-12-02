@@ -1072,6 +1072,7 @@ import { featuresFor } from '@/config/packageFeatures'
 import { getTemplateDesigns } from '@/api/templateDesign'
 import { getPackages } from '@/api/payment'
 import { fetchArticles } from '@/api/article'
+import { analytics } from '@/api/analytics'
 import {
   buildStyleFilters,
   buildPackageFilters,
@@ -1490,6 +1491,11 @@ function goToCreate() {
   const tpl = templates.value.find((t) => t.id === selectedTemplate.value)
 
   if (tpl) {
+    analytics.trackAction('Template - Selected', {
+      template_id: tpl.id,
+      package: selectedPlan.value || 'premium',
+      source: 'home_modal',
+    })
     localStorage.removeItem('editInvitationId')
     localStorage.removeItem('selectedSections')
     localStorage.removeItem('finalPayload')

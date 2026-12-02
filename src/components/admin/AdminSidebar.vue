@@ -216,7 +216,7 @@ async function handleLogout() {
     focusCancel: true,
   })
   if (result.isConfirmed) {
-    authStore.logout()
+    authStore.logout({ userInitiated: true })
     router.push('/admin/login')
   }
 }
