@@ -15,6 +15,14 @@ function trackSignIn(user, method) {
   analytics.trackAction('Login Success', { method })
 }
 
+function trackSignUp(user, method) {
+  if (!user) return
+  analytics.alias(user.id)
+  analytics.identify(user.id, { $email: user.email, $name: user.name, role: 'user' })
+  analytics.setOnce({ 'Signup Date': new Date().toISOString() })
+  analytics.trackAction('Registration Success', { method })
+}
+
 export const useAuthStore = defineStore('auth', {
   state: () => ({
     user: null,
@@ -48,20 +56,7 @@ export const useAuthStore = defineStore('auth', {
       localStorage.setItem('token', res.access_token)
       axios.defaults.headers.common['Authorization'] = `Bearer ${res.access_token}`
       await this.fetchProfile()
-
-      if (this.user) {
-        analytics.alias(this.user.id)
-        analytics.identify(this.user.id, {
-          $email: this.user.email,
-          $name: this.user.name,
-          role: 'user',
-        })
-        analytics.setOnce({
-          'Signup Date': new Date().toISOString(),
-        })
-        analytics.trackAction('Registration Success', { method: 'password' })
-      }
-
+      trackSignUp(this.user, 'password')
       return res
     },
     async loadAdminAccess(force = false) {
@@ -115,15 +110,15 @@ export const useAuthStore = defineStore('auth', {
         }
       }
     },
-    async handleLoginWithToken(token) {
+    // Google OAuth lands here via /auth/callback; isNewUser comes from the backend's new=1 flag.
+    async handleLoginWithToken(token, { isNewUser = false } = {}) {
       if (!token) return
       this.token = token
       localStorage.setItem('token', token)
       axios.defaults.headers.common['Authorization'] = `Bearer ${token}`
       await this.fetchProfile()
-      // Google OAuth lands here via /auth/callback. A new Google account can't be told apart
-      // from a returning one (the profile has no createdAt), so both count as a login.
-      trackSignIn(this.user, 'google')
+      if (isNewUser) trackSignUp(this.user, 'google')
+      else trackSignIn(this.user, 'google')
     },
     async recordConsent(payload) {
       const res = await recordConsent(payload)

@@ -17,7 +17,8 @@ onMounted(async () => {
   const token = route.query.token
   if (token) {
     try {
-      await authStore.handleLoginWithToken(token)
+      // Backend appends new=1 when this Google account was just created.
+      await authStore.handleLoginWithToken(token, { isNewUser: route.query.new === '1' })
       
       const redirectPath = localStorage.getItem('redirect_after_login')
       if (redirectPath) {
