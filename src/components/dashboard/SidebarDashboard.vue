@@ -154,7 +154,7 @@ async function handleLogout() {
   })
 
   if (result.isConfirmed) {
-    auth.logout()
+    auth.logout({ userInitiated: true })
     router.push('/')
   }
 }
