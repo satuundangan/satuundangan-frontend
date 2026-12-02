@@ -5,6 +5,16 @@ import { fetchAdminSecurity } from '@/api/adminSecurity'
 import axios from 'axios'
 import { analytics } from '@/api/analytics'
 
+function trackSignIn(user, method) {
+  if (!user) return
+  analytics.identify(user.id, {
+    $email: user.email,
+    $name: user.name,
+    role: user.isAdmin ? 'admin' : 'user',
+  })
+  analytics.trackAction('Login Success', { method })
+}
+
 export const useAuthStore = defineStore('auth', {
   state: () => ({
     user: null,
@@ -30,15 +40,7 @@ export const useAuthStore = defineStore('auth', {
       localStorage.setItem('token', res.access_token)
       axios.defaults.headers.common['Authorization'] = `Bearer ${res.access_token}`
       await this.fetchProfile()
-
-      if (this.user) {
-        analytics.identify(this.user.id, {
-          $email: this.user.email,
-          $name: this.user.name,
-          role: this.user.isAdmin ? 'admin' : 'user',
-        })
-        analytics.trackAction('Login Success')
-      }
+      trackSignIn(this.user, 'password')
     },
     async register(payload) {
       const res = await register(payload)
@@ -57,7 +59,7 @@ export const useAuthStore = defineStore('auth', {
         analytics.setOnce({
           'Signup Date': new Date().toISOString(),
         })
-        analytics.trackAction('Registration Success')
+        analytics.trackAction('Registration Success', { method: 'password' })
       }
 
       return res
@@ -89,8 +91,10 @@ export const useAuthStore = defineStore('auth', {
         throw error
       }
     },
-    logout() {
-      analytics.trackAction('Logout')
+    // Only a logout the user chose is tracked; automatic ones (expired token, failed profile
+    // load, non-admin on the admin login) would otherwise inflate the Logout event.
+    logout({ userInitiated = false } = {}) {
+      if (userInitiated) analytics.trackAction('Logout')
       analytics.reset()
       this.token = null
       this.user = null
@@ -117,6 +121,9 @@ export const useAuthStore = defineStore('auth', {
       localStorage.setItem('token', token)
       axios.defaults.headers.common['Authorization'] = `Bearer ${token}`
       await this.fetchProfile()
+      // Google OAuth lands here via /auth/callback. A new Google account can't be told apart
+      // from a returning one (the profile has no createdAt), so both count as a login.
+      trackSignIn(this.user, 'google')
     },
     async recordConsent(payload) {
       const res = await recordConsent(payload)
