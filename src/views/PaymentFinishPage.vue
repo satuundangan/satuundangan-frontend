@@ -242,6 +242,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { getPaymentStatus } from '@/api/payment'
+import { analytics } from '@/api/analytics'
 
 const route = useRoute()
 const router = useRouter()
@@ -253,6 +254,7 @@ const maxPollAttempts = 5
 
 const status = ref('pending')
 const statusSource = ref('midtrans')
+const trackedOutcome = ref(false)
 const invitationSlug = ref(null)
 const paymentData = ref({
   amount: null,
@@ -413,7 +415,29 @@ async function refreshStatus(options = {}) {
         snapToken: payload.snapToken ?? null,
       }
 
-      if (['success', 'settlement', 'capture', 'expire', 'expired', 'failure', 'deny', 'cancel'].includes(status.value)) {
+      if (['success', 'settlement', 'capture'].includes(status.value) && !trackedOutcome.value) {
+        trackedOutcome.value = true
+        analytics.trackAction('Payment - Completed', {
+          transaction_id: orderId.value,
+          package: paymentData.value.package || undefined,
+          amount: Number(paymentData.value.amount) || 0,
+          currency: 'IDR',
+          payment_type: paymentData.value.paymentMethod || 'midtrans',
+          payment_status: status.value,
+          is_free: false,
+        })
+        break
+      }
+
+      if (['expire', 'expired', 'failure', 'failed', 'deny', 'cancel'].includes(status.value)) {
+        if (!trackedOutcome.value) {
+          trackedOutcome.value = true
+          analytics.trackAction('Payment - Failed', {
+            transaction_id: orderId.value,
+            package: paymentData.value.package || undefined,
+            payment_status: status.value,
+          })
+        }
         break
       }
     } catch (err) {

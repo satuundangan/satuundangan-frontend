@@ -1683,6 +1683,14 @@ const tabOptions = [
 
 const activeTabIndex = computed(() => tabOptions.findIndex(t => t.id === activeTab.value))
 
+watch(activeTab, (tab) => {
+  analytics.trackAction('Studio - Tab Viewed', {
+    tab,
+    step_index: tabOptions.findIndex((t) => t.id === tab),
+    template_id: getSelectedTemplateDesignId() || undefined,
+  })
+})
+
 const previewUrl = computed(() => {
   const templateSlug = selectedTemplate.value?.slug || 'dark-elegant'
   return `/live-preview?mode=live&preview=true&templateId=${templateSlug}&frame=true`
@@ -2131,6 +2139,9 @@ const deepMerge = (target, source) => {
 const cancelLogin = () => {
   showLogin.value = false
   localStorage.removeItem('pending_save_after_login')
+  analytics.trackAction('Studio - Login Dismissed', {
+    template_id: getSelectedTemplateDesignId() || undefined,
+  })
 }
 
 watch(isAuthenticated, (newVal) => {
@@ -2634,6 +2645,13 @@ function validateForm() {
    }
 
    if (!isValid) {
+     const firstField = Object.keys(validationErrors.value)[0] || 'unknown'
+     analytics.trackAction('Studio - Validation Failed', {
+       tab: activeTab.value,
+       field: firstField,
+       count: Object.keys(validationErrors.value).length,
+       template_id: getSelectedTemplateDesignId() || undefined,
+     })
      toast.warning("Mohon lengkapi data yang wajib diisi terlebih dahulu")
    }
    return isValid
@@ -3028,6 +3046,10 @@ async function saveAndPreview() {
       return
    }
    if (!isAuthenticated.value) {
+      analytics.trackAction('Studio - Login Prompted', {
+        tab: activeTab.value,
+        template_id: getSelectedTemplateDesignId() || undefined,
+      })
       toast.warning("Silakan masuk atau daftar terlebih dahulu untuk menyimpan undangan.")
       localStorage.setItem('pending_save_after_login', 'true')
       saveDraft(formData.value)
@@ -3104,6 +3126,11 @@ async function saveAndPreview() {
       router.push({ path: '/preview', query: { slug: result.slug, id: result.id } })
    } catch (error) { 
      console.error(error)
+     analytics.trackAction('Studio - Submit Failed', {
+       error_code: String(error?.response?.status || error?.status || 'submit_failed'),
+       is_edit: !!(route.params.id || localStorage.getItem('editInvitationId')),
+       template_id: getSelectedTemplateDesignId() || undefined,
+     })
      const errorMsg = error.response?.data?.message || error.message || 'Gagal menyimpan data!'
      toast.error(Array.isArray(errorMsg) ? errorMsg[0] : errorMsg) 
    }

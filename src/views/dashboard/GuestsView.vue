@@ -1623,6 +1623,7 @@ import Sidebar from '@/components/dashboard/SidebarDashboard.vue'
 import Topbar from '@/components/dashboard/TopbarDashboard.vue'
 import BottomNav from '@/components/dashboard/BottomNav.vue'
 import { getInvitations, updateInvitation } from '@/api/invitation'
+import { analytics } from '@/api/analytics'
 import { featuresFor } from '@/config/packageFeatures'
 import {
   getGuestsByInvitationId,
@@ -2160,6 +2161,10 @@ async function dispatchCurrentAndAdvance() {
   const prevStatus = guest.statusSend
   guest.statusSend = 'sent'
   toast.success(`Terkirim: ${guest.name}`)
+  analytics.trackAction('Invitation - Shared WhatsApp', {
+    invitation_id: Number(selectedInvitationId.value) || undefined,
+    method: 'whatsapp',
+  })
 
   // 3. Background Sync (Zero-Latency)
   updateGuest(guest.id, { statusSend: 'sent' }).catch((err) => {

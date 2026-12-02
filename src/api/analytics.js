@@ -21,7 +21,41 @@ const MIXPANEL_TOKEN = import.meta.env.VITE_MIXPANEL_TOKEN || '6930e65c998145904
 const SCHEMA_VERSION = '2'
 const GA_MEASUREMENT_ID = 'G-Q5RSPLGGJ5'
 const PUBLIC_PATHS = /^\/(?:$|blog(?:\/|$)|templates$|tema(?:\/|$)|tools\/love-calculator$|wedding-planner$|tentang-kami$|terms$|privacy$|syarat-ketentuan$|kebijakan-privasi$)/
-const SAFE_KEYS = new Set(['template_id', 'templateId', 'content_group', 'invitation_id', 'invitationId', 'package', 'step', 'step_index', 'section_count', 'selected_count', 'total_sections', 'currency', 'value', 'amount', 'payment_purpose', 'transaction_id', 'duration_seconds', 'role', 'method', 'source', 'success', 'error_code'])
+const SAFE_KEYS = new Set([
+  'template_id',
+  'templateId',
+  'content_group',
+  'invitation_id',
+  'invitationId',
+  'package',
+  'step',
+  'step_index',
+  'section_count',
+  'selected_count',
+  'total_sections',
+  'currency',
+  'value',
+  'amount',
+  'payment_purpose',
+  'transaction_id',
+  'duration_seconds',
+  'role',
+  'method',
+  'source',
+  'success',
+  'error_code',
+  'is_edit',
+  'tab',
+  'reason',
+  'field',
+  'promo_applied',
+  'is_free',
+  'payment_status',
+  'payment_type',
+  'guest_count',
+  'count',
+  'category',
+])
 let initialized = false
 let adminIdentity = false
 let current = null

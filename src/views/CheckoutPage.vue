@@ -604,11 +604,25 @@ async function applyPromo() {
     if (res.success) {
       appliedPromo.value = res.data
       promoCode.value = ''
+      analytics.trackAction('Checkout - Promo Applied', {
+        invitation_id: invitation.value.id,
+        package: selectedPackage.value,
+      })
     } else {
       promoError.value = res.message || 'Kode promo tidak valid'
+      analytics.trackAction('Checkout - Promo Failed', {
+        invitation_id: invitation.value.id,
+        package: selectedPackage.value,
+        reason: 'invalid_promo',
+      })
     }
   } catch (err) {
     promoError.value = err.message || 'Kode promo tidak valid atau sudah tidak berlaku'
+    analytics.trackAction('Checkout - Promo Failed', {
+      invitation_id: invitation.value?.id,
+      package: selectedPackage.value,
+      reason: 'promo_error',
+    })
   } finally {
     promoLoading.value = false
   }
@@ -621,8 +635,14 @@ function removePromo() {
 }
 
 // Switching tier changes the base price → discard any applied promo (stale base)
-watch(selectedPackage, () => {
+watch(selectedPackage, (nextPkg) => {
   if (appliedPromo.value) removePromo()
+  if (invitation.value?.id) {
+    analytics.trackAction('Checkout - Package Changed', {
+      invitation_id: invitation.value.id,
+      package: nextPkg,
+    })
+  }
 })
 
 async function loadPricingPackages() {
@@ -671,6 +691,12 @@ onMounted(async () => {
     ) {
       selectedPackage.value = invData.package
     }
+    analytics.trackAction('Checkout - Viewed', {
+      invitation_id: invData.id,
+      template_id: invData.templateDesignId,
+      package: selectedPackage.value,
+      payment_purpose: 'invitation',
+    })
   } catch (err) {
     if (
       err.message?.includes('not the owner') ||
@@ -737,6 +763,15 @@ const handleCheckout = async () => {
     const data = await createPayment(payload)
 
     if (data.is_free) {
+      analytics.trackAction('Payment - Completed', {
+        invitation_id: invitation.value.id,
+        template_id: invitation.value.templateDesignId,
+        package: selectedPackage.value,
+        is_free: true,
+        payment_type: 'promo_100',
+        amount: 0,
+        currency: 'IDR',
+      })
       toast.success('Undangan sudah aktif. Tambahkan tamu untuk mulai membagikannya.')
       router.push({ path: '/guests', query: { slug: invitation.value.slug } })
       return
@@ -756,14 +791,29 @@ const handleCheckout = async () => {
             router.push(buildPaymentResultPath('/payment/finish', result, data.order_id))
           },
           onPending: (result) => {
+            analytics.trackAction('Payment - Pending', {
+              invitation_id: invitation.value?.id,
+              package: selectedPackage.value,
+              transaction_id: data.order_id,
+            })
             router.push(buildPaymentResultPath('/payment/pending', result, data.order_id))
           },
           onError: (result) => {
             console.error('Payment error:', result)
+            analytics.trackAction('Payment - Error', {
+              invitation_id: invitation.value?.id,
+              package: selectedPackage.value,
+              transaction_id: data.order_id,
+              error_code: String(result?.status_code || 'snap_error'),
+            })
             router.push(buildPaymentResultPath('/payment/error', result, data.order_id))
           },
           onClose: () => {
-            // Popup dismissed by user
+            analytics.trackAction('Payment - Snap Closed', {
+              invitation_id: invitation.value?.id,
+              package: selectedPackage.value,
+              transaction_id: data.order_id,
+            })
           },
         })
         return
@@ -783,6 +833,11 @@ const handleCheckout = async () => {
     }
   } catch (err) {
     console.error('Checkout gagal:', err)
+    analytics.trackAction('Checkout - Payment Create Failed', {
+      invitation_id: invitation.value?.id,
+      package: selectedPackage.value,
+      error_code: String(err?.code || err?.status || 'create_payment_failed'),
+    })
     if (err.code === 'MAINTENANCE') {
       toast.warning(err.message || 'Pembelian dinonaktifkan sementara karena perawatan.')
       return
