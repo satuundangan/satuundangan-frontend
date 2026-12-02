@@ -36,6 +36,23 @@ describe('auth store analytics', () => {
     await useAuthStore().handleLoginWithToken('jwt')
     expect(analytics.identify).toHaveBeenCalledWith(7, expect.objectContaining({ role: 'user' }))
     expect(analytics.trackAction).toHaveBeenCalledWith('Login Success', { method: 'google' })
+    expect(analytics.trackAction).not.toHaveBeenCalledWith('Registration Success', expect.anything())
+  })
+
+  it('records a first-time Google account as a registration', async () => {
+    api.getProfile.mockResolvedValue(user)
+    await useAuthStore().handleLoginWithToken('jwt', { isNewUser: true })
+    expect(analytics.alias).toHaveBeenCalledWith(7)
+    expect(analytics.setOnce).toHaveBeenCalled()
+    expect(analytics.trackAction).toHaveBeenCalledWith('Registration Success', { method: 'google' })
+    expect(analytics.trackAction).not.toHaveBeenCalledWith('Login Success', expect.anything())
+  })
+
+  it('tags email/password registration with its method', async () => {
+    api.register.mockResolvedValue({ access_token: 'jwt' })
+    api.getProfile.mockResolvedValue(user)
+    await useAuthStore().register({ email: user.email, password: 'x' })
+    expect(analytics.trackAction).toHaveBeenCalledWith('Registration Success', { method: 'password' })
   })
 
   it('tags email/password login with its method', async () => {
