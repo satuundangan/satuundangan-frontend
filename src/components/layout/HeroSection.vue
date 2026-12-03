@@ -1,78 +1,236 @@
 <template>
   <section
-    class="relative bg-white pt-28 pb-12 sm:pt-36 sm:pb-16 overflow-x-clip border-b border-[#EAECEF]"
+    class="relative bg-white pt-26 pb-12 sm:pt-32 sm:pb-16 overflow-x-clip border-b border-[#EAECEF]"
   >
-    <!-- Layered 3D Architectural Claymorphic Flanking Objects (Desktop & Tablet) -->
+    <!-- Subtle Architectural Depth Accents + Flanking Real Wedding Invitation Showcases (Desktop lg+) -->
     <div
-      class="pointer-events-none select-none hidden md:block absolute inset-0 max-w-[1400px] mx-auto overflow-visible"
+      class="hidden lg:block absolute inset-0 max-w-[1380px] mx-auto pointer-events-none select-none"
       aria-hidden="true"
     >
-      <!-- Left Flank Depth Layers -->
-      <div
-        class="absolute -left-10 lg:-left-6 top-20 w-28 lg:w-36 h-28 lg:h-36 animate-arch-float-slow"
-      >
-        <Sculpture3D variant="torus" tone="porcelain" :blurred="true" />
-      </div>
-      <div
-        class="absolute left-4 lg:left-16 top-52 w-28 lg:w-40 h-28 lg:h-40 animate-arch-float"
-      >
-        <Sculpture3D variant="cross" tone="coral" />
-      </div>
-      <div
-        class="hidden lg:block absolute left-20 xl:left-32 bottom-28 w-24 xl:w-28 h-24 xl:h-28 animate-arch-float-delayed"
-      >
-        <Sculpture3D variant="sphere" tone="porcelain" />
+      <!-- Left Flank: Tilted Interactive Modern Invitation Card + Personal Guest Greeting -->
+      <div class="absolute left-3 xl:left-8 2xl:left-12 top-24 xl:top-24 w-[178px] xl:w-[234px]">
+        <!-- Subtle Porcelain 3D Depth Ring Behind Card -->
+        <div class="absolute -left-10 -top-10 w-28 h-28 opacity-75 animate-arch-float-slow">
+          <Sculpture3D variant="torus" tone="porcelain" :blurred="true" />
+        </div>
+
+        <!-- Primary Left Tilted Live Interactive Invitation Card -->
+        <button
+          type="button"
+          @click="submitHero"
+          class="pointer-events-auto group relative w-full text-left bg-white border border-[#EAECEF] rounded-[24px] p-2 shadow-[0_22px_50px_-16px_rgba(17,19,21,0.14)] -rotate-3 hover:rotate-0 hover:-translate-y-1 transition-all duration-300 cursor-pointer"
+        >
+          <div class="relative aspect-[3/4] rounded-[18px] overflow-hidden bg-[#F7F8FA] flex flex-col justify-between p-3 border border-[#EAECEF]">
+            <!-- Soft Couple Editorial Portrait Top Half -->
+            <div class="relative h-[54%] rounded-[14px] overflow-hidden bg-[#EAECEF]">
+              <img
+                src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=480&q=80"
+                alt="Ilustrasi Foto Prewedding Undangan Digital"
+                width="220"
+                height="180"
+                loading="eager"
+                decoding="async"
+                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+              />
+              <span
+                class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-white/90 text-[#111315] text-[9px] font-semibold"
+              >
+                Pratinjau Live
+              </span>
+            </div>
+
+            <!-- Live Bound Couple Monogram, Name & CTA -->
+            <div class="pt-2.5 pb-1 text-center flex flex-col items-center">
+              <span
+                class="-mt-6 relative z-10 inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#111315] text-white font-display text-[10px] font-semibold tracking-tight ring-2 ring-white shadow-sm mb-1.5"
+              >
+                {{ previewInitials }}
+              </span>
+              <p class="text-[9px] uppercase tracking-[0.16em] text-[#6B7280] font-medium">
+                The Wedding Of
+              </p>
+              <p
+                class="font-serif font-semibold text-sm xl:text-[16px] text-[#111315] truncate max-w-full px-1 mt-0.5"
+              >
+                {{ previewCoupleTitle }}
+              </p>
+              <p class="text-[10px] text-[#6B7280] mt-0.5">Minggu, 18 Okt 2026</p>
+              <span
+                class="mt-2 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#111315] group-hover:bg-[#2563EB] text-white text-[10px] font-medium transition-colors"
+              >
+                <span>Buka Undangan</span>
+                <i class="pi pi-arrow-right text-[8px]" aria-hidden="true"></i>
+              </span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Floating Personal WhatsApp Guest Greeting Chip -->
+        <div
+          class="relative mt-4 ml-2 xl:ml-5 bg-white border border-[#EAECEF] rounded-2xl px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(17,19,21,0.12)] rotate-2 animate-arch-float w-fit max-w-[228px]"
+        >
+          <div class="flex items-center gap-2.5">
+            <div
+              class="w-7 h-7 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0"
+            >
+              <i class="pi pi-whatsapp text-xs" aria-hidden="true"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="text-[10px] text-[#6B7280] font-medium">Kepada Yth.</p>
+              <p class="text-xs font-semibold text-[#111315] whitespace-nowrap">
+                Bpk. Hendra &amp; Kel.
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <!-- Right Flank Focal Architectural Cluster -->
-      <div
-        class="hidden lg:block absolute right-24 xl:right-36 top-16 w-20 xl:w-24 h-20 xl:h-24 animate-arch-float-delayed"
-      >
-        <Sculpture3D variant="sphere" tone="porcelain" :blurred="true" />
-      </div>
-      <div
-        class="absolute right-2 lg:right-12 top-32 w-36 lg:w-48 h-36 lg:h-48 animate-arch-float"
-      >
-        <Sculpture3D variant="arch" tone="cobalt" />
-      </div>
-      <div
-        class="absolute -right-6 lg:right-6 bottom-24 w-28 lg:w-36 h-28 lg:h-36 animate-arch-float-slow"
-      >
-        <Sculpture3D variant="capsule" tone="porcelain" />
+      <!-- Right Flank: Layered Heritage/Luxury Invitation Stack + Music/RSVP Chips -->
+      <div class="absolute right-3 xl:right-8 2xl:right-12 top-22 xl:top-22 w-[180px] xl:w-[238px]">
+        <!-- Subtle Coral/Cobalt Ceramic Accent Behind Stack -->
+        <div class="hidden xl:block absolute -left-8 bottom-8 w-24 h-24 animate-arch-float-delayed">
+          <Sculpture3D variant="cross" tone="coral" />
+        </div>
+        <div class="absolute -right-8 -top-8 w-24 h-24 opacity-80 animate-arch-float-slow">
+          <Sculpture3D variant="sphere" tone="cobalt" :blurred="true" />
+        </div>
+
+        <!-- Floating Music Player Micro-Chip Above Stack -->
+        <div
+          class="relative mb-3.5 mr-4 ml-auto w-fit bg-white border border-[#EAECEF] rounded-full pl-2.5 pr-3.5 py-1.5 shadow-[0_12px_28px_-10px_rgba(17,19,21,0.1)] -rotate-2 animate-arch-float"
+        >
+          <div class="flex items-center gap-2">
+            <span
+              class="w-6 h-6 rounded-full bg-[#EA724E] text-white flex items-center justify-center shrink-0"
+            >
+              <i class="pi pi-volume-up text-[10px]" aria-hidden="true"></i>
+            </span>
+            <div class="text-left leading-tight">
+              <p class="text-[9px] text-[#6B7280] font-medium">Musik Latar Aktif</p>
+              <p class="text-[11px] font-semibold text-[#111315] whitespace-nowrap">
+                Preset &amp; MP3 Custom
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stacked Dual Invitation Deck (Adat + Luxury Parallax) -->
+        <button
+          type="button"
+          @click="submitHero"
+          class="pointer-events-auto group relative w-full text-left cursor-pointer block"
+        >
+          <!-- Back Heritage Card (Jawa Truntum) -->
+          <div
+            class="absolute -left-5 top-3 w-full aspect-[3/4] rounded-[22px] overflow-hidden border border-[#EAECEF] bg-white p-1.5 shadow-md -rotate-6 transition-transform duration-300 group-hover:-rotate-8"
+          >
+            <img
+              src="/assets/templates/jawa-truntum.webp?v=20261108b"
+              alt="Template Adat Jawa"
+              width="220"
+              height="290"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover object-top rounded-[16px]"
+            />
+          </div>
+
+          <!-- Front Luxury Card (Elysian Parallax) -->
+          <div
+            class="relative bg-white border border-[#EAECEF] rounded-[24px] p-2 shadow-[0_22px_50px_-16px_rgba(17,19,21,0.16)] rotate-3 group-hover:rotate-1 group-hover:-translate-y-1 transition-all duration-300"
+          >
+            <div class="relative aspect-[3/4] rounded-[18px] overflow-hidden bg-[#111315]">
+              <img
+                src="/assets/templates/elysian-parallax.webp?v=20261108b"
+                alt="Pratinjau Desain Undangan Mewah"
+                width="240"
+                height="320"
+                loading="eager"
+                decoding="async"
+                class="w-full h-full object-cover object-top opacity-95"
+              />
+              <div
+                class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-1"
+              >
+                <span
+                  class="px-2 py-0.5 rounded-full bg-white/90 text-[#111315] text-[9px] font-semibold backdrop-blur-xs"
+                >
+                  Adat &amp; Luxury
+                </span>
+                <span
+                  class="w-2 h-2 rounded-full bg-emerald-400 ring-2 ring-black/30"
+                  aria-hidden="true"
+                ></span>
+              </div>
+              <div
+                class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#111315] via-[#111315]/80 to-transparent pt-6 pb-3 px-3 text-white"
+              >
+                <p class="text-[9px] uppercase tracking-[0.14em] text-white/75">
+                  35+ Koleksi Tema
+                </p>
+                <p class="font-display font-medium text-xs mt-0.5 flex items-center justify-between">
+                  <span>Coba Gratis Semua</span>
+                  <i class="pi pi-arrow-up-right text-[10px] text-[#60A5FA]" aria-hidden="true"></i>
+                </p>
+              </div>
+            </div>
+          </div>
+        </button>
+
+        <!-- Floating RSVP & Amplop Micro-Chip Bottom-Right -->
+        <div
+          class="relative mt-3.5 -ml-3 bg-white border border-[#EAECEF] rounded-2xl px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(17,19,21,0.12)] -rotate-2 animate-arch-float-delayed max-w-[225px]"
+        >
+          <div class="flex items-center gap-2.5">
+            <div
+              class="w-7 h-7 rounded-xl bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center shrink-0"
+            >
+              <i class="pi pi-check-circle text-xs" aria-hidden="true"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="text-[11px] font-semibold text-[#111315] truncate">
+                RSVP Hadir (2 Tamu)
+              </p>
+              <p class="text-[10px] text-[#6B7280] truncate">
+                Amplop QRIS &amp; Ucapan Doa
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
     <!-- Centered Editorial Composition -->
-    <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-6 text-center">
+    <div class="relative z-10 max-w-[660px] mx-auto px-5 sm:px-6 text-center">
       <!-- Architectural Pill Tag -->
       <div
-        class="inline-flex items-center gap-2 bg-[#F7F8FA] border border-[#EAECEF] rounded-full px-4 py-1.5 mb-7 sm:mb-8"
+        class="inline-flex items-center gap-2 bg-[#F7F8FA] border border-[#EAECEF] rounded-full px-4 py-1.5 mb-6 sm:mb-7"
       >
         <span class="w-1.5 h-1.5 rounded-full bg-[#2563EB]" aria-hidden="true"></span>
         <span class="text-xs font-medium text-[#6B7280] tracking-tight">
-          Platform Undangan Digital &amp; Wedding Hub
+          Undangan Pernikahan Digital &amp; Wedding Hub
         </span>
       </div>
 
       <!-- Monumental Sentence-Case Display Heading -->
       <h1
-        class="font-display font-medium text-[36px] sm:text-[54px] lg:text-[66px] leading-[1.07] tracking-[-0.03em] text-[#111315] max-w-[780px] mx-auto"
+        class="font-display font-medium text-[35px] sm:text-[52px] lg:text-[62px] leading-[1.07] tracking-[-0.03em] text-[#111315] mx-auto"
       >
         Rayakan hari bahagiamu dengan undangan berkelas.
       </h1>
 
       <!-- Calm Editorial Subtitle -->
       <p
-        class="mt-5 sm:mt-6 text-[#6B7280] text-base sm:text-[17px] leading-[1.6] max-w-[540px] mx-auto font-normal"
+        class="mt-5 text-[#6B7280] text-[15px] sm:text-[17px] leading-[1.6] max-w-[520px] mx-auto font-normal"
       >
-        Rancang dan bagikan undangan pernikahan digital yang rapi dalam 5 menit. Coba edit gratis
-        sepuasnya, bayar hanya saat siap sebar.
+        Ketik nama panggilanmu dan lihat pratinjau undangan seketika. Coba edit gratis sepuasnya,
+        bayar hanya saat siap sebar ke tamu.
       </p>
 
-      <!-- Signature Integrated Pill Action Form -->
+      <!-- Signature Integrated Pill Action Form + Live Name Preview Binding -->
       <form
         @submit.prevent="submitHero"
-        class="mt-8 sm:mt-10 max-w-[500px] mx-auto bg-[#F7F8FA] border border-[#EAECEF] focus-within:border-[#2563EB] focus-within:bg-white focus-within:ring-4 focus-within:ring-[#2563EB]/10 rounded-full p-1.5 pl-5 flex items-center gap-2 shadow-[0_8px_24px_rgba(17,19,21,0.04)] transition-all duration-200"
+        class="mt-7 sm:mt-9 max-w-[490px] mx-auto bg-[#F7F8FA] border border-[#EAECEF] focus-within:border-[#2563EB] focus-within:bg-white focus-within:ring-4 focus-within:ring-[#2563EB]/10 rounded-full p-1.5 pl-5 flex items-center gap-2 shadow-[0_8px_24px_rgba(17,19,21,0.04)] transition-all duration-200"
       >
         <input
           v-model="coupleNameInput"
@@ -92,7 +250,7 @@
       </form>
 
       <!-- Secondary Architectural Navigation & Trust Micro-Copy -->
-      <div class="mt-5 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5 text-xs">
+      <div class="mt-4 sm:mt-5 flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-5 text-xs">
         <a
           href="#templates"
           class="inline-flex items-center gap-1.5 font-medium text-[#111315] hover:text-[#2563EB] transition-colors"
@@ -105,10 +263,65 @@
           Dipercaya 5.000+ pasangan · Aktif 365+1 hari
         </span>
       </div>
+
+      <!-- Mobile & Tablet Compact Live Wedding Invitation Preview Card (<1024px) -->
+      <div class="lg:hidden mt-7">
+        <button
+          type="button"
+          @click="submitHero"
+          class="w-full max-w-[360px] mx-auto bg-[#F7F8FA] border border-[#EAECEF] hover:border-[#2563EB]/40 rounded-[22px] p-3 flex items-center gap-3.5 text-left shadow-[0_8px_24px_rgba(17,19,21,0.04)] transition-colors cursor-pointer"
+        >
+          <!-- Overlapping Mini Invitation Cover Thumbnails -->
+          <div class="relative w-20 h-20 shrink-0">
+            <img
+              src="/assets/templates/elysian-parallax.webp?v=20261108b"
+              alt="Desain Mewah"
+              width="56"
+              height="74"
+              loading="eager"
+              decoding="async"
+              class="absolute right-0 top-1 w-12 h-16 object-cover object-top rounded-xl border border-white shadow-sm rotate-6"
+            />
+            <img
+              src="/assets/templates/love-line.webp?v=20261108b"
+              alt="Desain Modern"
+              width="56"
+              height="74"
+              loading="eager"
+              decoding="async"
+              class="relative z-10 w-13 h-17 object-cover object-top rounded-xl border-2 border-white shadow-md -rotate-3"
+            />
+          </div>
+
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5 mb-0.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <span class="text-[10px] font-medium text-[#2563EB] uppercase tracking-wider">
+                Pratinjau Undanganmu
+              </span>
+            </div>
+            <p class="font-serif font-semibold text-base text-[#111315] truncate">
+              {{ previewCoupleTitle }}
+            </p>
+            <p class="text-[11px] text-[#6B7280] mt-0.5 truncate">
+              Musik Latar · RSVP · Amplop
+            </p>
+          </div>
+
+          <span
+            class="w-8 h-8 rounded-full bg-white border border-[#EAECEF] flex items-center justify-center text-[#111315] shrink-0"
+            aria-hidden="true"
+          >
+            <i class="pi pi-arrow-right text-[11px]"></i>
+          </span>
+        </button>
+      </div>
     </div>
 
     <!-- Bottom Monochrome Trust / Capability Strip -->
-    <div class="relative z-10 max-w-5xl mx-auto px-5 sm:px-6 mt-14 sm:mt-20 pt-8 border-t border-[#EAECEF]">
+    <div
+      class="relative z-10 max-w-5xl mx-auto px-5 sm:px-6 mt-12 sm:mt-16 pt-8 border-t border-[#EAECEF]"
+    >
       <div
         class="flex flex-wrap items-center justify-center sm:justify-between gap-x-8 gap-y-4 text-[#8A909A]"
       >
@@ -126,12 +339,30 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import Sculpture3D from '@/components/landing/Sculpture3D.vue'
 
 const emit = defineEmits(['create-invitation'])
 
 const coupleNameInput = ref('')
+
+const previewCoupleTitle = computed(() => {
+  const cleaned = coupleNameInput.value.trim()
+  return cleaned || 'Raka & Nadya'
+})
+
+const previewInitials = computed(() => {
+  const parts = previewCoupleTitle.value
+    .split(/\s*(?:&|dan)\s*/i)
+    .map((part) => part.trim())
+    .filter(Boolean)
+
+  if (parts.length >= 2) {
+    return `${parts[0].charAt(0).toUpperCase()}&${parts[1].charAt(0).toUpperCase()}`
+  }
+
+  return previewCoupleTitle.value.slice(0, 2).toUpperCase()
+})
 
 const trustCapabilities = [
   { label: 'Midtrans Berizin BI', icon: 'pi pi-shield' },
@@ -155,7 +386,7 @@ function submitHero() {
     transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(0, -10px, 0);
+    transform: translate3d(0, -8px, 0);
   }
 }
 

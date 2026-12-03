@@ -67,19 +67,24 @@ describe('Outcrowd Light Architectural Landing Remake', () => {
     setActivePinia(pinia)
   })
 
-  it('HeroSection submits integrated couple name pill input cleanly without banned copy', async () => {
+  it('HeroSection updates live invitation preview & monogram and submits couple name pill cleanly without banned copy', async () => {
     const wrapper = mount(HeroSection)
     expect(wrapper.text()).toContain('Rayakan hari bahagiamu')
+    expect(wrapper.text()).toContain('Raka & Nadya')
+    expect(wrapper.text()).toContain('R&N')
     expect(wrapper.text()).not.toContain('WhatsApp Otomatis')
     expect(wrapper.text()).not.toContain('WhatsApp otomatis')
 
     const input = wrapper.find('input[type="text"]')
-    await input.setValue('Raka & Nadya')
+    await input.setValue('Damar & Alya')
+    expect(wrapper.text()).toContain('Damar & Alya')
+    expect(wrapper.text()).toContain('D&A')
+
     await wrapper.find('form').trigger('submit.prevent')
 
     const emitted = wrapper.emitted('create-invitation')
     expect(emitted).toBeTruthy()
-    expect(emitted[0][0]).toEqual({ coupleHint: 'Raka & Nadya' })
+    expect(emitted[0][0]).toEqual({ coupleHint: 'Damar & Alya' })
   })
 
   it('MissionShowcaseSection renders live counter and expressive architectural layout', () => {
