@@ -2240,6 +2240,20 @@ onMounted(async () => {
       if (!route.params.id) {
         const chosenPkg = localStorage.getItem('selectedPackage')
         if (chosenPkg) formData.value.package = chosenPkg
+
+        const heroCoupleHint = localStorage.getItem('hero_couple_prefill')
+        if (heroCoupleHint && heroCoupleHint.trim()) {
+          const cleanHint = heroCoupleHint.trim()
+          const parts = cleanHint.split(/\s*(?:&|dan)\s*/i).map((s) => s.trim()).filter(Boolean)
+          if (parts.length >= 2) {
+            if (!formData.value.groomName) formData.value.groomName = parts[0]
+            if (!formData.value.brideName) formData.value.brideName = parts[1]
+            if (!formData.value.title) formData.value.title = `${parts[0]} & ${parts[1]}`
+          } else if (!formData.value.title) {
+            formData.value.title = cleanHint
+          }
+          localStorage.removeItem('hero_couple_prefill')
+        }
       }
 
 

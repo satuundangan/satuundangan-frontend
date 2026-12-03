@@ -101,7 +101,7 @@ let timerInterval = null;
 const formatDiscount = (promo) => {
   if (!promo) return '';
   if (promo.discount_type === 'percentage') {
-    return \`\${promo.discount_value}%\`;
+    return `${promo.discount_value}%`;
   }
   return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(promo.discount_value);
 };
@@ -183,7 +183,7 @@ const resetInactivityTimer = () => {
 const fetchActivePromo = async () => {
   try {
     const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
-    const response = await axios.get(\`\${apiUrl}/promo/active-intent\`);
+    const response = await axios.get(`${apiUrl}/promo/active-intent`);
     if (response.data?.success && response.data.data) {
       promoData.value = response.data.data;
       
@@ -196,13 +196,16 @@ const fetchActivePromo = async () => {
   }
 };
 
+let initTimer = null
+
 onMounted(() => {
-  setTimeout(fetchActivePromo, 2000);
+  initTimer = setTimeout(fetchActivePromo, 2000);
 });
 
 onBeforeUnmount(() => {
   document.removeEventListener('mouseleave', handleMouseLeave);
   document.removeEventListener('scroll', handleScroll);
+  if (initTimer) clearTimeout(initTimer);
   if (inactivityTimer) clearTimeout(inactivityTimer);
   if (timerInterval) clearInterval(timerInterval);
 });
