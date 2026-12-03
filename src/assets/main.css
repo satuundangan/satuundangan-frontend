@@ -1,16 +1,52 @@
 @import 'tailwindcss';
 
 @theme {
+  /* Legacy Brand Tokens (Preserved for Invitation Templates & Secondary Views) */
   --color-mocha: #a47148;
   --color-sage: #94a684;
   --color-ivory: #fffaf3;
   --color-text-dark: #2f2f2f;
   --color-accent-gold: #8f652b;
 
+  /* Light Architectural SaaS Palette (Landing Remake - Outcrowd Direction) */
+  --color-canvas: #ffffff;
+  --color-surface: #f7f8fa;
+  --color-surface-alt: #f5f7fa;
+  --color-border-subtle: #eaecef;
+  --color-ink: #111315;
+  --color-ink-muted: #6b7280;
+  --color-ink-dim: #b8bcc2;
+  --color-cobalt: #2563eb;
+  --color-cobalt-dark: #1d4ed8;
+  --color-coral: #ea724e;
+
   --font-alex: 'Alex Brush', cursive;
   --font-montserrat: 'Montserrat', sans-serif;
   --font-serif: 'Playfair Display', Georgia, serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth GPU-accelerated motion primitives for Outcrowd landing choreography */
+.arch-reveal {
+  transition:
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch-reveal {
+    transition: none !important;
+    transform: none !important;
+  }
 }
 
 /* 
