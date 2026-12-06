@@ -723,13 +723,13 @@ watch(
 <style>
 /* Luxury Editorial Typography for article content */
 .article-content {
-  color: #292524;
+  color: #111315;
   font-size: 1.125rem;
   line-height: 1.85;
 }
 
 .article-content h2 {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 2rem;
   font-weight: 700;
   color: #111315;
@@ -740,10 +740,10 @@ watch(
 }
 
 .article-content h3 {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1.5rem;
   font-weight: 600;
-  color: #292524;
+  color: #111315;
   margin-top: 2.25rem;
   margin-bottom: 1rem;
   line-height: 1.35;
@@ -773,7 +773,7 @@ watch(
 }
 
 .article-content a:hover {
-  color: #2563EB;
+  color: #1D4ED8;
 }
 
 .article-content ul {
@@ -798,20 +798,20 @@ watch(
 .article-content blockquote {
   border-left: 4px solid #2563EB;
   padding: 1.25rem 1.5rem;
-  font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
-  font-size: 1.2rem;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 1.15rem;
   line-height: 1.7;
-  color: #292524;
-  background-color: #fbf9f6;
+  color: #111315;
+  background-color: #F7F8FA;
   border-radius: 0 1rem 1rem 0;
   margin: 2.25rem 0;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
-}
+  }
 
 .article-content pre {
   background-color: #111315;
-  color: #f5f5f4;
+  color: #F7F8FA;
   padding: 1.25rem;
   border-radius: 0.75rem;
   overflow-x: auto;
@@ -821,7 +821,7 @@ watch(
 }
 
 .article-content code {
-  background-color: #f5f5f4;
+  background-color: #F7F8FA;
   color: #b91c1c;
   padding: 0.2rem 0.4rem;
   border-radius: 0.35rem;
@@ -844,9 +844,31 @@ watch(
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
 }
 
+.article-content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 1.75rem 0;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.article-content th,
+.article-content td {
+  border: 1px solid #EAECEF;
+  padding: 0.6rem 0.85rem;
+  text-align: left;
+}
+
+.article-content th {
+  background-color: #F7F8FA;
+  font-weight: 600;
+}
+
 .article-content hr {
   border: 0;
-  border-top: 1px solid #e7e5e4;
+  border-top: 1px solid #EAECEF;
   margin: 3rem 0;
 }
 </style>

@@ -473,9 +473,11 @@ onMounted(async () => {
     // Final check before setting data
     if (!isLiveSyncActive.value) {
        invitationData.value = data
+       applyInvitationTitle()
     }
   } catch (err) {
     if (!isLiveSyncActive.value) {
+      applyInvitationTitle(true)
       const status = err?.response?.status || err?.status
       const serverMsg = err?.response?.data?.message || err?.message || ''
       const lowerMsg = String(serverMsg).toLowerCase()
@@ -627,6 +629,15 @@ async function generateTicketQr() {
 function openTicketModal() {
   generateTicketQr()
   showTicketModal.value = true
+}
+
+// Replace the router's "Loading Invitation..." placeholder once the real
+// invitation (or a failure) is known. Demo pages set their own SEO title.
+function applyInvitationTitle(failed = false) {
+  if (typeof document === 'undefined' || route.path?.startsWith('/demo/')) return
+  document.title = failed
+    ? 'Undangan Digital | Satu Undangan'
+    : `The Wedding of ${weddingCoupleNames.value} | Satu Undangan`
 }
 
 // Set document title + meta/OG tags for a template's demo page from its SEO

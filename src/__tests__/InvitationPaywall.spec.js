@@ -133,6 +133,36 @@ describe('SAT-42: Proteksi Undangan Belum Bayar, Watermark & Paywall Enforcement
     })
   })
 
+  describe('2b. Document title after load (SAT-98)', () => {
+    it('replaces the router loading placeholder with the couple names once data loads', async () => {
+      document.title = 'Loading Invitation... | Satu Undangan'
+      mocks.getInvitationBySlug.mockResolvedValueOnce({
+        id: 7,
+        title: 'Raka & Nadya',
+        slug: 'test-couple',
+        template_slug: 'dark-elegant',
+        is_published: true,
+        show_branding: true,
+        content: {},
+      })
+
+      mount(InvitationView, { global: { stubs: { PrivateLockScreen: true } } })
+      await flushPromises()
+
+      expect(document.title).toBe('The Wedding of Raka & Nadya | Satu Undangan')
+    })
+
+    it('does not leave the loading placeholder when the invitation cannot be loaded', async () => {
+      document.title = 'Loading Invitation... | Satu Undangan'
+      mocks.getInvitationBySlug.mockRejectedValueOnce(new Error('Undangan tidak ditemukan'))
+
+      mount(InvitationView, { global: { stubs: { PrivateLockScreen: true } } })
+      await flushPromises()
+
+      expect(document.title).toBe('Undangan Digital | Satu Undangan')
+    })
+  })
+
   describe('3. Public / Guest Unpublished Invitation Protection (403 Forbidden)', () => {
     it('displays luxurious draft notice screen when anonymous guest visits unpublished invitation', async () => {
       const error = new Error('Undangan belum dipublikasikan')
