@@ -62,7 +62,7 @@ describe('PKG-14: Transparansi Harga, Katalog & Kepercayaan Publik', () => {
     it('renders customer support hours, response SLA, and official contacts', () => {
       const wrapper = mount(TentangKamiView, {
         global: {
-          stubs: ['router-link'],
+          stubs: ['router-link', 'Navbar', 'NavbarSection', 'Footer', 'FooterSection'],
         },
       })
       const text = wrapper.text()
@@ -76,7 +76,7 @@ describe('PKG-14: Transparansi Harga, Katalog & Kepercayaan Publik', () => {
     it('renders Bank Indonesia payment gateway guarantee and 365+1 days active period', () => {
       const wrapper = mount(TentangKamiView, {
         global: {
-          stubs: ['router-link'],
+          stubs: ['router-link', 'Navbar', 'NavbarSection', 'Footer', 'FooterSection'],
         },
       })
       const text = wrapper.text()

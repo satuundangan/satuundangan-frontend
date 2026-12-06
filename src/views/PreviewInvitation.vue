@@ -1,27 +1,27 @@
 <template>
-  <div class="min-h-screen bg-ivory flex flex-col h-screen overflow-hidden font-sans text-dark">
+  <div class="min-h-screen bg-surface flex flex-col h-screen overflow-hidden font-sans text-ink">
     
     <!-- Desktop Header -->
-    <header class="hidden md:flex items-center justify-between px-8 py-4 bg-white/80 backdrop-blur-md border-b border-gray-200 z-50">
+    <header class="hidden md:flex items-center justify-between px-8 py-4 bg-white/80 backdrop-blur-md border-b border-border-subtle z-50">
       <router-link to="/" class="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity">
-         <div class="w-8 h-8 bg-mocha text-white rounded-lg flex items-center justify-center font-serif font-bold">S</div>
-         <span class="font-serif font-bold text-lg text-mocha tracking-tight">SatuUndangan</span>
+         <div class="w-8 h-8 bg-cobalt text-white rounded-lg flex items-center justify-center font-display font-bold">S</div>
+         <span class="font-display font-bold text-lg text-cobalt tracking-tight">SatuUndangan</span>
       </router-link>
 
       <div class="flex items-center gap-2">
-         <div class="flex bg-gray-100 p-1 rounded-lg">
+         <div class="flex bg-surface p-1 rounded-lg">
             <button @click="viewMode = 'Mobile'" 
-               :class="['px-4 py-1.5 rounded-md text-sm font-medium transition-all flex items-center gap-2', viewMode === 'Mobile' ? 'bg-white text-mocha shadow-sm' : 'text-gray-500 hover:text-gray-700']">
+               :class="['px-4 py-1.5 rounded-md text-sm font-medium transition-all flex items-center gap-2', viewMode === 'Mobile' ? 'bg-white text-cobalt shadow-sm' : 'text-ink-muted hover:text-ink-muted']">
                <i class="fa-solid fa-mobile-screen"></i> Mobile
             </button>
             <button @click="viewMode = 'Desktop'" 
-               :class="['px-4 py-1.5 rounded-md text-sm font-medium transition-all flex items-center gap-2', viewMode === 'Desktop' ? 'bg-white text-mocha shadow-sm' : 'text-gray-500 hover:text-gray-700']">
+               :class="['px-4 py-1.5 rounded-md text-sm font-medium transition-all flex items-center gap-2', viewMode === 'Desktop' ? 'bg-white text-cobalt shadow-sm' : 'text-ink-muted hover:text-ink-muted']">
                <i class="fa-solid fa-desktop"></i> Desktop
             </button>
          </div>
 
          <button @click="toggleFullscreen" 
-            class="ml-2 w-10 h-10 flex items-center justify-center rounded-lg bg-gray-100 text-gray-500 hover:bg-gray-200 hover:text-mocha transition-colors"
+            class="ml-2 w-10 h-10 flex items-center justify-center rounded-lg bg-surface text-ink-muted hover:bg-border-subtle hover:text-cobalt transition-colors"
             :title="isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'">
             <i :class="isFullscreen ? 'fa-solid fa-compress' : 'fa-solid fa-expand'"></i>
          </button>
@@ -31,10 +31,10 @@
     </header>
 
     <!-- Main Preview Area -->
-    <main ref="previewContainer" class="flex-1 relative w-full h-full overflow-hidden flex justify-center items-center bg-gray-100/50">
+    <main ref="previewContainer" class="flex-1 relative w-full h-full overflow-hidden flex justify-center items-center bg-surface">
        <!-- Background Pattern (Optional) -->
        <div class="absolute inset-0 opacity-5 pointer-events-none" 
-            style="background-image: radial-gradient(#a47148 1px, transparent 1px); background-size: 20px 20px;">
+            style="background-image: radial-gradient(#2563EB 1px, transparent 1px); background-size: 20px 20px;">
        </div>
 
        <!-- The Frame -->
@@ -45,7 +45,7 @@
             : 'w-full h-full'
        ]">
            <!-- Notch (Mobile Mode Only) -->
-           <div v-if="viewMode === 'Mobile'" class="hidden md:block absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-dark rounded-b-xl z-20 pointer-events-none"></div>
+           <div v-if="viewMode === 'Mobile'" class="hidden md:block absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-ink rounded-b-xl z-20 pointer-events-none"></div>
            
            <!-- Content -->
            <div class="w-full h-full overflow-hidden">
@@ -59,7 +59,7 @@
         
         <!-- Toggle Button (Show) -->
         <button v-if="!isActionBarVisible" @click="isActionBarVisible = true"
-           class="pointer-events-auto w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center text-mocha hover:scale-110 transition-transform absolute bottom-4 right-4 md:static">
+           class="pointer-events-auto w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center text-cobalt hover:scale-110 transition-transform absolute bottom-4 right-4 md:static">
            <i class="fa-solid fa-eye"></i>
         </button>
 
@@ -67,20 +67,20 @@
         <div v-else class="relative flex items-center gap-2 sm:gap-4 bg-white/90 backdrop-blur-xl p-2 pl-4 sm:pl-6 pr-2 rounded-full shadow-[0_8px_30px_rgba(0,0,0,0.12)] border border-white/50 ring-1 ring-black/5 animate-slide-up pointer-events-auto">
             
             <!-- Hide Button -->
-            <button @click="isActionBarVisible = false" class="absolute -top-3 -right-3 bg-white w-6 h-6 rounded-full shadow-md flex items-center justify-center text-gray-400 hover:text-red-500 text-xs border border-gray-100 transition-colors z-10" title="Sembunyikan">
+            <button @click="isActionBarVisible = false" class="absolute -top-3 -right-3 bg-white w-6 h-6 rounded-full shadow-md flex items-center justify-center text-ink-muted hover:text-red-500 text-xs border border-border-subtle transition-colors z-10" title="Sembunyikan">
                <i class="fa-solid fa-times"></i>
             </button>
 
-            <div class="text-xs sm:text-sm font-semibold text-gray-500 mr-2 hidden sm:block">
+            <div class="text-xs sm:text-sm font-semibold text-ink-muted mr-2 hidden sm:block">
                Sudah sesuai?
             </div>
             
-            <button @click="goBack" class="px-4 py-2.5 sm:px-5 rounded-full text-xs sm:text-sm font-bold text-gray-600 hover:bg-gray-100 transition-colors flex items-center gap-2">
+            <button @click="goBack" class="px-4 py-2.5 sm:px-5 rounded-full text-xs sm:text-sm font-bold text-ink-muted hover:bg-surface transition-colors flex items-center gap-2">
                <i class="fa-solid fa-pen"></i> <span class="hidden sm:inline">Edit Data</span><span class="sm:hidden">Edit</span>
             </button>
             
             <button @click="handlePublish" :disabled="isPublishing" 
-               class="px-5 py-2.5 sm:px-6 rounded-full text-xs sm:text-sm font-bold text-white bg-mocha hover:bg-mocha/90 shadow-lg shadow-mocha/20 transition-all hover:-translate-y-0.5 flex items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed">
+               class="px-5 py-2.5 sm:px-6 rounded-full text-xs sm:text-sm font-bold text-white bg-cobalt hover:bg-cobalt/90 shadow-lg shadow-cobalt/20 transition-all hover:-translate-y-0.5 flex items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed">
                <span v-if="isPublishing" class="animate-spin"><i class="fa-solid fa-circle-notch"></i></span>
                <span v-else>{{ isPublished ? 'Selesai' : 'Lanjut Pembayaran' }}</span>
                <i v-if="!isPublishing" :class="isPublished ? 'fa-solid fa-check' : 'fa-solid fa-arrow-right'"></i>

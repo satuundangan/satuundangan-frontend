@@ -11,14 +11,14 @@
           <!-- Close Button -->
           <button
             @click="$emit('close')"
-            class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-black/10 hover:bg-black/20 text-white md:text-gray-500 flex items-center justify-center transition-colors"
+            class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-black/10 hover:bg-black/20 text-white md:text-ink-muted flex items-center justify-center transition-colors"
           >
             <i class="pi pi-times" aria-hidden="true"></i>
           </button>
 
           <!-- Left Side: Image/Brand (Hidden on Mobile) -->
           <div
-            class="hidden md:flex md:w-5/12 bg-mocha relative flex-col justify-between p-10 text-white overflow-hidden"
+            class="hidden md:flex md:w-5/12 bg-cobalt relative flex-col justify-between p-10 text-white overflow-hidden"
           >
             <!-- Background Pattern/Image -->
             <div class="absolute inset-0 opacity-20">
@@ -30,11 +30,11 @@
 
             <div class="relative z-10">
               <div
-                class="w-12 h-12 bg-white text-mocha rounded-xl flex items-center justify-center font-serif font-bold text-2xl mb-6 shadow-lg"
+                class="w-12 h-12 bg-white text-cobalt rounded-xl flex items-center justify-center font-display font-bold text-2xl mb-6 shadow-lg"
               >
                 S
               </div>
-              <h2 class="font-serif text-3xl font-bold leading-tight mb-4">
+              <h2 class="font-display text-3xl font-bold leading-tight mb-4">
                 {{ heroTitle }}
               </h2>
               <p class="text-white/80 text-sm leading-relaxed">
@@ -49,7 +49,7 @@
           <!-- Right Side: Form -->
           <div class="flex-1 p-8 md:p-12 flex flex-col justify-center overflow-y-auto">
             <div class="max-w-sm mx-auto w-full">
-              <h2 class="text-2xl font-bold text-dark mb-1 md:hidden">
+              <h2 class="text-2xl font-bold text-ink mb-1 md:hidden">
                 {{ mobileTitle }}
               </h2>
               <p class="text-muted text-sm mb-8 md:hidden">{{ mobileSubtitle }}</p>
@@ -58,7 +58,7 @@
               <button
                 v-if="authMode !== 'forgot'"
                 @click="handleGoogleLogin"
-                class="w-full bg-white border border-gray-300 rounded-xl py-2.5 flex items-center justify-center gap-3 hover:bg-gray-50 transition-colors font-bold text-gray-700 text-sm mb-6 group"
+                class="w-full bg-white border border-border-subtle rounded-xl py-2.5 flex items-center justify-center gap-3 hover:bg-surface transition-colors font-bold text-ink-muted text-sm mb-6 group"
               >
                 <img
                   src="https://www.svgrepo.com/show/475656/google-color.svg"
@@ -69,10 +69,10 @@
 
               <div v-if="authMode !== 'forgot'" class="relative mb-6">
                 <div class="absolute inset-0 flex items-center">
-                  <div class="w-full border-t border-gray-200"></div>
+                  <div class="w-full border-t border-border-subtle"></div>
                 </div>
                 <div class="relative flex justify-center text-xs uppercase">
-                  <span class="bg-white px-3 text-gray-400 font-medium tracking-wider"
+                  <span class="bg-white px-3 text-ink-muted font-medium tracking-wider"
                     >Atau dengan email</span
                   >
                 </div>
@@ -81,31 +81,31 @@
               <!-- Form -->
               <form @submit.prevent="handleSubmit" class="space-y-4">
                 <div v-if="authMode === 'register'" class="space-y-1">
-                  <label class="text-xs font-bold text-gray-500 uppercase tracking-wide"
+                  <label class="text-xs font-bold text-ink-muted uppercase tracking-wide"
                     >Nama Lengkap</label
                   >
                   <input
                     v-model="name"
                     type="text"
                     placeholder="John Doe"
-                    class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-mocha focus:ring-1 focus:ring-mocha transition-colors bg-gray-50 focus:bg-white text-gray-900"
+                    class="w-full border border-border-subtle rounded-full px-4 py-3 focus:outline-none focus:border-cobalt focus:ring-1 focus:ring-cobalt transition-colors bg-surface focus:bg-white text-ink"
                   />
                 </div>
 
                 <div class="space-y-1">
-                  <label class="text-xs font-bold text-gray-500 uppercase tracking-wide"
+                  <label class="text-xs font-bold text-ink-muted uppercase tracking-wide"
                     >Email Address</label
                   >
                   <input
                     v-model="email"
                     type="email"
                     placeholder="nama@email.com"
-                    class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-mocha focus:ring-1 focus:ring-mocha transition-colors bg-gray-50 focus:bg-white text-gray-900"
+                    class="w-full border border-border-subtle rounded-full px-4 py-3 focus:outline-none focus:border-cobalt focus:ring-1 focus:ring-cobalt transition-colors bg-surface focus:bg-white text-ink"
                   />
                 </div>
 
                 <div v-if="authMode !== 'forgot'" class="space-y-1">
-                  <label class="text-xs font-bold text-gray-500 uppercase tracking-wide"
+                  <label class="text-xs font-bold text-ink-muted uppercase tracking-wide"
                     >Password</label
                   >
                   <div class="relative">
@@ -113,11 +113,11 @@
                       v-model="password"
                       :type="showPassword ? 'text' : 'password'"
                       placeholder="••••••••"
-                      class="w-full border border-gray-300 rounded-xl px-4 py-3 pr-10 focus:outline-none focus:border-mocha focus:ring-1 focus:ring-mocha transition-colors bg-gray-50 focus:bg-white text-gray-900"
+                      class="w-full border border-border-subtle rounded-full px-4 py-3 pr-10 focus:outline-none focus:border-cobalt focus:ring-1 focus:ring-cobalt transition-colors bg-surface focus:bg-white text-ink"
                     />
                     <button
                       type="button"
-                      class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-mocha transition-colors"
+                      class="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted hover:text-cobalt transition-colors"
                       @click="togglePassword"
                     >
                       <i :class="showPassword ? 'pi pi-eye-slash' : 'pi pi-eye'" aria-hidden="true"></i>
@@ -127,12 +127,12 @@
 
                 <div
                   v-if="devResetUrl"
-                  class="rounded-xl border border-mocha/10 bg-mocha/5 p-3 text-xs leading-relaxed text-gray-600"
+                  class="rounded-xl border border-cobalt/10 bg-cobalt/5 p-3 text-xs leading-relaxed text-ink-muted"
                 >
-                  <p class="font-bold text-mocha">Development reset link:</p>
+                  <p class="font-bold text-cobalt">Development reset link:</p>
                   <router-link
                     :to="devResetRoute"
-                    class="break-all font-semibold text-mocha hover:underline"
+                    class="break-all font-semibold text-cobalt hover:underline"
                     @click="emit('close')"
                   >
                     {{ devResetUrl }}
@@ -141,12 +141,12 @@
 
                 <div
                   v-if="devVerificationUrl"
-                  class="rounded-xl border border-mocha/10 bg-mocha/5 p-3 text-xs leading-relaxed text-gray-600"
+                  class="rounded-xl border border-cobalt/10 bg-cobalt/5 p-3 text-xs leading-relaxed text-ink-muted"
                 >
-                  <p class="font-bold text-mocha">Development verification link:</p>
+                  <p class="font-bold text-cobalt">Development verification link:</p>
                   <a
                     :href="devVerificationUrl"
-                    class="break-all font-semibold text-mocha hover:underline"
+                    class="break-all font-semibold text-cobalt hover:underline"
                   >
                     {{ devVerificationUrl }}
                   </a>
@@ -157,21 +157,21 @@
                     id="terms"
                     v-model="agreedToTerms"
                     type="checkbox"
-                    class="mt-1 h-4 w-4 rounded border-gray-300 text-mocha focus:ring-mocha accent-mocha cursor-pointer"
+                    class="mt-1 h-4 w-4 rounded border-border-subtle text-cobalt focus:ring-cobalt accent-cobalt cursor-pointer"
                   />
-                  <label for="terms" class="text-xs text-gray-500 leading-normal cursor-pointer">
+                  <label for="terms" class="text-xs text-ink-muted leading-normal cursor-pointer">
                     Saya setuju dengan
                     <router-link
                       to="/terms"
                       target="_blank"
-                      class="font-bold text-mocha hover:underline"
+                      class="font-bold text-cobalt hover:underline"
                       >Syarat &amp; Ketentuan</router-link
                     >
                     dan
                     <router-link
                       to="/privacy"
                       target="_blank"
-                      class="font-bold text-mocha hover:underline"
+                      class="font-bold text-cobalt hover:underline"
                       >Kebijakan Privasi</router-link
                     >
                     SatuUndangan.
@@ -184,7 +184,7 @@
 
                 <button
                   type="submit"
-                  class="w-full bg-mocha text-white font-bold py-3.5 rounded-xl hover:bg-mocha/90 hover:shadow-lg hover:shadow-mocha/20 active:scale-[0.98] transition-all flex justify-center items-center gap-2 mt-4"
+                  class="w-full bg-cobalt text-white font-bold py-3.5 rounded-xl hover:bg-cobalt/90 hover:shadow-lg hover:shadow-cobalt/20 active:scale-[0.98] transition-all flex justify-center items-center gap-2 mt-4"
                   :disabled="loading"
                 >
                   <svg
@@ -216,7 +216,7 @@
                 <p v-if="authMode === 'login'">
                   <a
                     href="#"
-                    class="font-bold text-mocha hover:underline"
+                    class="font-bold text-cobalt hover:underline"
                     @click.prevent="setAuthMode('forgot')"
                   >
                     Lupa password?
@@ -232,7 +232,7 @@
                   }}
                   <a
                     href="#"
-                    class="font-bold text-mocha hover:underline"
+                    class="font-bold text-cobalt hover:underline"
                     @click.prevent="toggleAuthMode"
                   >
                     {{ authMode === 'login' ? 'Daftar disini' : 'Masuk disini' }}

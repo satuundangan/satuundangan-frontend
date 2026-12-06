@@ -1,9 +1,9 @@
 <template>
-  <main class="min-h-screen bg-ivory font-montserrat px-4 py-8 text-text-dark">
+  <main class="min-h-screen bg-surface font-sans px-4 py-8 text-ink">
     <section class="mx-auto flex min-h-[calc(100vh-4rem)] w-full max-w-xl flex-col items-center justify-center">
       <!-- Main Status Card -->
       <div
-        class="w-full space-y-6 rounded-2xl border border-mocha/10 bg-white p-6 text-center shadow-[0_18px_55px_rgba(47,47,47,0.08)] sm:p-8 transition-all print:shadow-none print:border-none print:p-0"
+        class="w-full space-y-6 rounded-2xl border border-cobalt/10 bg-white p-6 text-center shadow-[0_18px_55px_rgba(47,47,47,0.08)] sm:p-8 transition-all print:shadow-none print:border-none print:p-0"
       >
         <!-- Icon Badge (Hidden in Print) -->
         <div class="print:hidden mx-auto flex h-20 w-20 items-center justify-center rounded-full" :class="state.iconWrap">
@@ -12,14 +12,14 @@
 
         <!-- Title & Subtitle -->
         <div class="space-y-2">
-          <p class="text-xs font-bold uppercase tracking-wider text-mocha/60 print:hidden">Konfirmasi Transaksi</p>
-          <h1 class="font-alex text-4xl font-bold text-mocha sm:text-5xl print:text-3xl">{{ state.title }}</h1>
-          <p class="mx-auto max-w-md text-sm leading-6 text-gray-600 print:text-xs">{{ state.description }}</p>
+          <p class="text-xs font-bold uppercase tracking-wider text-cobalt/60 print:hidden">Konfirmasi Transaksi</p>
+          <h1 class="font-display text-4xl font-bold text-cobalt sm:text-5xl print:text-3xl">{{ state.title }}</h1>
+          <p class="mx-auto max-w-md text-sm leading-6 text-ink-muted print:text-xs">{{ state.description }}</p>
         </div>
 
         <!-- Polling Indicator -->
-        <div v-if="checking" class="print:hidden flex items-center justify-center gap-2 text-sm font-semibold text-mocha/70 bg-mocha/5 py-2.5 px-4 rounded-xl">
-          <span class="h-4 w-4 animate-spin rounded-full border-2 border-mocha/20 border-t-mocha"></span>
+        <div v-if="checking" class="print:hidden flex items-center justify-center gap-2 text-sm font-semibold text-cobalt/70 bg-cobalt/5 py-2.5 px-4 rounded-full">
+          <span class="h-4 w-4 animate-spin rounded-full border-2 border-cobalt/20 border-t-mocha"></span>
           <span>Memverifikasi status transaksi... (Percobaan {{ pollAttempt }} dari {{ maxPollAttempts }})</span>
         </div>
 
@@ -36,12 +36,12 @@
         <div
           v-if="isConfirmedSuccess"
           id="official-receipt"
-          class="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-5 text-left text-sm print:border print:border-gray-300 print:bg-white print:p-6"
+          class="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-5 text-left text-sm print:border print:border-border-subtle print:bg-white print:p-6"
         >
-          <div class="flex items-center justify-between border-b border-emerald-100 pb-3 mb-4 print:border-gray-200">
+          <div class="flex items-center justify-between border-b border-emerald-100 pb-3 mb-4 print:border-border-subtle">
             <div class="flex items-center gap-2">
-              <span class="h-6 w-6 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs font-bold font-serif">S</span>
-              <span class="font-bold text-slate-800 text-sm">SatuUndangan.id</span>
+              <span class="h-6 w-6 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs font-bold font-display">S</span>
+              <span class="font-bold text-ink text-sm">SatuUndangan.id</span>
             </div>
             <span class="inline-flex items-center gap-1 text-[11px] font-black uppercase tracking-wider text-emerald-700 bg-emerald-100/80 px-2.5 py-0.5 rounded-full print:border print:border-emerald-600">
               <i class="fa-solid fa-circle-check text-[10px]"></i> Lunas Terverifikasi
@@ -50,36 +50,36 @@
 
           <dl class="grid gap-3 text-xs sm:text-sm">
             <div class="flex items-start justify-between gap-4">
-              <dt class="text-gray-500">Nomor Pesanan (Order ID)</dt>
-              <dd class="font-mono font-semibold text-text-dark break-all text-right">{{ orderId || '-' }}</dd>
+              <dt class="text-ink-muted">Nomor Pesanan (Order ID)</dt>
+              <dd class="font-mono font-semibold text-ink break-all text-right">{{ orderId || '-' }}</dd>
             </div>
             <div v-if="paymentData.customerName" class="flex items-start justify-between gap-4">
-              <dt class="text-gray-500">Nama Pelanggan</dt>
-              <dd class="font-semibold text-text-dark text-right">{{ paymentData.customerName }}</dd>
+              <dt class="text-ink-muted">Nama Pelanggan</dt>
+              <dd class="font-semibold text-ink text-right">{{ paymentData.customerName }}</dd>
             </div>
             <div v-if="paymentData.customerEmail" class="flex items-start justify-between gap-4">
-              <dt class="text-gray-500">Email Akun</dt>
-              <dd class="font-semibold text-text-dark text-right">{{ paymentData.customerEmail }}</dd>
+              <dt class="text-ink-muted">Email Akun</dt>
+              <dd class="font-semibold text-ink text-right">{{ paymentData.customerEmail }}</dd>
             </div>
             <div class="flex items-start justify-between gap-4">
-              <dt class="text-gray-500">Paket Undangan</dt>
-              <dd class="font-bold capitalize text-mocha text-right">{{ packageLabel }}</dd>
+              <dt class="text-ink-muted">Paket Undangan</dt>
+              <dd class="font-bold capitalize text-cobalt text-right">{{ packageLabel }}</dd>
             </div>
             <div v-if="paymentData.paymentMethod" class="flex items-start justify-between gap-4">
-              <dt class="text-gray-500">Metode Pembayaran</dt>
-              <dd class="font-semibold text-text-dark uppercase text-right">{{ String(paymentData.paymentMethod).toUpperCase() }}</dd>
+              <dt class="text-ink-muted">Metode Pembayaran</dt>
+              <dd class="font-semibold text-ink uppercase text-right">{{ String(paymentData.paymentMethod).toUpperCase() }}</dd>
             </div>
             <div class="flex items-start justify-between gap-4">
-              <dt class="text-gray-500">Waktu Pembayaran</dt>
-              <dd class="font-semibold text-text-dark text-right">{{ formattedTime }}</dd>
+              <dt class="text-ink-muted">Waktu Pembayaran</dt>
+              <dd class="font-semibold text-ink text-right">{{ formattedTime }}</dd>
             </div>
-            <div class="flex items-start justify-between gap-4 border-t border-emerald-100 pt-3 mt-1 print:border-gray-200">
-              <dt class="font-bold text-gray-700">Total Dibayar</dt>
+            <div class="flex items-start justify-between gap-4 border-t border-emerald-100 pt-3 mt-1 print:border-border-subtle">
+              <dt class="font-bold text-ink-muted">Total Dibayar</dt>
               <dd class="text-base sm:text-lg font-black text-emerald-700 text-right">{{ formattedAmount }}</dd>
             </div>
           </dl>
 
-          <p class="mt-4 text-[10px] text-gray-400 italic text-center print:block hidden">
+          <p class="mt-4 text-[10px] text-ink-muted italic text-center print:block hidden">
             Bukti pembayaran resmi ini diterbitkan secara otomatis oleh sistem SatuUndangan.id dan sah tanpa tanda tangan basah.
           </p>
         </div>
@@ -87,23 +87,23 @@
         <!-- Pending Order Summary (ADM-096) -->
         <dl
           v-else
-          class="grid gap-3 rounded-2xl bg-ivory/70 p-4 text-left text-sm border border-mocha/5 print:hidden"
+          class="grid gap-3 rounded-2xl bg-surface/70 p-4 text-left text-sm border border-cobalt/5 print:hidden"
         >
           <div class="flex items-start justify-between gap-4">
-            <dt class="text-gray-500">Order ID</dt>
-            <dd class="break-all text-right font-mono font-semibold text-text-dark">{{ orderId || '-' }}</dd>
+            <dt class="text-ink-muted">Order ID</dt>
+            <dd class="break-all text-right font-mono font-semibold text-ink">{{ orderId || '-' }}</dd>
           </div>
           <div v-if="paymentData.package" class="flex items-start justify-between gap-4">
-            <dt class="text-gray-500">Paket</dt>
-            <dd class="text-right font-semibold capitalize text-mocha">{{ packageLabel }}</dd>
+            <dt class="text-ink-muted">Paket</dt>
+            <dd class="text-right font-semibold capitalize text-cobalt">{{ packageLabel }}</dd>
           </div>
           <div v-if="paymentData.amount" class="flex items-start justify-between gap-4">
-            <dt class="text-gray-500">Nominal</dt>
-            <dd class="text-right font-bold text-text-dark">{{ formattedAmount }}</dd>
+            <dt class="text-ink-muted">Nominal</dt>
+            <dd class="text-right font-bold text-ink">{{ formattedAmount }}</dd>
           </div>
           <div class="flex items-start justify-between gap-4">
-            <dt class="text-gray-500">Status Pembayaran</dt>
-            <dd class="text-right font-semibold text-text-dark">
+            <dt class="text-ink-muted">Status Pembayaran</dt>
+            <dd class="text-right font-semibold text-ink">
               <span
                 class="inline-block px-2 py-0.5 rounded-md text-xs font-bold"
                 :class="statusBadgeClass"
@@ -189,7 +189,7 @@
 
             <button
               @click="router.push('/dashboard')"
-              class="w-full text-xs font-semibold text-gray-500 hover:text-mocha py-2 transition-colors"
+              class="w-full text-xs font-semibold text-ink-muted hover:text-cobalt py-2 transition-colors"
             >
               Kembali ke Dashboard
             </button>
@@ -221,7 +221,7 @@
               :href="whatsappSupportUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="flex w-full items-center justify-center gap-2 py-3 px-4 rounded-xl border border-gray-200 text-gray-700 font-bold text-xs hover:bg-gray-50 transition-colors"
+              class="flex w-full items-center justify-center gap-2 py-3 px-4 rounded-xl border border-border-subtle text-ink-muted font-bold text-xs hover:bg-surface transition-colors"
             >
               <i class="fa-brands fa-whatsapp text-base text-emerald-600"></i>
               Bantuan Kendala Pembayaran
@@ -231,7 +231,7 @@
       </div>
 
       <!-- Footer Link (Hidden in Print) -->
-      <router-link to="/" class="print:hidden mt-6 text-xs font-semibold text-gray-400 transition-colors hover:text-mocha">
+      <router-link to="/" class="print:hidden mt-6 text-xs font-semibold text-ink-muted transition-colors hover:text-cobalt">
         Kembali ke Beranda SatuUndangan
       </router-link>
     </section>

@@ -1,36 +1,36 @@
 <template>
-  <div class="min-h-screen bg-ivory font-montserrat py-12 px-4 sm:px-6 lg:px-8">
+  <div class="min-h-screen bg-surface font-sans text-ink tabular-nums py-12 px-4 sm:px-6 lg:px-8">
     <div class="max-w-6xl mx-auto">
       <!-- Header & Stepper -->
       <div class="text-center mb-16">
-        <h1 class="text-5xl font-bold text-mocha mb-8 font-alex tracking-wide">Checkout</h1>
+        <h1 class="text-4xl md:text-5xl font-bold text-ink mb-8 font-display tracking-tight">Checkout</h1>
 
         <nav aria-label="Progress" class="flex justify-center">
           <ol class="flex items-center gap-2 md:gap-4">
             <li class="flex items-center gap-2 group">
               <span
-                class="flex h-8 w-8 items-center justify-center rounded-full bg-sage/20 text-sage text-xs font-bold border border-sage/30"
+                class="flex h-8 w-8 items-center justify-center rounded-full bg-cobalt/20 text-cobalt text-xs font-bold border border-cobalt/30"
               >
                 <i class="fa-solid fa-check"></i>
               </span>
-              <span class="text-xs md:text-sm font-medium text-sage">Detail</span>
+              <span class="text-xs md:text-sm font-medium text-cobalt">Detail</span>
             </li>
-            <li class="h-[2px] w-4 md:w-8 bg-sage/30"></li>
+            <li class="h-[2px] w-4 md:w-8 bg-cobalt/30"></li>
             <li class="flex items-center gap-2">
               <span
-                class="flex h-8 w-8 items-center justify-center rounded-full bg-sage/20 text-sage text-xs font-bold border border-sage/30"
+                class="flex h-8 w-8 items-center justify-center rounded-full bg-cobalt/20 text-cobalt text-xs font-bold border border-cobalt/30"
               >
                 <i class="fa-solid fa-check"></i>
               </span>
-              <span class="text-xs md:text-sm font-medium text-sage">Desain</span>
+              <span class="text-xs md:text-sm font-medium text-cobalt">Desain</span>
             </li>
-            <li class="h-[2px] w-4 md:w-8 bg-mocha/30"></li>
+            <li class="h-[2px] w-4 md:w-8 bg-cobalt/30"></li>
             <li class="flex items-center gap-2">
               <span
-                class="flex h-8 w-8 items-center justify-center rounded-full bg-mocha text-white text-xs font-bold ring-4 ring-mocha/10"
+                class="flex h-8 w-8 items-center justify-center rounded-full bg-cobalt text-white text-xs font-bold ring-4 ring-cobalt/10"
                 >3</span
               >
-              <span class="text-xs md:text-sm font-bold text-mocha">Pembayaran</span>
+              <span class="text-xs md:text-sm font-bold text-cobalt">Pembayaran</span>
             </li>
           </ol>
         </nav>
@@ -38,9 +38,9 @@
 
       <div v-if="loading && !invitation" class="flex flex-col items-center justify-center py-20">
         <div
-          class="w-16 h-16 border-4 border-mocha/20 border-t-mocha rounded-full animate-spin mb-6"
+          class="w-16 h-16 border-4 border-cobalt/20 border-t-mocha rounded-full animate-spin mb-6"
         ></div>
-        <p class="text-mocha/60 font-medium animate-pulse">Menyiapkan rincian pembayaran...</p>
+        <p class="text-cobalt/60 font-medium animate-pulse">Menyiapkan rincian pembayaran...</p>
       </div>
 
       <div
@@ -50,18 +50,18 @@
         <div class="w-16 h-16 bg-red-50 rounded-full flex items-center justify-center mb-6">
           <i class="fa-solid fa-lock text-red-400 text-2xl"></i>
         </div>
-        <h2 class="text-xl font-bold text-mocha mb-3">Akses Ditolak</h2>
-        <p class="text-gray-500 text-sm mb-8 leading-relaxed">{{ ownershipError }}</p>
+        <h2 class="text-xl font-bold text-cobalt mb-3">Akses Ditolak</h2>
+        <p class="text-ink-muted text-sm mb-8 leading-relaxed">{{ ownershipError }}</p>
         <div class="flex gap-3">
           <button
             @click="handleRelogin"
-            class="px-6 py-3 bg-mocha text-white rounded-xl font-bold text-sm hover:bg-mocha/90 transition-all"
+            class="px-6 py-3 bg-cobalt text-white rounded-full font-bold text-sm hover:bg-cobalt/90 transition-all"
           >
             Login Ulang
           </button>
           <router-link
             to="/dashboard"
-            class="px-6 py-3 border border-mocha/20 text-mocha rounded-xl font-bold text-sm hover:bg-mocha/5 transition-all"
+            class="px-6 py-3 border border-cobalt/20 text-cobalt rounded-full font-bold text-sm hover:bg-cobalt/5 transition-all"
           >
             Dashboard
           </router-link>
@@ -92,7 +92,7 @@
             type="button"
             @click="handleResendVerification"
             :disabled="resendingVerification"
-            class="shrink-0 px-4 py-2 bg-amber-600 text-white rounded-xl text-xs font-bold hover:bg-amber-700 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shadow-sm flex items-center gap-2"
+            class="shrink-0 px-4 py-2 bg-amber-600 text-white rounded-full text-xs font-bold hover:bg-amber-700 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shadow-sm flex items-center gap-2"
           >
             <i v-if="resendingVerification" class="fa-solid fa-spinner animate-spin"></i>
             <i v-else class="fa-solid fa-paper-plane"></i>
@@ -123,16 +123,16 @@
               <div class="absolute top-6 right-6">
                 <div
                   class="bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full shadow-2xl flex items-center gap-2 border"
-                  :class="selectedPackage !== 'basic' ? 'border-accent-gold/30' : 'border-sage/30'"
+                  :class="selectedPackage !== 'basic' ? 'border-cobalt/30' : 'border-cobalt/30'"
                 >
                   <i
                     :class="
                       selectedPackage !== 'basic'
-                        ? 'fa-solid fa-gem text-accent-gold animate-pulse'
-                        : 'fa-solid fa-star text-sage'
+                        ? 'fa-solid fa-gem text-cobalt animate-pulse'
+                        : 'fa-solid fa-star text-cobalt'
                     "
                   ></i>
-                  <span class="text-xs font-bold text-mocha uppercase tracking-widest">{{
+                  <span class="text-xs font-bold text-cobalt uppercase tracking-widest">{{
                     planName
                   }}</span>
                 </div>
@@ -140,7 +140,7 @@
 
               <!-- Title Overlay -->
               <div class="absolute bottom-8 left-8 text-white">
-                <p class="text-accent-gold font-alex text-2xl mb-1">The Wedding of</p>
+                <p class="text-white/80 font-alex text-2xl mb-1">The Wedding of</p>
                 <h2 class="text-4xl font-bold font-alex leading-tight">
                   {{ invitation?.content?.coupleName || invitation?.title || 'Mempelai' }}
                 </h2>
@@ -150,11 +150,11 @@
             <div class="p-8 bg-white">
               <div class="grid grid-cols-2 gap-6">
                 <div class="space-y-1">
-                  <p class="text-[10px] uppercase tracking-[0.2em] text-gray-400 font-bold">
+                  <p class="text-[10px] uppercase tracking-[0.2em] text-ink-muted font-bold">
                     Tanggal Acara
                   </p>
-                  <p class="text-mocha font-semibold flex items-center gap-2">
-                    <i class="fa-regular fa-calendar-check text-accent-gold"></i>
+                  <p class="text-cobalt font-semibold flex items-center gap-2">
+                    <i class="fa-regular fa-calendar-check text-cobalt"></i>
                     {{
                       formatDate(
                         invitation?.content?.akadLocation?.dateTime ||
@@ -164,25 +164,25 @@
                   </p>
                 </div>
                 <div class="space-y-1 text-right">
-                  <p class="text-[10px] uppercase tracking-[0.2em] text-gray-400 font-bold">
+                  <p class="text-[10px] uppercase tracking-[0.2em] text-ink-muted font-bold">
                     Custom Slug
                   </p>
-                  <p class="text-mocha font-semibold">/{{ invitation?.slug }}</p>
+                  <p class="text-cobalt font-semibold">/{{ invitation?.slug }}</p>
                 </div>
               </div>
 
-              <div class="mt-8 pt-8 border-t border-gray-100 grid grid-cols-3 gap-4 text-center">
+              <div class="mt-8 pt-8 border-t border-border-subtle grid grid-cols-3 gap-4 text-center">
                 <div class="space-y-2">
-                  <i class="fa-solid fa-music text-sage/60"></i>
-                  <p class="text-[10px] text-gray-500 font-medium">Background Music</p>
+                  <i class="fa-solid fa-music text-cobalt/60"></i>
+                  <p class="text-[10px] text-ink-muted font-medium">Background Music</p>
                 </div>
                 <div class="space-y-2">
-                  <i class="fa-solid fa-images text-sage/60"></i>
-                  <p class="text-[10px] text-gray-500 font-medium">Gallery Photos</p>
+                  <i class="fa-solid fa-images text-cobalt/60"></i>
+                  <p class="text-[10px] text-ink-muted font-medium">Gallery Photos</p>
                 </div>
                 <div class="space-y-2">
-                  <i class="fa-solid fa-comments text-sage/60"></i>
-                  <p class="text-[10px] text-gray-500 font-medium">Guest Messages</p>
+                  <i class="fa-solid fa-comments text-cobalt/60"></i>
+                  <p class="text-[10px] text-ink-muted font-medium">Guest Messages</p>
                 </div>
               </div>
             </div>
@@ -192,27 +192,27 @@
           <div class="grid grid-cols-3 gap-4">
             <div class="bg-white/50 border border-white p-4 rounded-2xl text-center space-y-2">
               <div
-                class="w-10 h-10 bg-sage/10 text-sage rounded-full flex items-center justify-center mx-auto"
+                class="w-10 h-10 bg-cobalt/10 text-cobalt rounded-full flex items-center justify-center mx-auto"
               >
                 <i class="fa-solid fa-shield-halved"></i>
               </div>
-              <p class="text-[10px] font-bold text-gray-600 uppercase">Secure</p>
+              <p class="text-[10px] font-bold text-ink-muted uppercase">Secure</p>
             </div>
             <div class="bg-white/50 border border-white p-4 rounded-2xl text-center space-y-2">
               <div
-                class="w-10 h-10 bg-accent-gold/10 text-accent-gold rounded-full flex items-center justify-center mx-auto"
+                class="w-10 h-10 bg-cobalt/10 text-cobalt rounded-full flex items-center justify-center mx-auto"
               >
                 <i class="fa-solid fa-bolt"></i>
               </div>
-              <p class="text-[10px] font-bold text-gray-600 uppercase">Instant</p>
+              <p class="text-[10px] font-bold text-ink-muted uppercase">Instant</p>
             </div>
             <div class="bg-white/50 border border-white p-4 rounded-2xl text-center space-y-2">
               <div
-                class="w-10 h-10 bg-mocha/10 text-mocha rounded-full flex items-center justify-center mx-auto"
+                class="w-10 h-10 bg-cobalt/10 text-cobalt rounded-full flex items-center justify-center mx-auto"
               >
                 <i class="fa-solid fa-headset"></i>
               </div>
-              <p class="text-[10px] font-bold text-gray-600 uppercase">24/7 Help</p>
+              <p class="text-[10px] font-bold text-ink-muted uppercase">24/7 Help</p>
             </div>
           </div>
         </div>
@@ -222,18 +222,18 @@
           <div class="card bg-white shadow-2xl border-none relative overflow-hidden">
             <!-- Decorative Element -->
             <div
-              class="absolute -right-16 -top-16 w-48 h-48 bg-ivory rounded-full opacity-50"
+              class="absolute -right-16 -top-16 w-48 h-48 bg-surface rounded-full opacity-50"
             ></div>
 
             <div class="relative">
-              <h3 class="text-2xl font-bold text-mocha mb-8 flex items-center gap-3">
-                <i class="fa-solid fa-receipt text-accent-gold"></i>
+              <h3 class="text-2xl font-bold text-cobalt mb-8 flex items-center gap-3">
+                <i class="fa-solid fa-receipt text-cobalt"></i>
                 Ringkasan Pesanan
               </h3>
 
               <!-- Package / Tier Selector -->
               <div class="mb-8 space-y-2">
-                <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Pilih Paket</p>
+                <p class="text-xs font-bold text-ink-muted uppercase tracking-wider mb-3">Pilih Paket</p>
                 <div v-if="packagesError" class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
                   {{ packagesError }}
                   <button type="button" class="ml-2 font-bold underline" @click="loadPricingPackages">Coba Lagi</button>
@@ -246,28 +246,28 @@
                   class="w-full block px-4 py-3 rounded-xl border-2 transition-all text-left"
                   :class="
                     selectedPackage === pkg.id
-                      ? 'border-mocha bg-mocha/5 shadow-sm'
-                      : 'border-gray-100 hover:border-mocha/30'
+                      ? 'border-cobalt bg-cobalt/5 shadow-sm'
+                      : 'border-border-subtle hover:border-cobalt/30'
                   "
                 >
                   <span class="flex items-center justify-between">
                     <span class="flex items-center gap-3">
                       <span
                         class="w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0"
-                        :class="selectedPackage === pkg.id ? 'border-mocha' : 'border-gray-300'"
+                        :class="selectedPackage === pkg.id ? 'border-cobalt' : 'border-border-subtle'"
                       >
-                        <span v-if="selectedPackage === pkg.id" class="w-2 h-2 rounded-full bg-mocha"></span>
+                        <span v-if="selectedPackage === pkg.id" class="w-2 h-2 rounded-full bg-cobalt"></span>
                       </span>
                       <span>
-                        <span class="font-bold text-gray-800 text-sm">{{ pkg.label }}</span>
+                        <span class="font-bold text-ink text-sm">{{ pkg.label }}</span>
                         <span
                           v-if="pkg.id === 'premium'"
-                          class="ml-2 text-[9px] font-black uppercase tracking-wider bg-mocha text-white px-1.5 py-0.5 rounded"
+                          class="ml-2 text-[9px] font-black uppercase tracking-wider bg-cobalt text-white px-1.5 py-0.5 rounded"
                           >Best Seller</span
                         >
                       </span>
                     </span>
-                    <span class="font-bold text-mocha text-sm">{{ formatCurrency(pkg.price) }}</span>
+                    <span class="font-bold text-cobalt text-sm tabular-nums">{{ formatCurrency(pkg.price) }}</span>
                   </span>
                   <!-- Key differences between tiers, from backend PACKAGE_FEATURES -->
                   <span class="mt-2 ml-7 grid grid-cols-1 gap-y-1">
@@ -275,11 +275,11 @@
                       v-for="item in packageHighlights(pkg)"
                       :key="item.text"
                       class="flex items-center gap-2 text-xs"
-                      :class="item.included ? 'text-gray-600' : 'text-gray-300 line-through'"
+                      :class="item.included ? 'text-ink-muted' : 'text-ink-dim line-through'"
                     >
                       <i
                         class="fa-solid text-[10px]"
-                        :class="item.included ? 'fa-check text-sage' : 'fa-xmark'"
+                        :class="item.included ? 'fa-check text-cobalt' : 'fa-xmark'"
                       ></i>
                       {{ item.text }}
                     </span>
@@ -302,20 +302,20 @@
               <div class="space-y-6 mb-8">
                 <div class="flex justify-between items-start group">
                   <div>
-                    <p class="font-bold text-gray-800">{{ planName }} Invitation</p>
-                    <p class="text-xs text-gray-400 mt-1 capitalize">
+                    <p class="font-bold text-ink">{{ planName }} Invitation</p>
+                    <p class="text-xs text-ink-muted mt-1 capitalize">
                       {{ invitation?.template_slug?.replace('-', ' ') || 'Dark Elegant' }}
                     </p>
                   </div>
-                  <p class="font-bold text-mocha">{{ currentPackage ? formatCurrency(planPrice) : 'Harga belum tersedia' }}</p>
+                  <p class="font-bold text-cobalt tabular-nums">{{ currentPackage ? formatCurrency(planPrice) : 'Harga belum tersedia' }}</p>
                 </div>
 
                 <!-- Promo Code Input -->
-                <div class="py-4 border-y border-dashed border-gray-100 space-y-3">
+                <div class="py-4 border-y border-dashed border-border-subtle space-y-3">
                   <div v-if="!appliedPromo" class="flex gap-2">
                     <div class="relative flex-1">
                       <i
-                        class="fa-solid fa-ticket absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"
+                        class="fa-solid fa-ticket absolute left-3 top-1/2 -translate-y-1/2 text-ink-muted text-xs"
                       ></i>
                       <input
                         v-model="promoCode"
@@ -323,13 +323,13 @@
                         placeholder="Kode Promo"
                         :disabled="promoLoading"
                         @keyup.enter="applyPromo"
-                        class="w-full pl-8 pr-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:border-mocha uppercase tracking-wider disabled:opacity-50"
+                        class="w-full pl-8 pr-3 py-2 text-sm border border-border-subtle rounded-lg focus:outline-none focus:border-cobalt uppercase tracking-wider disabled:opacity-50"
                       />
                     </div>
                     <button
                       @click="applyPromo"
                       :disabled="promoLoading || !promoCode.trim()"
-                      class="px-4 py-2 bg-accent-gold text-white text-xs font-bold rounded-lg hover:bg-accent-gold/90 disabled:opacity-50 disabled:cursor-not-allowed uppercase tracking-wider whitespace-nowrap"
+                      class="px-4 py-2 bg-cobalt text-white text-xs font-bold rounded-full hover:bg-cobalt/90 disabled:opacity-50 disabled:cursor-not-allowed uppercase tracking-wider whitespace-nowrap"
                     >
                       {{ promoLoading ? '...' : 'Pakai' }}
                     </button>
@@ -348,7 +348,7 @@
                     </div>
                     <button
                       @click="removePromo"
-                      class="text-xs text-gray-400 hover:text-red-500 font-medium"
+                      class="text-xs text-ink-muted hover:text-red-500 font-medium"
                     >
                       Hapus
                     </button>
@@ -362,7 +362,7 @@
                 </div>
 
                 <div class="space-y-3">
-                  <div class="flex justify-between text-sm text-gray-500">
+                  <div class="flex justify-between text-sm text-ink-muted">
                     <span>Subtotal</span>
                     <span>{{ currentPackage ? formatCurrency(planPrice) : '—' }}</span>
                   </div>
@@ -377,33 +377,33 @@
                       >- {{ formatCurrency(appliedPromo.discount_amount) }}</span
                     >
                   </div>
-                  <div class="flex justify-between text-sm text-gray-500">
+                  <div class="flex justify-between text-sm text-ink-muted">
                     <span>Admin Fee</span>
-                    <span class="text-sage font-medium">Free</span>
+                    <span class="text-cobalt font-medium">Free</span>
                   </div>
                 </div>
               </div>
 
               <!-- Grand Total -->
-              <div class="bg-ivory/50 rounded-2xl p-6 mb-8 border border-mocha/5">
+              <div class="bg-surface/50 rounded-2xl p-6 mb-8 border border-cobalt/5">
                 <div class="flex justify-between items-center mb-1">
-                  <span class="text-sm font-bold text-mocha uppercase tracking-widest"
+                  <span class="text-sm font-bold text-cobalt uppercase tracking-widest"
                     >Total Bayar</span
                   >
                   <div class="text-right">
-                    <p v-if="appliedPromo" class="text-xs text-gray-400 line-through">
+                    <p v-if="appliedPromo" class="text-xs text-ink-muted line-through">
                       {{ formatCurrency(planPrice) }}
                     </p>
                     <span v-if="currentPackage"
                       class="text-3xl font-extrabold"
-                      :class="finalPrice === 0 ? 'text-green-600' : 'text-mocha'"
+                      :class="finalPrice === 0 ? 'text-green-600' : 'text-cobalt'"
                     >
                       {{ finalPrice === 0 ? 'GRATIS' : formatCurrency(finalPrice) }}
                     </span>
                     <span v-else class="text-sm font-bold text-amber-700">Harga belum tersedia</span>
                   </div>
                 </div>
-                <p class="text-[10px] text-gray-400 text-right">Termasuk PPN 11% (jika ada)</p>
+                <p class="text-[10px] text-ink-muted text-right">Termasuk PPN 11% (jika ada)</p>
               </div>
 
               <!-- Action -->
@@ -411,7 +411,7 @@
                 <button
                   :disabled="loading || !currentPackage"
                   @click="handleCheckout"
-                  class="btn-primary w-full !py-5 flex items-center justify-center gap-3 group text-lg shadow-xl shadow-mocha/20"
+                  class="btn-primary w-full !py-5 flex items-center justify-center gap-3 group text-lg shadow-xl shadow-cobalt/20"
                 >
                   <i v-if="loading" class="fa-solid fa-circle-notch animate-spin"></i>
                   <span v-else>Bayar Sekarang</span>
@@ -426,15 +426,15 @@
                   v-if="isDevelopment"
                   :disabled="!currentPackage"
                   @click="simulatePaymentSuccess"
-                  class="w-full py-3 border-2 border-dashed border-sage text-sage font-bold rounded-xl hover:bg-sage/5 transition-all text-sm"
+                  class="w-full py-3 border-2 border-dashed border-cobalt text-cobalt font-bold rounded-xl hover:bg-cobalt/5 transition-all text-sm"
                 >
                   <i class="fa-solid fa-vial mr-2"></i> Simulasi Bayar Berhasil (Dev Only)
                 </button>
 
-                <p class="text-[10px] text-center text-gray-400 leading-relaxed px-4">
+                <p class="text-[10px] text-center text-ink-muted leading-relaxed px-4">
                   Dengan mengklik tombol di atas, Anda setuju dengan
-                  <a href="#" class="underline hover:text-mocha">Syarat & Ketentuan</a> serta
-                  <a href="#" class="underline hover:text-mocha">Kebijakan Privasi</a> kami.
+                  <a href="#" class="underline hover:text-cobalt">Syarat & Ketentuan</a> serta
+                  <a href="#" class="underline hover:text-cobalt">Kebijakan Privasi</a> kami.
                 </p>
               </div>
             </div>
@@ -444,7 +444,7 @@
           <div class="mt-8 text-center animate-fade-in delay-300">
             <router-link
               :to="invitation?.id ? `/invitation/${invitation.id}/edit` : '/create/form'"
-              class="text-sm font-bold text-mocha/40 hover:text-mocha transition-all flex items-center justify-center gap-2 group"
+              class="text-sm font-bold text-cobalt/40 hover:text-cobalt transition-all flex items-center justify-center gap-2 group"
             >
               <i
                 class="fa-solid fa-chevron-left text-[10px] transition-transform group-hover:-translate-x-1"
@@ -908,10 +908,10 @@ defineExpose({
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background-color: rgba(164, 113, 72, 0.2); /* bg-mocha/20 */
+  background-color: rgba(164, 113, 72, 0.2); /* bg-cobalt/20 */
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(164, 113, 72, 0.4); /* bg-mocha/40 */
+  background-color: rgba(164, 113, 72, 0.4); /* bg-cobalt/40 */
 }
 </style>

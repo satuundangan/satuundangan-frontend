@@ -1,35 +1,35 @@
 <template>
-  <div class="min-h-screen bg-[#faf8f5] font-sans text-stone-800 antialiased selection:bg-[#a47148]/20 selection:text-[#a47148]">
+  <div class="min-h-screen bg-[#F7F8FA] font-sans text-ink antialiased selection:bg-[#2563EB]/20 selection:text-[#2563EB]">
     <Navbar />
 
     <!-- Hero Header Section -->
-    <header class="relative pt-32 pb-16 md:pt-36 md:pb-20 overflow-hidden bg-gradient-to-b from-[#f5ede4]/70 via-[#faf8f5] to-[#faf8f5] border-b border-stone-200/60">
+    <header class="relative pt-32 pb-16 md:pt-36 md:pb-20 overflow-hidden bg-gradient-to-b from-[#EFF6FF]/70 via-[#F7F8FA] to-[#F7F8FA] border-b border-border-subtle">
       <!-- Decorative background blur orbs -->
-      <div class="absolute top-12 left-1/2 -translate-x-1/2 w-[700px] h-[300px] bg-gradient-to-tr from-[#c89f68]/15 via-[#a47148]/10 to-transparent rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute top-12 left-1/2 -translate-x-1/2 w-[700px] h-[300px] bg-gradient-to-tr from-[#2563EB]/15 via-[#2563EB]/10 to-transparent rounded-full blur-3xl pointer-events-none"></div>
 
       <div class="relative max-w-5xl mx-auto px-6 text-center">
         <!-- Badge -->
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-[#c89f68]/30 shadow-xs mb-6 backdrop-blur-sm">
-          <i class="pi pi-sparkles text-[#a47148] text-xs"></i>
-          <span class="text-xs font-semibold tracking-wider uppercase text-[#a47148]">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-[#2563EB]/30 shadow-xs mb-6 backdrop-blur-sm">
+          <i class="pi pi-sparkles text-[#2563EB] text-xs"></i>
+          <span class="text-xs font-semibold tracking-wider uppercase text-[#2563EB]">
             Jurnal & Inspirasi Pernikahan
           </span>
         </div>
 
         <!-- Headline -->
-        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-stone-900 tracking-tight leading-[1.15] mb-5">
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-ink tracking-tight leading-[1.15] mb-5">
           Tips, Konsep & Panduan Hari Bahagia
         </h1>
 
         <!-- Subhead -->
-        <p class="max-w-2xl mx-auto text-stone-600 text-base sm:text-lg leading-relaxed mb-8">
+        <p class="max-w-2xl mx-auto text-ink-muted text-base sm:text-lg leading-relaxed mb-8">
           Kumpulan artikel terkurasi seputar persiapan pernikahan, etika undangan, hingga pengelolaan budget.
         </p>
 
         <!-- Live Search Bar -->
         <div class="max-w-xl mx-auto relative">
           <div class="relative flex items-center">
-            <span class="absolute left-4.5 text-stone-400 pointer-events-none">
+            <span class="absolute left-4.5 text-ink-muted pointer-events-none">
               <i class="pi pi-search text-base"></i>
             </span>
             <input
@@ -37,12 +37,12 @@
               @input="handleSearchInput"
               type="text"
               placeholder="Cari panduan, adat, etika, susunan acara..."
-              class="w-full pl-12 pr-12 py-3.5 sm:py-4 rounded-full bg-white border border-stone-200 shadow-md text-stone-800 placeholder-stone-400 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-[#a47148]/30 focus:border-[#a47148] transition-all"
+              class="w-full pl-12 pr-12 py-3.5 sm:py-4 rounded-full bg-white border border-border-subtle shadow-md text-ink placeholder-[#9CA3AF] text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-[#2563EB]/30 focus:border-[#2563EB] transition-all"
             />
             <button
               v-if="searchQuery"
               @click="clearSearch"
-              class="absolute right-3.5 w-8 h-8 rounded-full flex items-center justify-center text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition-colors"
+              class="absolute right-3.5 w-8 h-8 rounded-full flex items-center justify-center text-ink-muted hover:text-ink-muted hover:bg-surface transition-colors"
               title="Bersihkan pencarian"
               type="button"
             >
@@ -65,8 +65,8 @@
             :class="[
               'px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all duration-200 cursor-pointer',
               selectedCategory === cat
-                ? 'bg-[#a47148] text-white shadow-sm ring-1 ring-[#a47148]'
-                : 'bg-white text-stone-600 hover:bg-stone-100/80 border border-stone-200'
+                ? 'bg-[#2563EB] text-white shadow-sm ring-1 ring-[#2563EB]'
+                : 'bg-white text-ink-muted hover:bg-surface border border-border-subtle'
             ]"
           >
             {{ cat }}
@@ -76,22 +76,22 @@
 
       <!-- Loading State -->
       <div v-if="loading" class="flex flex-col items-center justify-center py-24">
-        <div class="w-12 h-12 rounded-full border-3 border-stone-200 border-t-[#a47148] animate-spin mb-4"></div>
-        <p class="text-stone-500 text-sm font-medium tracking-wide">Memuat artikel inspiratif...</p>
+        <div class="w-12 h-12 rounded-full border-3 border-border-subtle border-t-[#2563EB] animate-spin mb-4"></div>
+        <p class="text-ink-muted text-sm font-medium tracking-wide">Memuat artikel inspiratif...</p>
       </div>
 
       <!-- Empty State -->
-      <div v-else-if="filteredArticles.length === 0" class="text-center py-24 bg-white rounded-3xl border border-stone-200/80 p-8 shadow-xs max-w-2xl mx-auto">
-        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#a47148]/10 flex items-center justify-center text-[#a47148]">
+      <div v-else-if="filteredArticles.length === 0" class="text-center py-24 bg-white rounded-3xl border border-border-subtle p-8 shadow-xs max-w-2xl mx-auto">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#2563EB]/10 flex items-center justify-center text-[#2563EB]">
           <i class="pi pi-search text-2xl"></i>
         </div>
-        <h3 class="font-serif text-2xl font-bold text-stone-900 mb-2">Tidak Menemukan Artikel</h3>
-        <p class="text-stone-600 text-sm max-w-md mx-auto mb-6">
-          Tidak ada artikel yang cocok dengan pencarian <span class="font-semibold text-stone-800">"{{ searchQuery || selectedCategory }}"</span>. Silakan coba kata kunci lain.
+        <h3 class="font-display text-2xl font-bold text-ink mb-2">Tidak Menemukan Artikel</h3>
+        <p class="text-ink-muted text-sm max-w-md mx-auto mb-6">
+          Tidak ada artikel yang cocok dengan pencarian <span class="font-semibold text-ink">"{{ searchQuery || selectedCategory }}"</span>. Silakan coba kata kunci lain.
         </p>
         <button
           @click="resetFilters"
-          class="px-5 py-2.5 rounded-full bg-[#a47148] text-white font-medium text-sm hover:bg-[#8b5e3c] transition-colors cursor-pointer"
+          class="px-5 py-2.5 rounded-full bg-[#2563EB] text-white font-medium text-sm hover:bg-cobalt-dark transition-colors cursor-pointer"
         >
           Lihat Semua Artikel
         </button>
@@ -102,11 +102,11 @@
         <section v-if="page === 1 && featuredArticle" aria-label="Artikel Pilihan Editor">
           <router-link
             :to="`/blog/${featuredArticle.slug}`"
-            class="group block bg-white rounded-3xl overflow-hidden border border-stone-200/80 shadow-md hover:shadow-2xl transition-all duration-300"
+            class="group block bg-white rounded-3xl overflow-hidden border border-border-subtle shadow-md hover:shadow-2xl transition-all duration-300"
           >
             <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
               <!-- Left: High-Res Cover Image -->
-              <div class="lg:col-span-6 relative overflow-hidden bg-stone-100 h-56 sm:h-72 lg:h-[330px] max-h-[350px]">
+              <div class="lg:col-span-6 relative overflow-hidden bg-surface h-56 sm:h-72 lg:h-[330px] max-h-[350px]">
                 <img
                   :src="getArticleCover(featuredArticle)"
                   :alt="featuredArticle.title"
@@ -116,7 +116,7 @@
                 />
                 <!-- Editor's Pick Badge -->
                 <div class="absolute top-4 left-4 z-10">
-                  <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-stone-900/85 backdrop-blur-md text-amber-200 text-xs font-semibold shadow-md">
+                  <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-ink/85 backdrop-blur-md text-blue-200 text-xs font-semibold shadow-md">
                     <span>⭐</span>
                     <span>Pilihan Editor</span>
                   </span>
@@ -127,39 +127,39 @@
               <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between bg-white">
                 <div>
                   <div class="flex items-center flex-wrap gap-2 text-xs mb-3">
-                    <span class="px-2.5 py-1 rounded-full bg-[#a47148]/10 text-[#a47148] font-semibold tracking-wide">
+                    <span class="px-2.5 py-1 rounded-full bg-[#2563EB]/10 text-[#2563EB] font-semibold tracking-wide">
                       {{ getCategory(featuredArticle) }}
                     </span>
-                    <span class="text-stone-300">•</span>
-                    <span class="text-stone-500 flex items-center gap-1">
+                    <span class="text-ink-dim">•</span>
+                    <span class="text-ink-muted flex items-center gap-1">
                       <i class="pi pi-calendar text-[11px]"></i>
                       {{ formatDate(featuredArticle.publishedAt || featuredArticle.createdAt) }}
                     </span>
-                    <span class="text-stone-300">•</span>
-                    <span class="text-stone-500 flex items-center gap-1">
+                    <span class="text-ink-dim">•</span>
+                    <span class="text-ink-muted flex items-center gap-1">
                       <i class="pi pi-clock text-[11px]"></i>
                       {{ getReadingTime(featuredArticle) }}
                     </span>
                   </div>
 
-                  <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900 group-hover:text-[#a47148] transition-colors duration-200 leading-snug mb-3 line-clamp-2">
+                  <h2 class="font-display text-xl sm:text-2xl font-bold text-ink group-hover:text-cobalt-dark transition-colors duration-200 leading-snug mb-3 line-clamp-2">
                     {{ featuredArticle.title }}
                   </h2>
 
-                  <p class="text-stone-600 text-sm leading-relaxed line-clamp-2 sm:line-clamp-3 mb-4">
+                  <p class="text-ink-muted text-sm leading-relaxed line-clamp-2 sm:line-clamp-3 mb-4">
                     {{ featuredArticle.excerpt || stripHtml(featuredArticle.content).substring(0, 180) + '...' }}
                   </p>
                 </div>
 
-                <div class="pt-4 border-t border-stone-100 flex items-center justify-between">
+                <div class="pt-4 border-t border-border-subtle flex items-center justify-between">
                   <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-full bg-[#a47148]/15 text-[#a47148] flex items-center justify-center font-bold text-xs">
+                    <div class="w-8 h-8 rounded-full bg-[#2563EB]/15 text-[#2563EB] flex items-center justify-center font-bold text-xs">
                       SU
                     </div>
-                    <span class="text-xs font-medium text-stone-700">Tim Editorial SatuUndangan</span>
+                    <span class="text-xs font-medium text-ink-muted">Tim Editorial SatuUndangan</span>
                   </div>
 
-                  <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#a47148] group-hover:translate-x-1 transition-transform">
+                  <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#2563EB] group-hover:translate-x-1 transition-transform">
                     Baca Artikel Lengkap
                     <i class="pi pi-arrow-right text-xs"></i>
                   </span>
@@ -172,10 +172,10 @@
         <!-- Section Title for Grid -->
         <div v-if="gridArticles.length > 0" class="flex items-center justify-between pt-2">
           <div>
-            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900">
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">
               {{ selectedCategory === 'Semua' && !searchQuery ? 'Artikel Terbaru' : 'Daftar Artikel' }}
             </h2>
-            <p class="text-stone-500 text-xs sm:text-sm mt-1">
+            <p class="text-ink-muted text-xs sm:text-sm mt-1">
               Menampilkan {{ filteredArticles.length }} artikel terkurasi
             </p>
           </div>
@@ -187,11 +187,11 @@
             <article
               v-for="article in gridArticles"
               :key="article.id || article.slug"
-              class="group bg-white rounded-2xl overflow-hidden border border-stone-200/80 shadow-xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col"
+              class="group bg-white rounded-2xl overflow-hidden border border-border-subtle shadow-xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col"
             >
               <router-link :to="`/blog/${article.slug}`" class="flex flex-col h-full">
                 <!-- Cover Image (aspect 16/10) -->
-                <div class="aspect-[16/10] bg-stone-100 overflow-hidden relative">
+                <div class="aspect-[16/10] bg-surface overflow-hidden relative">
                   <img
                     :src="getArticleCover(article)"
                     :alt="article.title"
@@ -201,7 +201,7 @@
                   />
                   <!-- Category Badge overlay -->
                   <div class="absolute top-3 left-3">
-                    <span class="px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-stone-800 text-[11px] font-semibold shadow-xs">
+                    <span class="px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-ink text-[11px] font-semibold shadow-xs">
                       {{ getCategory(article) }}
                     </span>
                   </div>
@@ -210,34 +210,34 @@
                 <!-- Card Body -->
                 <div class="p-6 flex flex-col flex-1">
                   <!-- Metadata: Reading time & Date -->
-                  <div class="flex items-center gap-2 text-xs text-stone-500 mb-3">
+                  <div class="flex items-center gap-2 text-xs text-ink-muted mb-3">
                     <span class="flex items-center gap-1">
                       <i class="pi pi-calendar text-[10px]"></i>
                       {{ formatDate(article.publishedAt || article.createdAt) }}
                     </span>
-                    <span class="text-stone-300">•</span>
-                    <span class="flex items-center gap-1 text-[#a47148] font-medium">
+                    <span class="text-ink-dim">•</span>
+                    <span class="flex items-center gap-1 text-[#2563EB] font-medium">
                       <i class="pi pi-clock text-[10px]"></i>
                       {{ getReadingTime(article) }}
                     </span>
                   </div>
 
                   <!-- Title -->
-                  <h3 class="font-serif text-lg sm:text-xl font-bold text-stone-900 group-hover:text-[#a47148] transition-colors duration-200 line-clamp-2 mb-2.5 leading-snug">
+                  <h3 class="font-display text-lg sm:text-xl font-bold text-ink group-hover:text-cobalt-dark transition-colors duration-200 line-clamp-2 mb-2.5 leading-snug">
                     {{ article.title }}
                   </h3>
 
                   <!-- Excerpt -->
-                  <p class="text-stone-600 text-xs sm:text-sm line-clamp-3 leading-relaxed mb-6 flex-1">
+                  <p class="text-ink-muted text-xs sm:text-sm line-clamp-3 leading-relaxed mb-6 flex-1">
                     {{ article.excerpt || stripHtml(article.content).substring(0, 140) + '...' }}
                   </p>
 
                   <!-- Card Footer: Author Attribution -->
-                  <div class="pt-4 border-t border-stone-100 flex items-center justify-between mt-auto">
-                    <span class="text-[11px] font-medium text-stone-500">
+                  <div class="pt-4 border-t border-border-subtle flex items-center justify-between mt-auto">
+                    <span class="text-[11px] font-medium text-ink-muted">
                       Tim Editorial SatuUndangan
                     </span>
-                    <span class="text-xs font-semibold text-[#a47148] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                    <span class="text-xs font-semibold text-[#2563EB] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                       Baca
                       <i class="pi pi-arrow-right text-[10px]"></i>
                     </span>
@@ -250,21 +250,21 @@
 
         <!-- Newsletter / Free Guide Lead Magnet Banner -->
         <section aria-label="Panduan Gratis Pernikahan" class="pt-6">
-          <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#2c221a] via-[#3a2f26] to-[#251d16] text-white p-8 sm:p-12 shadow-xl border border-[#c89f68]/30">
+          <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#111315] via-[#111315] to-[#111315] text-white p-8 sm:p-12 shadow-xl border border-[#2563EB]/30">
             <!-- Decorative luxury accents -->
-            <div class="absolute -right-16 -top-16 w-64 h-64 bg-[#c89f68]/20 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-[#a47148]/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -right-16 -top-16 w-64 h-64 bg-[#2563EB]/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-[#2563EB]/20 rounded-full blur-3xl pointer-events-none"></div>
 
             <div class="relative max-w-4xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-8">
               <div class="text-center lg:text-left space-y-3">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#c89f68]/20 text-[#e9cca4] text-xs font-medium border border-[#c89f68]/30">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2563EB]/20 text-[#e9cca4] text-xs font-medium border border-[#2563EB]/30">
                   <i class="pi pi-gift"></i>
                   <span>Free Wedding Kit</span>
                 </div>
-                <h3 class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-white leading-tight">
+                <h3 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white leading-tight">
                   Download Wedding Checklist & Template Excel Tamu Gratis
                 </h3>
-                <p class="text-stone-300 text-sm sm:text-base max-w-xl leading-relaxed">
+                <p class="text-ink-dim text-sm sm:text-base max-w-xl leading-relaxed">
                   Dapatkan wedding planner spreadsheet, checklist rundown hari H, dan panduan etika undangan digital via email.
                 </p>
               </div>
@@ -277,19 +277,19 @@
                     type="email"
                     required
                     placeholder="Masukkan alamat email Anda"
-                    class="px-4 py-3 rounded-full bg-white/10 border border-white/20 text-white placeholder-stone-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#c89f68] focus:bg-white/15 transition-all w-full sm:w-64"
+                    class="px-4 py-3 rounded-full bg-white/10 border border-white/20 text-white placeholder-[#9CA3AF] text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:bg-white/15 transition-all w-full sm:w-64"
                   />
                   <button
                     type="submit"
                     :disabled="leadSubmitting"
-                    class="px-6 py-3 rounded-full bg-[#c89f68] hover:bg-[#d8b07a] text-stone-900 font-semibold text-sm transition-all duration-200 cursor-pointer shadow-md disabled:opacity-50 whitespace-nowrap"
+                    class="px-6 py-3 rounded-full bg-[#2563EB] hover:bg-cobalt-dark text-white font-semibold text-sm transition-all duration-200 cursor-pointer shadow-md disabled:opacity-50 whitespace-nowrap"
                   >
                     <span v-if="leadSubmitting">Mengirim...</span>
                     <span v-else>Dapatkan Gratis</span>
                   </button>
                 </form>
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mt-3 text-xs">
-                  <p class="text-[11px] text-stone-400">
+                  <p class="text-[11px] text-ink-muted">
                     Bebas spam. Akses langsung via browser.
                   </p>
                   <router-link
@@ -311,7 +311,7 @@
           <button
             @click="changePage(page - 1)"
             :disabled="page <= 1"
-            class="px-3.5 py-2 rounded-full border border-stone-200 bg-white text-stone-600 hover:bg-stone-50 disabled:opacity-30 disabled:cursor-not-allowed text-xs sm:text-sm font-medium transition-colors flex items-center gap-1 cursor-pointer"
+            class="px-3.5 py-2 rounded-full border border-border-subtle bg-white text-ink-muted hover:bg-surface disabled:opacity-30 disabled:cursor-not-allowed text-xs sm:text-sm font-medium transition-colors flex items-center gap-1 cursor-pointer"
           >
             <i class="pi pi-chevron-left text-xs"></i>
             <span class="hidden sm:inline">Sebelumnya</span>
@@ -326,8 +326,8 @@
               :class="[
                 'w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer',
                 page === p
-                  ? 'bg-[#a47148] text-white shadow-sm ring-1 ring-[#a47148]'
-                  : 'bg-white text-stone-600 hover:bg-stone-100 border border-stone-200'
+                  ? 'bg-[#2563EB] text-white shadow-sm ring-1 ring-[#2563EB]'
+                  : 'bg-white text-ink-muted hover:bg-surface border border-border-subtle'
               ]"
             >
               {{ p }}
@@ -338,7 +338,7 @@
           <button
             @click="changePage(page + 1)"
             :disabled="page >= totalPages"
-            class="px-3.5 py-2 rounded-full border border-stone-200 bg-white text-stone-600 hover:bg-stone-50 disabled:opacity-30 disabled:cursor-not-allowed text-xs sm:text-sm font-medium transition-colors flex items-center gap-1 cursor-pointer"
+            class="px-3.5 py-2 rounded-full border border-border-subtle bg-white text-ink-muted hover:bg-surface disabled:opacity-30 disabled:cursor-not-allowed text-xs sm:text-sm font-medium transition-colors flex items-center gap-1 cursor-pointer"
           >
             <span class="hidden sm:inline">Selanjutnya</span>
             <i class="pi pi-chevron-right text-xs"></i>
