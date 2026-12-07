@@ -251,10 +251,9 @@ onMounted(async () => {
         guestName: route.query.to || orangutanData.guestName,
       }
     } else if (isDemoMode.value) {
-      const [{ demoData }, { getDemoPreset }, { orangutanData }] = await Promise.all([
+      const [{ demoData }, { getDemoPreset }] = await Promise.all([
         import('@/api/demoData'),
         import('@/api/templateDemoPresets'),
-        import('@/api/orangutanData'),
       ])
       // Handle Demo Mode — render immediately with local demo data to eliminate waiting latency
       const templateSlug = route.params.templateSlug
@@ -491,8 +490,13 @@ onMounted(async () => {
       ) {
         isDraftLocked.value = true
       } else {
-        error.value = serverMsg || 'Undangan tidak ditemukan atau terjadi kesalahan.'
-        console.error(err)
+        const isNotFound =
+          status === 404 ||
+          lowerMsg.includes('not found') ||
+          lowerMsg.includes('tidak ditemukan')
+        error.value = isNotFound
+          ? 'Undangan tidak ditemukan atau link belum aktif. Pastikan alamat tautan sudah benar, atau hubungi pengirim undangan.'
+          : serverMsg || 'Terjadi kendala saat memuat undangan. Coba muat ulang beberapa saat lagi.'
       }
     }
   } finally {
@@ -581,6 +585,7 @@ const weddingCoupleNames = computed(() => {
   if (!d) return 'The Wedding'
   if (d.groomName && d.brideName) return `${d.groomName} & ${d.brideName}`
   if (d.groom_name && d.bride_name) return `${d.groom_name} & ${d.bride_name}`
+  if (d.coupleName) return d.coupleName
   if (d.couple_name) return d.couple_name
   if (d.title) return d.title
   return 'The Wedding'
@@ -876,10 +881,14 @@ function getLocalPreviewPayload(slug) {
         </div>
         <h2 class="text-xl font-serif font-black text-slate-900">Undangan Tidak Tersedia</h2>
         <p class="text-xs text-slate-500 leading-relaxed">{{ error }}</p>
-        <div class="pt-2">
-          <a href="/" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-mocha text-white text-xs font-bold rounded-xl hover:bg-mocha/90 transition-colors">
+        <div class="pt-2 flex flex-col sm:flex-row gap-2.5 justify-center">
+          <a href="/" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-mocha text-white text-xs font-bold rounded-xl hover:bg-mocha/90 transition-colors">
             <i class="pi pi-home text-xs" aria-hidden="true"></i>
             <span>Kembali ke Beranda</span>
+          </a>
+          <a href="/create" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 border border-slate-200 text-slate-700 text-xs font-bold rounded-xl hover:bg-slate-50 transition-colors">
+            <i class="pi pi-plus text-xs" aria-hidden="true"></i>
+            <span>Buat Undangan Sendiri</span>
           </a>
         </div>
       </div>
@@ -968,7 +977,7 @@ function getLocalPreviewPayload(slug) {
       <!-- Floating Wishlist Kado Impian (SAT-68) -->
       <div
         v-if="!isInsideFrame && invitationData && (invitationData.slug || invitationData.id)"
-        class="fixed bottom-6 left-6 z-40 transition-all duration-300"
+        class="fixed bottom-24 sm:bottom-6 left-4 sm:left-6 z-40 transition-all duration-300"
       >
         <GiftRegistryCard
           :data="invitationData"
@@ -984,7 +993,7 @@ function getLocalPreviewPayload(slug) {
       <!-- Floating Ticket & QR Action Button for Personal Guest -->
       <div
         v-if="isPersonalGuest && isTicketQrEnabled && !isInsideFrame"
-        class="fixed bottom-6 right-6 z-40 transition-all duration-300"
+        class="fixed bottom-24 sm:bottom-6 right-4 sm:right-6 z-40 transition-all duration-300"
       >
         <button
           type="button"

@@ -1,25 +1,27 @@
 <template>
-  <div class="min-h-screen bg-gray-50 font-sans pt-6 md:pt-12 pb-24 px-4 md:px-8">
+  <div class="min-h-screen bg-surface font-sans pt-6 md:pt-12 pb-24 px-4 md:px-8">
     <div class="max-w-5xl mx-auto">
       
       <!-- Top Navigation / Header -->
       <div class="flex items-center justify-between mb-8">
-         <button @click="goBackToGallery" class="flex items-center gap-2 text-gray-500 hover:text-dark transition-colors font-bold text-sm">
+         <button @click="goBackToGallery" class="flex items-center gap-2 text-ink-muted hover:text-ink transition-colors font-bold text-sm">
             <i class="fa-solid fa-chevron-left text-xs"></i> 
             <span class="hidden md:inline">Ganti Template</span>
             <span class="md:hidden">Kembali</span>
          </button>
-         
-         <div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-full border border-gray-100 shadow-sm">
-            <span class="w-2 h-2 rounded-full bg-mocha animate-pulse"></span>
-            <span class="text-[10px] font-bold text-dark uppercase tracking-widest">Langkah 1/2</span>
+
+         <div class="hidden sm:flex shrink-0">
+            <BrandLogo variant="light" size="sm" />
          </div>
 
-         <div class="w-20 hidden md:block"></div> <!-- Spacer for balance -->
+         <div class="flex items-center gap-2 bg-white px-3.5 py-1.5 rounded-full border border-border-subtle shadow-xs">
+            <span class="w-2 h-2 rounded-full bg-cobalt animate-pulse"></span>
+            <span class="text-[10px] font-bold text-ink uppercase tracking-widest">Langkah 1/2</span>
+         </div>
       </div>
 
       <div class="text-center mb-10 md:mb-12">
-         <h1 class="text-2xl md:text-4xl font-serif font-bold text-dark mb-3">Personalisasi Undanganmu</h1>
+         <h1 class="text-2xl md:text-4xl font-display font-bold text-ink mb-3">Personalisasi Undanganmu</h1>
          <p class="text-muted text-sm md:text-lg">Pilih komponen yang ingin kamu tampilkan di halaman undangan.</p>
       </div>
 
@@ -27,8 +29,8 @@
          
          <!-- Left Column: Template Summary (Compact on Mobile) -->
          <div class="lg:col-span-5 space-y-6">
-            <div class="bg-white p-5 md:p-8 rounded-3xl shadow-sm border border-gray-100 relative overflow-hidden group">
-               <div class="absolute -top-12 -right-12 w-40 h-40 bg-mocha/5 rounded-full blur-3xl transition-transform group-hover:scale-125"></div>
+            <div class="bg-white p-5 md:p-8 rounded-3xl shadow-sm border border-border-subtle relative overflow-hidden group">
+               <div class="absolute -top-12 -right-12 w-40 h-40 bg-cobalt/5 rounded-full blur-3xl transition-transform group-hover:scale-125"></div>
                
                <h2 class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-4">Template Terpilih</h2>
                
@@ -36,16 +38,16 @@
                   <img :src="templateImageUrl" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                   <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
                   <div class="absolute left-4 top-4">
-                     <span class="rounded-xl bg-white/95 px-3 py-1.5 text-[10px] font-bold uppercase text-mocha shadow-xl border border-mocha/5 inline-flex items-center gap-1">
+                     <span class="rounded-xl bg-white/95 px-3 py-1.5 text-[10px] font-bold uppercase text-cobalt shadow-xl border border-cobalt/5 inline-flex items-center gap-1">
                         <i class="pi pi-pencil text-[10px]" aria-hidden="true"></i> Coba Desain Gratis
                      </span>
                   </div>
                </div>
 
                <div class="space-y-2 relative z-10">
-                  <h3 class="text-xl md:text-2xl font-serif font-bold text-dark">{{ selectedTemplate.name }}</h3>
+                  <h3 class="text-xl md:text-2xl font-display font-bold text-ink">{{ selectedTemplate.name }}</h3>
                   <div class="flex items-center justify-between">
-                     <p class="text-sm font-bold text-mocha">Bebas coba &amp; desain gratis · Bayar saat siap sebar</p>
+                     <p class="text-sm font-bold text-cobalt">Bebas coba &amp; desain gratis · Bayar saat siap sebar</p>
                      <div class="flex gap-1.5">
                         <span v-for="color in paletteColors" :key="color"
                           class="w-4 h-4 rounded-full border border-white shadow-sm ring-1 ring-gray-100" :style="{ backgroundColor: color }"></span>
@@ -67,11 +69,11 @@
 
          <!-- Right Column: Section Selection -->
          <div class="lg:col-span-7">
-            <div class="bg-white p-6 md:p-10 rounded-3xl shadow-sm border border-gray-100 h-full">
+            <div class="bg-white p-6 md:p-10 rounded-3xl shadow-sm border border-border-subtle h-full">
                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-                  <h2 class="font-serif font-bold text-xl md:text-2xl text-dark">Komponen Undangan</h2>
+                  <h2 class="font-display font-bold text-xl md:text-2xl text-ink">Komponen Undangan</h2>
                   <div class="flex items-center gap-2">
-                     <button @click="selectAll" class="px-3 py-1.5 rounded-full bg-mocha/10 text-mocha text-[10px] font-bold uppercase tracking-wider hover:bg-mocha hover:text-white transition-all flex items-center gap-1.5">
+                     <button @click="selectAll" class="px-3 py-1.5 rounded-full bg-cobalt/10 text-cobalt text-[10px] font-bold uppercase tracking-wider hover:bg-cobalt-dark hover:text-white transition-all flex items-center gap-1.5">
                         <i class="fa-solid fa-check-double"></i>
                         Pilih Semua
                      </button>
@@ -86,24 +88,24 @@
                  <template v-for="(section, key) in sectionOptions" :key="key">
                    <label class="group relative flex items-start gap-4 p-4 rounded-2xl border-2 cursor-pointer transition-all duration-300"
                           :class="selectedSections.includes(key) 
-                            ? 'border-mocha bg-mocha/5 shadow-md shadow-mocha/5' 
-                            : 'border-gray-50 bg-gray-50/50 hover:border-mocha/20 hover:bg-white'">
+                            ? 'border-cobalt bg-cobalt/5 shadow-md shadow-cobalt/5' 
+                            : 'border-gray-50 bg-surface/50 hover:border-cobalt/20 hover:bg-white'">
                      
                      <input type="checkbox" v-model="selectedSections" :value="key" class="hidden" />
                      
                      <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-all duration-300"
-                          :class="selectedSections.includes(key) ? 'bg-mocha text-white shadow-lg shadow-mocha/20' : 'bg-white text-gray-400 group-hover:text-mocha border border-gray-100'">
+                          :class="selectedSections.includes(key) ? 'bg-cobalt text-white shadow-lg shadow-cobalt/20' : 'bg-white text-gray-400 group-hover:text-cobalt border border-border-subtle'">
                         <i :class="['fa-solid', getIcon(key), 'text-sm']"></i>
                      </div>
 
                      <div class="flex-1 pt-1">
-                        <span class="text-xs md:text-sm font-bold text-dark group-hover:text-mocha transition-colors select-none leading-tight block">
+                        <span class="text-xs md:text-sm font-bold text-ink group-hover:text-cobalt transition-colors select-none leading-tight block">
                            {{ section }}
                         </span>
                      </div>
 
                      <div class="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-all duration-300 mt-1"
-                          :class="selectedSections.includes(key) ? 'border-mocha bg-mocha text-white scale-110' : 'border-gray-200 text-transparent scale-90 group-hover:border-mocha/30'">
+                          :class="selectedSections.includes(key) ? 'border-cobalt bg-cobalt text-white scale-110' : 'border-gray-200 text-transparent scale-90 group-hover:border-cobalt/30'">
                         <i class="fa-solid fa-check text-[8px]"></i>
                      </div>
                    </label>
@@ -113,7 +115,7 @@
                <!-- Bottom Action -->
                <div class="mt-10 pt-6 border-t border-gray-50">
                   <button @click="goToForm" :disabled="selectedSections.length === 0"
-                     class="w-full py-4 bg-mocha text-white rounded-2xl shadow-xl shadow-mocha/20 hover:shadow-mocha/40 hover:-translate-y-1 transition-all flex items-center justify-center gap-3 font-bold text-sm md:text-base disabled:opacity-50 disabled:translate-y-0 disabled:shadow-none disabled:cursor-not-allowed">
+                     class="w-full py-4 bg-cobalt text-white rounded-2xl shadow-xl shadow-cobalt/20 hover:shadow-cobalt/40 hover:-translate-y-1 transition-all flex items-center justify-center gap-3 font-bold text-sm md:text-base disabled:opacity-50 disabled:translate-y-0 disabled:shadow-none disabled:cursor-not-allowed">
                      <span>Lanjut Lengkapi Data</span>
                      <i class="fa-solid fa-arrow-right"></i>
                   </button>
@@ -134,6 +136,7 @@
 
 <script setup>
 import AuthModal from '@/components/modal/AuthModal.vue'
+import BrandLogo from '@/components/landing/BrandLogo.vue'
 import { useAuthStore } from '@/stores/auth'
 import { ref, onMounted, computed } from 'vue'
 import { useRouter } from 'vue-router'

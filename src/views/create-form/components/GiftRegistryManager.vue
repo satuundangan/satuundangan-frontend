@@ -1,14 +1,14 @@
 <template>
   <div class="space-y-4 rounded-2xl border border-amber-200/80 bg-amber-50/40 p-5" data-test="gift-registry-manager">
     <!-- Header Card -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
+    <div class="flex flex-col gap-3">
+      <div class="flex items-start gap-2.5 min-w-0">
         <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 font-bold shrink-0">
           <i class="fa-solid fa-gifts text-base"></i>
         </span>
-        <div>
-          <h4 class="text-sm font-bold text-gray-800">Daftar Kado Impian & Wishlist (Anti-Kado Kembar)</h4>
-          <p class="text-xs text-gray-500">
+        <div class="min-w-0 flex-1">
+          <h4 class="text-sm font-bold text-gray-800 break-words">Daftar Kado Pilihan (Anti-Kado Kembar)</h4>
+          <p class="text-xs text-gray-500 leading-relaxed">
             Tamu dapat memilih kado fisik yang ingin dihadiahkan dan otomatis terkunci agar tidak kembar/ganda.
           </p>
         </div>
@@ -17,7 +17,7 @@
       <button
         type="button"
         @click="openAddModal"
-        class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-amber-600 hover:bg-amber-700 active:scale-95 text-white rounded-xl text-xs font-bold transition-all shadow-xs shrink-0 cursor-pointer"
+        class="self-start inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-amber-600 hover:bg-amber-700 active:scale-95 text-white rounded-xl text-xs font-bold transition-all shadow-xs shrink-0 cursor-pointer"
       >
         <i class="fa-solid fa-plus text-[10px]"></i>
         <span>Tambah Kado</span>

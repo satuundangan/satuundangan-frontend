@@ -96,7 +96,7 @@
               Cek Skor Chemistry Nama Berdua
             </h2>
             <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-              Masukkan nama lengkap atau panggilanmu dan pasangan. Algoritma deterministic kami akan menghitung frekuensi kecocokan cinta kalian.
+              Masukkan nama lengkap atau panggilanmu dan pasangan, lalu lihat skor kecocokan chemistry serta pesan manis untuk kisah cinta kalian.
             </p>
           </div>
 
@@ -1307,15 +1307,6 @@ const fillNameSample = (n1, n2) => {
   calculateLoveScore()
 }
 
-// Deterministic Polynomial Hash Algorithm
-function computeHash(str) {
-  let hash = 0
-  for (let i = 0; i < str.length; i++) {
-    hash = (hash * 31 + str.charCodeAt(i)) >>> 0
-  }
-  return hash
-}
-
 function calculateLoveScore() {
   const n1 = (nameForm.name1 || '').trim()
   const n2 = (nameForm.name2 || '').trim()
@@ -1341,7 +1332,6 @@ function calculateLoveScore() {
 }
 
 function animateCounter(target) {
-  let current = 0
   const duration = 1200
   const start = performance.now()
 

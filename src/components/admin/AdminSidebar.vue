@@ -1,10 +1,10 @@
 <template>
   <aside
-    class="flex flex-col border-r border-slate-200 bg-white transition-all duration-300 ease-in-out shrink-0"
+    class="flex flex-col border-r border-border-subtle bg-white transition-all duration-300 ease-in-out shrink-0"
     :class="mobile ? 'h-full w-full' : ['h-screen sticky top-0', isCollapsed ? 'w-20' : 'w-72']"
   >
     <div
-      class="flex h-16 shrink-0 items-center border-b border-slate-200 px-4"
+      class="flex h-16 shrink-0 items-center border-b border-border-subtle px-4"
       :class="isCollapsed ? 'justify-center' : 'justify-between'"
     >
       <RouterLink
@@ -13,12 +13,7 @@
         class="flex items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
         @click="emit('navigate')"
       >
-        <img
-          src="/logo-admin.jpg"
-          alt="Satu Undangan"
-          class="object-contain"
-          :class="isCollapsed ? 'h-10 w-10' : 'h-12 w-32'"
-        />
+        <BrandLogo variant="light" size="sm" :showWordmark="!isCollapsed" />
       </RouterLink>
       <button
         v-if="!mobile && !isCollapsed"
@@ -179,6 +174,7 @@ import { computed, nextTick, ref } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import { filterNavigationGroups } from '@/utils/adminAccess'
+import BrandLogo from '@/components/landing/BrandLogo.vue'
 import Swal from 'sweetalert2'
 
 const props = defineProps({ mobile: { type: Boolean, default: false } })

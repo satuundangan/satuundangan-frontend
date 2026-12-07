@@ -1,6 +1,6 @@
 <template>
   <section class="space-y-2" data-field="title">
-    <label class="block text-mocha font-semibold">Judul Undangan <span class="text-red-500">*</span></label>
+    <label class="block text-cobalt font-semibold">Judul Undangan <span class="text-red-500">*</span></label>
     <input
       v-model="formData.title"
       @input="emit('validate', 'title')"
@@ -31,7 +31,7 @@ const { formData, validationErrors, suggestedTitle } = toRefs(props)
 
 function inputClass(error) {
   return [
-    'w-full rounded-xl border bg-white p-2 outline-none focus:border-mocha focus:ring focus:ring-mocha/20',
+    'w-full rounded-xl border bg-white p-2 outline-none focus:border-cobalt focus:ring focus:ring-cobalt/20',
     error ? 'border-red-500' : 'border-gray-300',
   ]
 }

@@ -1,6 +1,6 @@
 <template>
   <section class="space-y-4" data-field="loveStories">
-    <label class="block text-mocha font-semibold">Love Story</label>
+    <label class="block text-cobalt font-semibold">Love Story</label>
 
     <div v-if="!loveStories.length" class="text-sm italic text-gray-400">Belum ada story yang ditambahkan.</div>
 
@@ -10,20 +10,20 @@
       class="overflow-hidden rounded-xl border border-gray-300 bg-white shadow-sm transition"
     >
       <header
-        class="flex cursor-pointer items-center justify-between bg-mocha/10 px-4 py-3 hover:bg-mocha/20"
+        class="flex cursor-pointer items-center justify-between bg-cobalt/10 px-4 py-3 hover:bg-cobalt-dark"
         @click="story.isOpen = !story.isOpen"
       >
         <div class="flex items-center gap-2">
-          <span class="font-semibold text-mocha">{{ story.title || `Story ${index + 1}` }}</span>
+          <span class="font-semibold text-cobalt">{{ story.title || `Story ${index + 1}` }}</span>
           <span class="text-xs text-gray-400">{{ story.date }}</span>
         </div>
-        <div class="text-sm text-mocha">{{ story.isOpen ? '−' : '+' }}</div>
+        <div class="text-sm text-cobalt">{{ story.isOpen ? '−' : '+' }}</div>
       </header>
 
       <transition name="fade">
         <div v-show="story.isOpen" class="space-y-4 p-4">
           <div>
-            <label class="block text-sm font-semibold text-mocha">Judul Cerita</label>
+            <label class="block text-sm font-semibold text-cobalt">Judul Cerita</label>
             <input v-model="story.title" type="text" class="w-full rounded-md border border-gray-300 p-2" />
             <p v-if="loveStoryErrors?.[index]?.title" class="text-xs text-red-500">
               {{ loveStoryErrors[index].title }}
@@ -31,7 +31,7 @@
           </div>
 
           <div>
-            <label class="block text-sm font-semibold text-mocha">Upload Foto</label>
+            <label class="block text-sm font-semibold text-cobalt">Upload Foto</label>
             <input
               type="file"
               accept="image/*"
@@ -41,7 +41,7 @@
             <div v-if="story.photo" class="mt-2 relative group inline-block rounded-lg overflow-hidden">
               <img :src="story.photo" alt="Preview" class="h-48 rounded-lg object-cover shadow" />
               <div class="absolute inset-0 bg-black/40 flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                <button type="button" @click="emit('edit-crop', index)" class="px-3 py-1.5 bg-white text-dark rounded-lg text-xs font-bold shadow hover:bg-mocha hover:text-white transition-all flex items-center gap-1">
+                <button type="button" @click="emit('edit-crop', index)" class="px-3 py-1.5 bg-white text-ink rounded-lg text-xs font-bold shadow hover:bg-cobalt-dark hover:text-white transition-all flex items-center gap-1">
                   <i class="fa-solid fa-crop-simple"></i> Edit Crop
                 </button>
                 <button type="button" @click="story.photo = ''; story.photoFile = null" class="px-3 py-1.5 bg-red-500 text-white rounded-lg text-xs font-bold shadow hover:bg-red-600 transition-all flex items-center gap-1">
@@ -55,7 +55,7 @@
           </div>
 
           <div>
-            <label class="block text-sm font-semibold text-mocha">Deskripsi</label>
+            <label class="block text-sm font-semibold text-cobalt">Deskripsi</label>
             <textarea
               v-model="story.description"
               rows="3"
@@ -78,7 +78,7 @@
 
     <button
       type="button"
-      class="rounded-full bg-mocha px-4 py-2 text-sm text-white hover:bg-mocha/90"
+      class="rounded-full bg-cobalt px-4 py-2 text-sm text-white hover:bg-cobalt-dark"
       @click="emit('add')"
     >
       + Tambah Cerita

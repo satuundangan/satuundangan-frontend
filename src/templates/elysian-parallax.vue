@@ -227,7 +227,7 @@
             <!-- Couple Portrait Cutout / Photo -->
             <div class="w-full h-full rounded-t-full rounded-b-2xl overflow-hidden bg-[#1b251e] shadow-2xl relative z-10 border border-[#dfb974]/30">
               <img
-                :src="data.photoCoupleUrl || '/assets/images/sample-gallery-1.jpg'"
+                :src="data.photoCoupleUrl || 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80'"
                 @error="onImageError($event, 'couple')"
                 alt="Couple"
                 class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
@@ -337,7 +337,7 @@
                 />
                 <div class="w-full h-full rounded-t-full rounded-b-2xl overflow-hidden bg-[#18211b] border border-[#dfb974]/30 shadow-xl relative z-10">
                   <img
-                    :src="data.groomPhotoUrl || '/assets/images/sample-groom.jpg'"
+                    :src="data.groomPhotoUrl || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80'"
                     @error="onImageError($event, 'groom')"
                     alt="Groom"
                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -378,7 +378,7 @@
                 />
                 <div class="w-full h-full rounded-t-full rounded-b-2xl overflow-hidden bg-[#18211b] border border-[#dfb974]/30 shadow-xl relative z-10">
                   <img
-                    :src="data.bridePhotoUrl || '/assets/images/sample-bride.jpg'"
+                    :src="data.bridePhotoUrl || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80'"
                     @error="onImageError($event, 'bride')"
                     alt="Bride"
                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -1201,10 +1201,10 @@ const galleryItems = computed(() => {
     }))
   }
   return [
-    { src: '/assets/images/sample-gallery-1.jpg', thumbnail: '/assets/images/sample-gallery-1.jpg', caption: 'Keabadian Kasih' },
-    { src: '/assets/images/sample-gallery-2.jpg', thumbnail: '/assets/images/sample-gallery-2.jpg', caption: 'Di Bawah Langit Senja' },
-    { src: '/assets/images/sample-gallery-3.jpg', thumbnail: '/assets/images/sample-gallery-3.jpg', caption: 'Langkah Menuju Hari Bahagia' },
-    { src: '/assets/images/sample-gallery-4.jpg', thumbnail: '/assets/images/sample-gallery-4.jpg', caption: 'Dua Hati Satu Frekuensi' }
+    { src: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80', thumbnail: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=400&q=80', caption: 'Keabadian Kasih' },
+    { src: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80', thumbnail: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=400&q=80', caption: 'Di Bawah Langit Senja' },
+    { src: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80', thumbnail: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=80', caption: 'Langkah Menuju Hari Bahagia' },
+    { src: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80', thumbnail: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=400&q=80', caption: 'Dua Hati Satu Frekuensi' }
   ]
 })
 
@@ -1259,7 +1259,9 @@ function copyText(text, label = 'Teks') {
 }
 
 function onImageError(e, type) {
-  e.target.src = type === 'groom' ? '/assets/images/sample-groom.jpg' : '/assets/images/sample-bride.jpg'
+  e.target.src = type === 'groom'
+    ? 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80'
+    : 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80'
 }
 
 const calendarUrl = computed(() => {

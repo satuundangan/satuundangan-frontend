@@ -77,9 +77,9 @@
               Serat Ulem Pawiwahan
             </p>
             <h1 class="text-4xl md:text-6xl font-serif text-[#fbf6ea] drop-shadow-[0_2px_12px_rgba(197,160,89,0.35)] leading-tight">
-              {{ data.groomName?.split(' ')[0] || data.groomName }}
+              {{ getShortName(data.groomName, data.groomNickname) }}
               <span class="text-2xl md:text-3xl font-serif text-[#c5a059] block my-1">&amp;</span>
-              {{ data.brideName?.split(' ')[0] || data.brideName }}
+              {{ getShortName(data.brideName, data.brideNickname) }}
             </h1>
           </div>
 
@@ -691,6 +691,16 @@ const props = defineProps({
 
 const toast = useToast()
 const data = ref(props.data || {})
+
+function getShortName(fullName, nickname) {
+  if (nickname && String(nickname).trim()) return String(nickname).trim()
+  const raw = String(fullName || '').trim()
+  if (!raw) return ''
+  const stripped = raw
+    .replace(/^(Raden\s+Mas|Raden\s+Roro|Raden|R\.M\.|R\.R\.|Mas|Mbak|Bpk\.?|Ibu|Dr\.?|Ir\.?|H\.?|Hj\.?)\s+/i, '')
+    .trim()
+  return (stripped.split(/\s+/)[0] || raw.split(/\s+/)[0] || raw).replace(/,$/, '')
+}
 
 watch(
   () => props.data,

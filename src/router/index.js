@@ -432,13 +432,13 @@ const router = createRouter({
       path: '/snap/:slug',
       name: 'GuestPhotoUpload',
       component: () => import('@/views/GuestPhotoUploadView.vue'),
-      meta: { title: 'Memory Wall' },
+      meta: { title: 'Galeri Foto Tamu' },
     },
     {
       path: '/wo-rundown/:token',
       name: 'PublicWoRundown',
       component: () => import('@/views/PublicWoRundownView.vue'),
-      meta: { title: 'Technical Rundown Panitia' },
+      meta: { title: 'Susunan Acara & Kontak Panitia Hari-H' },
     },
     {
       path: '/:slug',
@@ -484,7 +484,7 @@ router.beforeEach(async (to, _from, next) => {
 
   // Legal Consent Check
   if (requiresApproval && !authStore.isApproved && to.name !== 'legal-consent') {
-    next({ name: 'legal-consent' })
+    next({ name: 'legal-consent', query: { redirect: to.fullPath } })
     return
   }
 

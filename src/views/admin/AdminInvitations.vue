@@ -320,7 +320,7 @@
         <!-- Modal Header -->
         <div class="flex items-center justify-between border-b border-slate-100 p-5 bg-slate-50/60">
           <div class="flex items-center gap-3">
-            <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#a47148]/10 text-[#a47148]">
+            <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-blue-50 text-cobalt">
               <i class="fa-solid fa-envelope-open-text text-lg"></i>
             </div>
             <div>
@@ -509,7 +509,7 @@
 </template>
 
 <script setup>
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { useDebounceFn } from '@vueuse/core'
 import AdminShell from '@/components/admin/AdminShell.vue'
@@ -593,20 +593,6 @@ function formatDate(dateString) {
     dateStyle: 'medium',
     timeStyle: 'short',
   }).format(d)
-}
-
-function diffForHumans(dateString) {
-  if (!dateString) return '-'
-  const date = new Date(dateString)
-  const now = new Date()
-  const diffInSeconds = Math.floor((now - date) / 1000)
-  
-  if (diffInSeconds < 60) return `${diffInSeconds} detik yang lalu`
-  if (diffInSeconds < 3600) return `${Math.floor(diffInSeconds / 60)} menit yang lalu`
-  if (diffInSeconds < 86400) return `${Math.floor(diffInSeconds / 3600)} jam yang lalu`
-  if (diffInSeconds < 2592000) return `${Math.floor(diffInSeconds / 86400)} hari yang lalu`
-  if (diffInSeconds < 31536000) return `${Math.floor(diffInSeconds / 2592000)} bulan yang lalu`
-  return `${Math.floor(diffInSeconds / 31536000)} tahun yang lalu`
 }
 
 function syncUrlParams() {

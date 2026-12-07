@@ -1,5 +1,5 @@
 <template>
-  <div class="gift-registry-wrapper inline-block" data-test="gift-registry-wrapper">
+  <div v-if="variant !== 'floating' || items.length > 0" class="gift-registry-wrapper inline-block" data-test="gift-registry-wrapper">
     <!-- Trigger Button in Gift Section -->
     <button
       type="button"
@@ -271,7 +271,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { getPublicGiftRegistry, getPublicGiftRegistryBySlug, claimGiftRegistryItem } from '@/api/giftRegistry'
 import { useToast } from 'vue-toastification'
 
@@ -404,7 +404,9 @@ async function fetchItems() {
   }
 
   // Live preview or demo mock data
-  if ((!invId && !slug) || invId === 'live-preview' || invId === 0) {
+  const isDemoRoute =
+    typeof window !== 'undefined' && window.location?.pathname?.startsWith('/demo/')
+  if ((!invId && !slug) || isDemoRoute || invId === 'live-preview' || invId === 0) {
     items.value = [
       {
         id: 'demo-1',
@@ -493,6 +495,12 @@ async function submitClaim() {
   playSuccessChime()
   toast.success(`Terima kasih! Kado "${item.itemName}" berhasil Anda tandai.`)
   selectedItemToClaim.value = null
+
+  // Demo items do not exist on backend — keep optimistic state locally
+  if (String(item.id).startsWith('demo-')) {
+    isClaiming.value = false
+    return
+  }
 
   try {
     const payload = {

@@ -1,21 +1,21 @@
 <template>
-  <div class="min-h-screen bg-[#FAF8F5] text-stone-800 print:bg-white">
+  <div class="min-h-screen bg-surface text-stone-800 print:bg-white">
     <!-- Top Editorial Bar -->
-    <header class="border-b border-stone-200/80 bg-[#FAF8F5]/95 backdrop-blur-sm sticky top-0 z-20 no-print">
+    <header class="border-b border-border-subtle bg-surface/95 backdrop-blur-sm sticky top-0 z-20 no-print">
       <div class="max-w-4xl mx-auto px-5 py-4 flex items-center justify-between gap-4">
         <div class="min-w-0">
           <p class="text-[11px] uppercase tracking-[0.2em] text-stone-400 font-medium">
-            Technical Rundown Panitia & WO
+            Panduan Panitia &amp; WO
           </p>
-          <h1 class="font-serif text-lg sm:text-xl text-stone-900 truncate">
-            Jadwal Teknis Hari-H
+          <h1 class="font-display text-lg sm:text-xl text-ink truncate">
+            Susunan Acara &amp; Kontak Panitia Hari-H
           </h1>
         </div>
         <button
           v-if="!loading && !loadError"
           type="button"
           @click="handlePrint"
-          class="shrink-0 inline-flex items-center gap-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-medium px-4 py-2 transition-colors cursor-pointer"
+          class="shrink-0 inline-flex items-center gap-2 rounded-xl bg-cobalt hover:bg-cobalt-dark text-white text-xs font-medium px-4 py-2 transition-colors cursor-pointer"
         >
           <i class="fa-solid fa-print text-[11px]"></i>
           <span>Cetak / Simpan PDF</span>
@@ -26,15 +26,15 @@
     <main class="max-w-4xl mx-auto px-5 py-7 space-y-8">
       <div v-if="loading" class="py-16 text-center space-y-3">
         <i class="fa-solid fa-circle-notch animate-spin text-xl text-stone-400"></i>
-        <p class="text-sm text-stone-500">Memuat rundown teknis...</p>
+        <p class="text-sm text-stone-500">Memuat susunan acara hari-H...</p>
       </div>
 
       <div
         v-else-if="loadError"
-        class="bg-white border border-stone-200/80 rounded-2xl p-8 text-center space-y-3"
+        class="bg-white border border-border-subtle rounded-2xl p-8 text-center space-y-3"
       >
         <i class="fa-regular fa-calendar-xmark text-2xl text-stone-400"></i>
-        <h2 class="font-serif text-xl text-stone-900">Tautan Tidak Tersedia</h2>
+        <h2 class="font-display text-xl text-ink">Tautan Tidak Tersedia</h2>
         <p class="text-sm text-stone-500 max-w-sm mx-auto">
           {{ loadError }}
         </p>
@@ -42,12 +42,12 @@
 
       <template v-else>
         <!-- Event Summary Card -->
-        <section class="bg-white border border-stone-200/80 rounded-2xl p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <section class="bg-white border border-border-subtle rounded-2xl p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
             <p class="text-[11px] uppercase tracking-[0.16em] text-stone-400 font-medium">
               Tanggal Acara
             </p>
-            <p class="text-sm font-semibold text-stone-900 mt-1 tabular-nums">
+            <p class="text-sm font-semibold text-ink mt-1 tabular-nums">
               {{ formattedDate }}
             </p>
           </div>
@@ -55,7 +55,7 @@
             <p class="text-[11px] uppercase tracking-[0.16em] text-stone-400 font-medium">
               Konsep Pernikahan
             </p>
-            <p class="text-sm font-semibold text-stone-900 mt-1">
+            <p class="text-sm font-semibold text-ink mt-1">
               {{ data.weddingConcept || 'Standar Nasional / Adat' }}
             </p>
           </div>
@@ -63,16 +63,16 @@
             <p class="text-[11px] uppercase tracking-[0.16em] text-stone-400 font-medium">
               Estimasi Tamu
             </p>
-            <p class="text-sm font-semibold text-stone-900 mt-1 tabular-nums">
+            <p class="text-sm font-semibold text-ink mt-1 tabular-nums">
               {{ data.estimatedGuests || 0 }} Orang
             </p>
           </div>
         </section>
 
         <!-- Technical Rundown Timeline -->
-        <section class="bg-white border border-stone-200/80 rounded-2xl overflow-hidden">
-          <div class="px-5 py-4 border-b border-stone-200/80 bg-[#FAF8F5]/70 flex items-center justify-between">
-            <h2 class="font-serif text-lg text-stone-900">
+        <section class="bg-white border border-border-subtle rounded-2xl overflow-hidden">
+          <div class="px-5 py-4 border-b border-border-subtle bg-surface/70 flex items-center justify-between">
+            <h2 class="font-display text-lg text-ink">
               Susunan Acara Jam-ke-Jam
             </h2>
             <span class="text-xs text-stone-500 tabular-nums">
@@ -90,11 +90,11 @@
               :key="item.id || idx"
               class="p-4 sm:px-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-start"
             >
-              <div class="sm:col-span-2 font-mono text-xs font-semibold text-stone-900 tabular-nums pt-0.5">
+              <div class="sm:col-span-2 font-mono text-xs font-semibold text-ink tabular-nums pt-0.5">
                 {{ item.time || '-' }}
               </div>
               <div class="sm:col-span-5 space-y-0.5">
-                <p class="text-sm font-semibold text-stone-900">
+                <p class="text-sm font-semibold text-ink">
                   {{ item.activity || '-' }}
                 </p>
                 <p v-if="item.notes" class="text-xs text-stone-500 leading-relaxed">
@@ -115,8 +115,8 @@
 
         <!-- Vendor PIC Directory (No Financial Info) -->
         <section v-if="vendorList.length > 0" class="space-y-3">
-          <div class="flex items-baseline justify-between border-b border-stone-200/80 pb-2.5">
-            <h2 class="font-serif text-lg text-stone-900">
+          <div class="flex items-baseline justify-between border-b border-border-subtle pb-2.5">
+            <h2 class="font-display text-lg text-ink">
               Kontak PIC Vendor
             </h2>
             <span class="text-xs text-stone-500 tabular-nums">
@@ -128,12 +128,12 @@
             <article
               v-for="v in vendorList"
               :key="v.id"
-              class="bg-white border border-stone-200/80 rounded-xl p-4 space-y-1.5"
+              class="bg-white border border-border-subtle rounded-xl p-4 space-y-1.5"
             >
               <p class="text-[10px] uppercase tracking-[0.16em] text-stone-400 font-semibold">
                 {{ v.category }}
               </p>
-              <h3 class="text-sm font-semibold text-stone-900">
+              <h3 class="text-sm font-semibold text-ink">
                 {{ v.name }}
               </h3>
               <p v-if="v.picName" class="text-xs text-stone-600">
@@ -142,7 +142,7 @@
               <p v-if="v.phoneNumber" class="text-xs font-mono text-stone-800 tabular-nums">
                 {{ v.phoneNumber }}
               </p>
-              <p v-if="v.notes" class="text-[11px] text-stone-500 pt-1 border-t border-stone-100">
+              <p v-if="v.notes" class="text-[11px] text-stone-500 pt-1 border-t border-border-subtle">
                 {{ v.notes }}
               </p>
             </article>
@@ -205,7 +205,7 @@ async function fetchRundown() {
     const res = await getPublicWoRundown(token.value)
     data.value = res || {}
   } catch (err) {
-    loadError.value = err?.message || 'Rundown teknis tidak ditemukan.'
+    loadError.value = err?.message || 'Susunan acara panitia tidak ditemukan.'
   } finally {
     loading.value = false
   }

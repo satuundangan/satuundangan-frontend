@@ -1,5 +1,5 @@
 <template>
-  <div class="flex h-screen bg-[#FAF8F5] overflow-hidden pb-20 md:pb-0 font-sans">
+  <div class="flex h-screen bg-surface overflow-hidden pb-20 md:pb-0 font-sans">
     <Sidebar :isOpen="isSidebarOpen" @close="closeSidebar" class="no-print" />
 
     <div :class="['flex-1 flex flex-col transition-all duration-300 min-w-0', isSidebarOpen ? 'md:ml-64' : 'md:ml-0']">
@@ -8,14 +8,14 @@
       <main class="p-4 md:p-8 space-y-6 overflow-y-auto custom-scrollbar flex-1 max-w-6xl w-full mx-auto">
         <!-- Top Navigation / Tab Switcher -->
         <div class="space-y-4 no-print">
-          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-stone-200/80">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-border-subtle">
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-2">
-                <h2 class="text-2xl md:text-3xl font-serif font-semibold text-stone-900 tracking-tight truncate">
+                <h2 class="text-2xl md:text-3xl font-display font-semibold text-ink tracking-tight truncate">
                   {{ activeTab === 'standee' ? 'QR Code Meja Resepsi' : activeTab === 'wishes' ? 'Daftar Ucapan & Doa' : 'Scanner Tiket Tamu' }}
                 </h2>
               </div>
-              <p class="text-xs md:text-sm text-stone-500 mt-1 max-w-xl truncate">
+              <p class="text-xs md:text-sm text-ink-muted mt-1 max-w-xl truncate">
                 {{ activeTab === 'standee'
                   ? 'Cetak atau unduh standee QR Code untuk dipajang di meja penerima tamu.'
                   : activeTab === 'wishes'
@@ -99,7 +99,7 @@
                 title="Kelola foto candid tamu yang tampil di layar proyektor"
               >
                 <i class="fa-solid fa-images text-stone-700 text-xs"></i>
-                <span>Memory Wall</span>
+                <span>Galeri Tamu (Memory Wall)</span>
                 <span
                   v-if="guestPhotos.length > 0"
                   class="ml-1 px-1.5 py-0.2 text-[10px] rounded-full font-bold tabular-nums bg-stone-200 text-stone-800"
@@ -134,7 +134,7 @@
                 :href="`/live-screen/${currentInvitationSlug}`"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="px-3.5 py-2 bg-[#8f5e38] hover:bg-[#734a2b] text-white rounded-lg text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer shrink-0"
+                class="px-3.5 py-2 bg-cobalt hover:bg-cobalt text-white rounded-lg text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer shrink-0"
                 title="Buka Layar Sapa & Live Display Proyektor di tab baru"
               >
                 <i class="fa-solid fa-desktop text-[11px]"></i>
@@ -195,7 +195,7 @@
                   class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors cursor-pointer shrink-0"
                   title="Segarkan Data"
                 >
-                  <i :class="['fa-solid fa-rotate-right text-xs', loadingGuests ? 'animate-spin text-[#a47148]' : '']"></i>
+                  <i :class="['fa-solid fa-rotate-right text-xs', loadingGuests ? 'animate-spin text-cobalt' : '']"></i>
                 </button>
               </template>
             </div>
@@ -207,16 +207,16 @@
         <!-- ============================================== -->
         <div v-if="activeTab === 'standee'" class="space-y-6 main-dashboard-content">
           <!-- Top Guidance Alert -->
-          <div class="p-5 rounded-xl bg-white border border-stone-200/80 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div class="p-5 rounded-xl bg-white border border-border-subtle flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div class="flex items-start gap-3.5">
-              <div class="w-10 h-10 rounded-lg bg-stone-100 border border-stone-200/80 text-[#8f5e38] flex items-center justify-center shrink-0 text-base">
+              <div class="w-10 h-10 rounded-lg bg-stone-100 border border-border-subtle text-cobalt flex items-center justify-center shrink-0 text-base">
                 <i class="fa-solid fa-qrcode"></i>
               </div>
               <div>
-                <h3 class="text-sm font-semibold text-stone-900 tracking-tight">
+                <h3 class="text-sm font-semibold text-ink tracking-tight">
                   QR Code Buku Tamu Meja Resepsi
                 </h3>
-                <p class="text-xs text-stone-500 mt-0.5 max-w-2xl leading-relaxed">
+                <p class="text-xs text-ink-muted mt-0.5 max-w-2xl leading-relaxed">
                   Cetak atau pajang QR Code ini di meja resepsi / pintu masuk. Para tamu cukup scan menggunakan kamera HP mereka untuk langsung membuka buku tamu digital, menitipkan ucapan doa, konfirmasi hadir, atau mengirim amplop digital.
                 </p>
               </div>
@@ -258,7 +258,7 @@
                       class="w-56 h-56 object-contain mx-auto"
                     />
                     <div v-else class="w-56 h-56 flex flex-col items-center justify-center text-slate-400">
-                      <i class="fa-solid fa-circle-notch animate-spin text-2xl mb-2 text-[#a47148]"></i>
+                      <i class="fa-solid fa-circle-notch animate-spin text-2xl mb-2 text-cobalt"></i>
                       <span class="text-xs font-bold">Membuat QR Code...</span>
                     </div>
                   </div>
@@ -352,13 +352,13 @@
                 <div class="relative max-w-xs sm:max-w-sm mx-auto w-full aspect-[1/1.4] bg-white rounded-2xl border-4 border-slate-200/90 shadow-2xl p-6 flex flex-col items-center justify-between text-center overflow-hidden">
                   <!-- Monogram / Logo Crest -->
                   <div class="space-y-1">
-                    <div class="w-10 h-10 rounded-full bg-[#f6f2ec] border border-[#d4af37]/40 text-[#a47148] flex items-center justify-center font-serif text-sm font-bold mx-auto shadow-2xs">
+                    <div class="w-10 h-10 rounded-full bg-[#f6f2ec] border border-[#d4af37]/40 text-cobalt flex items-center justify-center font-display text-sm font-bold mx-auto shadow-2xs">
                       SU
                     </div>
-                    <span class="text-[9px] font-black uppercase tracking-[0.2em] text-[#a47148] block">
+                    <span class="text-[9px] font-black uppercase tracking-[0.2em] text-cobalt block">
                       Buku Tamu Digital
                     </span>
-                    <h4 class="font-serif text-sm font-bold text-slate-900 leading-tight">
+                    <h4 class="font-display text-sm font-bold text-slate-900 leading-tight">
                       {{ currentInvitation?.title || 'Romeo & Juliet' }}
                     </h4>
                   </div>
@@ -524,7 +524,7 @@
               <div class="bg-white p-5 rounded-3xl border border-slate-100 shadow-xs space-y-4">
                 <div class="flex items-center justify-between">
                   <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-xl bg-[#a47148]/10 text-[#a47148] flex items-center justify-center text-sm font-black">
+                    <div class="w-8 h-8 rounded-xl bg-cobalt/10 text-cobalt flex items-center justify-center text-sm font-black">
                       <i class="fa-solid fa-qrcode"></i>
                     </div>
                     <div>
@@ -588,7 +588,7 @@
                       v-model="selectedCameraId"
                       @change="onCameraChange"
                       :disabled="isCameraStarting"
-                      class="w-full border border-slate-200 rounded-xl px-3 py-2 bg-slate-50 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#a47148]/20 cursor-pointer disabled:opacity-50"
+                      class="w-full border border-slate-200 rounded-xl px-3 py-2 bg-slate-50 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-cobalt/20 cursor-pointer disabled:opacity-50"
                     >
                       <option v-if="availableCameras.length === 0" value="">
                         Kamera Bawaan (Default)
@@ -638,8 +638,17 @@
                       <i class="fa-solid fa-camera"></i>
                     </div>
                     <div>
-                      <p class="text-xs font-black text-white">Kamera Belum Aktif</p>
-                      <p class="text-[11px] text-white/50 mt-1 max-w-xs leading-relaxed">
+                      <p class="text-xs font-black text-white">
+                        {{ cameraError ? 'Kamera Tidak Dapat Diakses' : 'Kamera Belum Aktif' }}
+                      </p>
+                      <p
+                        v-if="cameraError"
+                        data-testid="camera-error-message"
+                        class="text-[11px] text-amber-200 mt-1.5 max-w-xs leading-relaxed bg-amber-950/60 border border-amber-500/40 rounded-lg px-2.5 py-2"
+                      >
+                        {{ cameraError }}
+                      </p>
+                      <p v-else class="text-[11px] text-white/50 mt-1 max-w-xs leading-relaxed">
                         Klik tombol <strong>"Mulai Kamera"</strong> untuk memindai QR code tiket tamu secara otomatis.
                       </p>
                     </div>
@@ -647,10 +656,10 @@
                       type="button"
                       @click="startCamera"
                       :disabled="isCameraStarting"
-                      class="px-4 py-2 bg-[#a47148] hover:bg-[#8e5e38] text-white rounded-xl text-xs font-bold transition-all shadow-md inline-flex items-center gap-2 cursor-pointer"
+                      class="px-4 py-2 bg-cobalt hover:bg-cobalt text-white rounded-xl text-xs font-bold transition-all shadow-md inline-flex items-center gap-2 cursor-pointer"
                     >
                       <i class="fa-solid fa-play text-[10px]"></i>
-                      <span>Aktifkan Scanner</span>
+                      <span>{{ cameraError ? 'Coba Aktifkan Lagi' : 'Aktifkan Scanner' }}</span>
                     </button>
                   </div>
 
@@ -703,7 +712,7 @@
                         <div class="mt-2 text-xs font-medium text-stone-800 bg-white/90 py-1.5 px-3 rounded-lg border border-emerald-200/60 inline-flex items-center gap-1.5">
                           <i class="fa-solid fa-location-dot text-emerald-700 text-[11px]"></i>
                           <span>Meja / Seating:</span>
-                          <strong class="font-semibold text-stone-900">{{ recentScanResult.tableNumber || 'Meja Umum' }}</strong>
+                          <strong class="font-semibold text-ink">{{ recentScanResult.tableNumber || 'Meja Umum' }}</strong>
                         </div>
 
                         <!-- Sesi Acara -->
@@ -801,7 +810,7 @@
                         <div class="mt-2 text-xs font-medium text-stone-800 bg-white/90 py-1.5 px-3 rounded-lg border border-amber-200/60 inline-flex items-center gap-1.5">
                           <i class="fa-solid fa-location-dot text-amber-700 text-[11px]"></i>
                           <span>Meja / Seating:</span>
-                          <strong class="font-semibold text-stone-900">{{ recentScanResult.tableNumber || 'Meja Umum' }}</strong>
+                          <strong class="font-semibold text-ink">{{ recentScanResult.tableNumber || 'Meja Umum' }}</strong>
                         </div>
 
                         <!-- Sesi Acara -->
@@ -933,7 +942,7 @@
                     title="Tambah dan langsung check-in tamu walk-in / di luar kontak"
                   >
                     <i class="fa-solid fa-user-plus text-[10px]"></i>
-                    <span>+ Tamu Walk-in</span>
+                    <span>+ Tamu Datang Langsung (Walk-in)</span>
                   </button>
                 </div>
 
@@ -1050,7 +1059,7 @@
                     class="p-3.5 rounded-2xl bg-white border border-slate-100 hover:border-slate-200 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs"
                   >
                     <div class="flex items-start gap-3 min-w-0">
-                      <div class="w-9 h-9 rounded-xl bg-[#a47148] text-white flex items-center justify-center font-black text-xs shrink-0 shadow-xs mt-0.5">
+                      <div class="w-9 h-9 rounded-xl bg-cobalt text-white flex items-center justify-center font-black text-xs shrink-0 shadow-xs mt-0.5">
                         {{ guest.name ? guest.name.charAt(0).toUpperCase() : '?' }}
                       </div>
                       <div class="min-w-0 flex-1">
@@ -1145,13 +1154,13 @@
           </div>
 
           <!-- Playlist Request Lagu Resepsi (SAT-70) -->
-          <div class="bg-[#FAF8F5] border border-stone-200/80 rounded-2xl p-5 space-y-4">
+          <div class="bg-surface border border-border-subtle rounded-2xl p-5 space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <p class="text-[11px] uppercase tracking-[0.18em] text-stone-400 font-semibold">
+                <p class="text-[11px] uppercase tracking-[0.18em] text-ink-muted font-semibold">
                   Playlist Resepsi Tamu
                 </p>
-                <h4 class="font-serif text-base text-stone-900">
+                <h4 class="font-display text-base text-ink">
                   Rekap Request Lagu ({{ songPlaylist.totalRequests }} permintaan)
                 </h4>
               </div>
@@ -1167,7 +1176,7 @@
                 <button
                   type="button"
                   @click="exportSongPlaylistCsv"
-                  class="px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-white text-xs font-medium transition-colors cursor-pointer"
+                  class="px-3 py-1.5 rounded-lg bg-ink hover:bg-cobalt-dark text-white text-xs font-medium transition-colors cursor-pointer"
                 >
                   <i class="fa-solid fa-download mr-1.5"></i>
                   <span>Export CSV</span>
@@ -1175,7 +1184,7 @@
               </div>
             </div>
 
-            <div v-if="songPlaylist.songs.length === 0" class="text-xs text-stone-500">
+            <div v-if="songPlaylist.songs.length === 0" class="text-xs text-ink-muted">
               Belum ada request lagu dari tamu. Tamu dapat mengirimkan request lagu langsung melalui undangan digital.
             </div>
 
@@ -1183,13 +1192,13 @@
               <div
                 v-for="(song, idx) in songPlaylist.songs"
                 :key="song.songRequest + idx"
-                class="bg-white border border-stone-200/80 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-3"
+                class="bg-white border border-border-subtle rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-3"
               >
                 <div class="min-w-0">
-                  <p class="text-xs font-semibold text-stone-900 truncate">
+                  <p class="text-xs font-semibold text-ink truncate">
                     {{ song.songRequest }}
                   </p>
-                  <p class="text-[11px] text-stone-500 truncate">
+                  <p class="text-[11px] text-ink-muted truncate">
                     Oleh: {{ song.guests.join(', ') || 'Tamu Undangan' }}
                   </p>
                 </div>
@@ -1201,7 +1210,7 @@
           </div>
 
           <div v-if="loadingMessages" class="flex flex-col items-center justify-center py-20 text-slate-400">
-            <i class="fa-solid fa-circle-notch animate-spin text-3xl mb-3 text-[#a47148]"></i>
+            <i class="fa-solid fa-circle-notch animate-spin text-3xl mb-3 text-cobalt"></i>
             <p class="text-xs font-bold">Memuat pesan ucapan...</p>
           </div>
 
@@ -1214,7 +1223,7 @@
               <div>
                 <div class="flex justify-between items-start mb-3 gap-2">
                   <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-9 h-9 bg-[#a47148] text-white rounded-xl flex items-center justify-center font-extrabold text-sm shrink-0 shadow-xs">
+                    <div class="w-9 h-9 bg-cobalt text-white rounded-xl flex items-center justify-center font-extrabold text-sm shrink-0 shadow-xs">
                       {{ msg.guestName ? msg.guestName.charAt(0).toUpperCase() : '?' }}
                     </div>
                     <div class="min-w-0">
@@ -1259,9 +1268,9 @@
         <!-- TAB 4: MEMORY WALL (SAT-69) -->
         <div v-if="activeTab === 'memory-wall'" class="space-y-6 animate-in fade-in duration-300 no-print">
           <!-- Share Portal Card (Anti-Slop Stone Atelier) -->
-          <div class="bg-[#FAF8F5] border border-stone-200/80 rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+          <div class="bg-surface border border-border-subtle rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
             <div class="flex items-start gap-4 min-w-0">
-              <div class="w-20 h-20 rounded-xl bg-white border border-stone-200/80 p-1.5 shrink-0 flex items-center justify-center">
+              <div class="w-20 h-20 rounded-xl bg-white border border-border-subtle p-1.5 shrink-0 flex items-center justify-center">
                 <img
                   v-if="snapQrDataUrl"
                   :src="snapQrDataUrl"
@@ -1271,13 +1280,13 @@
                 <i v-else class="fa-solid fa-qrcode text-stone-300 text-2xl"></i>
               </div>
               <div class="space-y-1.5 min-w-0">
-                <p class="text-[11px] uppercase tracking-[0.18em] text-stone-400 font-semibold">
+                <p class="text-[11px] uppercase tracking-[0.18em] text-ink-muted font-semibold">
                   Portal Unggah Tamu
                 </p>
-                <h2 class="font-serif text-lg text-stone-900">
+                <h2 class="font-display text-lg text-ink">
                   Live Memory Wall Hari-H
                 </h2>
-                <p class="text-xs text-stone-500 max-w-xl leading-relaxed">
+                <p class="text-xs text-ink-muted max-w-xl leading-relaxed">
                   Bagikan tautan atau QR di bawah agar tamu dapat mengunggah foto candid langsung dari smartphone ke layar proyektor.
                 </p>
                 <p v-if="snapPortalUrl" class="text-xs font-mono text-stone-700 truncate pt-0.5">
@@ -1301,7 +1310,7 @@
                 :href="`/snap/${currentInvitationSlug}`"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="flex-1 md:flex-none px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-semibold text-center transition-colors"
+                class="flex-1 md:flex-none px-4 py-2 rounded-xl bg-ink hover:bg-cobalt-dark text-white text-xs font-semibold text-center transition-colors"
               >
                 <i class="fa-solid fa-arrow-up-right-from-square mr-1.5"></i>
                 <span>Buka Portal</span>
@@ -1310,17 +1319,17 @@
           </div>
 
           <!-- Moderation Grid -->
-          <div v-if="loadingGuestPhotos" class="py-12 text-center text-xs text-stone-500">
+          <div v-if="loadingGuestPhotos" class="py-12 text-center text-xs text-ink-muted">
             Memuat koleksi foto tamu...
           </div>
 
           <div
             v-else-if="guestPhotos.length === 0"
-            class="bg-white border border-dashed border-stone-200 rounded-2xl p-12 text-center space-y-2"
+            class="bg-white border border-dashed border-border-subtle rounded-2xl p-12 text-center space-y-2"
           >
             <i class="fa-regular fa-images text-stone-300 text-2xl"></i>
-            <h3 class="font-serif text-base text-stone-800">Belum Ada Foto dari Tamu</h3>
-            <p class="text-xs text-stone-500 max-w-sm mx-auto">
+            <h3 class="font-display text-base text-stone-800">Belum Ada Foto dari Tamu</h3>
+            <p class="text-xs text-ink-muted max-w-sm mx-auto">
               Foto candid yang dikirim tamu melalui halaman Memory Wall akan muncul di sini untuk Anda kurasi.
             </p>
           </div>
@@ -1329,7 +1338,7 @@
             <article
               v-for="photo in guestPhotos"
               :key="photo.id"
-              class="bg-white border border-stone-200/80 rounded-2xl overflow-hidden flex flex-col justify-between"
+              class="bg-white border border-border-subtle rounded-2xl overflow-hidden flex flex-col justify-between"
             >
               <div>
                 <div class="aspect-4/3 bg-stone-100 relative overflow-hidden">
@@ -1344,8 +1353,8 @@
                     class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[10px] font-semibold border backdrop-blur-xs"
                     :class="
                       photo.isApproved
-                        ? 'bg-white/90 border-stone-200 text-stone-800'
-                        : 'bg-stone-900/85 border-stone-700 text-stone-200'
+                        ? 'bg-white/90 border-border-subtle text-stone-800'
+                        : 'bg-ink/85 border-stone-700 text-stone-200'
                     "
                   >
                     {{ photo.isApproved ? 'Tampil di Proyektor' : 'Disembunyikan' }}
@@ -1353,28 +1362,28 @@
                 </div>
                 <div class="p-4 space-y-1">
                   <div class="flex items-center justify-between gap-2">
-                    <h4 class="text-sm font-semibold text-stone-900 truncate">
+                    <h4 class="text-sm font-semibold text-ink truncate">
                       {{ photo.guestName || 'Tamu Undangan' }}
                     </h4>
-                    <span class="text-[11px] text-stone-400 tabular-nums shrink-0">
+                    <span class="text-[11px] text-ink-muted tabular-nums shrink-0">
                       {{ formatDateTime(photo.createdAt) }}
                     </span>
                   </div>
-                  <p v-if="photo.caption" class="text-xs text-stone-500 line-clamp-2">
+                  <p v-if="photo.caption" class="text-xs text-ink-muted line-clamp-2">
                     {{ photo.caption }}
                   </p>
                 </div>
               </div>
 
-              <div class="px-4 py-3 border-t border-stone-100 flex items-center justify-between gap-2 bg-[#FAF8F5]/60">
+              <div class="px-4 py-3 border-t border-border-subtle flex items-center justify-between gap-2 bg-surface/60">
                 <button
                   type="button"
                   @click="handleToggleGuestPhotoApproval(photo)"
                   class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer"
                   :class="
                     photo.isApproved
-                      ? 'border-stone-200 bg-white text-stone-700 hover:bg-stone-100'
-                      : 'border-stone-900 bg-stone-900 text-white hover:bg-stone-800'
+                      ? 'border-border-subtle bg-white text-stone-700 hover:bg-stone-100'
+                      : 'border-stone-900 bg-ink text-white hover:bg-cobalt-dark'
                   "
                 >
                   {{ photo.isApproved ? 'Sembunyikan' : 'Tampilkan' }}
@@ -1443,13 +1452,13 @@
         >
           <div class="border-4 border-[#d4af37] p-12 rounded-3xl max-w-md mx-auto flex flex-col items-center justify-between space-y-6">
             <div class="space-y-2">
-              <div class="w-16 h-16 rounded-full bg-slate-50 text-[#a47148] flex items-center justify-center font-serif text-2xl font-bold mx-auto border-2 border-[#d4af37]/60">
+              <div class="w-16 h-16 rounded-full bg-slate-50 text-cobalt flex items-center justify-center font-display text-2xl font-bold mx-auto border-2 border-[#d4af37]/60">
                 SU
               </div>
-              <span class="text-xs font-black uppercase tracking-[0.25em] text-[#a47148] block">
+              <span class="text-xs font-black uppercase tracking-[0.25em] text-cobalt block">
                 Buku Tamu Digital
               </span>
-              <h1 class="font-serif text-2xl font-bold text-slate-900">
+              <h1 class="font-display text-2xl font-bold text-slate-900">
                 {{ currentInvitation?.title || 'Undangan Pernikahan' }}
               </h1>
             </div>
@@ -1554,14 +1563,14 @@
             <!-- Standee Printable Card Preview Inside Modal -->
             <div class="p-8 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200 flex flex-col items-center justify-center">
               <div class="bg-white p-8 rounded-2xl shadow-md border-2 border-[#d4af37]/60 max-w-xs w-full text-center space-y-3">
-                <div class="w-12 h-12 rounded-full bg-[#f6f2ec] text-[#a47148] flex items-center justify-center font-serif text-base font-bold mx-auto border border-[#d4af37]/40">
+                <div class="w-12 h-12 rounded-full bg-[#f6f2ec] text-cobalt flex items-center justify-center font-display text-base font-bold mx-auto border border-[#d4af37]/40">
                   SU
                 </div>
                 <div>
-                  <span class="text-[9px] font-black uppercase tracking-[0.2em] text-[#a47148] block">
+                  <span class="text-[9px] font-black uppercase tracking-[0.2em] text-cobalt block">
                     Buku Tamu Digital
                   </span>
-                  <h3 class="font-serif text-base font-bold text-slate-900 mt-0.5">
+                  <h3 class="font-display text-base font-bold text-slate-900 mt-0.5">
                     {{ currentInvitation?.title || 'Romeo & Juliet' }}
                   </h3>
                 </div>
@@ -1623,16 +1632,16 @@
         class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs animate-in fade-in duration-200"
         @click.self="closeWalkInModal"
       >
-        <div class="bg-white rounded-xl w-full max-w-lg shadow-xl border border-stone-200 overflow-hidden flex flex-col max-h-[92vh]">
+        <div class="bg-white rounded-xl w-full max-w-lg shadow-xl border border-border-subtle overflow-hidden flex flex-col max-h-[92vh]">
           <!-- Modal Header -->
-          <div class="p-5 border-b border-stone-200/80 flex items-center justify-between bg-[#FAF8F5]">
+          <div class="p-5 border-b border-border-subtle flex items-center justify-between bg-surface">
             <div class="flex items-center gap-3">
-              <div class="w-9 h-9 rounded-lg bg-stone-900 text-white flex items-center justify-center text-sm">
+              <div class="w-9 h-9 rounded-lg bg-ink text-white flex items-center justify-center text-sm">
                 <i class="fa-solid fa-user-plus"></i>
               </div>
               <div>
-                <h3 class="font-semibold text-stone-900 text-base">Check-in Tamu Walk-in</h3>
-                <p class="text-xs text-stone-500">Tamu langsung hadir di tempat di luar daftar kontak</p>
+                <h3 class="font-semibold text-ink text-base">Check-in Tamu Walk-in</h3>
+                <p class="text-xs text-ink-muted">Tamu langsung hadir di tempat di luar daftar kontak</p>
               </div>
             </div>
             <button
@@ -1902,6 +1911,7 @@ const summaryData = ref(null)
 let html5QrCode = null
 const isScanning = ref(false)
 const isCameraStarting = ref(false)
+const cameraError = ref('')
 const availableCameras = ref([])
 const selectedCameraId = ref('')
 const recentScanResult = ref(null)
@@ -2120,7 +2130,7 @@ function printStandee() {
       border-radius: 50%;
       background: #fdfaf6;
       border: 1px solid rgba(212, 175, 55, 0.4);
-      color: #a47148;
+      color: #2563EB;
       font-family: 'Playfair Display', serif;
       font-size: 16px;
       font-weight: 700;
@@ -2134,7 +2144,7 @@ function printStandee() {
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.22em;
-      color: #a47148;
+      color: #2563EB;
       display: block;
       margin-bottom: 4px;
     }
@@ -2409,6 +2419,7 @@ async function loadCameras() {
 
 async function startCamera() {
   if (isScanning.value || isCameraStarting.value) return
+  cameraError.value = ''
   isCameraStarting.value = true
 
   try {
@@ -2448,7 +2459,18 @@ async function startCamera() {
     isScanning.value = true
   } catch (err) {
     console.error('Failed to start camera:', err)
-    toast.error('Gagal mengakses kamera: ' + (err.message || 'Izin kamera ditolak'))
+    const rawMsg = String(err?.message || err || '')
+    const isPermissionError =
+      err?.name === 'NotAllowedError' ||
+      /permission|denied|izin|notallowed/i.test(rawMsg)
+    const isMissingDevice = err?.name === 'NotFoundError' || /notfound|no camera|tidak ditemukan/i.test(rawMsg)
+    const friendlyMsg = isPermissionError
+      ? 'Izin kamera ditolak oleh browser. Aktifkan izin kamera pada ikon gembok di bilah alamat, lalu klik Coba Aktifkan Lagi — atau gunakan kolom Pencarian Nama Tamu di sebelah kanan untuk check-in manual.'
+      : isMissingDevice
+        ? 'Perangkat kamera tidak ditemukan. Gunakan kolom Pencarian Nama Tamu di sebelah kanan untuk check-in manual atau tambah tamu datang langsung (Walk-in).'
+        : `Gagal mengakses kamera (${rawMsg || 'perangkat sibuk'}). Gunakan Pencarian Nama Tamu di sebelah kanan sebagai alternatif.`
+    cameraError.value = friendlyMsg
+    toast.error(friendlyMsg)
   } finally {
     isCameraStarting.value = false
   }

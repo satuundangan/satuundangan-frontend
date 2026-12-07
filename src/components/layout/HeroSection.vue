@@ -1,6 +1,6 @@
 <template>
   <section
-    class="relative bg-white pt-26 pb-12 sm:pt-32 sm:pb-16 overflow-x-clip border-b border-[#EAECEF]"
+    class="relative bg-white min-h-[100dvh] flex flex-col justify-between pt-24 sm:pt-28 pb-8 sm:pb-10 overflow-x-clip border-b border-[#EAECEF]"
   >
     <!-- Subtle Architectural Depth Accents + Flanking Real Wedding Invitation Showcases (Desktop lg+) -->
     <div
@@ -139,7 +139,7 @@
           <div
             class="relative bg-white border border-[#EAECEF] rounded-[24px] p-2 shadow-[0_22px_50px_-16px_rgba(17,19,21,0.16)] rotate-3 group-hover:rotate-1 group-hover:-translate-y-1 transition-all duration-300"
           >
-            <div class="relative aspect-[3/4] rounded-[18px] overflow-hidden bg-[#111315]">
+            <div class="relative aspect-[3/4] rounded-[18px] overflow-hidden bg-[#1E2421]">
               <img
                 src="/assets/templates/elysian-parallax.webp?v=20261108b"
                 alt="Pratinjau Desain Undangan Mewah"
@@ -148,6 +148,12 @@
                 loading="eager"
                 decoding="async"
                 class="w-full h-full object-cover object-top opacity-95"
+                @error="
+                  (e) => {
+                    e.target.onerror = null
+                    e.target.src = '/assets/templates/royal-emerald.webp?v=20261108b'
+                  }
+                "
               />
               <div
                 class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-1"
@@ -201,7 +207,7 @@
     </div>
 
     <!-- Centered Editorial Composition -->
-    <div class="relative z-10 max-w-[660px] mx-auto px-5 sm:px-6 text-center">
+    <div class="relative z-10 max-w-[660px] mx-auto px-5 sm:px-6 text-center my-auto py-4">
       <!-- Architectural Pill Tag -->
       <div
         class="inline-flex items-center gap-2 bg-[#F7F8FA] border border-[#EAECEF] rounded-full px-4 py-1.5 mb-6 sm:mb-7"
@@ -320,7 +326,7 @@
 
     <!-- Bottom Monochrome Trust / Capability Strip -->
     <div
-      class="relative z-10 max-w-5xl mx-auto px-5 sm:px-6 mt-12 sm:mt-16 pt-8 border-t border-[#EAECEF]"
+      class="relative z-10 max-w-5xl w-full mx-auto px-5 sm:px-6 mt-8 pt-6 border-t border-[#EAECEF]"
     >
       <div
         class="flex flex-wrap items-center justify-center sm:justify-between gap-x-8 gap-y-4 text-[#8A909A]"

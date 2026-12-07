@@ -1,5 +1,5 @@
 <template>
-  <div class="flex h-screen bg-[#FAF8F5] overflow-hidden pb-20 md:pb-0 font-sans">
+  <div class="flex h-screen bg-surface overflow-hidden pb-20 md:pb-0 font-sans">
     <Sidebar :isOpen="isSidebarOpen" @close="closeSidebar" />
 
     <div
@@ -13,56 +13,56 @@
       <main class="p-4 md:p-8 flex-1 overflow-y-auto space-y-6 custom-scrollbar max-w-6xl w-full mx-auto">
         <!-- Header & Main Actions -->
         <div class="space-y-5">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-stone-200/80">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-border-subtle">
             <div>
               <div class="flex items-center gap-2.5">
-                <h2 class="text-2xl md:text-3xl font-serif font-semibold text-stone-900 tracking-tight">Manajemen Tamu</h2>
+                <h2 class="text-2xl md:text-3xl font-display font-semibold text-ink tracking-tight">Manajemen Tamu</h2>
                 <button
                   @click="showHelpModal = true"
-                  class="w-7 h-7 rounded-lg bg-white border border-stone-200/80 text-stone-500 hover:text-stone-900 hover:border-stone-400 flex items-center justify-center text-xs transition-colors cursor-pointer"
+                  class="w-7 h-7 rounded-lg bg-white border border-border-subtle text-ink-muted hover:text-ink hover:border-stone-400 flex items-center justify-center text-xs transition-colors cursor-pointer"
                   title="Panduan Manajemen Tamu"
                 >
                   <i class="fa-solid fa-circle-question"></i>
                 </button>
               </div>
-              <p class="text-xs md:text-sm text-stone-500 mt-1">Kelola daftar penerima, sebar WhatsApp, dan konfirmasi kehadiran.</p>
+              <p class="text-xs md:text-sm text-ink-muted mt-1">Kelola daftar penerima, sebar WhatsApp, dan konfirmasi kehadiran.</p>
             </div>
 
             <div class="flex flex-wrap gap-2">
               <button
                 @click="openAddModal"
                 :disabled="!selectedInvitationId"
-                class="flex-1 md:flex-none bg-stone-900 text-white px-4 py-2 rounded-lg text-xs font-semibold hover:bg-stone-800 flex items-center justify-center gap-2 disabled:opacity-50 transition-colors cursor-pointer"
+                class="flex-1 md:flex-none bg-ink text-white px-4 py-2 rounded-lg text-xs font-semibold hover:bg-cobalt-dark flex items-center justify-center gap-2 disabled:opacity-50 transition-colors cursor-pointer"
               >
                 <i class="fa-solid fa-user-plus text-[11px]"></i> Tambah
               </button>
               <button
                 @click="showBulkModal = true"
                 :disabled="!selectedInvitationId"
-                class="flex-1 md:flex-none bg-white text-stone-700 border border-stone-200/90 px-3.5 py-2 rounded-lg text-xs font-medium hover:bg-stone-50 hover:border-stone-300 flex items-center justify-center gap-2 disabled:opacity-50 transition-colors cursor-pointer"
+                class="flex-1 md:flex-none bg-white text-stone-700 border border-border-subtle/90 px-3.5 py-2 rounded-lg text-xs font-medium hover:bg-stone-50 hover:border-stone-300 flex items-center justify-center gap-2 disabled:opacity-50 transition-colors cursor-pointer"
               >
-                <i class="fa-solid fa-users text-[11px] text-stone-500"></i> Massal
+                <i class="fa-solid fa-users text-[11px] text-ink-muted"></i> Massal
               </button>
               <button
                 @click="pickFromContacts"
                 :disabled="!selectedInvitationId"
-                class="flex-1 md:flex-none bg-white text-stone-700 border border-stone-200/90 px-3.5 py-2 rounded-lg text-xs font-medium hover:bg-stone-50 hover:border-stone-300 flex items-center justify-center gap-2 disabled:opacity-50 transition-colors cursor-pointer"
+                class="flex-1 md:flex-none bg-white text-stone-700 border border-border-subtle/90 px-3.5 py-2 rounded-lg text-xs font-medium hover:bg-stone-50 hover:border-stone-300 flex items-center justify-center gap-2 disabled:opacity-50 transition-colors cursor-pointer"
               >
-                <i class="fa-solid fa-address-book text-[11px] text-stone-500"></i> Kontak
+                <i class="fa-solid fa-address-book text-[11px] text-ink-muted"></i> Kontak
               </button>
               <button
                 @click="exportGuestsExcel"
                 :disabled="!selectedInvitationId || guests.length === 0"
-                class="flex-1 md:flex-none bg-white text-stone-700 border border-stone-200/90 px-3.5 py-2 rounded-lg text-xs font-medium hover:bg-stone-50 hover:border-stone-300 flex items-center justify-center gap-2 disabled:opacity-50 transition-colors cursor-pointer"
+                class="flex-1 md:flex-none bg-white text-stone-700 border border-border-subtle/90 px-3.5 py-2 rounded-lg text-xs font-medium hover:bg-stone-50 hover:border-stone-300 flex items-center justify-center gap-2 disabled:opacity-50 transition-colors cursor-pointer"
                 title="Ekspor Data Tamu ke Excel/CSV"
               >
-                <i class="fa-solid fa-file-export text-[11px] text-stone-500"></i> Ekspor
+                <i class="fa-solid fa-file-export text-[11px] text-ink-muted"></i> Ekspor
               </button>
               <div class="flex">
                 <button
                   @click="triggerExcelImport"
                   :disabled="!selectedInvitationId || isImporting"
-                  class="flex-1 md:flex-none bg-white text-stone-700 border border-stone-200/90 px-3.5 py-2 rounded-l-lg text-xs font-medium hover:bg-stone-50 flex items-center justify-center gap-2 disabled:opacity-50 transition-colors border-r-0 cursor-pointer"
+                  class="flex-1 md:flex-none bg-white text-stone-700 border border-border-subtle/90 px-3.5 py-2 rounded-l-lg text-xs font-medium hover:bg-stone-50 flex items-center justify-center gap-2 disabled:opacity-50 transition-colors border-r-0 cursor-pointer"
                 >
                   <i v-if="isImporting" class="fa-solid fa-circle-notch animate-spin text-[11px]"></i>
                   <i v-else class="fa-solid fa-file-excel text-[11px] text-emerald-700"></i>
@@ -71,7 +71,7 @@
                 <button
                   @click="downloadTemplate"
                   :disabled="!selectedInvitationId || isImporting"
-                  class="bg-white text-stone-500 border border-stone-200/90 px-2.5 py-2 rounded-r-lg text-xs hover:bg-stone-50 hover:text-stone-900 flex items-center justify-center disabled:opacity-50 transition-colors cursor-pointer"
+                  class="bg-white text-ink-muted border border-border-subtle/90 px-2.5 py-2 rounded-r-lg text-xs hover:bg-stone-50 hover:text-ink flex items-center justify-center disabled:opacity-50 transition-colors cursor-pointer"
                   title="Download Template Excel"
                 >
                   <i class="fa-solid fa-download text-[11px]"></i>
@@ -89,16 +89,16 @@
 
           <!-- Selector & Search Row -->
           <div
-            class="bg-white p-4 rounded-xl border border-stone-200/80 flex flex-col md:flex-row gap-4"
+            class="bg-white p-4 rounded-xl border border-border-subtle flex flex-col md:flex-row gap-4"
           >
             <div class="flex-1">
               <label
-                class="text-[11px] font-medium text-stone-500 block mb-1.5"
+                class="text-[11px] font-medium text-ink-muted block mb-1.5"
                 >Pilih Undangan</label
               >
               <select
                 v-model="selectedInvitationId"
-                class="w-full border border-stone-200/90 rounded-lg px-3.5 py-2 bg-[#FAF8F5] text-xs font-semibold text-stone-800 focus:outline-none focus:border-[#8f5e38] transition-colors"
+                class="w-full border border-border-subtle/90 rounded-lg px-3.5 py-2 bg-surface text-xs font-semibold text-stone-800 focus:outline-none focus:border-cobalt transition-colors"
               >
                 <option v-for="inv in invitations" :key="inv.id" :value="inv.id">
                   {{ inv.title }}
@@ -107,18 +107,18 @@
             </div>
             <div class="flex-1">
               <label
-                class="text-[11px] font-medium text-stone-500 block mb-1.5"
+                class="text-[11px] font-medium text-ink-muted block mb-1.5"
                 >Cari Nama / Kontak Tamu</label
               >
               <div class="relative">
                 <i
-                  class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-xs"
+                  class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted text-xs"
                 ></i>
                 <input
                   v-model="searchQuery"
                   type="text"
                   placeholder="Ketik nama, telepon, atau grup tamu..."
-                  class="w-full border border-stone-200/90 rounded-lg pl-10 pr-4 py-2 bg-[#FAF8F5] text-xs font-medium text-stone-800 focus:outline-none focus:border-[#8f5e38] transition-colors"
+                  class="w-full border border-border-subtle/90 rounded-lg pl-10 pr-4 py-2 bg-surface text-xs font-medium text-stone-800 focus:outline-none focus:border-cobalt transition-colors"
                 />
               </div>
             </div>
@@ -127,18 +127,18 @@
           <!-- Public vs Private Invitation Access Mode Toggle -->
           <div
             v-if="currentInvitation"
-            class="bg-white p-4 sm:p-5 rounded-xl border border-stone-200/80 flex items-center justify-between gap-4"
+            class="bg-white p-4 sm:p-5 rounded-xl border border-border-subtle flex items-center justify-between gap-4"
           >
             <div class="flex items-start gap-3.5 min-w-0">
               <div
                 class="w-9 h-9 shrink-0 rounded-lg flex items-center justify-center text-sm border transition-colors"
-                :class="currentInvitation.isGuestPublic === false ? 'bg-amber-50 text-amber-700 border-amber-200/80' : 'bg-stone-100 text-emerald-700 border-stone-200/80'"
+                :class="currentInvitation.isGuestPublic === false ? 'bg-amber-50 text-amber-700 border-amber-200/80' : 'bg-stone-100 text-emerald-700 border-border-subtle'"
               >
                 <i :class="currentInvitation.isGuestPublic === false ? 'fa-solid fa-lock' : 'fa-solid fa-earth-asia'"></i>
               </div>
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-2 flex-wrap">
-                  <h3 class="font-semibold text-stone-900 text-xs sm:text-sm">Mode Privasi Undangan</h3>
+                  <h3 class="font-semibold text-ink text-xs sm:text-sm">Mode Privasi Undangan</h3>
                   <span
                     v-if="currentInvitation.isGuestPublic === false"
                     class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-200/80 inline-flex items-center gap-1 shrink-0"
@@ -152,7 +152,7 @@
                     <i class="fa-solid fa-earth-asia text-[9px]"></i> Publik
                   </span>
                 </div>
-                <p class="mt-1 max-w-2xl text-xs leading-relaxed text-stone-500">
+                <p class="mt-1 max-w-2xl text-xs leading-relaxed text-ink-muted">
                   {{ currentInvitation.isGuestPublic === false
                     ? 'Undangan dikunci khusus untuk tamu terdaftar. Pengunjung tanpa tautan personal akan melihat layar privat.'
                     : 'Siapa saja dengan tautan utama dapat membuka isi undangan. Cocok untuk resepsi umum.' }}
@@ -183,25 +183,25 @@
           <!-- Section 3a: Stats & Progress Header Card -->
           <div
             v-if="currentInvitation"
-            class="bg-white p-5 md:p-6 rounded-xl border border-stone-200/80 space-y-5"
+            class="bg-white p-5 md:p-6 rounded-xl border border-border-subtle space-y-5"
           >
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
               <!-- Left: WhatsApp Distribution Progress -->
               <div class="space-y-2.5 flex-1">
                 <div class="flex items-center justify-between gap-3">
                   <div class="flex items-center gap-2.5">
-                    <span class="w-8 h-8 rounded-lg bg-stone-100 border border-stone-200/80 text-emerald-700 flex items-center justify-center text-sm shrink-0">
+                    <span class="w-8 h-8 rounded-lg bg-stone-100 border border-border-subtle text-emerald-700 flex items-center justify-center text-sm shrink-0">
                       <i class="fa-brands fa-whatsapp text-base"></i>
                     </span>
                     <div>
-                      <h3 class="font-semibold text-stone-900 text-sm">Distribusi WhatsApp</h3>
-                      <p class="text-[11px] text-stone-400">Progres pengiriman undangan personal via WhatsApp</p>
+                      <h3 class="font-semibold text-ink text-sm">Distribusi WhatsApp</h3>
+                      <p class="text-[11px] text-ink-muted">Progres pengiriman undangan personal via WhatsApp</p>
                     </div>
                   </div>
                   <div class="text-right shrink-0">
-                    <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-stone-50 text-stone-700 border border-stone-200/80 rounded-lg text-xs font-medium whitespace-nowrap tabular-nums">
-                      <span class="text-[11px] text-stone-500 whitespace-nowrap">Ditandai Terkirim:</span>
-                      <span class="font-semibold text-stone-900 whitespace-nowrap">{{ sentGuestsCount }} / {{ totalGuestsCount }}</span>
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-stone-50 text-stone-700 border border-border-subtle rounded-lg text-xs font-medium whitespace-nowrap tabular-nums">
+                      <span class="text-[11px] text-ink-muted whitespace-nowrap">Ditandai Terkirim:</span>
+                      <span class="font-semibold text-ink whitespace-nowrap">{{ sentGuestsCount }} / {{ totalGuestsCount }}</span>
                       <span class="text-[11px] text-emerald-700 font-semibold whitespace-nowrap">({{ sentPercentage }}%)</span>
                     </div>
                   </div>
@@ -215,7 +215,7 @@
                   ></div>
                 </div>
 
-                <div class="flex items-center justify-between text-[11px] text-stone-500 font-medium tabular-nums">
+                <div class="flex items-center justify-between text-[11px] text-ink-muted font-medium tabular-nums">
                   <span class="flex items-center gap-1.5">
                     <i class="fa-solid fa-circle-check text-emerald-600"></i>
                     <span>{{ sentGuestsCount }} ditandai terkirim</span>
@@ -247,7 +247,7 @@
                 <button
                   @click="openTemplateModal"
                   :disabled="!selectedInvitationId"
-                  class="flex-1 sm:flex-none px-3.5 py-2 bg-white text-stone-700 border border-stone-200/90 hover:bg-stone-50 rounded-lg text-xs font-medium flex items-center justify-center gap-2 disabled:opacity-50 transition-colors cursor-pointer"
+                  class="flex-1 sm:flex-none px-3.5 py-2 bg-white text-stone-700 border border-border-subtle/90 hover:bg-stone-50 rounded-lg text-xs font-medium flex items-center justify-center gap-2 disabled:opacity-50 transition-colors cursor-pointer"
                   title="Atur Format Pesan WhatsApp"
                 >
                   <i class="fa-solid fa-pen-to-square text-xs text-slate-500"></i>
@@ -366,7 +366,7 @@
 
         <!-- Loading Spinner -->
         <div v-if="loading" class="flex justify-center py-20">
-          <i class="fa-solid fa-circle-notch animate-spin text-[#a47148] text-2xl"></i>
+          <i class="fa-solid fa-circle-notch animate-spin text-cobalt text-2xl"></i>
         </div>
 
         <!-- Section 3c: Table & Mobile List Upgrades -->
@@ -378,7 +378,7 @@
               </h3>
               <span
                 v-if="selectedGuestIds.length > 0"
-                class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#a47148]/10 text-[#a47148] border border-[#a47148]/20"
+                class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-cobalt/10 text-cobalt border border-cobalt/20"
               >
                 {{ selectedGuestIds.length }} Dipilih
               </span>
@@ -420,7 +420,7 @@
                       :checked="isAllSelected"
                       :indeterminate.prop="isSomeSelected"
                       @change="toggleSelectAll"
-                      class="w-4 h-4 rounded border-slate-300 text-[#a47148] focus:ring-[#a47148] cursor-pointer align-middle"
+                      class="w-4 h-4 rounded border-slate-300 text-cobalt focus:ring-cobalt cursor-pointer align-middle"
                       title="Pilih Semua Tamu"
                     />
                   </th>
@@ -437,7 +437,7 @@
                 <tr
                   v-for="guest in filteredGuests"
                   :key="guest.id"
-                  :class="selectedGuestIds.includes(guest.id) ? 'bg-[#a47148]/5 hover:bg-[#a47148]/10' : 'hover:bg-gray-50/50'"
+                  :class="selectedGuestIds.includes(guest.id) ? 'bg-cobalt/5 hover:bg-cobalt/10' : 'hover:bg-gray-50/50'"
                   class="transition-colors"
                 >
                   <td class="w-12 px-4 py-4 text-center">
@@ -446,7 +446,7 @@
                       :value="guest.id"
                       :checked="selectedGuestIds.includes(guest.id)"
                       @change="toggleSelectGuest(guest.id)"
-                      class="w-4 h-4 rounded border-slate-300 text-[#a47148] focus:ring-[#a47148] cursor-pointer align-middle"
+                      class="w-4 h-4 rounded border-slate-300 text-cobalt focus:ring-cobalt cursor-pointer align-middle"
                     />
                   </td>
                   <td class="px-4 py-4">
@@ -567,11 +567,11 @@
                   :checked="isAllSelected"
                   :indeterminate.prop="isSomeSelected"
                   @change="toggleSelectAll"
-                  class="w-4 h-4 rounded border-slate-300 text-[#a47148] focus:ring-[#a47148] cursor-pointer"
+                  class="w-4 h-4 rounded border-slate-300 text-cobalt focus:ring-cobalt cursor-pointer"
                 />
                 <span class="text-xs font-bold text-slate-700">Pilih Semua ({{ filteredGuests.length }})</span>
               </label>
-              <span v-if="selectedGuestIds.length > 0" class="text-[11px] font-bold text-[#a47148]">
+              <span v-if="selectedGuestIds.length > 0" class="text-[11px] font-bold text-cobalt">
                 {{ selectedGuestIds.length }} Terpilih
               </span>
             </div>
@@ -580,7 +580,7 @@
               <div
                 v-for="guest in filteredGuests"
                 :key="guest.id"
-                :class="selectedGuestIds.includes(guest.id) ? 'bg-[#a47148]/5' : ''"
+                :class="selectedGuestIds.includes(guest.id) ? 'bg-cobalt/5' : ''"
                 class="p-4 space-y-3 transition-colors"
               >
                 <div class="flex justify-between items-start gap-2.5">
@@ -590,7 +590,7 @@
                       :value="guest.id"
                       :checked="selectedGuestIds.includes(guest.id)"
                       @change="toggleSelectGuest(guest.id)"
-                      class="w-4 h-4 rounded border-slate-300 text-[#a47148] focus:ring-[#a47148] cursor-pointer"
+                      class="w-4 h-4 rounded border-slate-300 text-cobalt focus:ring-cobalt cursor-pointer"
                     />
                   </div>
                   <div class="min-w-0 flex-1 pr-2">
@@ -853,15 +853,15 @@
               </span>
               <div>
                 <h3 class="font-black text-base sm:text-lg text-slate-900">
-                  Mode Sebar Cepat WhatsApp
+                  Asisten Sebar WhatsApp
                 </h3>
                 <span class="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full font-bold border border-emerald-100">
-                  Batch Sequence Dispatcher
+                  Kirim Satu per Satu
                 </span>
               </div>
             </div>
-            <p class="text-[11px] text-slate-400 mt-1">
-              Buka WhatsApp otomatis, tandai status terkirim seketika, dan lanjut ke tamu berikutnya dengan satu tombol atau <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded font-mono text-[9px]">Space</kbd> / <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded font-mono text-[9px]">Enter</kbd>.
+            <p class="text-[11px] text-slate-500 mt-1">
+              Membuka chat WhatsApp per tamu dengan pesan siap kirim untuk Anda tinjau dan tekan Kirim sendiri, lalu tandai terkirim setelah selesai.
             </p>
           </div>
           <button
@@ -922,7 +922,7 @@
           </div>
           <div class="space-y-1">
             <h4 class="text-xl font-black text-slate-900">
-              {{ queueFilterStatus === 'unsent' ? 'Semua Tamu Selesai Dikirim!' : 'Tidak Ada Tamu Sesuai Filter' }}
+              {{ queueFilterStatus === 'unsent' ? 'Semua Tamu Ditandai Terkirim! 🎉' : 'Tidak Ada Tamu Sesuai Filter' }}
             </h4>
             <p class="text-xs text-slate-500 max-w-sm mx-auto">
               {{ queueFilterStatus === 'unsent'
@@ -1030,7 +1030,7 @@
             <!-- WhatsApp Message Preview -->
             <div>
               <span class="text-[10px] font-black text-slate-400 uppercase tracking-wider block mb-1">
-                Preview Pesan WhatsApp (VIP Personalized):
+                Pratinjau Pesan WhatsApp Tamu:
               </span>
               <div class="bg-[#efeae2] rounded-xl p-3 max-h-40 overflow-y-auto custom-scrollbar border border-slate-200/50">
                 <div class="bg-white rounded-xl rounded-tl-none p-3 shadow-xs max-w-[95%] text-xs text-slate-800 whitespace-pre-wrap leading-relaxed select-none break-words">
@@ -1042,17 +1042,23 @@
 
           <!-- Main Unified Action Buttons -->
           <div v-if="currentQueueGuest" class="space-y-2 pt-1">
-            <!-- Primary Single-Action Button -->
+            <!-- Primary Action: Open WhatsApp without falsely marking sent -->
             <button
               type="button"
-              @click="dispatchCurrentAndAdvance"
+              @click="openQueueWhatsApp"
               class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white rounded-2xl font-black text-sm flex items-center justify-center gap-2.5 shadow-lg shadow-emerald-600/25 transition-all cursor-pointer group"
             >
               <i class="fa-brands fa-whatsapp text-lg group-hover:scale-110 transition-transform"></i>
-              <span>Kirim via WA Web & Lanjut</span>
-              <span class="inline-flex items-center gap-1 ml-1.5 px-2 py-0.5 rounded-lg bg-emerald-700/60 text-[10px] font-mono tracking-tighter">
-                Enter ↵ / Space ␣
-              </span>
+              <span>Buka WhatsApp</span>
+            </button>
+
+            <button
+              v-if="queueWhatsAppOpened"
+              type="button"
+              @click="markSentOnlyAndAdvance"
+              class="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition-colors cursor-pointer"
+            >
+              Saya sudah menekan Kirim di WhatsApp — Tandai Terkirim
             </button>
 
             <!-- Secondary Actions Row -->
@@ -1117,7 +1123,7 @@
         <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-100">
           <div>
             <h3 class="font-black text-base sm:text-lg text-slate-900 flex items-center gap-2">
-              <i class="fa-solid fa-link text-[#a47148]"></i>
+              <i class="fa-solid fa-link text-cobalt"></i>
               Salin Daftar Link Undangan
             </h3>
             <p class="text-xs text-slate-400 mt-0.5">
@@ -1194,7 +1200,7 @@
               type="button"
               @click="copyExportList"
               :disabled="!exportListText"
-              class="px-5 py-2.5 bg-[#a47148] hover:bg-[#8e5e38] text-white rounded-xl text-xs font-black shadow-md shadow-[#a47148]/20 disabled:opacity-50 transition-all flex items-center gap-2 cursor-pointer"
+              class="px-5 py-2.5 bg-cobalt hover:bg-cobalt text-white rounded-xl text-xs font-black shadow-md shadow-cobalt/20 disabled:opacity-50 transition-all flex items-center gap-2 cursor-pointer"
             >
               <i class="fa-solid fa-copy text-xs"></i>
               <span>Salin Semua Link</span>
@@ -1211,7 +1217,7 @@
     >
       <div class="bg-white rounded-3xl w-full max-w-md p-6 md:p-8 shadow-xl animate-scale-up">
         <h3 class="font-bold text-xl mb-6 text-slate-900 flex items-center gap-2">
-          <i :class="editingGuestId ? 'fa-solid fa-user-pen' : 'fa-solid fa-user-plus'" class="text-[#a47148]"></i>
+          <i :class="editingGuestId ? 'fa-solid fa-user-pen' : 'fa-solid fa-user-plus'" class="text-cobalt"></i>
           <span>{{ editingGuestId ? 'Edit Tamu' : 'Tambah Tamu' }}</span>
         </h3>
         <div class="space-y-4">
@@ -1222,7 +1228,7 @@
             <input
               v-model="newGuest.name"
               type="text"
-              class="w-full border border-gray-100 rounded-xl p-3 bg-gray-50 focus:ring-2 focus:ring-[#a47148]/20 outline-none text-sm"
+              class="w-full border border-gray-100 rounded-xl p-3 bg-gray-50 focus:ring-2 focus:ring-cobalt/20 outline-none text-sm"
               placeholder="Misal: Budi Santoso"
             />
           </div>
@@ -1234,7 +1240,7 @@
               v-model="newGuest.sessionName"
               list="sessionSuggestions"
               type="text"
-              class="w-full border border-gray-100 rounded-xl p-3 bg-gray-50 focus:ring-2 focus:ring-[#a47148]/20 outline-none text-sm"
+              class="w-full border border-gray-100 rounded-xl p-3 bg-gray-50 focus:ring-2 focus:ring-cobalt/20 outline-none text-sm"
               placeholder="Contoh: Sesi 1, Sesi 2, Akad, Akad & Resepsi 1"
             />
             <datalist id="sessionSuggestions">
@@ -1276,7 +1282,7 @@
             <input
               v-model="newGuest.tableNumber"
               type="text"
-              class="w-full border border-gray-100 rounded-xl p-3 bg-gray-50 focus:ring-2 focus:ring-[#a47148]/20 outline-none text-sm"
+              class="w-full border border-gray-100 rounded-xl p-3 bg-gray-50 focus:ring-2 focus:ring-cobalt/20 outline-none text-sm"
               placeholder="Contoh: Meja 4 (Keluarga Besar)"
             />
           </div>
@@ -1287,7 +1293,7 @@
             <input
               v-model="newGuest.phoneNumber"
               type="text"
-              class="w-full border border-gray-100 rounded-xl p-3 bg-gray-50 focus:ring-2 focus:ring-[#a47148]/20 outline-none text-sm"
+              class="w-full border border-gray-100 rounded-xl p-3 bg-gray-50 focus:ring-2 focus:ring-cobalt/20 outline-none text-sm"
               placeholder="085121266550"
             />
           </div>
@@ -1299,7 +1305,7 @@
           <button
             @click="submitGuest"
             :disabled="isSubmitting"
-            class="flex-[2] py-3 bg-[#a47148] text-white rounded-xl text-sm font-bold disabled:opacity-50 cursor-pointer"
+            class="flex-[2] py-3 bg-cobalt text-white rounded-xl text-sm font-bold disabled:opacity-50 cursor-pointer"
           >
             {{ isSubmitting ? 'Menyimpan...' : (editingGuestId ? 'Simpan Perubahan' : 'Simpan Tamu') }}
           </button>
@@ -1319,7 +1325,7 @@
         </p>
         <textarea
           v-model="bulkText"
-          class="w-full border border-gray-100 rounded-2xl p-4 bg-gray-50 h-64 text-sm focus:ring-2 focus:ring-[#a47148]/20 outline-none"
+          class="w-full border border-gray-100 rounded-2xl p-4 bg-gray-50 h-64 text-sm focus:ring-2 focus:ring-cobalt/20 outline-none"
           placeholder="Budi Santoso 08123456789&#10;Ani Wijaya 081388889999"
         ></textarea>
         <div class="mt-8 flex gap-3">
@@ -1332,7 +1338,7 @@
           <button
             @click="processBulkAdd"
             :disabled="!bulkText.trim() || isSubmitting"
-            class="flex-[2] py-3 bg-[#a47148] text-white rounded-xl text-sm font-bold disabled:opacity-50 cursor-pointer"
+            class="flex-[2] py-3 bg-cobalt text-white rounded-xl text-sm font-bold disabled:opacity-50 cursor-pointer"
           >
             {{ isSubmitting ? 'Memproses...' : 'Proses Massal' }}
           </button>
@@ -1395,7 +1401,7 @@
         class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900/95 backdrop-blur-md text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-4 border border-slate-800 max-w-[92vw]"
       >
         <div class="flex items-center gap-2">
-          <span class="w-6 h-6 rounded-full bg-[#a47148] text-white flex items-center justify-center text-xs font-black">
+          <span class="w-6 h-6 rounded-full bg-cobalt text-white flex items-center justify-center text-xs font-black">
             {{ selectedGuestIds.length }}
           </span>
           <span class="text-xs font-bold text-slate-200 hidden sm:inline">Tamu Terpilih</span>
@@ -1454,6 +1460,10 @@
         </div>
 
         <div v-if="importSummary.failed.length > 0" class="space-y-2">
+          <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900 space-y-1">
+            <p class="font-bold">Petunjuk Format Kolom Excel:</p>
+            <p>Pastikan baris pertama memiliki kolom <b>Nama</b> (wajib) serta kolom opsional <b>WhatsApp</b>, <b>Kategori</b>, <b>Sesi</b>, dan <b>No. Meja</b>.</p>
+          </div>
           <h4 class="text-xs font-bold text-slate-700">Detail Alasan Penolakan:</h4>
           <div class="max-h-52 overflow-y-auto rounded-xl border border-slate-100 bg-slate-50 p-2 divide-y divide-slate-100 text-xs custom-scrollbar">
             <div v-for="(item, idx) in importSummary.failed" :key="idx" class="py-1.5 px-2 flex items-center justify-between gap-2">
@@ -1468,12 +1478,22 @@
           </div>
         </div>
 
-        <button
-          @click="showImportSummaryModal = false"
-          class="w-full py-2.5 bg-slate-900 text-white rounded-xl text-xs font-bold hover:bg-slate-800 transition-colors"
-        >
-          Tutup
-        </button>
+        <div class="flex gap-2">
+          <button
+            v-if="importSummary.failed.length > 0"
+            type="button"
+            @click="downloadTemplate"
+            class="flex-1 py-2.5 border border-emerald-200 bg-emerald-50 text-emerald-700 rounded-xl text-xs font-bold hover:bg-emerald-100 transition-colors cursor-pointer"
+          >
+            Unduh Template Contoh
+          </button>
+          <button
+            @click="showImportSummaryModal = false"
+            class="flex-1 py-2.5 bg-slate-900 text-white rounded-xl text-xs font-bold hover:bg-slate-800 transition-colors cursor-pointer"
+          >
+            Tutup
+          </button>
+        </div>
       </div>
     </div>
 
@@ -1504,7 +1524,7 @@
         <textarea
           v-else
           v-model="shareMessage"
-          class="w-full border border-gray-100 rounded-2xl p-4 bg-gray-50 focus:ring-2 focus:ring-[#a47148]/20 outline-none h-40 text-sm leading-relaxed"
+          class="w-full border border-gray-100 rounded-2xl p-4 bg-gray-50 focus:ring-2 focus:ring-cobalt/20 outline-none h-40 text-sm leading-relaxed"
         ></textarea>
 
         <div class="mt-4 grid grid-cols-2 gap-3">
@@ -1561,7 +1581,7 @@
         <div class="space-y-4">
           <div class="flex gap-4">
             <div
-              class="w-9 h-9 shrink-0 rounded-full bg-[#a47148] text-white flex items-center justify-center font-bold text-xs"
+              class="w-9 h-9 shrink-0 rounded-full bg-cobalt text-white flex items-center justify-center font-bold text-xs"
             >
               1
             </div>
@@ -1574,7 +1594,7 @@
           </div>
           <div class="flex gap-4">
             <div
-              class="w-9 h-9 shrink-0 rounded-full bg-[#a47148] text-white flex items-center justify-center font-bold text-xs"
+              class="w-9 h-9 shrink-0 rounded-full bg-cobalt text-white flex items-center justify-center font-bold text-xs"
             >
               2
             </div>
@@ -1587,7 +1607,7 @@
           </div>
           <div class="flex gap-4">
             <div
-              class="w-9 h-9 shrink-0 rounded-full bg-[#a47148] text-white flex items-center justify-center font-bold text-xs"
+              class="w-9 h-9 shrink-0 rounded-full bg-cobalt text-white flex items-center justify-center font-bold text-xs"
             >
               3
             </div>
@@ -1603,7 +1623,7 @@
         <div class="mt-8">
           <button
             @click="showHelpModal = false"
-            class="w-full py-3.5 bg-[#a47148] text-white rounded-2xl font-bold text-sm shadow-lg shadow-[#a47148]/20 cursor-pointer"
+            class="w-full py-3.5 bg-cobalt text-white rounded-2xl font-bold text-sm shadow-lg shadow-cobalt/20 cursor-pointer"
           >
             Saya Mengerti
           </button>
@@ -1632,14 +1652,12 @@ import {
   deleteGuest,
   bulkDeleteGuests,
   getGuestShareLink,
-  importGuests,
 } from '@/api/guest'
 import { useToast } from 'vue-toastification'
 import * as XLSX from 'xlsx'
 import {
   PRESET_TEMPLATES as PRESETS,
   buildWhatsAppUrl,
-  getCoupleDisplayName as utilGetCoupleDisplayName,
   getGuestUrl as utilGetGuestUrl,
   formatGuestMessage as utilFormatGuestMessage,
 } from '@/utils/whatsappDistribution'
@@ -1728,6 +1746,7 @@ const queueIndex = ref(0)
 const queueFilterStatus = ref('unsent')
 const queueFilterGroup = ref('all')
 const queueFilterSession = ref('all')
+const queueWhatsAppOpened = ref(false)
 const quickPhoneInput = ref('')
 const isSavingQuickPhone = ref(false)
 
@@ -1903,11 +1922,7 @@ async function deleteSelectedGuestsHandler() {
   }
 }
 
-// Unsent Guests & Active Queue List (SAT-71: Mode Sebar Cepat)
-const unsentGuests = computed(() => {
-  return guests.value.filter((g) => g.statusSend !== 'sent')
-})
-
+// Active Queue List (SAT-71: Asisten Sebar WhatsApp)
 const activeQueueList = computed(() => {
   let list = guests.value
   if (queueFilterStatus.value === 'unsent') {
@@ -1982,7 +1997,11 @@ async function fetchInvitations() {
     const data = Array.isArray(res) ? res : res.data || []
     invitations.value = data
     if (data.length > 0 && !selectedInvitationId.value) {
-      selectedInvitationId.value = data.find((inv) => inv.slug === route.query.slug)?.id || data[0].id
+      const qInvId = Number(route.query.invitationId)
+      const matched =
+        (qInvId ? data.find((inv) => Number(inv.id) === qInvId) : null) ||
+        (route.query.slug ? data.find((inv) => inv.slug === route.query.slug) : null)
+      selectedInvitationId.value = matched?.id || data[0].id
     }
   } catch (error) {
     toast.error('Gagal memuat undangan')
@@ -2007,10 +2026,6 @@ async function fetchGuests(invId) {
 }
 
 // URL & Message Formatting Helpers
-function getCoupleDisplayName(invitation) {
-  return utilGetCoupleDisplayName(invitation || currentInvitation.value)
-}
-
 function getGuestUrl(guest) {
   return utilGetGuestUrl(guest, currentInvitation.value)
 }
@@ -2103,6 +2118,7 @@ function startQueueRunner() {
     return
   }
   queueIndex.value = 0
+  queueWhatsAppOpened.value = false
   quickPhoneInput.value = ''
   showQueueModal.value = true
   window.addEventListener('keydown', handleQueueKeydown)
@@ -2110,6 +2126,7 @@ function startQueueRunner() {
 
 function closeQueueModal() {
   showQueueModal.value = false
+  queueWhatsAppOpened.value = false
   window.removeEventListener('keydown', handleQueueKeydown)
 }
 
@@ -2144,44 +2161,21 @@ async function markGuestAsSent(guest) {
   }
 }
 
-async function dispatchCurrentAndAdvance() {
+function openQueueWhatsApp() {
   const guest = currentQueueGuest.value
   if (!guest) return
 
-  // 1. Open WhatsApp Web if phone number exists
   if (guest.phoneNumber) {
     const message = formatGuestMessage(currentInvitation.value?.whatsappMessageTemplate, guest)
     const waUrl = buildWhatsAppUrl(guest.phoneNumber, message)
     window.open(waUrl, '_blank')
+    queueWhatsAppOpened.value = true
+    analytics.trackAction('Invitation - Shared WhatsApp', {
+      invitation_id: Number(selectedInvitationId.value) || undefined,
+      method: 'whatsapp',
+    })
   } else {
-    toast.warning(`Nomor HP ${guest.name} belum diisi`)
-  }
-
-  // 2. Optimistic UI update (0ms synchronous)
-  const prevStatus = guest.statusSend
-  guest.statusSend = 'sent'
-  toast.success(`Terkirim: ${guest.name}`)
-  analytics.trackAction('Invitation - Shared WhatsApp', {
-    invitation_id: Number(selectedInvitationId.value) || undefined,
-    method: 'whatsapp',
-  })
-
-  // 3. Background Sync (Zero-Latency)
-  updateGuest(guest.id, { statusSend: 'sent' }).catch((err) => {
-    console.error('Failed to sync guest status:', err)
-    guest.statusSend = prevStatus
-    toast.error(`Gagal sinkron status terkirim untuk ${guest.name}`)
-  })
-
-  // 4. Advance queue
-  if (queueFilterStatus.value === 'all') {
-    if (queueIndex.value < activeQueueList.value.length - 1) {
-      queueIndex.value++
-    }
-  } else {
-    if (queueIndex.value >= activeQueueList.value.length - 1) {
-      queueIndex.value = Math.max(0, activeQueueList.value.length - 2)
-    }
+    toast.warning(`Nomor HP ${guest.name} belum diisi. Isi nomor HP atau gunakan "Tandai Saja".`)
   }
 }
 
@@ -2191,6 +2185,7 @@ function markSentOnlyAndAdvance() {
 
   const prevStatus = guest.statusSend
   guest.statusSend = 'sent'
+  queueWhatsAppOpened.value = false
   toast.success(`Ditandai terkirim: ${guest.name}`)
 
   updateGuest(guest.id, { statusSend: 'sent' }).catch((err) => {
@@ -2213,12 +2208,14 @@ function markSentOnlyAndAdvance() {
 function nextInQueue() {
   if (queueIndex.value < activeQueueList.value.length - 1) {
     queueIndex.value++
+    queueWhatsAppOpened.value = false
   }
 }
 
 function prevInQueue() {
   if (queueIndex.value > 0) {
     queueIndex.value--
+    queueWhatsAppOpened.value = false
   }
 }
 
@@ -2231,7 +2228,11 @@ function handleQueueKeydown(event) {
 
   if (event.key === ' ' || event.key === 'Enter') {
     event.preventDefault()
-    dispatchCurrentAndAdvance()
+    if (queueWhatsAppOpened.value) {
+      markSentOnlyAndAdvance()
+    } else {
+      openQueueWhatsApp()
+    }
   } else if (event.key === 'ArrowRight') {
     event.preventDefault()
     nextInQueue()
@@ -2253,18 +2254,20 @@ async function copyExportList() {
   await copyText(exportListText.value, 'Daftar Link Undangan')
 }
 
-// Toggle Guest Public Access
+// Toggle Guest Public Access (Optimistic UI)
 async function toggleGuestAccess() {
   const invitation = currentInvitation.value
   if (!invitation || updatingGuestAccess.value) return
 
+  const prevPublic = invitation.isGuestPublic
   const isGuestPublic = invitation.isGuestPublic === false
+  invitation.isGuestPublic = isGuestPublic
   updatingGuestAccess.value = true
   try {
     await updateInvitation(invitation.id, { isGuestPublic })
-    invitation.isGuestPublic = isGuestPublic
     toast.success(isGuestPublic ? 'Akses publik diaktifkan' : 'Undangan sekarang privat')
   } catch (error) {
+    invitation.isGuestPublic = prevPublic
     toast.error(error?.message || 'Gagal mengubah akses undangan')
   } finally {
     updatingGuestAccess.value = false
@@ -2426,6 +2429,12 @@ async function handleExcelImport(event) {
   const file = event.target.files[0]
   if (!file) return
 
+  if (!/\.(xlsx|xls)$/i.test(file.name)) {
+    toast.error('Format file harus Excel (.xlsx atau .xls). Unduh template contoh jika diperlukan.')
+    if (excelInput.value) excelInput.value.value = ''
+    return
+  }
+
   const reader = new FileReader()
   reader.onload = async (e) => {
     try {
@@ -2435,7 +2444,24 @@ async function handleExcelImport(event) {
       const jsonData = XLSX.utils.sheet_to_json(workbook.Sheets[firstSheet])
 
       if (jsonData.length === 0) {
-        toast.warning('File Excel kosong')
+        toast.warning('File Excel kosong. Isi minimal 1 baris data dengan kolom "Nama".')
+        return
+      }
+
+      const headers = Object.keys(jsonData[0] || {}).map((k) => k.trim().toLowerCase())
+      if (!headers.some((h) => ['nama', 'name'].includes(h))) {
+        importSummary.value = {
+          success: 0,
+          failed: [
+            {
+              row: 1,
+              name: 'Header Kolom',
+              reason: 'Kolom "Nama" tidak ditemukan. Gunakan kolom Nama, WhatsApp, Kategori, Sesi, No. Meja.',
+            },
+          ],
+        }
+        showImportSummaryModal.value = true
+        toast.error('Kolom "Nama" tidak ditemukan di baris pertama file Excel.')
         return
       }
 
@@ -2626,12 +2652,17 @@ async function deleteGuestHandler(id) {
   })
   if (!result.isConfirmed) return
 
+  const prevGuests = [...guests.value]
+  const prevSelected = [...selectedGuestIds.value]
+  guests.value = guests.value.filter((g) => g.id !== id)
+  selectedGuestIds.value = selectedGuestIds.value.filter((gid) => gid !== id)
+
   try {
     await deleteGuest(id)
     toast.success('Tamu berhasil dihapus')
-    selectedGuestIds.value = selectedGuestIds.value.filter((gid) => gid !== id)
-    await fetchGuests(selectedInvitationId.value)
   } catch (error) {
+    guests.value = prevGuests
+    selectedGuestIds.value = prevSelected
     toast.error('Gagal menghapus tamu')
     console.error(error)
   }
@@ -2660,7 +2691,7 @@ async function openShareModal(guest) {
     } else {
       shareMessage.value = formatGuestMessage(currentInvitation.value?.whatsappMessageTemplate, guest)
     }
-  } catch (error) {
+  } catch {
     shareUrl.value = getGuestUrl(guest)
     shareMessage.value = formatGuestMessage(currentInvitation.value?.whatsappMessageTemplate, guest)
   } finally {
