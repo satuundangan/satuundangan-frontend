@@ -1,10 +1,10 @@
 <template>
-  <nav class="md:hidden fixed bottom-3 left-4 right-4 bg-stone-900 border border-stone-800 text-white rounded-xl px-4 py-2 flex justify-between items-center z-50 shadow-lg select-none">
+  <nav class="md:hidden fixed bottom-3 left-4 right-4 bg-ink border border-stone-800 text-white rounded-xl px-4 py-2 flex justify-between items-center z-50 shadow-lg select-none">
     <!-- Home -->
     <router-link 
       to="/dashboard" 
       class="flex flex-col items-center gap-1 py-1 px-2.5 rounded-lg transition-colors"
-      :class="$route.path === '/dashboard' ? 'text-[#d4a373] font-semibold' : 'text-stone-400 hover:text-white'"
+      :class="$route.path === '/dashboard' ? 'text-[#d4a373] font-semibold' : 'text-ink-muted hover:text-white'"
     >
       <i class="fa-solid fa-house text-base"></i>
       <span class="text-[10px] font-medium">Beranda</span>
@@ -14,7 +14,7 @@
     <router-link 
       to="/invitations" 
       class="flex flex-col items-center gap-1 py-1 px-2.5 rounded-lg transition-colors"
-      :class="$route.path.includes('/invitations') ? 'text-[#d4a373] font-semibold' : 'text-stone-400 hover:text-white'"
+      :class="$route.path.includes('/invitations') ? 'text-[#d4a373] font-semibold' : 'text-ink-muted hover:text-white'"
     >
       <i class="fa-solid fa-envelope-open-text text-base"></i>
       <span class="text-[10px] font-medium">Undangan</span>
@@ -23,7 +23,7 @@
     <!-- Center Floating Action Button (Buat Undangan) -->
     <router-link 
       to="/templates"
-      class="-mt-5 w-11 h-11 bg-[#8f5e38] hover:bg-[#a47148] rounded-full flex items-center justify-center text-white transition-colors border-2 border-stone-900"
+      class="-mt-5 w-11 h-11 bg-cobalt hover:bg-cobalt rounded-full flex items-center justify-center text-white transition-colors border-2 border-stone-900"
       title="Buat Undangan Baru"
     >
       <i class="fa-solid fa-plus text-base"></i>

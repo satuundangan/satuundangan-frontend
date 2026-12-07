@@ -3,10 +3,10 @@
     <!-- View Mode: Desktop Table (when viewMode === 'table') -->
     <div
       v-if="viewMode === 'table'"
-      class="hidden md:block bg-white rounded-xl border border-stone-200/80 overflow-hidden"
+      class="hidden md:block bg-white rounded-xl border border-border-subtle overflow-hidden"
     >
       <table class="w-full text-left border-collapse">
-        <thead class="bg-stone-50/90 text-stone-500 text-[11px] font-semibold border-b border-stone-200/80">
+        <thead class="bg-stone-50/90 text-ink-muted text-[11px] font-semibold border-b border-border-subtle">
           <tr>
             <th class="px-5 py-3.5">Undangan & Acara</th>
             <th class="px-5 py-3.5">Tautan Undangan</th>
@@ -24,7 +24,7 @@
             <!-- 1. Undangan & Info -->
             <td class="px-5 py-4">
               <div class="flex items-center gap-3.5">
-                <div class="relative w-12 h-14 rounded-lg overflow-hidden bg-stone-100 border border-stone-200/80 shrink-0 flex items-center justify-center">
+                <div class="relative w-12 h-14 rounded-lg overflow-hidden bg-stone-100 border border-border-subtle shrink-0 flex items-center justify-center">
                   <img
                     v-if="getThumbnailUrl(invite) && !failedImages.has(invite.id)"
                     :src="getThumbnailUrl(invite)"
@@ -34,26 +34,26 @@
                     @error="handleImageError(invite.id)"
                   />
                   <div v-else class="text-stone-300 flex items-center justify-center w-full h-full bg-stone-50">
-                    <i class="fa-solid fa-heart text-[#a47148]/40 text-base"></i>
+                    <i class="fa-solid fa-heart text-cobalt/40 text-base"></i>
                   </div>
                 </div>
 
                 <div class="min-w-0 space-y-1">
-                  <div class="font-semibold text-stone-900 text-sm truncate max-w-xs group-hover:text-[#8f5e38] transition-colors">
+                  <div class="font-semibold text-ink text-sm truncate max-w-xs group-hover:text-cobalt transition-colors">
                     {{ invite.title || 'Undangan Tanpa Judul' }}
                   </div>
-                  <div v-if="getCoupleNames(invite)" class="text-xs font-medium text-[#8f5e38] flex items-center gap-1.5 truncate max-w-xs">
-                    <i class="fa-solid fa-heart text-[9px] text-[#a47148]/70"></i>
+                  <div v-if="getCoupleNames(invite)" class="text-xs font-medium text-cobalt flex items-center gap-1.5 truncate max-w-xs">
+                    <i class="fa-solid fa-heart text-[9px] text-cobalt/70"></i>
                     <span>{{ getCoupleNames(invite) }}</span>
                   </div>
-                  <div class="flex items-center gap-2 flex-wrap text-[11px] text-stone-500">
+                  <div class="flex items-center gap-2 flex-wrap text-[11px] text-ink-muted">
                     <span class="font-medium text-stone-600">
                       {{ invite.templateDesign?.name || invite.templateName || 'Template Standar' }}
                     </span>
                     <template v-if="formatDate(invite.akadLocation?.dateTime || invite.dateTime) !== '-'">
                       <span class="text-stone-300">·</span>
                       <span class="flex items-center gap-1 tabular-nums">
-                        <i class="fa-regular fa-calendar text-[10px] text-stone-400"></i>
+                        <i class="fa-regular fa-calendar text-[10px] text-ink-muted"></i>
                         <span>{{ formatDate(invite.akadLocation?.dateTime || invite.dateTime) }}</span>
                         <span v-if="getDaysUntil(invite.akadLocation?.dateTime || invite.dateTime)" class="ml-0.5 text-[10px] font-semibold" :class="getDaysUntilTextClass(invite.akadLocation?.dateTime || invite.dateTime)">
                           ({{ getDaysUntil(invite.akadLocation?.dateTime || invite.dateTime) }})
@@ -72,20 +72,20 @@
                   <a
                     :href="getInvitationPublicUrl(invite)"
                     target="_blank"
-                    class="truncate hover:underline hover:text-[#8f5e38] transition-colors text-xs"
+                    class="truncate hover:underline hover:text-cobalt transition-colors text-xs"
                     title="Buka Undangan di Tab Baru"
                   >
                     {{ getInvitationPublicUrl(invite) }}
                   </a>
                   <button
                     @click="copyLink(invite)"
-                    class="p-1 text-stone-400 hover:text-stone-900 hover:bg-stone-100 rounded transition-colors shrink-0 cursor-pointer"
+                    class="p-1 text-ink-muted hover:text-ink hover:bg-stone-100 rounded transition-colors shrink-0 cursor-pointer"
                     title="Salin Link"
                   >
                     <i class="fa-solid fa-copy text-[11px]"></i>
                   </button>
                 </div>
-                <div class="text-[11px] text-stone-400 font-mono">
+                <div class="text-[11px] text-ink-muted font-mono">
                   /inv/{{ invite.slug }}
                 </div>
               </div>
@@ -98,13 +98,13 @@
                   <router-link
                     v-if="invite.isPublished"
                     :to="`/guests?invitationId=${invite.id}`"
-                    class="inline-flex items-center gap-1.5 hover:text-[#8f5e38] font-medium transition-colors"
+                    class="inline-flex items-center gap-1.5 hover:text-cobalt font-medium transition-colors"
                     title="Daftar Tamu"
                   >
-                    <i class="fa-solid fa-users text-[10px] text-stone-400"></i>
+                    <i class="fa-solid fa-users text-[10px] text-ink-muted"></i>
                     <span>{{ invite.guestCount ?? 0 }} Tamu</span>
                   </router-link>
-                  <span v-else class="inline-flex items-center gap-1.5 text-stone-400">
+                  <span v-else class="inline-flex items-center gap-1.5 text-ink-muted">
                     <i class="fa-solid fa-users text-[10px]"></i>
                     <span>{{ invite.guestCount ?? 0 }} Tamu</span>
                   </span>
@@ -117,9 +117,9 @@
                   </span>
                 </div>
 
-                <div class="flex items-center gap-3 text-stone-500">
+                <div class="flex items-center gap-3 text-ink-muted">
                   <span class="inline-flex items-center gap-1.5">
-                    <i class="fa-regular fa-eye text-[10px] text-stone-400"></i>
+                    <i class="fa-regular fa-eye text-[10px] text-ink-muted"></i>
                     <span>{{ Number(invite.views || 0).toLocaleString('id-ID') }} tayangan</span>
                   </span>
 
@@ -128,13 +128,13 @@
                   <router-link
                     v-if="invite.isPublished"
                     :to="`/guestbook?invitationId=${invite.id}`"
-                    class="inline-flex items-center gap-1 hover:text-[#8f5e38] transition-colors"
+                    class="inline-flex items-center gap-1 hover:text-cobalt transition-colors"
                     title="Buku Tamu"
                   >
-                    <i class="fa-regular fa-comment-dots text-[10px] text-stone-400"></i>
+                    <i class="fa-regular fa-comment-dots text-[10px] text-ink-muted"></i>
                     <span>{{ invite.wishesCount ?? 0 }} Ucapan</span>
                   </router-link>
-                  <span v-else class="inline-flex items-center gap-1 text-stone-400">
+                  <span v-else class="inline-flex items-center gap-1 text-ink-muted">
                     <i class="fa-regular fa-comment-dots text-[10px]"></i>
                     <span>{{ invite.wishesCount ?? 0 }} Ucapan</span>
                   </span>
@@ -149,13 +149,13 @@
                   <span class="w-1.5 h-1.5 rounded-full" :class="getStatusDotClass(invite)"></span>
                   <span>{{ getStatusText(invite) }}</span>
                 </span>
-                <p v-if="invite.isPublished" class="text-[11px] text-stone-400 tabular-nums">
+                <p v-if="invite.isPublished" class="text-[11px] text-ink-muted tabular-nums">
                   Aktif s.d. {{ getExpiryLabel(invite) }}
                 </p>
                 <p v-else-if="isPendingPayment(invite)" class="text-[11px] text-amber-700 font-medium">
                   Menunggu pembayaran
                 </p>
-                <p v-else class="text-[11px] text-stone-400">
+                <p v-else class="text-[11px] text-ink-muted">
                   Belum dipublikasikan
                 </p>
               </div>
@@ -167,7 +167,7 @@
                 <router-link
                   v-if="invite.isPublished"
                   :to="`/guests?invitationId=${invite.id}`"
-                  class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-stone-900 hover:bg-stone-800 text-white rounded-lg text-[11px] font-semibold transition-colors"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-ink hover:bg-cobalt-dark text-white rounded-lg text-[11px] font-semibold transition-colors"
                   title="Daftar Tamu"
                 >
                   <i class="fa-solid fa-users text-[10px]"></i>
@@ -187,7 +187,7 @@
                 <router-link
                   v-else
                   :to="`/checkout?slug=${invite.slug}`"
-                  class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#8f5e38] hover:bg-[#734a2b] text-white rounded-lg text-[11px] font-semibold transition-colors"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-cobalt hover:bg-cobalt text-white rounded-lg text-[11px] font-semibold transition-colors"
                   title="Publish & Aktifkan Undangan"
                 >
                   <i class="fa-solid fa-rocket text-[10px]"></i>
@@ -197,7 +197,7 @@
                 <router-link
                   v-if="invite.isPublished"
                   :to="`/live-screen/${invite.slug}`"
-                  class="w-8 h-8 flex items-center justify-center text-stone-500 hover:text-stone-900 hover:bg-stone-100 rounded-lg transition-colors"
+                  class="w-8 h-8 flex items-center justify-center text-ink-muted hover:text-ink hover:bg-stone-100 rounded-lg transition-colors"
                   title="Live Screen"
                 >
                   <i class="fa-solid fa-desktop text-xs"></i>
@@ -206,7 +206,7 @@
                 <router-link
                   v-if="invite.isPublished"
                   :to="`/guestbook?invitationId=${invite.id}`"
-                  class="w-8 h-8 flex items-center justify-center text-stone-500 hover:text-stone-900 hover:bg-stone-100 rounded-lg transition-colors"
+                  class="w-8 h-8 flex items-center justify-center text-ink-muted hover:text-ink hover:bg-stone-100 rounded-lg transition-colors"
                   title="Buku Tamu"
                 >
                   <i class="fa-solid fa-book-open text-xs"></i>
@@ -215,7 +215,7 @@
                 <router-link
                   v-if="invite.isPublished && (invite.latestOrderId || invite.payments?.length)"
                   :to="`/payment/finish?order_id=${invite.latestOrderId || invite.payments[0]?.orderId}`"
-                  class="w-8 h-8 flex items-center justify-center text-stone-500 hover:text-emerald-700 hover:bg-emerald-50 rounded-lg transition-colors"
+                  class="w-8 h-8 flex items-center justify-center text-ink-muted hover:text-emerald-700 hover:bg-emerald-50 rounded-lg transition-colors"
                   title="Lihat Bukti Bayar"
                 >
                   <i class="fa-solid fa-receipt text-xs"></i>
@@ -223,7 +223,7 @@
 
                 <button
                   @click="$emit('preview', invite)"
-                  class="w-8 h-8 flex items-center justify-center text-stone-500 hover:text-stone-900 hover:bg-stone-100 rounded-lg transition-colors cursor-pointer"
+                  class="w-8 h-8 flex items-center justify-center text-ink-muted hover:text-ink hover:bg-stone-100 rounded-lg transition-colors cursor-pointer"
                   title="Preview Live"
                 >
                   <i class="fa-solid fa-eye text-xs"></i>
@@ -231,7 +231,7 @@
 
                 <button
                   @click="$emit('edit', invite.id)"
-                  class="w-8 h-8 flex items-center justify-center text-stone-500 hover:text-[#8f5e38] hover:bg-stone-100 rounded-lg transition-colors cursor-pointer"
+                  class="w-8 h-8 flex items-center justify-center text-ink-muted hover:text-cobalt hover:bg-stone-100 rounded-lg transition-colors cursor-pointer"
                   title="Edit Studio"
                 >
                   <i class="fa-solid fa-pen-to-square text-xs"></i>
@@ -239,7 +239,7 @@
 
                 <button
                   @click="$emit('delete', invite.id)"
-                  class="w-8 h-8 flex items-center justify-center text-stone-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
+                  class="w-8 h-8 flex items-center justify-center text-ink-muted hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
                   title="Hapus"
                 >
                   <i class="fa-solid fa-trash-can text-xs"></i>
@@ -248,7 +248,7 @@
             </td>
           </tr>
           <tr v-if="invitations.length === 0">
-            <td colspan="5" class="px-6 py-10 text-center text-stone-400 italic">Belum ada undangan.</td>
+            <td colspan="5" class="px-6 py-10 text-center text-ink-muted italic">Belum ada undangan.</td>
           </tr>
         </tbody>
       </table>
@@ -262,10 +262,10 @@
       <div
         v-for="invite in invitations"
         :key="invite.id"
-        class="bg-white rounded-xl border border-stone-200/80 hover:border-stone-300 transition-colors flex flex-col overflow-hidden group"
+        class="bg-white rounded-xl border border-border-subtle hover:border-stone-300 transition-colors flex flex-col overflow-hidden group"
       >
         <!-- Cover Image Header -->
-        <div class="relative h-44 bg-stone-100 overflow-hidden border-b border-stone-100">
+        <div class="relative h-44 bg-stone-100 overflow-hidden border-b border-border-subtle">
           <img
             v-if="getThumbnailUrl(invite) && !failedImages.has(invite.id)"
             :src="getThumbnailUrl(invite)"
@@ -274,7 +274,7 @@
             loading="lazy"
             @error="handleImageError(invite.id)"
           />
-          <div v-else class="w-full h-full bg-[#FAF8F5] flex items-center justify-center">
+          <div v-else class="w-full h-full bg-surface flex items-center justify-center">
             <i class="fa-solid fa-envelope-open-text text-3xl text-stone-300"></i>
           </div>
 
@@ -284,7 +284,7 @@
                 <span class="w-1.5 h-1.5 rounded-full" :class="getStatusDotClass(invite)"></span>
                 <span>{{ getStatusText(invite) }}</span>
               </span>
-              <span v-if="getDaysUntil(invite.akadLocation?.dateTime || invite.dateTime)" class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-stone-900/80 text-white tabular-nums">
+              <span v-if="getDaysUntil(invite.akadLocation?.dateTime || invite.dateTime)" class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-ink/80 text-white tabular-nums">
                 {{ getDaysUntil(invite.akadLocation?.dateTime || invite.dateTime) }}
               </span>
             </div>
@@ -301,25 +301,25 @@
         <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
           <div class="space-y-2.5">
             <div>
-              <h3 class="font-serif font-semibold text-stone-900 text-lg leading-snug group-hover:text-[#8f5e38] transition-colors truncate">
+              <h3 class="font-display font-semibold text-ink text-lg leading-snug group-hover:text-cobalt transition-colors truncate">
                 {{ invite.title || 'Undangan Tanpa Judul' }}
               </h3>
-              <p v-if="getCoupleNames(invite)" class="text-xs font-medium text-[#8f5e38] flex items-center gap-1.5 mt-0.5 truncate">
+              <p v-if="getCoupleNames(invite)" class="text-xs font-medium text-cobalt flex items-center gap-1.5 mt-0.5 truncate">
                 <i class="fa-solid fa-heart text-[9px]"></i>
                 <span>{{ getCoupleNames(invite) }}</span>
               </p>
             </div>
 
             <!-- Slug Link Row -->
-            <div class="flex items-center justify-between bg-[#FAF8F5] px-2.5 py-1.5 rounded-lg border border-stone-200/70 text-xs">
+            <div class="flex items-center justify-between bg-surface px-2.5 py-1.5 rounded-lg border border-border-subtle text-xs">
               <div class="truncate text-stone-700 font-mono text-[11px] max-w-[85%]">
-                <a :href="getInvitationPublicUrl(invite)" target="_blank" class="hover:underline hover:text-[#8f5e38]">
+                <a :href="getInvitationPublicUrl(invite)" target="_blank" class="hover:underline hover:text-cobalt">
                   {{ getInvitationPublicUrl(invite) }}
                 </a>
               </div>
               <button
                 @click="copyLink(invite)"
-                class="p-1 text-stone-400 hover:text-stone-900 transition-colors cursor-pointer"
+                class="p-1 text-ink-muted hover:text-ink transition-colors cursor-pointer"
                 title="Salin Link"
               >
                 <i class="fa-solid fa-copy text-xs"></i>
@@ -327,43 +327,43 @@
             </div>
 
             <!-- Single Divided Hairline Metric Strip (Anti-Slop: No nested colored cards) -->
-            <div class="grid grid-cols-4 divide-x divide-stone-200/70 border-y border-stone-200/70 py-2.5 text-center tabular-nums">
+            <div class="grid grid-cols-4 divide-x divide-stone-200/70 border-y border-border-subtle py-2.5 text-center tabular-nums">
               <router-link
                 v-if="invite.isPublished"
                 :to="`/guests?invitationId=${invite.id}`"
-                class="px-1 hover:text-[#8f5e38] transition-colors"
+                class="px-1 hover:text-cobalt transition-colors"
                 title="Daftar Tamu"
               >
-                <div class="text-sm font-semibold text-stone-900">{{ invite.guestCount ?? 0 }}</div>
-                <div class="text-[10px] text-stone-500">Tamu</div>
+                <div class="text-sm font-semibold text-ink">{{ invite.guestCount ?? 0 }}</div>
+                <div class="text-[10px] text-ink-muted">Tamu</div>
               </router-link>
               <div v-else class="px-1">
                 <div class="text-sm font-semibold text-stone-700">{{ invite.guestCount ?? 0 }}</div>
-                <div class="text-[10px] text-stone-400">Tamu</div>
+                <div class="text-[10px] text-ink-muted">Tamu</div>
               </div>
 
               <div class="px-1">
-                <div class="text-sm font-semibold text-stone-900">{{ invite.confirmedGuestCount ?? 0 }}</div>
-                <div class="text-[10px] text-stone-500">Hadir</div>
+                <div class="text-sm font-semibold text-ink">{{ invite.confirmedGuestCount ?? 0 }}</div>
+                <div class="text-[10px] text-ink-muted">Hadir</div>
               </div>
 
               <div class="px-1">
-                <div class="text-sm font-semibold text-stone-900">{{ Number(invite.views || 0).toLocaleString('id-ID') }}</div>
-                <div class="text-[10px] text-stone-500">Tayangan</div>
+                <div class="text-sm font-semibold text-ink">{{ Number(invite.views || 0).toLocaleString('id-ID') }}</div>
+                <div class="text-[10px] text-ink-muted">Tayangan</div>
               </div>
 
               <router-link
                 v-if="invite.isPublished"
                 :to="`/guestbook?invitationId=${invite.id}`"
-                class="px-1 hover:text-[#8f5e38] transition-colors"
+                class="px-1 hover:text-cobalt transition-colors"
                 title="Buku Tamu"
               >
-                <div class="text-sm font-semibold text-stone-900">{{ invite.wishesCount ?? 0 }}</div>
-                <div class="text-[10px] text-stone-500">Ucapan</div>
+                <div class="text-sm font-semibold text-ink">{{ invite.wishesCount ?? 0 }}</div>
+                <div class="text-[10px] text-ink-muted">Ucapan</div>
               </router-link>
               <div v-else class="px-1">
                 <div class="text-sm font-semibold text-stone-700">{{ invite.wishesCount ?? 0 }}</div>
-                <div class="text-[10px] text-stone-400">Ucapan</div>
+                <div class="text-[10px] text-ink-muted">Ucapan</div>
               </div>
             </div>
           </div>
@@ -373,7 +373,7 @@
             <router-link
               v-if="invite.isPublished"
               :to="`/guests?invitationId=${invite.id}`"
-              class="w-full py-2 px-3 bg-stone-900 hover:bg-stone-800 text-white rounded-lg text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
+              class="w-full py-2 px-3 bg-ink hover:bg-cobalt-dark text-white rounded-lg text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
               title="Daftar Tamu"
             >
               <i class="fa-solid fa-users text-xs"></i>
@@ -391,25 +391,25 @@
             <router-link
               v-else
               :to="`/checkout?slug=${invite.slug}`"
-              class="w-full py-2 px-3 bg-[#8f5e38] hover:bg-[#734a2b] text-white rounded-lg text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
+              class="w-full py-2 px-3 bg-cobalt hover:bg-cobalt text-white rounded-lg text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
               title="Publish & Aktifkan Undangan"
             >
               <i class="fa-solid fa-rocket text-xs"></i>
               <span>Publish Undangan</span>
             </router-link>
 
-            <div class="flex items-center justify-between text-stone-500 pt-1">
+            <div class="flex items-center justify-between text-ink-muted pt-1">
               <div class="flex items-center gap-1">
                 <button
                   @click="$emit('preview', invite)"
-                  class="p-1.5 rounded-lg hover:bg-stone-100 hover:text-stone-900 transition-colors cursor-pointer"
+                  class="p-1.5 rounded-lg hover:bg-stone-100 hover:text-ink transition-colors cursor-pointer"
                   title="Preview Live"
                 >
                   <i class="fa-solid fa-eye text-xs"></i>
                 </button>
                 <button
                   @click="$emit('edit', invite.id)"
-                  class="p-1.5 rounded-lg hover:bg-stone-100 hover:text-[#8f5e38] transition-colors cursor-pointer"
+                  class="p-1.5 rounded-lg hover:bg-stone-100 hover:text-cobalt transition-colors cursor-pointer"
                   title="Edit Studio"
                 >
                   <i class="fa-solid fa-pen-to-square text-xs"></i>
@@ -417,7 +417,7 @@
                 <router-link
                   v-if="invite.isPublished"
                   :to="`/guestbook?invitationId=${invite.id}`"
-                  class="p-1.5 rounded-lg hover:bg-stone-100 hover:text-stone-900 transition-colors"
+                  class="p-1.5 rounded-lg hover:bg-stone-100 hover:text-ink transition-colors"
                   title="Buku Tamu"
                 >
                   <i class="fa-solid fa-book-open text-xs"></i>
@@ -425,7 +425,7 @@
                 <router-link
                   v-if="invite.isPublished"
                   :to="`/live-screen/${invite.slug}`"
-                  class="p-1.5 rounded-lg hover:bg-stone-100 hover:text-stone-900 transition-colors"
+                  class="p-1.5 rounded-lg hover:bg-stone-100 hover:text-ink transition-colors"
                   title="Live Screen"
                 >
                   <i class="fa-solid fa-desktop text-xs"></i>
@@ -458,10 +458,10 @@
       <div
         v-for="invite in invitations"
         :key="invite.id"
-        class="bg-white p-4 rounded-xl border border-stone-200/80 space-y-3"
+        class="bg-white p-4 rounded-xl border border-border-subtle space-y-3"
       >
         <div class="flex items-start gap-3">
-          <div class="relative w-12 h-14 rounded-lg overflow-hidden bg-stone-100 border border-stone-200/80 shrink-0 flex items-center justify-center">
+          <div class="relative w-12 h-14 rounded-lg overflow-hidden bg-stone-100 border border-border-subtle shrink-0 flex items-center justify-center">
             <img
               v-if="getThumbnailUrl(invite) && !failedImages.has(invite.id)"
               :src="getThumbnailUrl(invite)"
@@ -471,18 +471,18 @@
               @error="handleImageError(invite.id)"
             />
             <div v-else class="text-stone-300 flex items-center justify-center w-full h-full bg-stone-50">
-              <i class="fa-solid fa-heart text-[#a47148]/40 text-base"></i>
+              <i class="fa-solid fa-heart text-cobalt/40 text-base"></i>
             </div>
           </div>
           <div class="min-w-0 flex-1">
             <div class="flex justify-between items-start gap-2">
               <div class="min-w-0 flex-1">
-                <div class="font-semibold text-stone-900 text-sm truncate">{{ invite.title || 'Undangan Tanpa Judul' }}</div>
-                <div v-if="getCoupleNames(invite)" class="text-xs font-medium text-[#8f5e38] flex items-center gap-1 truncate">
-                  <i class="fa-solid fa-heart text-[8px] text-[#a47148]/70"></i>
+                <div class="font-semibold text-ink text-sm truncate">{{ invite.title || 'Undangan Tanpa Judul' }}</div>
+                <div v-if="getCoupleNames(invite)" class="text-xs font-medium text-cobalt flex items-center gap-1 truncate">
+                  <i class="fa-solid fa-heart text-[8px] text-cobalt/70"></i>
                   <span>{{ getCoupleNames(invite) }}</span>
                 </div>
-                <div class="text-[11px] text-stone-400 mt-0.5 truncate">
+                <div class="text-[11px] text-ink-muted mt-0.5 truncate">
                   {{ invite.templateDesign?.name || invite.templateName || 'Template Standar' }}
                 </div>
               </div>
@@ -494,22 +494,22 @@
         </div>
 
         <!-- Divided Hairline Metrics Row -->
-        <div class="grid grid-cols-4 divide-x divide-stone-200/70 py-2 border-y border-stone-100 text-center tabular-nums">
+        <div class="grid grid-cols-4 divide-x divide-stone-200/70 py-2 border-y border-border-subtle text-center tabular-nums">
           <div>
-            <div class="text-xs font-semibold text-stone-900">{{ invite.guestCount ?? 0 }}</div>
-            <div class="text-[10px] text-stone-500">Tamu</div>
+            <div class="text-xs font-semibold text-ink">{{ invite.guestCount ?? 0 }}</div>
+            <div class="text-[10px] text-ink-muted">Tamu</div>
           </div>
           <div>
-            <div class="text-xs font-semibold text-stone-900">{{ invite.confirmedGuestCount ?? 0 }}</div>
-            <div class="text-[10px] text-stone-500">Hadir</div>
+            <div class="text-xs font-semibold text-ink">{{ invite.confirmedGuestCount ?? 0 }}</div>
+            <div class="text-[10px] text-ink-muted">Hadir</div>
           </div>
           <div>
-            <div class="text-xs font-semibold text-stone-900">{{ Number(invite.views || 0).toLocaleString('id-ID') }}</div>
-            <div class="text-[10px] text-stone-500">Tayangan</div>
+            <div class="text-xs font-semibold text-ink">{{ Number(invite.views || 0).toLocaleString('id-ID') }}</div>
+            <div class="text-[10px] text-ink-muted">Tayangan</div>
           </div>
           <div>
-            <div class="text-xs font-semibold text-stone-900">{{ invite.wishesCount ?? 0 }}</div>
-            <div class="text-[10px] text-stone-500">Ucapan</div>
+            <div class="text-xs font-semibold text-ink">{{ invite.wishesCount ?? 0 }}</div>
+            <div class="text-[10px] text-ink-muted">Ucapan</div>
           </div>
         </div>
 
@@ -517,7 +517,7 @@
         <div v-if="invite.isPublished" class="grid grid-cols-3 gap-2 text-[11px] font-medium">
           <router-link
             :to="`/guests?invitationId=${invite.id}`"
-            class="py-1.5 px-2 rounded-lg bg-stone-900 text-white text-center flex items-center justify-center gap-1"
+            class="py-1.5 px-2 rounded-lg bg-ink text-white text-center flex items-center justify-center gap-1"
             title="Daftar Tamu"
           >
             <i class="fa-solid fa-users text-[10px]"></i>
@@ -525,43 +525,43 @@
           </router-link>
           <router-link
             :to="`/guestbook?invitationId=${invite.id}`"
-            class="py-1.5 px-2 rounded-lg bg-stone-50 text-stone-700 text-center flex items-center justify-center gap-1 border border-stone-200/80"
+            class="py-1.5 px-2 rounded-lg bg-stone-50 text-stone-700 text-center flex items-center justify-center gap-1 border border-border-subtle"
             title="Buku Tamu"
           >
-            <i class="fa-solid fa-book-open text-[10px] text-stone-500"></i>
+            <i class="fa-solid fa-book-open text-[10px] text-ink-muted"></i>
             <span class="truncate">Buku Tamu</span>
           </router-link>
           <router-link
             :to="`/live-screen/${invite.slug}`"
-            class="py-1.5 px-2 rounded-lg bg-stone-50 text-stone-700 text-center flex items-center justify-center gap-1 border border-stone-200/80"
+            class="py-1.5 px-2 rounded-lg bg-stone-50 text-stone-700 text-center flex items-center justify-center gap-1 border border-border-subtle"
             title="Live Screen"
           >
-            <i class="fa-solid fa-desktop text-[10px] text-stone-500"></i>
+            <i class="fa-solid fa-desktop text-[10px] text-ink-muted"></i>
             <span class="truncate">Live Screen</span>
           </router-link>
         </div>
 
         <!-- Slug & Date Details -->
-        <div class="grid grid-cols-2 gap-3 py-2 border-y border-stone-100 text-xs">
+        <div class="grid grid-cols-2 gap-3 py-2 border-y border-border-subtle text-xs">
           <div>
-            <div class="text-[10px] text-stone-400 font-medium mb-0.5">Link Undangan</div>
+            <div class="text-[10px] text-ink-muted font-medium mb-0.5">Link Undangan</div>
             <div class="text-stone-800 font-mono text-[11px] truncate flex items-center gap-1">
               <a :href="getInvitationPublicUrl(invite)" target="_blank" class="truncate hover:underline">
                 {{ getInvitationPublicUrl(invite) }}
               </a>
-              <button @click="copyLink(invite)" class="text-stone-400 hover:text-stone-800 shrink-0" title="Salin Link">
+              <button @click="copyLink(invite)" class="text-ink-muted hover:text-stone-800 shrink-0" title="Salin Link">
                 <i class="fa-solid fa-copy text-[10px]"></i>
               </button>
             </div>
           </div>
           <div>
-            <div class="text-[10px] text-stone-400 font-medium mb-0.5">
+            <div class="text-[10px] text-ink-muted font-medium mb-0.5">
               {{ invite.isPublished ? 'Masa Aktif' : 'Tanggal Acara' }}
             </div>
             <div class="text-stone-700 font-medium truncate tabular-nums">
               {{ invite.isPublished ? getExpiryLabel(invite) : formatDate(invite.akadLocation?.dateTime || invite.dateTime) }}
             </div>
-            <div v-if="getDaysUntil(invite.akadLocation?.dateTime || invite.dateTime)" class="text-[10px] font-medium mt-0.5 text-[#8f5e38]">
+            <div v-if="getDaysUntil(invite.akadLocation?.dateTime || invite.dateTime)" class="text-[10px] font-medium mt-0.5 text-cobalt">
               {{ getDaysUntil(invite.akadLocation?.dateTime || invite.dateTime) }}
             </div>
           </div>
@@ -583,7 +583,7 @@
             <router-link
               v-else-if="!invite.isPublished"
               :to="`/checkout?slug=${invite.slug}`"
-              class="flex items-center gap-1.5 px-3 py-1.5 bg-[#8f5e38] text-white rounded-lg text-[11px] font-semibold transition-colors"
+              class="flex items-center gap-1.5 px-3 py-1.5 bg-cobalt text-white rounded-lg text-[11px] font-semibold transition-colors"
               title="Publish & Aktifkan Undangan"
             >
               <i class="fa-solid fa-rocket text-[9px]"></i>
@@ -593,7 +593,7 @@
             <router-link
               v-if="invite.isPublished && (invite.latestOrderId || invite.payments?.length)"
               :to="`/payment/finish?order_id=${invite.latestOrderId || invite.payments[0]?.orderId}`"
-              class="w-8 h-8 flex items-center justify-center text-stone-600 bg-stone-50 border border-stone-200/80 rounded-lg transition-colors"
+              class="w-8 h-8 flex items-center justify-center text-stone-600 bg-stone-50 border border-border-subtle rounded-lg transition-colors"
               title="Bukti Bayar"
             >
               <i class="fa-solid fa-receipt text-xs"></i>
@@ -601,14 +601,14 @@
 
             <button
               @click="$emit('preview', invite)"
-              class="w-8 h-8 flex items-center justify-center text-stone-600 bg-stone-50 border border-stone-200/80 rounded-lg transition-colors"
+              class="w-8 h-8 flex items-center justify-center text-stone-600 bg-stone-50 border border-border-subtle rounded-lg transition-colors"
               title="Preview Live"
             >
               <i class="fa-solid fa-eye text-xs"></i>
             </button>
             <button
               @click="$emit('edit', invite.id)"
-              class="w-8 h-8 flex items-center justify-center text-stone-600 bg-stone-50 border border-stone-200/80 rounded-lg transition-colors"
+              class="w-8 h-8 flex items-center justify-center text-stone-600 bg-stone-50 border border-border-subtle rounded-lg transition-colors"
               title="Edit Studio"
             >
               <i class="fa-solid fa-pen-to-square text-xs"></i>
@@ -692,7 +692,7 @@ function isPendingPayment(invite) {
 function getStatusBadgeClass(invite) {
   if (invite.isPublished) return 'bg-emerald-50 text-emerald-700 border-emerald-200/80'
   if (isPendingPayment(invite)) return 'bg-amber-50 text-amber-800 border-amber-200/80'
-  return 'bg-stone-100 text-stone-600 border-stone-200/80'
+  return 'bg-stone-100 text-stone-600 border-border-subtle'
 }
 
 function getStatusDotClass(invite) {
@@ -772,7 +772,7 @@ function getDaysUntilTextClass(date) {
   const str = getDaysUntil(date)
   if (!str) return ''
   if (str === 'Hari ini') return 'text-rose-700'
-  if (str === 'Selesai') return 'text-stone-400'
-  return 'text-[#8f5e38]'
+  if (str === 'Selesai') return 'text-ink-muted'
+  return 'text-cobalt'
 }
 </script>

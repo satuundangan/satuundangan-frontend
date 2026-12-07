@@ -1,5 +1,5 @@
 <template>
-  <div class="flex h-screen bg-[#FAF8F5] overflow-hidden pb-20 md:pb-0 font-sans">
+  <div class="flex h-screen bg-surface overflow-hidden pb-20 md:pb-0 font-sans">
     <Sidebar :isOpen="isSidebarOpen" @close="closeSidebar" />
     
     <div :class="['flex-1 flex flex-col transition-all duration-300 min-w-0', isSidebarOpen ? 'md:ml-64' : 'md:ml-0']">
@@ -7,24 +7,24 @@
       
       <main class="p-4 md:p-8 space-y-6 overflow-y-auto custom-scrollbar max-w-6xl w-full mx-auto">
         <!-- Editorial Header Page -->
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-stone-200/80">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-border-subtle">
           <div>
             <div class="flex items-center gap-2.5">
-              <h2 class="text-2xl md:text-3xl font-serif font-semibold text-stone-900 tracking-tight">Undangan Saya</h2>
+              <h2 class="text-2xl md:text-3xl font-display font-semibold text-ink tracking-tight">Undangan Saya</h2>
               <button 
                 @click="showHelpModal = true" 
-                class="w-7 h-7 rounded-lg bg-white border border-stone-200/80 text-stone-500 hover:text-stone-900 hover:border-stone-400 flex items-center justify-center text-xs transition-colors cursor-pointer" 
+                class="w-7 h-7 rounded-lg bg-white border border-border-subtle text-ink-muted hover:text-ink hover:border-stone-400 flex items-center justify-center text-xs transition-colors cursor-pointer" 
                 title="Panduan Penggunaan"
               >
                 <i class="fa-solid fa-circle-question"></i>
               </button>
             </div>
-            <p class="text-xs md:text-sm text-stone-500 mt-1">Kelola seluruh undangan digital, statistik tamu, dan tautan publik.</p>
+            <p class="text-xs md:text-sm text-ink-muted mt-1">Kelola seluruh undangan digital, statistik tamu, dan tautan publik.</p>
           </div>
 
           <router-link 
             to="/templates" 
-            class="inline-flex items-center gap-2 px-4 py-2.5 bg-stone-900 text-white rounded-lg text-xs font-semibold hover:bg-stone-800 transition-colors self-start sm:self-auto"
+            class="inline-flex items-center gap-2 px-4 py-2.5 bg-ink text-white rounded-lg text-xs font-semibold hover:bg-cobalt-dark transition-colors self-start sm:self-auto"
           >
             <i class="fa-solid fa-plus text-[10px]"></i> Buat Baru
           </router-link>
@@ -61,17 +61,17 @@
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <!-- Search Input -->
           <div class="relative flex-1 max-w-md">
-            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted text-xs"></i>
             <input
               v-model="searchQuery"
               type="text"
               placeholder="Cari judul, link undangan, atau nama mempelai..."
-              class="w-full pl-9 pr-8 py-2 bg-white border border-stone-200/90 rounded-lg text-xs text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-[#8f5e38] focus:ring-1 focus:ring-[#8f5e38]/30 transition-colors"
+              class="w-full pl-9 pr-8 py-2 bg-white border border-border-subtle/90 rounded-lg text-xs text-stone-800 placeholder:text-ink-muted focus:outline-none focus:border-cobalt focus:ring-1 focus:ring-cobalt/30 transition-colors"
             />
             <button
               v-if="searchQuery"
               @click="searchQuery = ''"
-              class="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 p-1 text-xs cursor-pointer"
+              class="absolute right-2.5 top-1/2 -translate-y-1/2 text-ink-muted hover:text-stone-700 p-1 text-xs cursor-pointer"
               title="Reset pencarian"
             >
               <i class="fa-solid fa-xmark"></i>
@@ -84,28 +84,28 @@
               <button 
                 @click="activeFilter = 'all'" 
                 class="px-3 py-1.5 rounded-md transition-colors whitespace-nowrap cursor-pointer tabular-nums"
-                :class="activeFilter === 'all' ? 'bg-white text-stone-900 font-semibold border border-stone-200/60' : 'hover:text-stone-900'"
+                :class="activeFilter === 'all' ? 'bg-white text-ink font-semibold border border-border-subtle/60' : 'hover:text-ink'"
               >
                 Semua ({{ invitations.length }})
               </button>
               <button 
                 @click="activeFilter = 'published'" 
                 class="px-3 py-1.5 rounded-md transition-colors whitespace-nowrap cursor-pointer tabular-nums"
-                :class="activeFilter === 'published' ? 'bg-white text-stone-900 font-semibold border border-stone-200/60' : 'hover:text-stone-900'"
+                :class="activeFilter === 'published' ? 'bg-white text-ink font-semibold border border-border-subtle/60' : 'hover:text-ink'"
               >
                 Aktif ({{ activeInvitationsCount }})
               </button>
               <button 
                 @click="activeFilter = 'pending'" 
                 class="px-3 py-1.5 rounded-md transition-colors whitespace-nowrap cursor-pointer"
-                :class="activeFilter === 'pending' ? 'bg-white text-stone-900 font-semibold border border-stone-200/60' : 'hover:text-stone-900'"
+                :class="activeFilter === 'pending' ? 'bg-white text-ink font-semibold border border-border-subtle/60' : 'hover:text-ink'"
               >
                 Menunggu Bayar
               </button>
               <button 
                 @click="activeFilter = 'draft'" 
                 class="px-3 py-1.5 rounded-md transition-colors whitespace-nowrap cursor-pointer"
-                :class="activeFilter === 'draft' ? 'bg-white text-stone-900 font-semibold border border-stone-200/60' : 'hover:text-stone-900'"
+                :class="activeFilter === 'draft' ? 'bg-white text-ink font-semibold border border-border-subtle/60' : 'hover:text-ink'"
               >
                 Draft
               </button>
@@ -116,7 +116,7 @@
               <button
                 @click="toggleViewMode('table')"
                 class="px-2.5 py-1.5 rounded-md font-medium transition-colors flex items-center gap-1.5 cursor-pointer"
-                :class="viewMode === 'table' ? 'bg-white text-stone-900 font-semibold border border-stone-200/60' : 'text-stone-500 hover:text-stone-900'"
+                :class="viewMode === 'table' ? 'bg-white text-ink font-semibold border border-border-subtle/60' : 'text-ink-muted hover:text-ink'"
                 title="Tampilan Tabel"
               >
                 <i class="fa-solid fa-table-list"></i>
@@ -125,7 +125,7 @@
               <button
                 @click="toggleViewMode('grid')"
                 class="px-2.5 py-1.5 rounded-md font-medium transition-colors flex items-center gap-1.5 cursor-pointer"
-                :class="viewMode === 'grid' ? 'bg-white text-stone-900 font-semibold border border-stone-200/60' : 'text-stone-500 hover:text-stone-900'"
+                :class="viewMode === 'grid' ? 'bg-white text-ink font-semibold border border-border-subtle/60' : 'text-ink-muted hover:text-ink'"
                 title="Tampilan Kartu"
               >
                 <i class="fa-solid fa-table-cells-large"></i>
@@ -152,7 +152,7 @@
           </div>
           <h3 class="font-extrabold text-slate-900 text-base">Tidak ada undangan ditemukan</h3>
           <p class="text-xs text-slate-400 max-w-sm mx-auto">Mulai buat undangan digital pertama kamu dengan memilih dari katalog template kami.</p>
-          <router-link to="/templates" class="inline-flex items-center gap-2 bg-[#a47148] text-white px-6 py-2.5 rounded-xl text-xs font-bold hover:bg-[#8e5e38] transition-all shadow-sm">
+          <router-link to="/templates" class="inline-flex items-center gap-2 bg-cobalt text-white px-6 py-2.5 rounded-xl text-xs font-bold hover:bg-cobalt transition-all shadow-sm">
             <i class="fa-solid fa-plus text-[10px]"></i> Buat Sekarang
           </router-link>
         </div>
@@ -187,7 +187,7 @@
       <div class="bg-white rounded-3xl w-full max-w-lg p-6 md:p-8 shadow-2xl animate-scale-up space-y-6">
         <div class="flex items-center justify-between">
           <h3 class="font-black text-xl text-slate-900 flex items-center gap-2">
-            <i class="fa-solid fa-circle-info text-[#a47148]"></i> Panduan Undangan
+            <i class="fa-solid fa-circle-info text-cobalt"></i> Panduan Undangan
           </h3>
           <button @click="showHelpModal = false" class="p-2 text-slate-400 hover:text-slate-700 rounded-lg">
             <i class="fa-solid fa-xmark text-lg"></i>
@@ -196,21 +196,21 @@
         
         <div class="space-y-5">
           <div class="flex gap-4">
-            <div class="w-9 h-9 shrink-0 rounded-xl bg-[#a47148] text-white flex items-center justify-center font-bold text-xs">1</div>
+            <div class="w-9 h-9 shrink-0 rounded-xl bg-cobalt text-white flex items-center justify-center font-bold text-xs">1</div>
             <div>
               <h4 class="font-bold text-slate-900 text-xs">Status Draft</h4>
               <p class="text-xs text-slate-500 leading-relaxed mt-0.5">Undangan baru berstatus <b>Draft</b>. Kamu bebas mengubah isi teks, foto, musik, dan tema sepuasnya.</p>
             </div>
           </div>
           <div class="flex gap-4">
-            <div class="w-9 h-9 shrink-0 rounded-xl bg-[#a47148] text-white flex items-center justify-center font-bold text-xs">2</div>
+            <div class="w-9 h-9 shrink-0 rounded-xl bg-cobalt text-white flex items-center justify-center font-bold text-xs">2</div>
             <div>
               <h4 class="font-bold text-slate-900 text-xs">Aktifkan Undangan</h4>
               <p class="text-xs text-slate-500 leading-relaxed mt-0.5">Klik tombol <b>Publish / Aktifkan</b> untuk memilih paket pembayaran dan mengaktifkan link publik undanganmu.</p>
             </div>
           </div>
           <div class="flex gap-4">
-            <div class="w-9 h-9 shrink-0 rounded-xl bg-[#a47148] text-white flex items-center justify-center font-bold text-xs">3</div>
+            <div class="w-9 h-9 shrink-0 rounded-xl bg-cobalt text-white flex items-center justify-center font-bold text-xs">3</div>
             <div>
               <h4 class="font-bold text-slate-900 text-xs">Sebarkan ke Tamu</h4>
               <p class="text-xs text-slate-500 leading-relaxed mt-0.5">Setelah berstatus <b>Aktif</b>, buka menu <b>Daftar Tamu</b> untuk menyiapkan pesan & link khusus via WhatsApp.</p>
@@ -218,7 +218,7 @@
           </div>
         </div>
 
-        <button @click="showHelpModal = false" class="w-full py-3 bg-[#a47148] text-white rounded-xl font-bold text-xs shadow-md shadow-[#a47148]/20 hover:bg-[#8e5e38] transition-all">
+        <button @click="showHelpModal = false" class="w-full py-3 bg-cobalt text-white rounded-xl font-bold text-xs shadow-md shadow-cobalt/20 hover:bg-cobalt transition-all">
           Saya Mengerti
         </button>
       </div>

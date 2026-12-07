@@ -12,11 +12,11 @@
 
       <main class="p-4 md:p-8 space-y-6 overflow-y-auto">
         <div class="mb-2">
-          <h2 class="text-xl md:text-3xl font-serif font-bold text-dark">Pengaturan Akun</h2>
+          <h2 class="text-xl md:text-3xl font-display font-bold text-dark">Pengaturan Akun</h2>
           <p class="text-xs md:text-sm text-muted">Kelola informasi profil dan keamanan akunmu.</p>
         </div>
 
-        <div v-if="pendingCheckoutPath" class="rounded-2xl border border-mocha/20 bg-white p-5 shadow-sm">
+        <div v-if="pendingCheckoutPath" class="rounded-2xl border border-cobalt/20 bg-white p-5 shadow-sm">
           <h3 class="text-sm font-bold text-dark">Lanjutkan pembayaran undangan</h3>
           <p class="mt-1 text-xs text-muted">
             {{ isEmailVerified
@@ -27,7 +27,7 @@
             v-if="isEmailVerified"
             type="button"
             @click="resumeCheckout"
-            class="mt-4 rounded-xl bg-mocha px-5 py-2.5 text-xs font-bold text-white hover:bg-dark"
+            class="mt-4 rounded-xl bg-cobalt px-5 py-2.5 text-xs font-bold text-white hover:bg-cobalt-dark"
           >
             Lanjutkan Pembayaran
           </button>
@@ -36,7 +36,7 @@
             type="button"
             :disabled="checkingVerification"
             @click="refreshVerificationStatus"
-            class="mt-4 rounded-xl border border-mocha px-5 py-2.5 text-xs font-bold text-mocha disabled:opacity-50"
+            class="mt-4 rounded-xl border border-cobalt px-5 py-2.5 text-xs font-bold text-cobalt disabled:opacity-50"
           >
             {{ checkingVerification ? 'Memeriksa...' : 'Saya Sudah Verifikasi' }}
           </button>
@@ -47,7 +47,7 @@
             <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
               <div class="flex items-center gap-4 mb-6 pb-6 border-b border-gray-50 min-w-0">
                 <div
-                  class="h-16 w-16 rounded-2xl bg-mocha/10 flex items-center justify-center text-mocha text-2xl font-bold border-2 border-white shadow-sm shrink-0"
+                  class="h-16 w-16 rounded-2xl bg-cobalt/10 flex items-center justify-center text-cobalt text-2xl font-bold border-2 border-white shadow-sm shrink-0"
                 >
                   {{ userName.charAt(0).toUpperCase() }}
                 </div>
@@ -67,7 +67,7 @@
                     <input
                       v-model="profileForm.name"
                       type="text"
-                      class="w-full border border-gray-100 rounded-xl p-3 bg-gray-50 focus:ring-2 focus:ring-mocha/20 outline-none text-sm"
+                      class="w-full border border-gray-100 rounded-xl p-3 bg-gray-50 focus:ring-2 focus:ring-cobalt/20 outline-none text-sm"
                       placeholder="Nama lengkap kamu"
                     />
                   </div>
@@ -89,7 +89,7 @@
                   <button
                     type="submit"
                     :disabled="loadingProfile"
-                    class="w-full md:w-auto px-8 py-3 bg-mocha text-white rounded-xl text-sm font-bold shadow-lg shadow-mocha/20 hover:bg-dark transition-all disabled:opacity-50"
+                    class="w-full md:w-auto px-8 py-3 bg-cobalt text-white rounded-xl text-sm font-bold shadow-lg shadow-cobalt/20 hover:bg-cobalt-dark transition-all disabled:opacity-50"
                   >
                     {{ loadingProfile ? 'Menyimpan...' : 'Simpan Perubahan' }}
                   </button>
@@ -99,7 +99,7 @@
 
             <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
               <h3 class="font-bold text-dark mb-4 flex items-center gap-2">
-                <i class="fa-solid fa-shield-halved text-mocha"></i> Keamanan Akun
+                <i class="fa-solid fa-shield-halved text-cobalt"></i> Keamanan Akun
               </h3>
               <form @submit.prevent="handleUpdatePassword" class="space-y-4">
                 <div v-if="requiresCurrentPassword">
@@ -111,7 +111,7 @@
                     v-model="passwordForm.currentPassword"
                     type="password"
                     autocomplete="current-password"
-                    class="w-full border border-gray-100 rounded-xl p-3 bg-gray-50 focus:ring-2 focus:ring-mocha/20 outline-none text-sm"
+                    class="w-full border border-gray-100 rounded-xl p-3 bg-gray-50 focus:ring-2 focus:ring-cobalt/20 outline-none text-sm"
                     placeholder="Masukkan password saat ini"
                   />
                 </div>
@@ -124,7 +124,7 @@
                     v-model="passwordForm.newPassword"
                     type="password"
                     autocomplete="new-password"
-                    class="w-full border border-gray-100 rounded-xl p-3 bg-gray-50 focus:ring-2 focus:ring-mocha/20 outline-none text-sm"
+                    class="w-full border border-gray-100 rounded-xl p-3 bg-gray-50 focus:ring-2 focus:ring-cobalt/20 outline-none text-sm"
                     placeholder="Minimal 6 karakter"
                   />
                 </div>
@@ -137,7 +137,7 @@
                     v-model="passwordForm.confirmPassword"
                     type="password"
                     autocomplete="new-password"
-                    class="w-full border border-gray-100 rounded-xl p-3 bg-gray-50 focus:ring-2 focus:ring-mocha/20 outline-none text-sm"
+                    class="w-full border border-gray-100 rounded-xl p-3 bg-gray-50 focus:ring-2 focus:ring-cobalt/20 outline-none text-sm"
                     placeholder="Ulangi password baru"
                   />
                 </div>
@@ -145,7 +145,7 @@
                   <button
                     type="submit"
                     :disabled="loadingPassword"
-                    class="w-full md:w-auto px-8 py-3 bg-white border border-mocha text-mocha rounded-xl text-sm font-bold hover:bg-mocha/5 transition-all disabled:opacity-50"
+                    class="w-full md:w-auto px-8 py-3 bg-white border border-cobalt text-cobalt rounded-xl text-sm font-bold hover:bg-cobalt/5 transition-all disabled:opacity-50"
                   >
                     {{ loadingPassword ? 'Memproses...' : 'Ganti Password' }}
                   </button>
@@ -155,7 +155,7 @@
           </div>
 
           <div class="space-y-6">
-            <div class="bg-mocha rounded-2xl p-6 text-white shadow-lg relative overflow-hidden">
+            <div class="bg-cobalt rounded-2xl p-6 text-white shadow-lg relative overflow-hidden">
               <div class="relative z-10">
                 <h3 class="font-bold text-lg mb-2">Butuh Bantuan?</h3>
                 <p class="text-xs text-white/80 mb-4 leading-relaxed">
@@ -165,7 +165,7 @@
                   href="https://wa.me/6281284488383"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 bg-white text-mocha px-4 py-2 rounded-xl text-xs font-bold shadow-md"
+                  class="inline-flex items-center gap-2 bg-white text-cobalt px-4 py-2 rounded-xl text-xs font-bold shadow-md"
                 >
                   <i class="fa-brands fa-whatsapp text-sm"></i> Chat Support
                 </a>
@@ -202,7 +202,7 @@
                     <button
                       v-if="!isEmailVerified"
                       type="button"
-                      class="block ml-auto mt-2 text-[11px] font-bold text-mocha hover:underline disabled:opacity-50"
+                      class="block ml-auto mt-2 text-[11px] font-bold text-cobalt hover:underline disabled:opacity-50"
                       :disabled="resendingVerification"
                       @click="handleResendVerification"
                     >
@@ -211,7 +211,7 @@
                     <a
                       v-if="devVerificationUrl"
                       :href="devVerificationUrl"
-                      class="block mt-2 max-w-[180px] break-all text-[10px] font-semibold text-mocha hover:underline"
+                      class="block mt-2 max-w-[180px] break-all text-[10px] font-semibold text-cobalt hover:underline"
                     >
                       Development link
                     </a>

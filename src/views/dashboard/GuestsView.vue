@@ -1,5 +1,5 @@
 <template>
-  <div class="flex h-screen bg-[#FAF8F5] overflow-hidden pb-20 md:pb-0 font-sans">
+  <div class="flex h-screen bg-surface overflow-hidden pb-20 md:pb-0 font-sans">
     <Sidebar :isOpen="isSidebarOpen" @close="closeSidebar" />
 
     <div
@@ -13,56 +13,56 @@
       <main class="p-4 md:p-8 flex-1 overflow-y-auto space-y-6 custom-scrollbar max-w-6xl w-full mx-auto">
         <!-- Header & Main Actions -->
         <div class="space-y-5">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-stone-200/80">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-border-subtle">
             <div>
               <div class="flex items-center gap-2.5">
-                <h2 class="text-2xl md:text-3xl font-serif font-semibold text-stone-900 tracking-tight">Manajemen Tamu</h2>
+                <h2 class="text-2xl md:text-3xl font-display font-semibold text-ink tracking-tight">Manajemen Tamu</h2>
                 <button
                   @click="showHelpModal = true"
-                  class="w-7 h-7 rounded-lg bg-white border border-stone-200/80 text-stone-500 hover:text-stone-900 hover:border-stone-400 flex items-center justify-center text-xs transition-colors cursor-pointer"
+                  class="w-7 h-7 rounded-lg bg-white border border-border-subtle text-ink-muted hover:text-ink hover:border-stone-400 flex items-center justify-center text-xs transition-colors cursor-pointer"
                   title="Panduan Manajemen Tamu"
                 >
                   <i class="fa-solid fa-circle-question"></i>
                 </button>
               </div>
-              <p class="text-xs md:text-sm text-stone-500 mt-1">Kelola daftar penerima, sebar WhatsApp, dan konfirmasi kehadiran.</p>
+              <p class="text-xs md:text-sm text-ink-muted mt-1">Kelola daftar penerima, sebar WhatsApp, dan konfirmasi kehadiran.</p>
             </div>
 
             <div class="flex flex-wrap gap-2">
               <button
                 @click="openAddModal"
                 :disabled="!selectedInvitationId"
-                class="flex-1 md:flex-none bg-stone-900 text-white px-4 py-2 rounded-lg text-xs font-semibold hover:bg-stone-800 flex items-center justify-center gap-2 disabled:opacity-50 transition-colors cursor-pointer"
+                class="flex-1 md:flex-none bg-ink text-white px-4 py-2 rounded-lg text-xs font-semibold hover:bg-cobalt-dark flex items-center justify-center gap-2 disabled:opacity-50 transition-colors cursor-pointer"
               >
                 <i class="fa-solid fa-user-plus text-[11px]"></i> Tambah
               </button>
               <button
                 @click="showBulkModal = true"
                 :disabled="!selectedInvitationId"
-                class="flex-1 md:flex-none bg-white text-stone-700 border border-stone-200/90 px-3.5 py-2 rounded-lg text-xs font-medium hover:bg-stone-50 hover:border-stone-300 flex items-center justify-center gap-2 disabled:opacity-50 transition-colors cursor-pointer"
+                class="flex-1 md:flex-none bg-white text-stone-700 border border-border-subtle/90 px-3.5 py-2 rounded-lg text-xs font-medium hover:bg-stone-50 hover:border-stone-300 flex items-center justify-center gap-2 disabled:opacity-50 transition-colors cursor-pointer"
               >
-                <i class="fa-solid fa-users text-[11px] text-stone-500"></i> Massal
+                <i class="fa-solid fa-users text-[11px] text-ink-muted"></i> Massal
               </button>
               <button
                 @click="pickFromContacts"
                 :disabled="!selectedInvitationId"
-                class="flex-1 md:flex-none bg-white text-stone-700 border border-stone-200/90 px-3.5 py-2 rounded-lg text-xs font-medium hover:bg-stone-50 hover:border-stone-300 flex items-center justify-center gap-2 disabled:opacity-50 transition-colors cursor-pointer"
+                class="flex-1 md:flex-none bg-white text-stone-700 border border-border-subtle/90 px-3.5 py-2 rounded-lg text-xs font-medium hover:bg-stone-50 hover:border-stone-300 flex items-center justify-center gap-2 disabled:opacity-50 transition-colors cursor-pointer"
               >
-                <i class="fa-solid fa-address-book text-[11px] text-stone-500"></i> Kontak
+                <i class="fa-solid fa-address-book text-[11px] text-ink-muted"></i> Kontak
               </button>
               <button
                 @click="exportGuestsExcel"
                 :disabled="!selectedInvitationId || guests.length === 0"
-                class="flex-1 md:flex-none bg-white text-stone-700 border border-stone-200/90 px-3.5 py-2 rounded-lg text-xs font-medium hover:bg-stone-50 hover:border-stone-300 flex items-center justify-center gap-2 disabled:opacity-50 transition-colors cursor-pointer"
+                class="flex-1 md:flex-none bg-white text-stone-700 border border-border-subtle/90 px-3.5 py-2 rounded-lg text-xs font-medium hover:bg-stone-50 hover:border-stone-300 flex items-center justify-center gap-2 disabled:opacity-50 transition-colors cursor-pointer"
                 title="Ekspor Data Tamu ke Excel/CSV"
               >
-                <i class="fa-solid fa-file-export text-[11px] text-stone-500"></i> Ekspor
+                <i class="fa-solid fa-file-export text-[11px] text-ink-muted"></i> Ekspor
               </button>
               <div class="flex">
                 <button
                   @click="triggerExcelImport"
                   :disabled="!selectedInvitationId || isImporting"
-                  class="flex-1 md:flex-none bg-white text-stone-700 border border-stone-200/90 px-3.5 py-2 rounded-l-lg text-xs font-medium hover:bg-stone-50 flex items-center justify-center gap-2 disabled:opacity-50 transition-colors border-r-0 cursor-pointer"
+                  class="flex-1 md:flex-none bg-white text-stone-700 border border-border-subtle/90 px-3.5 py-2 rounded-l-lg text-xs font-medium hover:bg-stone-50 flex items-center justify-center gap-2 disabled:opacity-50 transition-colors border-r-0 cursor-pointer"
                 >
                   <i v-if="isImporting" class="fa-solid fa-circle-notch animate-spin text-[11px]"></i>
                   <i v-else class="fa-solid fa-file-excel text-[11px] text-emerald-700"></i>
@@ -71,7 +71,7 @@
                 <button
                   @click="downloadTemplate"
                   :disabled="!selectedInvitationId || isImporting"
-                  class="bg-white text-stone-500 border border-stone-200/90 px-2.5 py-2 rounded-r-lg text-xs hover:bg-stone-50 hover:text-stone-900 flex items-center justify-center disabled:opacity-50 transition-colors cursor-pointer"
+                  class="bg-white text-ink-muted border border-border-subtle/90 px-2.5 py-2 rounded-r-lg text-xs hover:bg-stone-50 hover:text-ink flex items-center justify-center disabled:opacity-50 transition-colors cursor-pointer"
                   title="Download Template Excel"
                 >
                   <i class="fa-solid fa-download text-[11px]"></i>
@@ -89,16 +89,16 @@
 
           <!-- Selector & Search Row -->
           <div
-            class="bg-white p-4 rounded-xl border border-stone-200/80 flex flex-col md:flex-row gap-4"
+            class="bg-white p-4 rounded-xl border border-border-subtle flex flex-col md:flex-row gap-4"
           >
             <div class="flex-1">
               <label
-                class="text-[11px] font-medium text-stone-500 block mb-1.5"
+                class="text-[11px] font-medium text-ink-muted block mb-1.5"
                 >Pilih Undangan</label
               >
               <select
                 v-model="selectedInvitationId"
-                class="w-full border border-stone-200/90 rounded-lg px-3.5 py-2 bg-[#FAF8F5] text-xs font-semibold text-stone-800 focus:outline-none focus:border-[#8f5e38] transition-colors"
+                class="w-full border border-border-subtle/90 rounded-lg px-3.5 py-2 bg-surface text-xs font-semibold text-stone-800 focus:outline-none focus:border-cobalt transition-colors"
               >
                 <option v-for="inv in invitations" :key="inv.id" :value="inv.id">
                   {{ inv.title }}
@@ -107,18 +107,18 @@
             </div>
             <div class="flex-1">
               <label
-                class="text-[11px] font-medium text-stone-500 block mb-1.5"
+                class="text-[11px] font-medium text-ink-muted block mb-1.5"
                 >Cari Nama / Kontak Tamu</label
               >
               <div class="relative">
                 <i
-                  class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-xs"
+                  class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted text-xs"
                 ></i>
                 <input
                   v-model="searchQuery"
                   type="text"
                   placeholder="Ketik nama, telepon, atau grup tamu..."
-                  class="w-full border border-stone-200/90 rounded-lg pl-10 pr-4 py-2 bg-[#FAF8F5] text-xs font-medium text-stone-800 focus:outline-none focus:border-[#8f5e38] transition-colors"
+                  class="w-full border border-border-subtle/90 rounded-lg pl-10 pr-4 py-2 bg-surface text-xs font-medium text-stone-800 focus:outline-none focus:border-cobalt transition-colors"
                 />
               </div>
             </div>
@@ -127,18 +127,18 @@
           <!-- Public vs Private Invitation Access Mode Toggle -->
           <div
             v-if="currentInvitation"
-            class="bg-white p-4 sm:p-5 rounded-xl border border-stone-200/80 flex items-center justify-between gap-4"
+            class="bg-white p-4 sm:p-5 rounded-xl border border-border-subtle flex items-center justify-between gap-4"
           >
             <div class="flex items-start gap-3.5 min-w-0">
               <div
                 class="w-9 h-9 shrink-0 rounded-lg flex items-center justify-center text-sm border transition-colors"
-                :class="currentInvitation.isGuestPublic === false ? 'bg-amber-50 text-amber-700 border-amber-200/80' : 'bg-stone-100 text-emerald-700 border-stone-200/80'"
+                :class="currentInvitation.isGuestPublic === false ? 'bg-amber-50 text-amber-700 border-amber-200/80' : 'bg-stone-100 text-emerald-700 border-border-subtle'"
               >
                 <i :class="currentInvitation.isGuestPublic === false ? 'fa-solid fa-lock' : 'fa-solid fa-earth-asia'"></i>
               </div>
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-2 flex-wrap">
-                  <h3 class="font-semibold text-stone-900 text-xs sm:text-sm">Mode Privasi Undangan</h3>
+                  <h3 class="font-semibold text-ink text-xs sm:text-sm">Mode Privasi Undangan</h3>
                   <span
                     v-if="currentInvitation.isGuestPublic === false"
                     class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-200/80 inline-flex items-center gap-1 shrink-0"
@@ -152,7 +152,7 @@
                     <i class="fa-solid fa-earth-asia text-[9px]"></i> Publik
                   </span>
                 </div>
-                <p class="mt-1 max-w-2xl text-xs leading-relaxed text-stone-500">
+                <p class="mt-1 max-w-2xl text-xs leading-relaxed text-ink-muted">
                   {{ currentInvitation.isGuestPublic === false
                     ? 'Undangan dikunci khusus untuk tamu terdaftar. Pengunjung tanpa tautan personal akan melihat layar privat.'
                     : 'Siapa saja dengan tautan utama dapat membuka isi undangan. Cocok untuk resepsi umum.' }}
@@ -183,25 +183,25 @@
           <!-- Section 3a: Stats & Progress Header Card -->
           <div
             v-if="currentInvitation"
-            class="bg-white p-5 md:p-6 rounded-xl border border-stone-200/80 space-y-5"
+            class="bg-white p-5 md:p-6 rounded-xl border border-border-subtle space-y-5"
           >
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
               <!-- Left: WhatsApp Distribution Progress -->
               <div class="space-y-2.5 flex-1">
                 <div class="flex items-center justify-between gap-3">
                   <div class="flex items-center gap-2.5">
-                    <span class="w-8 h-8 rounded-lg bg-stone-100 border border-stone-200/80 text-emerald-700 flex items-center justify-center text-sm shrink-0">
+                    <span class="w-8 h-8 rounded-lg bg-stone-100 border border-border-subtle text-emerald-700 flex items-center justify-center text-sm shrink-0">
                       <i class="fa-brands fa-whatsapp text-base"></i>
                     </span>
                     <div>
-                      <h3 class="font-semibold text-stone-900 text-sm">Distribusi WhatsApp</h3>
-                      <p class="text-[11px] text-stone-400">Progres pengiriman undangan personal via WhatsApp</p>
+                      <h3 class="font-semibold text-ink text-sm">Distribusi WhatsApp</h3>
+                      <p class="text-[11px] text-ink-muted">Progres pengiriman undangan personal via WhatsApp</p>
                     </div>
                   </div>
                   <div class="text-right shrink-0">
-                    <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-stone-50 text-stone-700 border border-stone-200/80 rounded-lg text-xs font-medium whitespace-nowrap tabular-nums">
-                      <span class="text-[11px] text-stone-500 whitespace-nowrap">Ditandai Terkirim:</span>
-                      <span class="font-semibold text-stone-900 whitespace-nowrap">{{ sentGuestsCount }} / {{ totalGuestsCount }}</span>
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-stone-50 text-stone-700 border border-border-subtle rounded-lg text-xs font-medium whitespace-nowrap tabular-nums">
+                      <span class="text-[11px] text-ink-muted whitespace-nowrap">Ditandai Terkirim:</span>
+                      <span class="font-semibold text-ink whitespace-nowrap">{{ sentGuestsCount }} / {{ totalGuestsCount }}</span>
                       <span class="text-[11px] text-emerald-700 font-semibold whitespace-nowrap">({{ sentPercentage }}%)</span>
                     </div>
                   </div>
@@ -215,7 +215,7 @@
                   ></div>
                 </div>
 
-                <div class="flex items-center justify-between text-[11px] text-stone-500 font-medium tabular-nums">
+                <div class="flex items-center justify-between text-[11px] text-ink-muted font-medium tabular-nums">
                   <span class="flex items-center gap-1.5">
                     <i class="fa-solid fa-circle-check text-emerald-600"></i>
                     <span>{{ sentGuestsCount }} ditandai terkirim</span>
@@ -247,7 +247,7 @@
                 <button
                   @click="openTemplateModal"
                   :disabled="!selectedInvitationId"
-                  class="flex-1 sm:flex-none px-3.5 py-2 bg-white text-stone-700 border border-stone-200/90 hover:bg-stone-50 rounded-lg text-xs font-medium flex items-center justify-center gap-2 disabled:opacity-50 transition-colors cursor-pointer"
+                  class="flex-1 sm:flex-none px-3.5 py-2 bg-white text-stone-700 border border-border-subtle/90 hover:bg-stone-50 rounded-lg text-xs font-medium flex items-center justify-center gap-2 disabled:opacity-50 transition-colors cursor-pointer"
                   title="Atur Format Pesan WhatsApp"
                 >
                   <i class="fa-solid fa-pen-to-square text-xs text-slate-500"></i>
@@ -366,7 +366,7 @@
 
         <!-- Loading Spinner -->
         <div v-if="loading" class="flex justify-center py-20">
-          <i class="fa-solid fa-circle-notch animate-spin text-[#a47148] text-2xl"></i>
+          <i class="fa-solid fa-circle-notch animate-spin text-cobalt text-2xl"></i>
         </div>
 
         <!-- Section 3c: Table & Mobile List Upgrades -->
@@ -378,7 +378,7 @@
               </h3>
               <span
                 v-if="selectedGuestIds.length > 0"
-                class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#a47148]/10 text-[#a47148] border border-[#a47148]/20"
+                class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-cobalt/10 text-cobalt border border-cobalt/20"
               >
                 {{ selectedGuestIds.length }} Dipilih
               </span>
@@ -420,7 +420,7 @@
                       :checked="isAllSelected"
                       :indeterminate.prop="isSomeSelected"
                       @change="toggleSelectAll"
-                      class="w-4 h-4 rounded border-slate-300 text-[#a47148] focus:ring-[#a47148] cursor-pointer align-middle"
+                      class="w-4 h-4 rounded border-slate-300 text-cobalt focus:ring-cobalt cursor-pointer align-middle"
                       title="Pilih Semua Tamu"
                     />
                   </th>
@@ -437,7 +437,7 @@
                 <tr
                   v-for="guest in filteredGuests"
                   :key="guest.id"
-                  :class="selectedGuestIds.includes(guest.id) ? 'bg-[#a47148]/5 hover:bg-[#a47148]/10' : 'hover:bg-gray-50/50'"
+                  :class="selectedGuestIds.includes(guest.id) ? 'bg-cobalt/5 hover:bg-cobalt/10' : 'hover:bg-gray-50/50'"
                   class="transition-colors"
                 >
                   <td class="w-12 px-4 py-4 text-center">
@@ -446,7 +446,7 @@
                       :value="guest.id"
                       :checked="selectedGuestIds.includes(guest.id)"
                       @change="toggleSelectGuest(guest.id)"
-                      class="w-4 h-4 rounded border-slate-300 text-[#a47148] focus:ring-[#a47148] cursor-pointer align-middle"
+                      class="w-4 h-4 rounded border-slate-300 text-cobalt focus:ring-cobalt cursor-pointer align-middle"
                     />
                   </td>
                   <td class="px-4 py-4">
@@ -567,11 +567,11 @@
                   :checked="isAllSelected"
                   :indeterminate.prop="isSomeSelected"
                   @change="toggleSelectAll"
-                  class="w-4 h-4 rounded border-slate-300 text-[#a47148] focus:ring-[#a47148] cursor-pointer"
+                  class="w-4 h-4 rounded border-slate-300 text-cobalt focus:ring-cobalt cursor-pointer"
                 />
                 <span class="text-xs font-bold text-slate-700">Pilih Semua ({{ filteredGuests.length }})</span>
               </label>
-              <span v-if="selectedGuestIds.length > 0" class="text-[11px] font-bold text-[#a47148]">
+              <span v-if="selectedGuestIds.length > 0" class="text-[11px] font-bold text-cobalt">
                 {{ selectedGuestIds.length }} Terpilih
               </span>
             </div>
@@ -580,7 +580,7 @@
               <div
                 v-for="guest in filteredGuests"
                 :key="guest.id"
-                :class="selectedGuestIds.includes(guest.id) ? 'bg-[#a47148]/5' : ''"
+                :class="selectedGuestIds.includes(guest.id) ? 'bg-cobalt/5' : ''"
                 class="p-4 space-y-3 transition-colors"
               >
                 <div class="flex justify-between items-start gap-2.5">
@@ -590,7 +590,7 @@
                       :value="guest.id"
                       :checked="selectedGuestIds.includes(guest.id)"
                       @change="toggleSelectGuest(guest.id)"
-                      class="w-4 h-4 rounded border-slate-300 text-[#a47148] focus:ring-[#a47148] cursor-pointer"
+                      class="w-4 h-4 rounded border-slate-300 text-cobalt focus:ring-cobalt cursor-pointer"
                     />
                   </div>
                   <div class="min-w-0 flex-1 pr-2">
@@ -1123,7 +1123,7 @@
         <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-100">
           <div>
             <h3 class="font-black text-base sm:text-lg text-slate-900 flex items-center gap-2">
-              <i class="fa-solid fa-link text-[#a47148]"></i>
+              <i class="fa-solid fa-link text-cobalt"></i>
               Salin Daftar Link Undangan
             </h3>
             <p class="text-xs text-slate-400 mt-0.5">
@@ -1200,7 +1200,7 @@
               type="button"
               @click="copyExportList"
               :disabled="!exportListText"
-              class="px-5 py-2.5 bg-[#a47148] hover:bg-[#8e5e38] text-white rounded-xl text-xs font-black shadow-md shadow-[#a47148]/20 disabled:opacity-50 transition-all flex items-center gap-2 cursor-pointer"
+              class="px-5 py-2.5 bg-cobalt hover:bg-cobalt text-white rounded-xl text-xs font-black shadow-md shadow-cobalt/20 disabled:opacity-50 transition-all flex items-center gap-2 cursor-pointer"
             >
               <i class="fa-solid fa-copy text-xs"></i>
               <span>Salin Semua Link</span>
@@ -1217,7 +1217,7 @@
     >
       <div class="bg-white rounded-3xl w-full max-w-md p-6 md:p-8 shadow-xl animate-scale-up">
         <h3 class="font-bold text-xl mb-6 text-slate-900 flex items-center gap-2">
-          <i :class="editingGuestId ? 'fa-solid fa-user-pen' : 'fa-solid fa-user-plus'" class="text-[#a47148]"></i>
+          <i :class="editingGuestId ? 'fa-solid fa-user-pen' : 'fa-solid fa-user-plus'" class="text-cobalt"></i>
           <span>{{ editingGuestId ? 'Edit Tamu' : 'Tambah Tamu' }}</span>
         </h3>
         <div class="space-y-4">
@@ -1228,7 +1228,7 @@
             <input
               v-model="newGuest.name"
               type="text"
-              class="w-full border border-gray-100 rounded-xl p-3 bg-gray-50 focus:ring-2 focus:ring-[#a47148]/20 outline-none text-sm"
+              class="w-full border border-gray-100 rounded-xl p-3 bg-gray-50 focus:ring-2 focus:ring-cobalt/20 outline-none text-sm"
               placeholder="Misal: Budi Santoso"
             />
           </div>
@@ -1240,7 +1240,7 @@
               v-model="newGuest.sessionName"
               list="sessionSuggestions"
               type="text"
-              class="w-full border border-gray-100 rounded-xl p-3 bg-gray-50 focus:ring-2 focus:ring-[#a47148]/20 outline-none text-sm"
+              class="w-full border border-gray-100 rounded-xl p-3 bg-gray-50 focus:ring-2 focus:ring-cobalt/20 outline-none text-sm"
               placeholder="Contoh: Sesi 1, Sesi 2, Akad, Akad & Resepsi 1"
             />
             <datalist id="sessionSuggestions">
@@ -1282,7 +1282,7 @@
             <input
               v-model="newGuest.tableNumber"
               type="text"
-              class="w-full border border-gray-100 rounded-xl p-3 bg-gray-50 focus:ring-2 focus:ring-[#a47148]/20 outline-none text-sm"
+              class="w-full border border-gray-100 rounded-xl p-3 bg-gray-50 focus:ring-2 focus:ring-cobalt/20 outline-none text-sm"
               placeholder="Contoh: Meja 4 (Keluarga Besar)"
             />
           </div>
@@ -1293,7 +1293,7 @@
             <input
               v-model="newGuest.phoneNumber"
               type="text"
-              class="w-full border border-gray-100 rounded-xl p-3 bg-gray-50 focus:ring-2 focus:ring-[#a47148]/20 outline-none text-sm"
+              class="w-full border border-gray-100 rounded-xl p-3 bg-gray-50 focus:ring-2 focus:ring-cobalt/20 outline-none text-sm"
               placeholder="085121266550"
             />
           </div>
@@ -1305,7 +1305,7 @@
           <button
             @click="submitGuest"
             :disabled="isSubmitting"
-            class="flex-[2] py-3 bg-[#a47148] text-white rounded-xl text-sm font-bold disabled:opacity-50 cursor-pointer"
+            class="flex-[2] py-3 bg-cobalt text-white rounded-xl text-sm font-bold disabled:opacity-50 cursor-pointer"
           >
             {{ isSubmitting ? 'Menyimpan...' : (editingGuestId ? 'Simpan Perubahan' : 'Simpan Tamu') }}
           </button>
@@ -1325,7 +1325,7 @@
         </p>
         <textarea
           v-model="bulkText"
-          class="w-full border border-gray-100 rounded-2xl p-4 bg-gray-50 h-64 text-sm focus:ring-2 focus:ring-[#a47148]/20 outline-none"
+          class="w-full border border-gray-100 rounded-2xl p-4 bg-gray-50 h-64 text-sm focus:ring-2 focus:ring-cobalt/20 outline-none"
           placeholder="Budi Santoso 08123456789&#10;Ani Wijaya 081388889999"
         ></textarea>
         <div class="mt-8 flex gap-3">
@@ -1338,7 +1338,7 @@
           <button
             @click="processBulkAdd"
             :disabled="!bulkText.trim() || isSubmitting"
-            class="flex-[2] py-3 bg-[#a47148] text-white rounded-xl text-sm font-bold disabled:opacity-50 cursor-pointer"
+            class="flex-[2] py-3 bg-cobalt text-white rounded-xl text-sm font-bold disabled:opacity-50 cursor-pointer"
           >
             {{ isSubmitting ? 'Memproses...' : 'Proses Massal' }}
           </button>
@@ -1401,7 +1401,7 @@
         class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900/95 backdrop-blur-md text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-4 border border-slate-800 max-w-[92vw]"
       >
         <div class="flex items-center gap-2">
-          <span class="w-6 h-6 rounded-full bg-[#a47148] text-white flex items-center justify-center text-xs font-black">
+          <span class="w-6 h-6 rounded-full bg-cobalt text-white flex items-center justify-center text-xs font-black">
             {{ selectedGuestIds.length }}
           </span>
           <span class="text-xs font-bold text-slate-200 hidden sm:inline">Tamu Terpilih</span>
@@ -1524,7 +1524,7 @@
         <textarea
           v-else
           v-model="shareMessage"
-          class="w-full border border-gray-100 rounded-2xl p-4 bg-gray-50 focus:ring-2 focus:ring-[#a47148]/20 outline-none h-40 text-sm leading-relaxed"
+          class="w-full border border-gray-100 rounded-2xl p-4 bg-gray-50 focus:ring-2 focus:ring-cobalt/20 outline-none h-40 text-sm leading-relaxed"
         ></textarea>
 
         <div class="mt-4 grid grid-cols-2 gap-3">
@@ -1581,7 +1581,7 @@
         <div class="space-y-4">
           <div class="flex gap-4">
             <div
-              class="w-9 h-9 shrink-0 rounded-full bg-[#a47148] text-white flex items-center justify-center font-bold text-xs"
+              class="w-9 h-9 shrink-0 rounded-full bg-cobalt text-white flex items-center justify-center font-bold text-xs"
             >
               1
             </div>
@@ -1594,7 +1594,7 @@
           </div>
           <div class="flex gap-4">
             <div
-              class="w-9 h-9 shrink-0 rounded-full bg-[#a47148] text-white flex items-center justify-center font-bold text-xs"
+              class="w-9 h-9 shrink-0 rounded-full bg-cobalt text-white flex items-center justify-center font-bold text-xs"
             >
               2
             </div>
@@ -1607,7 +1607,7 @@
           </div>
           <div class="flex gap-4">
             <div
-              class="w-9 h-9 shrink-0 rounded-full bg-[#a47148] text-white flex items-center justify-center font-bold text-xs"
+              class="w-9 h-9 shrink-0 rounded-full bg-cobalt text-white flex items-center justify-center font-bold text-xs"
             >
               3
             </div>
@@ -1623,7 +1623,7 @@
         <div class="mt-8">
           <button
             @click="showHelpModal = false"
-            class="w-full py-3.5 bg-[#a47148] text-white rounded-2xl font-bold text-sm shadow-lg shadow-[#a47148]/20 cursor-pointer"
+            class="w-full py-3.5 bg-cobalt text-white rounded-2xl font-bold text-sm shadow-lg shadow-cobalt/20 cursor-pointer"
           >
             Saya Mengerti
           </button>
