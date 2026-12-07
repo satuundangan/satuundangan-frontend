@@ -152,6 +152,35 @@
             </button>
           </div>
 
+          <!-- API Connection Error Retry Actions (when verification failed regardless of query status) -->
+          <div v-else-if="apiError" class="space-y-3">
+            <button
+              @click="refreshStatus({ poll: false })"
+              :disabled="checking || !orderId"
+              class="btn-primary flex w-full items-center justify-center gap-2 !py-3 font-bold"
+            >
+              <i class="fa-solid fa-rotate" :class="{ 'animate-spin': checking }"></i>
+              Cek Ulang Status
+            </button>
+
+            <a
+              :href="whatsappSupportUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex w-full items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700 transition-colors shadow-xs"
+            >
+              <i class="fa-brands fa-whatsapp text-lg"></i>
+              Butuh Bantuan? Hubungi WhatsApp Support
+            </a>
+
+            <button
+              @click="router.push('/dashboard')"
+              class="w-full text-xs font-semibold text-ink-muted hover:text-cobalt py-2 transition-colors"
+            >
+              Kembali ke Dashboard
+            </button>
+          </div>
+
           <!-- Pending Actions -->
           <div v-else-if="status === 'pending'" class="space-y-3">
             <div class="grid gap-3 sm:grid-cols-2">
@@ -256,6 +285,25 @@ const status = ref('pending')
 const statusSource = ref('midtrans')
 const trackedOutcome = ref(false)
 const invitationSlug = ref(null)
+
+function hasTrackedPaymentOutcome(id) {
+  if (!id) return false
+  try {
+    return window.sessionStorage?.getItem(`su_payment_tracked_${id}`) === '1'
+  } catch {
+    return false
+  }
+}
+
+function markTrackedPaymentOutcome(id) {
+  trackedOutcome.value = true
+  if (!id) return
+  try {
+    window.sessionStorage?.setItem(`su_payment_tracked_${id}`, '1')
+  } catch {
+    // ignore storage quota/privacy errors
+  }
+}
 const paymentData = ref({
   amount: null,
   package: null,
@@ -415,23 +463,25 @@ async function refreshStatus(options = {}) {
         snapToken: payload.snapToken ?? null,
       }
 
-      if (['success', 'settlement', 'capture'].includes(status.value) && !trackedOutcome.value) {
-        trackedOutcome.value = true
-        analytics.trackAction('Payment - Completed', {
-          transaction_id: orderId.value,
-          package: paymentData.value.package || undefined,
-          amount: Number(paymentData.value.amount) || 0,
-          currency: 'IDR',
-          payment_type: paymentData.value.paymentMethod || 'midtrans',
-          payment_status: status.value,
-          is_free: false,
-        })
+      if (['success', 'settlement', 'capture'].includes(status.value)) {
+        if (!trackedOutcome.value && !hasTrackedPaymentOutcome(orderId.value)) {
+          markTrackedPaymentOutcome(orderId.value)
+          analytics.trackAction('Payment - Completed', {
+            transaction_id: orderId.value,
+            package: paymentData.value.package || undefined,
+            amount: Number(paymentData.value.amount) || 0,
+            currency: 'IDR',
+            payment_type: paymentData.value.paymentMethod || 'midtrans',
+            payment_status: status.value,
+            is_free: false,
+          })
+        }
         break
       }
 
       if (['expire', 'expired', 'failure', 'failed', 'deny', 'cancel'].includes(status.value)) {
-        if (!trackedOutcome.value) {
-          trackedOutcome.value = true
+        if (!trackedOutcome.value && !hasTrackedPaymentOutcome(orderId.value)) {
+          markTrackedPaymentOutcome(orderId.value)
           analytics.trackAction('Payment - Failed', {
             transaction_id: orderId.value,
             package: paymentData.value.package || undefined,

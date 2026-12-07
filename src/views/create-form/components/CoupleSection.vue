@@ -1,10 +1,10 @@
 <template>
   <section class="space-y-6" data-field="brideName">
-    <h2 class="text-xl font-bold text-center text-mocha border-b pb-2">Data Mempelai</h2>
+    <h2 class="text-xl font-bold text-center text-cobalt border-b pb-2">Data Mempelai</h2>
     <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
       <div class="space-y-4">
         <div>
-          <h3 class="text-mocha font-semibold">Mempelai Wanita <span class="text-red-500">*</span></h3>
+          <h3 class="text-cobalt font-semibold">Mempelai Wanita <span class="text-red-500">*</span></h3>
           <input
             v-model="formData.brideName"
             @input="emit('validate', 'brideName')"
@@ -25,7 +25,7 @@
           <p v-if="validationErrors.brideParents" class="text-sm text-red-500">{{ validationErrors.brideParents }}</p>
         </div>
         <div>
-          <label class="block text-sm font-medium text-mocha mb-1">Foto Mempelai Wanita <span class="text-red-500">*</span></label>
+          <label class="block text-sm font-medium text-cobalt mb-1">Foto Mempelai Wanita <span class="text-red-500">*</span></label>
           <input
             type="file"
             accept="image/*"
@@ -41,7 +41,7 @@
 
       <div class="space-y-4">
         <div>
-          <h3 class="text-mocha font-semibold">Mempelai Pria <span class="text-red-500">*</span></h3>
+          <h3 class="text-cobalt font-semibold">Mempelai Pria <span class="text-red-500">*</span></h3>
           <input
             v-model="formData.groomName"
             @input="emit('validate', 'groomName')"
@@ -62,7 +62,7 @@
           <p v-if="validationErrors.groomParents" class="text-sm text-red-500">{{ validationErrors.groomParents }}</p>
         </div>
         <div>
-          <label class="block text-sm font-medium text-mocha mb-1">Foto Mempelai Pria <span class="text-red-500">*</span></label>
+          <label class="block text-sm font-medium text-cobalt mb-1">Foto Mempelai Pria <span class="text-red-500">*</span></label>
           <input
             type="file"
             accept="image/*"
@@ -93,7 +93,7 @@ const { formData, validationErrors } = toRefs(props)
 
 function inputClass(error) {
   return [
-    'w-full p-2 border rounded-xl bg-white outline-none focus:ring focus:ring-mocha/20 focus:border-mocha',
+    'w-full p-2 border rounded-xl bg-white outline-none focus:ring focus:ring-cobalt/20 focus:border-cobalt',
     error ? 'border-red-500' : 'border-gray-300',
   ]
 }

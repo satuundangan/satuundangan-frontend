@@ -68,6 +68,31 @@
         </div>
       </div>
 
+      <div
+        v-else-if="missingSlugError"
+        class="flex flex-col items-center justify-center py-20 text-center max-w-md mx-auto"
+      >
+        <div class="w-16 h-16 bg-amber-50 rounded-full flex items-center justify-center mb-6">
+          <i class="fa-solid fa-envelope-open-text text-amber-500 text-2xl"></i>
+        </div>
+        <h2 class="text-xl font-bold text-cobalt mb-3">Undangan Belum Dipilih</h2>
+        <p class="text-ink-muted text-sm mb-8 leading-relaxed">{{ missingSlugError }}</p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <router-link
+            to="/invitations"
+            class="px-6 py-3 bg-cobalt text-white rounded-full font-bold text-sm hover:bg-cobalt/90 transition-all"
+          >
+            Lihat Undangan Saya
+          </router-link>
+          <router-link
+            to="/create"
+            class="px-6 py-3 border border-cobalt/20 text-cobalt rounded-full font-bold text-sm hover:bg-cobalt/5 transition-all"
+          >
+            Buat Undangan Baru
+          </router-link>
+        </div>
+      </div>
+
       <div v-else>
         <!-- Soft Notice: Unverified Email Banner (SAT-43) -->
         <div
@@ -104,16 +129,12 @@
         <!-- Left Column: Invitation Preview -->
         <div class="lg:col-span-7 space-y-8">
           <div class="card overflow-hidden !p-0 border-none group">
-            <div class="relative aspect-[16/10] overflow-hidden">
+            <div class="relative aspect-[16/10] overflow-hidden bg-surface">
               <img
-                :src="
-                  invitation?.content?.photoCoupleUrl ||
-                  invitation?.content?.bridePhotoUrl ||
-                  invitation?.content?.groomPhotoUrl ||
-                  '/default-thumbnail.jpg'
-                "
+                :src="checkoutPreviewImage"
+                @error="onPreviewImageError"
                 class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
-                alt="Couple Preview"
+                alt="Pratinjau Undangan Mempelai"
               />
               <div
                 class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60"
@@ -139,80 +160,80 @@
               </div>
 
               <!-- Title Overlay -->
-              <div class="absolute bottom-8 left-8 text-white">
-                <p class="text-white/80 font-alex text-2xl mb-1">The Wedding of</p>
-                <h2 class="text-4xl font-bold font-alex leading-tight">
+              <div class="absolute bottom-5 left-5 right-5 sm:bottom-8 sm:left-8 text-white">
+                <p class="text-white/80 font-alex text-xl sm:text-2xl mb-1">The Wedding of</p>
+                <h2 class="text-2xl sm:text-4xl font-bold font-alex leading-tight break-words">
                   {{ invitation?.content?.coupleName || invitation?.title || 'Mempelai' }}
                 </h2>
               </div>
             </div>
 
-            <div class="p-8 bg-white">
-              <div class="grid grid-cols-2 gap-6">
-                <div class="space-y-1">
+            <div class="p-5 sm:p-8 bg-white">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                <div class="space-y-1 min-w-0">
                   <p class="text-[10px] uppercase tracking-[0.2em] text-ink-muted font-bold">
                     Tanggal Acara
                   </p>
-                  <p class="text-cobalt font-semibold flex items-center gap-2">
-                    <i class="fa-regular fa-calendar-check text-cobalt"></i>
-                    {{
+                  <p class="text-cobalt font-semibold flex items-center gap-2 text-sm sm:text-base">
+                    <i class="fa-regular fa-calendar-check text-cobalt shrink-0"></i>
+                    <span class="break-words">{{
                       formatDate(
                         invitation?.content?.akadLocation?.dateTime ||
                           invitation?.content?.dateTime,
                       )
-                    }}
+                    }}</span>
                   </p>
                 </div>
-                <div class="space-y-1 text-right">
+                <div class="space-y-1 sm:text-right min-w-0">
                   <p class="text-[10px] uppercase tracking-[0.2em] text-ink-muted font-bold">
-                    Custom Slug
+                    Link Undangan
                   </p>
-                  <p class="text-cobalt font-semibold">/{{ invitation?.slug }}</p>
+                  <p class="text-cobalt font-semibold text-sm sm:text-base break-all">/{{ invitation?.slug }}</p>
                 </div>
               </div>
 
               <div class="mt-8 pt-8 border-t border-border-subtle grid grid-cols-3 gap-4 text-center">
                 <div class="space-y-2">
                   <i class="fa-solid fa-music text-cobalt/60"></i>
-                  <p class="text-[10px] text-ink-muted font-medium">Background Music</p>
+                  <p class="text-[10px] text-ink-muted font-medium">Musik Latar</p>
                 </div>
                 <div class="space-y-2">
                   <i class="fa-solid fa-images text-cobalt/60"></i>
-                  <p class="text-[10px] text-ink-muted font-medium">Gallery Photos</p>
+                  <p class="text-[10px] text-ink-muted font-medium">Galeri Foto</p>
                 </div>
                 <div class="space-y-2">
                   <i class="fa-solid fa-comments text-cobalt/60"></i>
-                  <p class="text-[10px] text-ink-muted font-medium">Guest Messages</p>
+                  <p class="text-[10px] text-ink-muted font-medium">Ucapan & Doa</p>
                 </div>
               </div>
             </div>
           </div>
 
           <!-- Trust Signals -->
-          <div class="grid grid-cols-3 gap-4">
-            <div class="bg-white/50 border border-white p-4 rounded-2xl text-center space-y-2">
+          <div class="grid grid-cols-3 gap-3 sm:gap-4">
+            <div class="bg-white/50 border border-white p-3 sm:p-4 rounded-2xl text-center space-y-2">
               <div
                 class="w-10 h-10 bg-cobalt/10 text-cobalt rounded-full flex items-center justify-center mx-auto"
               >
                 <i class="fa-solid fa-shield-halved"></i>
               </div>
-              <p class="text-[10px] font-bold text-ink-muted uppercase">Secure</p>
+              <p class="text-[10px] font-bold text-ink-muted uppercase">Transaksi Aman</p>
             </div>
-            <div class="bg-white/50 border border-white p-4 rounded-2xl text-center space-y-2">
+            <div class="bg-white/50 border border-white p-3 sm:p-4 rounded-2xl text-center space-y-2">
               <div
                 class="w-10 h-10 bg-cobalt/10 text-cobalt rounded-full flex items-center justify-center mx-auto"
               >
                 <i class="fa-solid fa-bolt"></i>
               </div>
-              <p class="text-[10px] font-bold text-ink-muted uppercase">Instant</p>
+              <p class="text-[10px] font-bold text-ink-muted uppercase">Langsung Aktif</p>
             </div>
-            <div class="bg-white/50 border border-white p-4 rounded-2xl text-center space-y-2">
+            <div class="bg-white/50 border border-white p-3 sm:p-4 rounded-2xl text-center space-y-2">
               <div
                 class="w-10 h-10 bg-cobalt/10 text-cobalt rounded-full flex items-center justify-center mx-auto"
               >
                 <i class="fa-solid fa-headset"></i>
               </div>
-              <p class="text-[10px] font-bold text-ink-muted uppercase">24/7 Help</p>
+              <p class="text-[10px] font-bold text-ink-muted uppercase">Bantuan CS</p>
             </div>
           </div>
         </div>
@@ -289,22 +310,33 @@
                 <!-- Draft content that this tier cannot fully serve -->
                 <div
                   v-if="packageWarnings.length"
-                  class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900 space-y-1"
+                  class="rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900 space-y-2"
                 >
                   <p class="font-bold">
                     <i class="fa-solid fa-triangle-exclamation mr-1"></i>
                     Isi undanganmu melebihi paket {{ planName }}
                   </p>
-                  <p v-for="warning in packageWarnings" :key="warning">• {{ warning }}</p>
+                  <div class="space-y-1">
+                    <p v-for="warning in packageWarnings" :key="warning">• {{ warning }}</p>
+                  </div>
+                  <button
+                    v-if="recommendedUpgradePackage"
+                    type="button"
+                    @click="selectedPackage = recommendedUpgradePackage.id"
+                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-amber-600 text-white font-bold text-xs hover:bg-amber-700 active:scale-[0.99] transition-all cursor-pointer shadow-xs"
+                  >
+                    <i class="fa-solid fa-arrow-up text-[10px]"></i>
+                    <span>Pindah ke Paket {{ recommendedUpgradePackage.label }} ({{ formatCurrency(recommendedUpgradePackage.price) }})</span>
+                  </button>
                 </div>
               </div>
 
               <div class="space-y-6 mb-8">
                 <div class="flex justify-between items-start group">
                   <div>
-                    <p class="font-bold text-ink">{{ planName }} Invitation</p>
+                    <p class="font-bold text-ink">Paket {{ planName }}</p>
                     <p class="text-xs text-ink-muted mt-1 capitalize">
-                      {{ invitation?.template_slug?.replace('-', ' ') || 'Dark Elegant' }}
+                      {{ templateDisplayName }}
                     </p>
                   </div>
                   <p class="font-bold text-cobalt tabular-nums">{{ currentPackage ? formatCurrency(planPrice) : 'Harga belum tersedia' }}</p>
@@ -378,8 +410,8 @@
                     >
                   </div>
                   <div class="flex justify-between text-sm text-ink-muted">
-                    <span>Admin Fee</span>
-                    <span class="text-cobalt font-medium">Free</span>
+                    <span>Biaya Admin</span>
+                    <span class="text-cobalt font-medium">Gratis</span>
                   </div>
                 </div>
               </div>
@@ -433,8 +465,8 @@
 
                 <p class="text-[10px] text-center text-ink-muted leading-relaxed px-4">
                   Dengan mengklik tombol di atas, Anda setuju dengan
-                  <a href="#" class="underline hover:text-cobalt">Syarat & Ketentuan</a> serta
-                  <a href="#" class="underline hover:text-cobalt">Kebijakan Privasi</a> kami.
+                  <router-link to="/terms" target="_blank" rel="noopener noreferrer" class="underline hover:text-cobalt">Syarat & Ketentuan</router-link> serta
+                  <router-link to="/privacy" target="_blank" rel="noopener noreferrer" class="underline hover:text-cobalt">Kebijakan Privasi</router-link> kami.
                 </p>
               </div>
             </div>
@@ -443,7 +475,7 @@
           <!-- Back Link -->
           <div class="mt-8 text-center animate-fade-in delay-300">
             <router-link
-              :to="invitation?.id ? `/invitation/${invitation.id}/edit` : '/create/form'"
+              :to="invitation?.id ? `/invitation/${invitation.id}/edit` : '/create'"
               class="text-sm font-bold text-cobalt/40 hover:text-cobalt transition-all flex items-center justify-center gap-2 group"
             >
               <i
@@ -478,10 +510,48 @@ const toast = useToast()
 const invitation = ref(null)
 const loading = ref(false)
 const ownershipError = ref('')
+const missingSlugError = ref('')
+const previewImageFailed = ref(false)
+const isInitializingPackages = ref(true)
+const DEFAULT_CHECKOUT_IMAGE = '/assets/templates/royal-emerald.webp'
 const isDevelopment = computed(() => import.meta.env.DEV)
 const isEmailVerified = computed(
   () => authStore.user?.provider === 'google' || Boolean(authStore.user?.emailVerifiedAt),
 )
+
+const templateSlug = computed(
+  () =>
+    invitation.value?.template_slug ||
+    invitation.value?.templateSlug ||
+    invitation.value?.templateDesign?.slug ||
+    '',
+)
+
+const templateDisplayName = computed(() => {
+  const raw =
+    invitation.value?.templateDesign?.name ||
+    templateSlug.value ||
+    'Dark Elegant'
+  return String(raw).replace(/-/g, ' ')
+})
+
+const checkoutPreviewImage = computed(() => {
+  if (previewImageFailed.value) return DEFAULT_CHECKOUT_IMAGE
+  const c = invitation.value?.content || {}
+  if (c.photoCoupleUrl) return c.photoCoupleUrl
+  if (c.bridePhotoUrl) return c.bridePhotoUrl
+  if (c.groomPhotoUrl) return c.groomPhotoUrl
+  if (templateSlug.value) return `/assets/templates/${templateSlug.value}.webp`
+  return DEFAULT_CHECKOUT_IMAGE
+})
+
+function onPreviewImageError(e) {
+  if (!previewImageFailed.value) {
+    previewImageFailed.value = true
+    return
+  }
+  if (e?.target) e.target.onerror = null
+}
 
 const resendingVerification = ref(false)
 
@@ -524,17 +594,6 @@ const loadSnapScript = () => {
 const handleRelogin = () => {
   authStore.logout()
   router.push('/')
-}
-
-function goToEmailVerification() {
-  if (invitation.value?.slug) {
-    const returnPath = router.resolve({
-      name: 'checkout',
-      query: { slug: invitation.value.slug, package: selectedPackage.value },
-    }).fullPath
-    localStorage.setItem('pendingCheckoutPath', returnPath)
-  }
-  router.push({ name: 'Settings' })
 }
 
 // Pricing tiers (loaded from backend — single source of truth)
@@ -583,6 +642,25 @@ const packageWarnings = computed(() => {
   return warnings
 })
 
+const recommendedUpgradePackage = computed(() => {
+  if (!packageWarnings.value.length || !invitation.value) return null
+  const content = invitation.value.content || {}
+  const photos = Array.isArray(content.galleryImages) ? content.galleryImages.length : 0
+  const needsCustomMusic = Boolean(content.isCustomMusic)
+  const needsSubdomain = Boolean(invitation.value.subdomain)
+
+  return (
+    packages.value.find((pkg) => {
+      const f = pkg?.features
+      if (!f) return false
+      if (photos > (f.galleryLimit ?? 0)) return false
+      if (needsCustomMusic && !f.customMusic) return false
+      if (needsSubdomain && !f.subdomain) return false
+      return true
+    }) || null
+  )
+})
+
 // Promo Code
 const promoCode = ref('')
 const promoLoading = ref(false)
@@ -595,7 +673,11 @@ const finalPrice = computed(() =>
 
 async function applyPromo() {
   const code = promoCode.value.trim().toUpperCase()
-  if (!code || !invitation.value?.id) return
+  if (!code) {
+    promoError.value = 'Masukkan kode promo terlebih dahulu.'
+    return
+  }
+  if (!invitation.value?.id) return
 
   promoLoading.value = true
   promoError.value = ''
@@ -637,7 +719,7 @@ function removePromo() {
 // Switching tier changes the base price → discard any applied promo (stale base)
 watch(selectedPackage, (nextPkg) => {
   if (appliedPromo.value) removePromo()
-  if (invitation.value?.id) {
+  if (!isInitializingPackages.value && invitation.value?.id) {
     analytics.trackAction('Checkout - Package Changed', {
       invitation_id: invitation.value.id,
       package: nextPkg,
@@ -665,12 +747,16 @@ async function loadPricingPackages() {
 }
 
 onMounted(async () => {
-  await loadPricingPackages()
-
-  const slug = route.query.slug
-  if (!slug) return
-
   try {
+    await loadPricingPackages()
+
+    const slug = route.query.slug
+    if (!slug) {
+      missingSlugError.value =
+        'Pilih undangan yang ingin diaktifkan terlebih dahulu dari daftar undangan Anda.'
+      return
+    }
+
     loading.value = true
     const response = await getMyInvitationBySlug(slug)
     const invData = response.data || response
@@ -683,6 +769,7 @@ onMounted(async () => {
     }
 
     invitation.value = invData
+    previewImageFailed.value = false
     // A package chosen before editing is stored on the draft. Only an explicit
     // checkout URL choice should override it.
     if (
@@ -712,12 +799,16 @@ onMounted(async () => {
     ) {
       ownershipError.value =
         'Sesi Anda sudah berakhir. Silakan login ulang untuk melanjutkan pembayaran.'
+    } else if (err.status === 404 || err.message?.includes('not found')) {
+      missingSlugError.value =
+        'Undangan tidak ditemukan atau sudah dihapus. Silakan pilih undangan dari daftar Anda.'
     } else {
       ownershipError.value = 'Gagal memuat undangan. Silakan coba lagi.'
     }
     console.error('Gagal memuat undangan:', err)
   } finally {
     loading.value = false
+    isInitializingPackages.value = false
   }
 })
 
@@ -743,6 +834,17 @@ const simulatePaymentSuccess = async () => {
   }
 }
 
+function friendlyCheckoutError(err) {
+  const raw = err?.response?.data?.message || err?.message || ''
+  if (/network|failed to fetch/i.test(raw)) {
+    return 'Koneksi internet terputus. Periksa jaringan Anda lalu coba lagi.'
+  }
+  if (/midtrans/i.test(raw)) {
+    return 'Layanan pembayaran sedang sibuk. Silakan coba beberapa saat lagi.'
+  }
+  return raw || 'Pembayaran belum dapat diproses saat ini. Silakan coba lagi.'
+}
+
 const handleCheckout = async () => {
   if (!invitation.value) return
   if (!currentPackage.value) {
@@ -751,7 +853,8 @@ const handleCheckout = async () => {
   }
 
   if (!authStore.user?.email) {
-    alert('Mohon login terlebih dahulu')
+    toast.warning('Silakan masuk ke akun Anda terlebih dahulu untuk melanjutkan pembayaran.')
+    router.push({ path: '/', query: { login: 'true' } })
     return
   }
 
@@ -842,7 +945,7 @@ const handleCheckout = async () => {
       toast.warning(err.message || 'Pembelian dinonaktifkan sementara karena perawatan.')
       return
     }
-    alert('Terjadi kesalahan pembayaran: ' + (err.response?.data?.message || err.message))
+    toast.error(friendlyCheckoutError(err))
   } finally {
     loading.value = false
   }

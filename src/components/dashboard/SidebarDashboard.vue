@@ -10,22 +10,16 @@
     </Transition>
 
     <aside :class="[
-      'bg-white border-r border-stone-200/80 flex flex-col h-screen fixed left-0 top-0 z-50 transition-transform duration-300 ease-in-out w-64 select-none',
+      'bg-white border-r border-border-subtle flex flex-col h-screen fixed left-0 top-0 z-50 transition-transform duration-300 ease-in-out w-64 select-none',
       isOpen ? 'translate-x-0 shadow-xl md:shadow-none' : '-translate-x-full'
     ]">
       <!-- Brand Logo Header -->
-      <div class="p-5 border-b border-stone-100 flex items-center justify-between">
-        <router-link to="/" class="flex items-center gap-3 group">
-          <div class="w-8 h-8 bg-[#8f5e38] text-white rounded-lg flex items-center justify-center font-serif font-bold text-sm">
-            S
-          </div>
-          <div>
-            <span class="font-semibold text-sm text-stone-900 tracking-tight block">SatuUndangan</span>
-            <span class="text-[10px] font-medium text-stone-400 block -mt-0.5">Ruang Kerja</span>
-          </div>
+      <div class="p-5 border-b border-border-subtle flex items-center justify-between">
+        <router-link to="/" class="flex items-center gap-2.5 group min-w-0">
+          <BrandLogo variant="light" size="sm" />
         </router-link>
         
-        <button @click="$emit('close')" class="md:hidden p-2 text-stone-400 hover:text-stone-700 hover:bg-stone-50 rounded-lg transition-colors">
+        <button @click="$emit('close')" class="md:hidden p-2 text-ink-muted hover:text-ink hover:bg-surface rounded-full transition-colors">
           <i class="fa-solid fa-xmark text-lg"></i>
         </button>
       </div>
@@ -33,21 +27,21 @@
       <!-- Main Navigation Menu -->
       <nav class="flex-1 overflow-y-auto py-5 px-3 custom-scrollbar space-y-6">
         <div>
-          <span class="px-3 text-[11px] font-medium text-stone-400 block mb-2">Menu</span>
+          <span class="px-3 text-[11px] font-semibold uppercase tracking-wider text-ink-muted block mb-2">Menu</span>
           <ul class="space-y-1">
             <li v-for="item in primaryMenu" :key="item.name">
               <router-link 
                 :to="item.to" 
                 @click="handleNavClick"
-                class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors duration-150 group relative text-xs font-medium"
+                class="flex items-center gap-3 px-3.5 py-2.5 rounded-full transition-colors duration-150 group relative text-xs font-medium"
                 :class="route.path === item.to || (route.path.startsWith(item.to) && item.to !== '/dashboard')
-                  ? 'bg-stone-900 text-white font-semibold' 
-                  : 'text-stone-600 hover:bg-stone-100/80 hover:text-stone-900'"
+                  ? 'bg-cobalt text-white font-semibold shadow-xs shadow-cobalt/20' 
+                  : 'text-ink-muted hover:bg-surface hover:text-ink'"
               >
                 <i :class="['fa-solid', item.icon, 'text-xs w-4 text-center transition-colors', 
-                  route.path === item.to || (route.path.startsWith(item.to) && item.to !== '/dashboard') ? 'text-white' : 'text-stone-400 group-hover:text-stone-700']"></i>
+                  route.path === item.to || (route.path.startsWith(item.to) && item.to !== '/dashboard') ? 'text-white' : 'text-ink-dim group-hover:text-ink']"></i>
                 <span>{{ item.name }}</span>
-                <span v-if="item.badge" class="ml-auto px-1.5 py-0.5 text-[10px] font-semibold rounded bg-amber-100 text-amber-800">
+                <span v-if="item.badge" class="ml-auto px-2 py-0.5 text-[10px] font-semibold rounded-full bg-blue-50 text-cobalt border border-blue-200/70">
                   {{ item.badge }}
                 </span>
               </router-link>
@@ -56,19 +50,19 @@
         </div>
 
         <div>
-          <span class="px-3 text-[11px] font-medium text-stone-400 block mb-2">Akun</span>
+          <span class="px-3 text-[11px] font-semibold uppercase tracking-wider text-ink-muted block mb-2">Akun</span>
           <ul class="space-y-1">
             <li v-for="item in secondaryMenu" :key="item.name">
               <router-link 
                 :to="item.to" 
                 @click="handleNavClick"
-                class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors duration-150 group relative text-xs font-medium"
+                class="flex items-center gap-3 px-3.5 py-2.5 rounded-full transition-colors duration-150 group relative text-xs font-medium"
                 :class="route.path === item.to 
-                  ? 'bg-stone-900 text-white font-semibold' 
-                  : 'text-stone-600 hover:bg-stone-100/80 hover:text-stone-900'"
+                  ? 'bg-cobalt text-white font-semibold shadow-xs shadow-cobalt/20' 
+                  : 'text-ink-muted hover:bg-surface hover:text-ink'"
               >
                 <i :class="['fa-solid', item.icon, 'text-xs w-4 text-center transition-colors', 
-                  route.path === item.to ? 'text-white' : 'text-stone-400 group-hover:text-stone-700']"></i>
+                  route.path === item.to ? 'text-white' : 'text-ink-dim group-hover:text-ink']"></i>
                 <span>{{ item.name }}</span>
               </router-link>
             </li>
@@ -77,15 +71,15 @@
       </nav>
 
       <!-- User Profile & Logout Bottom Card -->
-      <div class="p-3 border-t border-stone-100 bg-[#FAF8F5]">
-        <div class="p-2.5 rounded-lg bg-white border border-stone-200/80 flex items-center justify-between gap-2.5">
+      <div class="p-3 border-t border-border-subtle bg-surface">
+        <div class="p-2.5 rounded-2xl bg-white border border-border-subtle flex items-center justify-between gap-2.5">
           <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-8 h-8 rounded-lg bg-stone-900 text-white flex items-center justify-center font-semibold text-xs shrink-0">
+            <div class="w-8 h-8 rounded-full bg-ink text-white flex items-center justify-center font-semibold text-xs shrink-0">
               {{ userInitial }}
             </div>
             <div class="min-w-0">
-              <span class="text-xs font-semibold text-stone-900 truncate block">{{ userName }}</span>
-              <span class="text-[10px] text-stone-400 truncate block">{{ userEmail }}</span>
+              <span class="text-xs font-semibold text-ink truncate block">{{ userName }}</span>
+              <span class="text-[10px] text-ink-muted truncate block">{{ userEmail }}</span>
             </div>
           </div>
 
@@ -106,6 +100,7 @@
 import { computed } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
+import BrandLogo from '@/components/landing/BrandLogo.vue'
 import Swal from 'sweetalert2'
 
 defineProps({

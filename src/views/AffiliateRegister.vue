@@ -82,10 +82,10 @@ const submit = async () => {
             <p class="text-sm text-gray-500">Bagikan kode ini kepada calon pelanggan</p>
           </div>
           <div class="bg-gray-50 rounded-xl p-4 flex items-center justify-between gap-3">
-            <span class="text-2xl font-bold text-mocha tracking-widest uppercase">{{ affiliateCode }}</span>
+            <span class="text-2xl font-bold text-cobalt tracking-widest uppercase">{{ affiliateCode }}</span>
             <button
               @click="copyCode"
-              class="px-4 py-2 bg-mocha text-white text-xs font-bold rounded-lg hover:bg-mocha/90 uppercase tracking-wider whitespace-nowrap"
+              class="px-4 py-2 bg-cobalt text-white text-xs font-bold rounded-lg hover:bg-cobalt-dark uppercase tracking-wider whitespace-nowrap"
             >
               <i class="fa-regular fa-copy mr-1"></i> Salin
             </button>
@@ -118,7 +118,7 @@ const submit = async () => {
                 v-model="form.bankName"
                 type="text"
                 placeholder="BCA, BNI, Mandiri, ..."
-                class="w-full px-4 py-3 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-mocha"
+                class="w-full px-4 py-3 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-cobalt"
               />
             </div>
             <div>
@@ -129,7 +129,7 @@ const submit = async () => {
                 v-model="form.bankAccountNumber"
                 type="text"
                 placeholder="1234567890"
-                class="w-full px-4 py-3 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-mocha"
+                class="w-full px-4 py-3 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-cobalt"
               />
             </div>
             <div>
@@ -140,7 +140,7 @@ const submit = async () => {
                 v-model="form.bankAccountName"
                 type="text"
                 placeholder="Sesuai buku tabungan"
-                class="w-full px-4 py-3 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-mocha"
+                class="w-full px-4 py-3 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-cobalt"
               />
             </div>
             <div>
@@ -151,7 +151,7 @@ const submit = async () => {
                 v-model="form.whatsappNumber"
                 type="tel"
                 placeholder="08xxxxxxxxxx"
-                class="w-full px-4 py-3 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-mocha"
+                class="w-full px-4 py-3 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-cobalt"
               />
             </div>
           </div>
@@ -163,7 +163,7 @@ const submit = async () => {
           <button
             @click="submit"
             :disabled="loading"
-            class="w-full py-3 bg-mocha text-white text-sm font-bold rounded-xl hover:bg-mocha/90 disabled:opacity-50 disabled:cursor-not-allowed uppercase tracking-wider"
+            class="w-full py-3 bg-cobalt text-white text-sm font-bold rounded-xl hover:bg-cobalt-dark disabled:opacity-50 disabled:cursor-not-allowed uppercase tracking-wider"
           >
             {{ loading ? 'Memproses...' : 'Daftar Sekarang' }}
           </button>

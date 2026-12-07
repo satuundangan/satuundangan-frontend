@@ -104,5 +104,59 @@ describe('Checkout package feature highlights', () => {
     expect(text).toContain('15 foto')
     expect(text).toContain('hanya menampilkan 8 foto pertama')
     expect(text).toContain('Musik MP3 buatanmu tidak akan diputar')
+    expect(text).toContain('Pindah ke Paket Premium')
+  })
+
+  it('switches immediately to the recommended tier when instant upgrade button is clicked', async () => {
+    const wrapper = mountPage()
+    await flushPromises()
+    const basic = wrapper.findAll('button').find((b) => b.text().startsWith('Basic'))
+    await basic.trigger('click')
+    expect(wrapper.text()).toContain('Isi undanganmu melebihi paket Basic')
+
+    const upgradeBtn = wrapper
+      .findAll('button')
+      .find((b) => b.text().includes('Pindah ke Paket Premium'))
+    expect(upgradeBtn).toBeDefined()
+    await upgradeBtn.trigger('click')
+    await flushPromises()
+
+    expect(wrapper.text()).not.toContain('Isi undanganmu melebihi paket')
+  })
+
+  it('uses valid local template fallback instead of missing /default-thumbnail.jpg and beginner-friendly labels', async () => {
+    mocks.getMyInvitationBySlug.mockResolvedValue({
+      id: 1,
+      slug: 'rudi-anisa',
+      template_slug: 'jawa-truntum',
+      package: 'premium',
+      isPublished: false,
+      content: {},
+    })
+    const wrapper = mountPage()
+    await flushPromises()
+
+    const img = wrapper.find('img')
+    expect(img.attributes('src')).toBe('/assets/templates/jawa-truntum.webp')
+    expect(img.attributes('src')).not.toContain('/default-thumbnail.jpg')
+
+    await img.trigger('error')
+    expect(img.attributes('src')).toBe('/assets/templates/royal-emerald.webp')
+
+    expect(wrapper.text()).toContain('Link Undangan')
+    expect(wrapper.text()).not.toContain('Custom Slug')
+    expect(wrapper.text()).toContain('Biaya Admin')
+    expect(wrapper.text()).toContain('Gratis')
+    expect(wrapper.html()).not.toContain('/create/form')
+    expect(wrapper.html()).not.toContain('href="#"')
+  })
+
+  it('shows friendly empty state when ?slug query param is missing', async () => {
+    routeState.query = {}
+    const wrapper = mountPage()
+    await flushPromises()
+
+    expect(wrapper.text()).toContain('Undangan Belum Dipilih')
+    expect(wrapper.text()).toContain('Lihat Undangan Saya')
   })
 })

@@ -5,7 +5,7 @@
         <div class="absolute inset-0 bg-slate-900/75 backdrop-blur-sm" @click="emit('close')"></div>
       
       <div class="relative w-full max-w-2xl overflow-hidden rounded-[2.5rem] bg-white shadow-2xl transition-all">
-        <div class="bg-mocha p-6 text-white flex items-center justify-between">
+        <div class="bg-cobalt p-6 text-white flex items-center justify-between">
           <h2 class="text-xl font-bold">Sesuaikan Foto</h2>
           <button @click="emit('close')" class="w-8 h-8 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-all">
             <i class="fa-solid fa-times"></i>
@@ -37,8 +37,8 @@
                 @click="selectedRatio = opt.value"
                 class="px-4 py-2.5 rounded-xl text-xs font-bold transition-all border flex items-center gap-2"
                 :class="selectedRatio === opt.value
-                  ? 'bg-mocha text-white border-mocha shadow-md shadow-mocha/10'
-                  : 'bg-white text-slate-500 border-slate-200 hover:border-mocha/30 hover:bg-slate-50'"
+                  ? 'bg-cobalt text-white border-cobalt shadow-md shadow-cobalt/10'
+                  : 'bg-white text-slate-500 border-slate-200 hover:border-cobalt/30 hover:bg-slate-50'"
               >
                 <i :class="opt.icon" class="text-xs"></i>
                 <span>{{ opt.label }}</span>
@@ -49,14 +49,14 @@
           <div class="mt-8 flex gap-4">
             <button 
               @click="emit('close')" 
-              class="flex-1 py-4 rounded-2xl border-2 border-slate-100 font-bold text-slate-500 hover:bg-slate-50 transition-all"
+              class="flex-1 py-4 rounded-2xl border-2 border-border-subtle font-bold text-slate-500 hover:bg-slate-50 transition-all"
             >
               Batal
             </button>
             <button 
               @click="cropImage" 
               :disabled="isProcessing"
-              class="flex-1 py-4 rounded-2xl bg-mocha text-white font-bold shadow-xl shadow-mocha/20 hover:bg-dark transition-all disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              class="flex-1 py-4 rounded-2xl bg-cobalt text-white font-bold shadow-xl shadow-cobalt/20 hover:bg-ink transition-all disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               <template v-if="isProcessing">
                 <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">

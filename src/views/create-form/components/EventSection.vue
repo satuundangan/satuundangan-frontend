@@ -2,7 +2,7 @@
   <section class="space-y-6">
     <div v-if="sections.map" class="space-y-4" data-field="isSingleEvent">
       <div>
-        <label class="block text-mocha font-semibold">Apakah Acara Digabung? <span class="text-red-500">*</span></label>
+        <label class="block text-cobalt font-semibold">Apakah Acara Digabung? <span class="text-red-500">*</span></label>
         <div class="flex items-center gap-4">
           <label class="flex items-center gap-2">
             <input type="radio" :value="true" v-model="formData.isSingleEvent" @change="emit('validate', 'isSingleEvent')" />
@@ -29,7 +29,7 @@
           <p v-if="validationErrors.map" class="text-sm text-red-500">{{ validationErrors.map }}</p>
         </div>
         <div data-field="dateTime">
-          <label class="block text-sm font-semibold text-mocha">Tanggal &amp; Waktu Acara <span class="text-red-500">*</span></label>
+          <label class="block text-sm font-semibold text-cobalt">Tanggal &amp; Waktu Acara <span class="text-red-500">*</span></label>
           <input
             v-model="formData.dateTime"
             type="datetime-local"
@@ -59,7 +59,7 @@
           <p v-if="validationErrors.akadMap" class="text-sm text-red-500">{{ validationErrors.akadMap }}</p>
           <input v-model="formData.akadDesc" type="text" placeholder="Keterangan Lokasi Akad" class="w-full rounded-xl border border-gray-300 bg-white p-2" />
           <div data-field="akadDateTime">
-            <label class="block text-sm font-semibold text-mocha">Tanggal Akad <span class="text-red-500">*</span></label>
+            <label class="block text-sm font-semibold text-cobalt">Tanggal Akad <span class="text-red-500">*</span></label>
             <input
               v-model="formData.akadDateTime"
               type="datetime-local"
@@ -82,7 +82,7 @@
           <p v-if="validationErrors.resepsiMap" class="text-sm text-red-500">{{ validationErrors.resepsiMap }}</p>
           <input v-model="formData.resepsiDesc" type="text" placeholder="Keterangan Lokasi Resepsi" class="w-full rounded-xl border border-gray-300 bg-white p-2" />
           <div data-field="resepsiDateTime">
-            <label class="block text-sm font-semibold text-mocha">Tanggal Resepsi <span class="text-red-500">*</span></label>
+            <label class="block text-sm font-semibold text-cobalt">Tanggal Resepsi <span class="text-red-500">*</span></label>
             <input
               v-model="formData.resepsiDateTime"
               type="datetime-local"
@@ -96,12 +96,12 @@
     </div>
 
     <div v-if="sections.countdown && formData.isSingleEvent === false" class="space-y-2">
-      <label class="block text-mocha font-semibold">Tanggal &amp; Waktu Acara (Untuk Countdown)</label>
+      <label class="block text-cobalt font-semibold">Tanggal &amp; Waktu Acara (Untuk Countdown)</label>
       <input v-model="formData.dateTime" type="datetime-local" class="w-full rounded-xl border border-gray-300 bg-white p-2" />
     </div>
 
     <div v-if="sections.encryptedGuest" class="space-y-2">
-      <label class="block text-mocha font-semibold">Nama Tamu Terenkripsi?</label>
+      <label class="block text-cobalt font-semibold">Nama Tamu Terenkripsi?</label>
       <select v-model="formData.encryptedGuest" class="w-full rounded-xl border border-gray-300 bg-white p-2">
         <option value="ya">Ya</option>
         <option value="tidak">Tidak</option>
@@ -125,7 +125,7 @@ const { formData, validationErrors, sections } = toRefs(props)
 
 function inputClass(error) {
   return [
-    'w-full rounded-xl border bg-white p-2 outline-none focus:border-mocha focus:ring focus:ring-mocha/20',
+    'w-full rounded-xl border bg-white p-2 outline-none focus:border-cobalt focus:ring focus:ring-cobalt/20',
     error ? 'border-red-500' : 'border-gray-300',
   ]
 }

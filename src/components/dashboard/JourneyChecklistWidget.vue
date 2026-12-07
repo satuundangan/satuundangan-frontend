@@ -1,7 +1,7 @@
 <template>
   <div 
     data-tour="dashboard-journey-checklist"
-    class="bg-white rounded-xl border border-stone-200/80 p-5 md:p-6 relative transition-colors duration-200"
+    class="bg-white rounded-xl border border-border-subtle p-5 md:p-6 relative transition-colors duration-200"
   >
     <!-- Header Section -->
     <div class="relative z-10 flex flex-col gap-4">
@@ -9,14 +9,14 @@
         <div class="flex items-center gap-3.5 min-w-0">
           <div 
             class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 border transition-colors"
-            :class="progressPercentage === 100 ? 'bg-emerald-50 text-emerald-700 border-emerald-200/80' : 'bg-stone-100 text-[#8f5e38] border-stone-200/80'"
+            :class="progressPercentage === 100 ? 'bg-emerald-50 text-emerald-700 border-emerald-200/80' : 'bg-stone-100 text-cobalt border-border-subtle'"
           >
             <i :class="progressPercentage === 100 ? 'fa-solid fa-circle-check text-base' : 'fa-solid fa-list-check text-sm'"></i>
           </div>
 
           <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
-              <h3 class="text-sm md:text-base font-semibold text-stone-900 tracking-tight">
+              <h3 class="text-sm md:text-base font-semibold text-ink tracking-tight">
                 Panduan Persiapan Undangan
               </h3>
               <span 
@@ -26,7 +26,7 @@
                 {{ completedCount }}/{{ steps.length }} Selesai
               </span>
             </div>
-            <p class="text-xs text-stone-500 mt-0.5 line-clamp-1">
+            <p class="text-xs text-ink-muted mt-0.5 line-clamp-1">
               {{ motivationMessage }}
             </p>
           </div>
@@ -36,14 +36,14 @@
         <div class="flex items-center gap-2 shrink-0">
           <div class="text-right hidden sm:block">
             <span class="text-xs font-semibold text-stone-800 tabular-nums">{{ progressPercentage }}%</span>
-            <span class="text-[11px] text-stone-400 block">Progres</span>
+            <span class="text-[11px] text-ink-muted block">Progres</span>
           </div>
 
           <button 
             type="button"
             data-test="collapse-btn"
             @click="toggleCollapse"
-            class="p-2 text-stone-400 hover:text-stone-800 hover:bg-stone-100 rounded-lg transition-colors cursor-pointer"
+            class="p-2 text-ink-muted hover:text-stone-800 hover:bg-stone-100 rounded-lg transition-colors cursor-pointer"
             :title="isCollapsed ? 'Buka panduan langkah' : 'Ciutkan panduan langkah'"
             :aria-label="isCollapsed ? 'Buka panduan langkah' : 'Ciutkan panduan langkah'"
           >
@@ -60,11 +60,11 @@
         <div class="h-1.5 w-full bg-stone-100 rounded-full overflow-hidden flex items-center">
           <div 
             class="h-full rounded-full transition-all duration-500 ease-out"
-            :class="progressPercentage === 100 ? 'bg-emerald-600' : 'bg-[#8f5e38]'"
+            :class="progressPercentage === 100 ? 'bg-emerald-600' : 'bg-cobalt'"
             :style="{ width: `${progressPercentage}%` }"
           ></div>
         </div>
-        <div class="flex justify-between items-center text-[11px] text-stone-400 sm:hidden">
+        <div class="flex justify-between items-center text-[11px] text-ink-muted sm:hidden">
           <span>Progres Anda</span>
           <span class="font-semibold text-stone-700 tabular-nums">{{ progressPercentage }}%</span>
         </div>
@@ -86,13 +86,13 @@
         <div>
           <!-- Step Top Header -->
           <div class="flex items-center justify-between gap-2 mb-2.5">
-            <span class="text-[11px] font-semibold" :class="step.completed ? 'text-emerald-700' : isCurrentStep(index) ? 'text-[#8f5e38]' : 'text-stone-400'">
+            <span class="text-[11px] font-semibold" :class="step.completed ? 'text-emerald-700' : isCurrentStep(index) ? 'text-cobalt' : 'text-ink-muted'">
               Langkah {{ index + 1 }}
             </span>
             
             <div 
               class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-semibold shrink-0 tabular-nums"
-              :class="step.completed ? 'bg-emerald-600 text-white' : isCurrentStep(index) ? 'bg-stone-900 text-white' : 'bg-stone-200 text-stone-600'"
+              :class="step.completed ? 'bg-emerald-600 text-white' : isCurrentStep(index) ? 'bg-ink text-white' : 'bg-stone-200 text-stone-600'"
             >
               <i v-if="step.completed" class="fa-solid fa-check text-[10px]"></i>
               <span v-else>{{ index + 1 }}</span>
@@ -100,11 +100,11 @@
           </div>
 
           <!-- Step Title & Description -->
-          <h4 class="text-xs font-semibold text-stone-900 mb-1 flex items-center gap-1.5">
-            <i :class="[step.icon, step.completed ? 'text-emerald-600' : 'text-stone-400']" class="text-[11px]"></i>
+          <h4 class="text-xs font-semibold text-ink mb-1 flex items-center gap-1.5">
+            <i :class="[step.icon, step.completed ? 'text-emerald-600' : 'text-ink-muted']" class="text-[11px]"></i>
             <span>{{ step.title }}</span>
           </h4>
-          <p class="text-[11px] leading-relaxed mb-3" :class="step.completed ? 'text-emerald-800/90' : 'text-stone-500'">
+          <p class="text-[11px] leading-relaxed mb-3" :class="step.completed ? 'text-emerald-800/90' : 'text-ink-muted'">
             {{ step.statusText }}
           </p>
         </div>
@@ -160,8 +160,8 @@ const step1Completed = computed(() => {
 const step2Completed = computed(() => {
   const inv = latestInvitation.value
   if (!inv) return false
-  const groom = (inv.groomName || inv.groom_name || '').trim()
-  const bride = (inv.brideName || inv.bride_name || '').trim()
+  const groom = (inv.groomName || inv.groom_name || inv.content?.groomName || '').trim()
+  const bride = (inv.brideName || inv.bride_name || inv.content?.brideName || '').trim()
   return Boolean(groom && bride)
 })
 
@@ -194,8 +194,8 @@ const steps = computed(() => {
   // Step 2 Status Text
   let s2Text = 'Isi nama calon mempelai dan detail akad/resepsi.'
   if (step2Completed.value) {
-    const groom = (inv.groomName || inv.groom_name || '').trim()
-    const bride = (inv.brideName || inv.bride_name || '').trim()
+    const groom = (inv.groomName || inv.groom_name || inv.content?.groomName || '').trim()
+    const bride = (inv.brideName || inv.bride_name || inv.content?.brideName || '').trim()
     s2Text = `${groom} & ${bride}`
   }
 
@@ -205,10 +205,30 @@ const steps = computed(() => {
     s3Text = `${props.stats?.guests || 0} tamu telah didaftarkan`
   }
 
-  // Step 4 Status Text
+  // Step 4 Status Text & Target
+  const isPending = Boolean(
+    inv &&
+      !inv.isPublished &&
+      (inv.paymentStatus === 'pending' ||
+        inv.latestPaymentStatus === 'pending' ||
+        inv.latestOrderId),
+  )
   let s4Text = 'Aktifkan paket undangan dan bagikan ke kerabat.'
+  let s4ActionLabel = 'Aktifkan Undangan'
+  let s4ActionTo = inv?.slug ? `/checkout?slug=${encodeURIComponent(inv.slug)}` : '/templates'
   if (step4Completed.value) {
     s4Text = 'Undangan sudah aktif & siap disebarkan'
+    s4ActionLabel = 'Sebar WhatsApp'
+    s4ActionTo = invId ? `/guests?invitationId=${invId}` : '/guests'
+  } else if (isPending) {
+    s4Text = 'Pembayaran menunggu penyelesaian agar undangan aktif.'
+    s4ActionLabel = 'Lanjutkan Pembayaran'
+    s4ActionTo = inv.latestOrderId
+      ? `/payment/pending?order_id=${encodeURIComponent(inv.latestOrderId)}`
+      : `/checkout?slug=${encodeURIComponent(inv.slug)}`
+  } else if (inv) {
+    s4Text = 'Aktifkan paket undangan agar link bisa dibuka semua tamu.'
+    s4ActionLabel = 'Lanjutkan Pembayaran'
   }
 
   return [
@@ -245,8 +265,8 @@ const steps = computed(() => {
       completed: step4Completed.value,
       icon: 'fa-solid fa-paper-plane',
       statusText: s4Text,
-      actionLabel: step4Completed.value ? 'Sebar WhatsApp' : 'Uji & Sebar',
-      actionTo: invId ? `/guests?invitationId=${invId}` : '/templates'
+      actionLabel: s4ActionLabel,
+      actionTo: s4ActionTo
     }
   ]
 })
@@ -281,9 +301,9 @@ const progressBadgeClass = computed(() => {
     return 'bg-emerald-50 text-emerald-700 border-emerald-200'
   }
   if (completedCount.value > 0) {
-    return 'bg-stone-100 text-[#8f5e38] border-stone-200'
+    return 'bg-stone-100 text-cobalt border-border-subtle'
   }
-  return 'bg-stone-100 text-stone-500 border-stone-200'
+  return 'bg-stone-100 text-ink-muted border-border-subtle'
 })
 
 function isCurrentStep(index) {
@@ -297,9 +317,9 @@ function getStepCardClass(step, index) {
     return 'bg-emerald-50/40 border-emerald-200/60'
   }
   if (isCurrentStep(index)) {
-    return 'bg-[#FAF8F5] border-[#a47148]/60'
+    return 'bg-surface border-cobalt/60'
   }
-  return 'bg-stone-50/60 border-stone-200/70'
+  return 'bg-stone-50/60 border-border-subtle'
 }
 
 function getStepButtonClass(step, index) {
@@ -307,16 +327,16 @@ function getStepButtonClass(step, index) {
     return 'bg-emerald-100/70 hover:bg-emerald-200/80 text-emerald-800'
   }
   if (isCurrentStep(index)) {
-    return 'bg-stone-900 hover:bg-stone-800 text-white'
+    return 'bg-ink hover:bg-cobalt-dark text-white'
   }
-  return 'bg-white hover:bg-stone-100 text-stone-700 border border-stone-200/80'
+  return 'bg-white hover:bg-stone-100 text-stone-700 border border-border-subtle'
 }
 
 function toggleCollapse() {
   isCollapsed.value = !isCollapsed.value
   try {
     localStorage.setItem(STORAGE_KEY, String(isCollapsed.value))
-  } catch (e) {
+  } catch {
     // Ignore localStorage errors (e.g. quota or sandbox)
   }
 }
@@ -330,7 +350,7 @@ onMounted(() => {
       // Default to collapsed when 100% completed so experienced users have a clean dashboard
       isCollapsed.value = true
     }
-  } catch (e) {
+  } catch {
     // Ignore localStorage errors
   }
 })

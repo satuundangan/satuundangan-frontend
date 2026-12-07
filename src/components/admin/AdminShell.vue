@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen flex bg-slate-50 text-slate-900">
+  <div class="min-h-screen flex bg-slate-50 text-ink font-sans">
     <a
       href="#admin-main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:p-3 focus:text-blue-700 focus:shadow-lg"
@@ -7,7 +7,7 @@
     >
     <AdminSidebar class="hidden lg:flex" :inert="isMobileMenuOpen || undefined" />
     <div class="flex-1 flex flex-col min-w-0" :inert="isMobileMenuOpen || undefined">
-      <header class="border-b border-slate-200 bg-white">
+      <header class="border-b border-border-subtle bg-white">
         <div
           class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 px-4 py-4 sm:px-6"
         >
@@ -41,8 +41,8 @@
                   }}</span>
                 </template>
               </nav>
-              <h1 class="text-xl font-semibold">{{ title }}</h1>
-              <p v-if="description" class="text-sm text-slate-500">{{ description }}</p>
+              <h1 class="font-display text-xl font-semibold text-ink">{{ title }}</h1>
+              <p v-if="description" class="text-sm text-slate-600">{{ description }}</p>
             </div>
           </div>
           <div class="flex flex-col sm:flex-row gap-3 sm:items-center w-full sm:w-auto">
@@ -73,7 +73,7 @@
               v-if="actionLabel"
               type="button"
               @click="emit('action')"
-              class="inline-flex min-h-11 items-center justify-center rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+              class="inline-flex min-h-11 items-center justify-center rounded-full bg-cobalt px-5 py-2 text-sm font-semibold text-white shadow-xs shadow-cobalt/20 transition hover:bg-cobalt-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 cursor-pointer"
             >
               {{ actionLabel }}
             </button>

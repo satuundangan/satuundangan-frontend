@@ -1,15 +1,15 @@
 <template>
-  <div class="flex h-screen bg-[#f8f7f4] text-stone-800 overflow-hidden font-sans select-none">
+  <div class="flex h-screen bg-surface text-ink overflow-hidden font-sans select-none">
     <!-- LEFT SIDEBAR: Studio Editor Style Vertical Sub-Nav -->
     <nav class="w-16 md:w-20 bg-white border-r border-stone-200/80 flex flex-col items-center py-5 justify-between z-30 shrink-0 shadow-xs">
       <div class="flex flex-col items-center gap-4 w-full">
         <!-- Logo -->
         <router-link
           to="/admin"
-          class="w-11 h-11 md:w-12 md:h-12 rounded-2xl bg-white border border-stone-200 p-1 flex items-center justify-center shadow-sm hover:scale-105 transition-transform"
+          class="w-11 h-11 md:w-12 md:h-12 rounded-2xl bg-white border border-border-subtle p-1 flex items-center justify-center shadow-xs hover:scale-105 transition-transform"
           title="Kembali ke Dashboard Admin"
         >
-          <img src="/logo_satuundangan.png" alt="Satu Undangan" class="w-full h-full object-contain" />
+          <BrandLogo variant="light" size="sm" :showWordmark="false" />
         </router-link>
 
         <div class="w-8 h-[1px] bg-stone-200"></div>
@@ -23,8 +23,8 @@
             class="w-12 h-12 md:w-14 md:h-14 rounded-2xl flex flex-col items-center justify-center gap-1 transition-all"
             :class="
               activeTab === tab.id
-                ? 'bg-mocha text-white shadow-lg shadow-mocha/20 scale-105 font-bold'
-                : 'text-stone-400 hover:text-mocha hover:bg-stone-50'
+                ? 'bg-cobalt text-white shadow-lg shadow-cobalt/20 scale-105 font-bold'
+                : 'text-stone-400 hover:text-cobalt hover:bg-stone-50'
             "
             :title="tab.label"
           >
@@ -49,12 +49,12 @@
       <!-- Drawer Header -->
       <div class="px-5 py-4 border-b border-stone-100 flex items-center justify-between">
         <div>
-          <h2 class="font-serif font-bold text-base text-stone-900 leading-tight">
+          <h2 class="font-display font-bold text-base text-stone-900 leading-tight">
             {{ currentTabTitle }}
           </h2>
           <p class="text-[10px] text-stone-400">Sesuaikan tampilan postingan</p>
         </div>
-        <span class="text-[10px] bg-mocha/10 text-mocha font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">
+        <span class="text-[10px] bg-cobalt/10 text-cobalt font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">
           IG Creator
         </span>
       </div>
@@ -64,9 +64,9 @@
         <!-- TAB 1: TEMPLATES & PRESETS -->
         <div v-if="activeTab === 'templates'" class="space-y-5">
           <!-- 1. FULL CAROUSEL DECK PRESETS (Loads All Slides at Once!) -->
-          <div class="p-4 rounded-2xl bg-[#fffaf3] border border-amber-200/70 shadow-xs space-y-3">
+          <div class="p-4 rounded-2xl bg-surface border border-amber-200/70 shadow-xs space-y-3">
             <div class="flex items-center justify-between">
-              <span class="font-bold text-mocha flex items-center gap-1.5">
+              <span class="font-bold text-cobalt flex items-center gap-1.5">
                 <i class="pi pi-sparkles text-xs text-amber-500"></i> Full Carousel Decks
               </span>
               <span class="text-[9px] bg-amber-500/10 text-amber-800 px-2 py-0.5 rounded-full font-bold">1-Klik 5-7 Slide</span>
@@ -79,13 +79,13 @@
                 v-for="deck in FULL_CAROUSEL_DECKS"
                 :key="deck.id"
                 @click="loadFullCarouselDeck(deck)"
-                class="w-full px-3 py-2.5 rounded-xl bg-white hover:bg-mocha/5 hover:border-mocha/40 border border-amber-200/80 text-stone-800 hover:text-mocha transition-all flex items-center justify-between shadow-xs group"
+                class="w-full px-3 py-2.5 rounded-xl bg-white hover:bg-cobalt/5 hover:border-cobalt/40 border border-amber-200/80 text-stone-800 hover:text-cobalt transition-all flex items-center justify-between shadow-xs group"
               >
                 <div class="flex items-center gap-2 truncate">
                   <span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
                   <span class="font-bold text-xs truncate">{{ deck.title }}</span>
                 </div>
-                <span class="text-[10px] bg-stone-100 group-hover:bg-mocha/10 group-hover:text-mocha text-stone-500 px-2 py-0.5 rounded-md font-semibold shrink-0">
+                <span class="text-[10px] bg-stone-100 group-hover:bg-cobalt/10 group-hover:text-cobalt text-stone-500 px-2 py-0.5 rounded-md font-semibold shrink-0">
                   {{ deck.slides.length }} Slide
                 </span>
               </button>
@@ -106,11 +106,11 @@
                 class="p-2.5 rounded-2xl border text-center transition-all flex flex-col items-center gap-1.5 shadow-xs"
                 :class="
                   currentSlide.type === t.id
-                    ? 'bg-mocha text-white border-mocha font-bold shadow-md shadow-mocha/20'
+                    ? 'bg-cobalt text-white border-cobalt font-bold shadow-md shadow-cobalt/20'
                     : 'bg-stone-50 border-stone-200 text-stone-600 hover:bg-stone-100 hover:text-stone-900'
                 "
               >
-                <i :class="['pi', t.icon, 'text-sm', currentSlide.type === t.id ? 'text-white' : 'text-mocha']"></i>
+                <i :class="['pi', t.icon, 'text-sm', currentSlide.type === t.id ? 'text-white' : 'text-cobalt']"></i>
                 <span class="text-[10px] leading-tight">{{ t.name }}</span>
               </button>
             </div>
@@ -122,18 +122,18 @@
             <div class="grid grid-cols-2 gap-2">
               <button
                 @click="applyPaletteToAll(currentPal)"
-                class="px-2.5 py-2 rounded-xl bg-white border border-stone-200 hover:border-mocha text-stone-700 hover:text-mocha font-bold text-[10px] flex items-center justify-center gap-1 shadow-xs transition-colors"
+                class="px-2.5 py-2 rounded-xl bg-white border border-stone-200 hover:border-cobalt text-stone-700 hover:text-cobalt font-bold text-[10px] flex items-center justify-center gap-1 shadow-xs transition-colors"
                 title="Terapkan palet warna saat ini ke semua slide di carousel"
               >
-                <i class="pi pi-palette text-xs text-mocha"></i>
+                <i class="pi pi-palette text-xs text-cobalt"></i>
                 <span>Samakan Warna</span>
               </button>
               <button
                 @click="applyFontToAll"
-                class="px-2.5 py-2 rounded-xl bg-white border border-stone-200 hover:border-mocha text-stone-700 hover:text-mocha font-bold text-[10px] flex items-center justify-center gap-1 shadow-xs transition-colors"
+                class="px-2.5 py-2 rounded-xl bg-white border border-stone-200 hover:border-cobalt text-stone-700 hover:text-cobalt font-bold text-[10px] flex items-center justify-center gap-1 shadow-xs transition-colors"
                 title="Terapkan jenis font saat ini ke semua slide di carousel"
               >
-                <i class="pi pi-pencil text-xs text-mocha"></i>
+                <i class="pi pi-pencil text-xs text-cobalt"></i>
                 <span>Samakan Font</span>
               </button>
             </div>
@@ -144,7 +144,7 @@
             <label class="block font-bold text-stone-800">Pilih Desain Mockup Undangan</label>
             <select
               v-model="currentSlide.templateSlug"
-              class="w-full px-3 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-stone-800 text-xs focus:bg-white focus:border-mocha outline-none capitalize shadow-xs"
+              class="w-full px-3 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-stone-800 text-xs focus:bg-white focus:border-cobalt outline-none capitalize shadow-xs"
             >
               <option v-for="tpl in TEMPLATE_LIST" :key="tpl.slug" :value="tpl.slug">
                 {{ tpl.name }}
@@ -162,7 +162,7 @@
               v-model="currentSlide.badge"
               type="text"
               placeholder="Contoh: TIPS NIKAH, BONGKAR BIAYA"
-              class="w-full px-3 py-2 rounded-xl bg-stone-50 border border-stone-200 text-stone-800 text-xs focus:bg-white focus:border-mocha outline-none shadow-xs"
+              class="w-full px-3 py-2 rounded-xl bg-stone-50 border border-stone-200 text-stone-800 text-xs focus:bg-white focus:border-cobalt outline-none shadow-xs"
             />
           </div>
 
@@ -173,7 +173,7 @@
               v-model="currentSlide.title"
               rows="3"
               placeholder="Tulis headline pemikat..."
-              class="w-full px-3 py-2 rounded-xl bg-stone-50 border border-stone-200 text-stone-800 text-xs focus:bg-white focus:border-mocha outline-none leading-relaxed shadow-xs"
+              class="w-full px-3 py-2 rounded-xl bg-stone-50 border border-stone-200 text-stone-800 text-xs focus:bg-white focus:border-cobalt outline-none leading-relaxed shadow-xs"
             ></textarea>
           </div>
 
@@ -184,7 +184,7 @@
               v-model="currentSlide.subtitle"
               rows="2"
               placeholder="Tulis penjelasan..."
-              class="w-full px-3 py-2 rounded-xl bg-stone-50 border border-stone-200 text-stone-800 text-xs focus:bg-white focus:border-mocha outline-none leading-relaxed shadow-xs"
+              class="w-full px-3 py-2 rounded-xl bg-stone-50 border border-stone-200 text-stone-800 text-xs focus:bg-white focus:border-cobalt outline-none leading-relaxed shadow-xs"
             ></textarea>
           </div>
 
@@ -194,11 +194,11 @@
           <div v-if="currentSlide.type === 'body'" class="space-y-2 pt-2 border-t border-stone-100">
             <label class="block font-semibold text-stone-700">Daftar Poin</label>
             <div v-for="(p, i) in currentSlide.points" :key="i" class="flex gap-2 items-center">
-              <span class="font-bold text-mocha w-4 text-center">{{ i + 1 }}</span>
+              <span class="font-bold text-cobalt w-4 text-center">{{ i + 1 }}</span>
               <input
                 v-model="currentSlide.points[i]"
                 type="text"
-                class="flex-1 px-3 py-1.5 rounded-xl bg-stone-50 border border-stone-200 text-stone-800 text-xs focus:bg-white focus:border-mocha outline-none"
+                class="flex-1 px-3 py-1.5 rounded-xl bg-stone-50 border border-stone-200 text-stone-800 text-xs focus:bg-white focus:border-cobalt outline-none"
               />
               <button @click="removePoint(i)" class="text-stone-400 hover:text-rose-500 p-1" title="Hapus poin">
                 <i class="pi pi-times text-xs"></i>
@@ -206,7 +206,7 @@
             </div>
             <button
               @click="addPoint"
-              class="w-full py-2 border border-dashed border-stone-300 hover:border-mocha rounded-xl text-stone-500 hover:text-mocha text-xs flex items-center justify-center gap-1.5 transition-colors font-medium"
+              class="w-full py-2 border border-dashed border-stone-300 hover:border-cobalt rounded-xl text-stone-500 hover:text-cobalt text-xs flex items-center justify-center gap-1.5 transition-colors font-medium"
             >
               <i class="pi pi-plus text-xs"></i> Tambah Poin
             </button>
@@ -259,7 +259,7 @@
             </div>
             <div>
               <label class="text-[10px] text-stone-500 block mb-0.5">Hasil Kecocokan</label>
-              <input v-model="currentSlide.wetonStatus" class="w-full px-2.5 py-1.5 rounded bg-stone-50 border border-stone-200 text-xs font-bold text-mocha" />
+              <input v-model="currentSlide.wetonStatus" class="w-full px-2.5 py-1.5 rounded bg-stone-50 border border-stone-200 text-xs font-bold text-cobalt" />
             </div>
             <div>
               <label class="text-[10px] text-stone-500 block mb-0.5">Makna Penafsiran</label>
@@ -284,7 +284,7 @@
           <div v-if="currentSlide.type === 'bento'" class="space-y-3 pt-2 border-t border-stone-100">
             <label class="block font-bold text-stone-800">Item Bento Grid (4 Fitur)</label>
             <div v-for="(b, idx) in (currentSlide.bentoItems || defaultBentoItems)" :key="idx" class="p-2.5 bg-stone-50 rounded-xl border border-stone-200 space-y-1.5">
-              <span class="text-[10px] font-bold text-mocha">Fitur 0{{ idx + 1 }}</span>
+              <span class="text-[10px] font-bold text-cobalt">Fitur 0{{ idx + 1 }}</span>
               <input v-model="b.title" placeholder="Judul Fitur" class="w-full px-2.5 py-1 rounded-lg bg-white border border-stone-200 text-xs font-semibold" />
               <input v-model="b.desc" placeholder="Keterangan singkat" class="w-full px-2.5 py-1 rounded-lg bg-white border border-stone-200 text-xs" />
             </div>
@@ -295,17 +295,17 @@
             <label class="block font-bold text-stone-800">Tanya Jawab Manten (FAQ)</label>
             <div class="space-y-2">
               <div class="p-2.5 bg-stone-50 rounded-xl border border-stone-200 space-y-1">
-                <span class="text-[10px] font-bold text-mocha">Pertanyaan 1</span>
+                <span class="text-[10px] font-bold text-cobalt">Pertanyaan 1</span>
                 <input v-model="currentSlide.faqQ1" class="w-full px-2.5 py-1 rounded bg-white border border-stone-200 text-xs font-semibold" />
                 <textarea v-model="currentSlide.faqA1" rows="2" class="w-full px-2.5 py-1 rounded bg-white border border-stone-200 text-xs" placeholder="Jawaban"></textarea>
               </div>
               <div class="p-2.5 bg-stone-50 rounded-xl border border-stone-200 space-y-1">
-                <span class="text-[10px] font-bold text-mocha">Pertanyaan 2</span>
+                <span class="text-[10px] font-bold text-cobalt">Pertanyaan 2</span>
                 <input v-model="currentSlide.faqQ2" class="w-full px-2.5 py-1 rounded bg-white border border-stone-200 text-xs font-semibold" />
                 <textarea v-model="currentSlide.faqA2" rows="2" class="w-full px-2.5 py-1 rounded bg-white border border-stone-200 text-xs" placeholder="Jawaban"></textarea>
               </div>
               <div class="p-2.5 bg-stone-50 rounded-xl border border-stone-200 space-y-1">
-                <span class="text-[10px] font-bold text-mocha">Pertanyaan 3</span>
+                <span class="text-[10px] font-bold text-cobalt">Pertanyaan 3</span>
                 <input v-model="currentSlide.faqQ3" class="w-full px-2.5 py-1 rounded bg-white border border-stone-200 text-xs font-semibold" />
                 <textarea v-model="currentSlide.faqA3" rows="2" class="w-full px-2.5 py-1 rounded bg-white border border-stone-200 text-xs" placeholder="Jawaban"></textarea>
               </div>
@@ -331,7 +331,7 @@
               <label class="block font-bold text-stone-800">Pengaturan Tipografi</label>
               <button
                 @click="applyFontToAll"
-                class="text-[10px] text-mocha font-bold hover:underline flex items-center gap-1"
+                class="text-[10px] text-cobalt font-bold hover:underline flex items-center gap-1"
                 title="Terapkan font ini ke semua slide di carousel"
               >
                 <i class="pi pi-sync text-[9px]"></i>
@@ -342,9 +342,9 @@
               <label class="text-[11px] text-stone-500 block mb-1">Jenis Huruf (Font Family)</label>
               <select
                 v-model="currentSlide.fontFamily"
-                class="w-full px-3 py-2 rounded-xl bg-stone-50 border border-stone-200 text-stone-800 text-xs focus:bg-white focus:border-mocha outline-none shadow-xs"
+                class="w-full px-3 py-2 rounded-xl bg-stone-50 border border-stone-200 text-stone-800 text-xs focus:bg-white focus:border-cobalt outline-none shadow-xs"
               >
-                <option value="font-serif">Playfair Display (Luxury Editorial)</option>
+                <option value="font-display">Playfair Display (Luxury Editorial)</option>
                 <option value="font-sans">Inter (Modern Clean Sans)</option>
                 <option value="font-montserrat">Montserrat (Bold Modern)</option>
                 <option value="font-alex">Alex Brush (Romantic Script)</option>
@@ -354,7 +354,7 @@
             <div>
               <div class="flex items-center justify-between text-[11px] text-stone-500 mb-1">
                 <span>Ukuran Judul</span>
-                <span class="font-bold text-mocha">{{ currentSlide.fontSize || 66 }}px</span>
+                <span class="font-bold text-cobalt">{{ currentSlide.fontSize || 66 }}px</span>
               </div>
               <input
                 type="range"
@@ -362,7 +362,7 @@
                 min="38"
                 max="96"
                 step="2"
-                class="w-full accent-mocha cursor-pointer"
+                class="w-full accent-cobalt cursor-pointer"
               />
             </div>
 
@@ -374,7 +374,7 @@
                   :key="align"
                   @click="currentSlide.textAlign = align"
                   class="px-2.5 py-1 rounded-lg text-xs transition-colors"
-                  :class="currentSlide.textAlign === align ? 'bg-white text-mocha font-bold shadow-xs' : 'text-stone-500 hover:text-stone-800'"
+                  :class="currentSlide.textAlign === align ? 'bg-white text-cobalt font-bold shadow-xs' : 'text-stone-500 hover:text-stone-800'"
                   :title="`Rata ${align}`"
                 >
                   <i :class="`pi pi-align-${align}`"></i>
@@ -382,7 +382,7 @@
                 <button
                   @click="currentSlide.isUppercase = !currentSlide.isUppercase"
                   class="px-2.5 py-1 rounded-lg text-xs transition-colors font-bold"
-                  :class="currentSlide.isUppercase ? 'bg-white text-mocha shadow-xs' : 'text-stone-500 hover:text-stone-800'"
+                  :class="currentSlide.isUppercase ? 'bg-white text-cobalt shadow-xs' : 'text-stone-500 hover:text-stone-800'"
                   title="Toggle Huruf Kapital (UPPERCASE)"
                 >
                   AA
@@ -401,14 +401,14 @@
               <button
                 @click="applyScope = 'current'"
                 class="px-2.5 py-1 rounded-lg font-bold transition-all"
-                :class="applyScope === 'current' ? 'bg-mocha text-white shadow-xs' : 'text-stone-500 hover:text-stone-800'"
+                :class="applyScope === 'current' ? 'bg-cobalt text-white shadow-xs' : 'text-stone-500 hover:text-stone-800'"
               >
                 Slide Ini
               </button>
               <button
                 @click="applyScope = 'all'"
                 class="px-2.5 py-1 rounded-lg font-bold transition-all"
-                :class="applyScope === 'all' ? 'bg-mocha text-white shadow-xs' : 'text-stone-500 hover:text-stone-800'"
+                :class="applyScope === 'all' ? 'bg-cobalt text-white shadow-xs' : 'text-stone-500 hover:text-stone-800'"
               >
                 Semua Slide
               </button>
@@ -419,7 +419,7 @@
             <label class="block font-bold text-stone-800">Preset Palet Brand</label>
             <button
               @click="applyPaletteToAll(currentPal)"
-              class="text-[10px] text-mocha font-bold hover:underline flex items-center gap-1"
+              class="text-[10px] text-cobalt font-bold hover:underline flex items-center gap-1"
               title="Samakan warna semua slide dengan palet saat ini"
             >
               <i class="pi pi-sync text-[9px]"></i>
@@ -433,7 +433,7 @@
               :key="pal.id"
               @click="applyPalette(pal)"
               class="p-3 rounded-2xl border flex items-center justify-between transition-all shadow-xs"
-              :class="currentSlide.paletteId === pal.id && !hasCustomHex ? 'border-mocha bg-mocha/5 font-bold' : 'border-stone-200 bg-white hover:bg-stone-50'"
+              :class="currentSlide.paletteId === pal.id && !hasCustomHex ? 'border-cobalt bg-cobalt/5 font-bold' : 'border-stone-200 bg-white hover:bg-stone-50'"
             >
               <div class="flex items-center gap-3">
                 <div class="flex -space-x-2">
@@ -443,7 +443,7 @@
                 </div>
                 <span class="font-medium text-xs text-stone-800">{{ pal.name }}</span>
               </div>
-              <i v-if="currentSlide.paletteId === pal.id && !hasCustomHex" class="pi pi-check text-mocha text-xs font-bold"></i>
+              <i v-if="currentSlide.paletteId === pal.id && !hasCustomHex" class="pi pi-check text-cobalt text-xs font-bold"></i>
             </button>
           </div>
 
@@ -502,7 +502,7 @@
                   :key="pat.id"
                   @click="currentSlide.bgPattern = pat.id"
                   class="py-1.5 rounded-xl border text-[11px] font-medium transition-all"
-                  :class="currentSlide.bgPattern === pat.id ? 'bg-mocha text-white border-mocha font-bold shadow-xs' : 'bg-stone-50 border-stone-200 text-stone-600 hover:bg-stone-100'"
+                  :class="currentSlide.bgPattern === pat.id ? 'bg-cobalt text-white border-cobalt font-bold shadow-xs' : 'bg-stone-50 border-stone-200 text-stone-600 hover:bg-stone-100'"
                 >
                   {{ pat.label }}
                 </button>
@@ -511,7 +511,7 @@
                 @click="applyBgPatternToAll"
                 class="w-full py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600 text-[10px] font-bold transition-colors flex items-center justify-center gap-1 shadow-xs"
               >
-                <i class="pi pi-check text-[9px] text-mocha"></i>
+                <i class="pi pi-check text-[9px] text-cobalt"></i>
                 <span>Terapkan Latar ke Semua Slide</span>
               </button>
             </div>
@@ -529,7 +529,7 @@
                 :key="stk.id"
                 @click="toggleSticker(stk)"
                 class="p-2.5 rounded-2xl border flex flex-col items-center gap-1.5 transition-all text-center group shadow-xs"
-                :class="currentSlide.selectedStickers.includes(stk.file) ? 'border-mocha bg-mocha/10 ring-2 ring-mocha/20' : 'border-stone-200 bg-stone-50 hover:bg-white'"
+                :class="currentSlide.selectedStickers.includes(stk.file) ? 'border-cobalt bg-cobalt/10 ring-2 ring-cobalt/20' : 'border-stone-200 bg-stone-50 hover:bg-white'"
               >
                 <img :src="stk.file" :alt="stk.name" class="w-10 h-10 object-contain drop-shadow group-hover:scale-110 transition-transform" />
                 <span class="text-[10px] text-stone-700 font-medium truncate w-full">{{ stk.name }}</span>
@@ -547,7 +547,7 @@
                 :key="orn.id"
                 @click="toggleOrnament(orn)"
                 class="p-2.5 rounded-2xl border flex items-center gap-2.5 transition-all shadow-xs"
-                :class="currentSlide.selectedOrnament === orn.file ? 'border-mocha bg-mocha/10 ring-2 ring-mocha/20' : 'border-stone-200 bg-stone-50 hover:bg-white'"
+                :class="currentSlide.selectedOrnament === orn.file ? 'border-cobalt bg-cobalt/10 ring-2 ring-cobalt/20' : 'border-stone-200 bg-stone-50 hover:bg-white'"
               >
                 <img :src="orn.file" :alt="orn.name" class="w-8 h-8 object-contain" />
                 <span class="text-[11px] text-stone-700 font-medium truncate">{{ orn.name }}</span>
@@ -561,10 +561,10 @@
           <label class="block font-bold text-stone-800">Upload Foto Pengantin / Klien</label>
           <div
             @click="$refs.fileInputRef.click()"
-            class="border-2 border-dashed border-stone-300 hover:border-mocha rounded-2xl p-6 text-center cursor-pointer bg-stone-50 hover:bg-mocha/5 transition-all group"
+            class="border-2 border-dashed border-stone-300 hover:border-cobalt rounded-2xl p-6 text-center cursor-pointer bg-stone-50 hover:bg-cobalt/5 transition-all group"
           >
-            <i class="pi pi-cloud-upload text-3xl text-stone-400 group-hover:text-mocha mb-2 transition-colors"></i>
-            <p class="font-bold text-xs text-stone-700 group-hover:text-mocha">Pilih Foto dari Komputer</p>
+            <i class="pi pi-cloud-upload text-3xl text-stone-400 group-hover:text-cobalt mb-2 transition-colors"></i>
+            <p class="font-bold text-xs text-stone-700 group-hover:text-cobalt">Pilih Foto dari Komputer</p>
             <p class="text-[10px] text-stone-400 mt-1">PNG, JPG, WebP (Maks 10MB)</p>
             <input ref="fileInputRef" type="file" accept="image/*" class="hidden" @change="handleFileUpload" />
           </div>
@@ -597,7 +597,7 @@
               @click="undo"
               :disabled="!canUndo"
               class="px-2.5 py-1.5 rounded-lg text-xs transition-colors flex items-center gap-1 disabled:opacity-30 disabled:cursor-not-allowed"
-              :class="canUndo ? 'text-stone-700 hover:text-mocha hover:bg-white' : 'text-stone-400'"
+              :class="canUndo ? 'text-stone-700 hover:text-cobalt hover:bg-white' : 'text-stone-400'"
               title="Undo (Cmd+Z / Ctrl+Z)"
             >
               <i class="pi pi-undo text-xs"></i>
@@ -607,7 +607,7 @@
               @click="redo"
               :disabled="!canRedo"
               class="px-2.5 py-1.5 rounded-lg text-xs transition-colors flex items-center gap-1 disabled:opacity-30 disabled:cursor-not-allowed"
-              :class="canRedo ? 'text-stone-700 hover:text-mocha hover:bg-white' : 'text-stone-400'"
+              :class="canRedo ? 'text-stone-700 hover:text-cobalt hover:bg-white' : 'text-stone-400'"
               title="Redo (Cmd+Y / Ctrl+Y)"
             >
               <i class="pi pi-refresh text-xs"></i>
@@ -624,7 +624,7 @@
               :key="dim.id"
               @click="currentDimension = dim"
               class="px-3 py-1.5 rounded-lg transition-all font-bold flex items-center gap-1.5"
-              :class="currentDimension.id === dim.id ? 'bg-mocha text-white shadow-sm' : 'text-stone-600 hover:text-stone-900'"
+              :class="currentDimension.id === dim.id ? 'bg-cobalt text-white shadow-sm' : 'text-stone-600 hover:text-stone-900'"
             >
               <i :class="['pi', dim.icon, 'text-xs']"></i>
               <span>{{ dim.label }}</span>
@@ -635,7 +635,7 @@
         <!-- Right: Safe Zone, Zoom Controls, Copy Image -->
         <div class="flex items-center gap-4">
           <label class="flex items-center gap-2 cursor-pointer text-xs font-semibold text-stone-600 hover:text-stone-900 select-none">
-            <input type="checkbox" v-model="showSafeZone" class="rounded border-stone-300 text-mocha focus:ring-mocha bg-stone-50 cursor-pointer" />
+            <input type="checkbox" v-model="showSafeZone" class="rounded border-stone-300 text-cobalt focus:ring-cobalt bg-stone-50 cursor-pointer" />
             <span>Safe Zone 1:1 Profile</span>
           </label>
 
@@ -645,10 +645,10 @@
           <button
             @click="copyImageToClipboard"
             :disabled="isExporting"
-            class="px-3.5 py-2 rounded-xl border border-stone-200 hover:border-mocha/40 bg-stone-50 hover:bg-white text-stone-700 text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs"
+            class="px-3.5 py-2 rounded-xl border border-stone-200 hover:border-cobalt/40 bg-stone-50 hover:bg-white text-stone-700 text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs"
             title="Salin gambar langsung ke clipboard tanpa download"
           >
-            <i class="pi pi-copy text-xs text-mocha"></i>
+            <i class="pi pi-copy text-xs text-cobalt"></i>
             <span>Salin Gambar</span>
           </button>
 
@@ -659,7 +659,7 @@
               :key="sc"
               @click="previewScale = sc"
               class="px-2.5 py-1 rounded-lg text-xs font-bold"
-              :class="previewScale === sc ? 'bg-white text-mocha shadow-xs' : 'text-stone-500 hover:text-stone-800'"
+              :class="previewScale === sc ? 'bg-white text-cobalt shadow-xs' : 'text-stone-500 hover:text-stone-800'"
             >
               {{ Math.round(sc * 100) }}%
             </button>
@@ -732,10 +732,10 @@
                 />
                 <div class="flex flex-col">
                   <div class="flex items-baseline leading-none">
-                    <span class="font-serif text-3xl font-extrabold tracking-tight" :style="{ color: activePrimary }">
+                    <span class="font-display text-3xl font-extrabold tracking-tight" :style="{ color: activePrimary }">
                       SatuUndangan
                     </span>
-                    <span class="font-serif text-3xl font-extrabold tracking-tight" :style="{ color: activeAccent }">
+                    <span class="font-display text-3xl font-extrabold tracking-tight" :style="{ color: activeAccent }">
                       .id
                     </span>
                   </div>
@@ -783,7 +783,7 @@
               </div>
 
               <h1
-                :class="[currentSlide.fontFamily || 'font-serif', currentSlide.isUppercase ? 'uppercase' : '']"
+                :class="[currentSlide.fontFamily || 'font-display', currentSlide.isUppercase ? 'uppercase' : '']"
                 :style="{
                   fontSize: `${currentSlide.fontSize || 66}px`,
                   color: activePrimary,
@@ -812,7 +812,7 @@
               class="relative z-10 px-20 flex-1 flex flex-col justify-center my-auto space-y-6"
             >
               <h2
-                :class="[currentSlide.fontFamily || 'font-serif', currentSlide.isUppercase ? 'uppercase' : '']"
+                :class="[currentSlide.fontFamily || 'font-display', currentSlide.isUppercase ? 'uppercase' : '']"
                 :style="{
                   fontSize: `${(currentSlide.fontSize || 66) * 0.75}px`,
                   color: activePrimary,
@@ -856,7 +856,7 @@
             >
               <div class="text-center mb-8">
                 <h2
-                  :class="[currentSlide.fontFamily || 'font-serif', currentSlide.isUppercase ? 'uppercase' : '']"
+                  :class="[currentSlide.fontFamily || 'font-display', currentSlide.isUppercase ? 'uppercase' : '']"
                   :style="{ fontSize: `${(currentSlide.fontSize || 66) * 0.75}px`, color: activePrimary }"
                   class="font-black leading-tight"
                 >
@@ -927,7 +927,7 @@
                   Koleksi Tema Pernikahan
                 </span>
                 <h2
-                  :class="[currentSlide.fontFamily || 'font-serif', currentSlide.isUppercase ? 'uppercase' : '']"
+                  :class="[currentSlide.fontFamily || 'font-display', currentSlide.isUppercase ? 'uppercase' : '']"
                   :style="{
                     fontSize: `${(currentSlide.fontSize || 66) * 0.8}px`,
                     color: activePrimary,
@@ -977,14 +977,14 @@
                 </div>
 
                 <!-- Review Quote -->
-                <p class="font-serif italic text-[36px] leading-[1.45] text-stone-800 mb-10">
+                <p class="font-display italic text-[36px] leading-[1.45] text-stone-800 mb-10">
                   "{{ currentSlide.title }}"
                 </p>
 
                 <!-- Author info -->
                 <div class="flex items-center justify-between border-t border-stone-200/80 pt-8">
                   <div class="flex items-center gap-5">
-                    <div class="w-18 h-18 rounded-full overflow-hidden border-2 border-mocha/30 shadow bg-stone-100 flex items-center justify-center text-mocha font-serif text-2xl font-black">
+                    <div class="w-18 h-18 rounded-full overflow-hidden border-2 border-cobalt/30 shadow bg-stone-100 flex items-center justify-center text-cobalt font-display text-2xl font-black">
                       {{ (currentSlide.testiAuthor || 'Rani & Aldi')[0] }}
                     </div>
                     <div>
@@ -1002,7 +1002,7 @@
             <!-- CANVAS BODY: TYPE 6 - PRICE LIST (3 TIERS) -->
             <div v-if="currentSlide.type === 'pricing'" class="relative z-10 px-20 flex-1 flex flex-col justify-center my-auto text-center">
               <h2
-                :class="[currentSlide.fontFamily || 'font-serif', currentSlide.isUppercase ? 'uppercase' : '']"
+                :class="[currentSlide.fontFamily || 'font-display', currentSlide.isUppercase ? 'uppercase' : '']"
                 :style="{ fontSize: `${(currentSlide.fontSize || 66) * 0.8}px`, color: activePrimary }"
                 class="font-black leading-tight mb-3"
               >
@@ -1030,13 +1030,13 @@
                 </div>
 
                 <!-- Premium (Best Seller) -->
-                <div class="p-8 rounded-3xl border-2 border-mocha bg-[#fffaf3] text-stone-900 shadow-2xl flex flex-col justify-between relative transform -translate-y-3">
-                  <span class="absolute -top-4 right-6 bg-mocha text-white text-[11px] font-black px-4 py-1 rounded-full uppercase tracking-widest shadow">
+                <div class="p-8 rounded-3xl border-2 border-cobalt bg-surface text-stone-900 shadow-2xl flex flex-col justify-between relative transform -translate-y-3">
+                  <span class="absolute -top-4 right-6 bg-cobalt text-white text-[11px] font-black px-4 py-1 rounded-full uppercase tracking-widest shadow">
                     Best Seller
                   </span>
                   <div>
-                    <span class="text-xs font-bold text-mocha uppercase tracking-widest block">Paket Premium</span>
-                    <span class="text-4xl font-black text-mocha mt-2 block">Rp 79.000</span>
+                    <span class="text-xs font-bold text-cobalt uppercase tracking-widest block">Paket Premium</span>
+                    <span class="text-4xl font-black text-cobalt mt-2 block">Rp 79.000</span>
                     <ul class="mt-6 space-y-3 text-[18px] text-stone-800 font-bold">
                       <li class="flex items-center gap-2"><i class="pi pi-check text-emerald-700"></i> Galeri 20 Foto</li>
                       <li class="flex items-center gap-2"><i class="pi pi-check text-emerald-700"></i> Upload Musik Sendiri</li>
@@ -1045,7 +1045,7 @@
                       <li class="flex items-center gap-2"><i class="pi pi-check text-emerald-700"></i> Cerita Cinta (Timeline)</li>
                     </ul>
                   </div>
-                  <span class="mt-8 text-xs font-bold text-center block text-mocha bg-mocha/10 py-2 rounded-xl">Paling Banyak Dipilih</span>
+                  <span class="mt-8 text-xs font-bold text-center block text-cobalt bg-cobalt/10 py-2 rounded-xl">Paling Banyak Dipilih</span>
                 </div>
 
                 <!-- Eksklusif -->
@@ -1071,7 +1071,7 @@
                 Primbon Jawa Modern • Satu Undangan
               </span>
               <h2
-                :class="[currentSlide.fontFamily || 'font-serif', currentSlide.isUppercase ? 'uppercase' : '']"
+                :class="[currentSlide.fontFamily || 'font-display', currentSlide.isUppercase ? 'uppercase' : '']"
                 :style="{ fontSize: `${(currentSlide.fontSize || 66) * 0.85}px`, color: activePrimary }"
                 class="font-black leading-tight mb-8"
               >
@@ -1085,22 +1085,22 @@
                 <div class="flex items-center justify-around mb-8">
                   <div class="text-center">
                     <span class="text-xs uppercase font-bold tracking-widest opacity-60 block">Weton Pria</span>
-                    <span class="font-serif text-3xl font-bold mt-1 block" :style="{ color: activePrimary }">
+                    <span class="font-display text-3xl font-bold mt-1 block" :style="{ color: activePrimary }">
                       {{ currentSlide.wetonPria || 'Senin Wage (8)' }}
                     </span>
                   </div>
-                  <div class="w-14 h-14 rounded-full bg-mocha/10 text-mocha flex items-center justify-center font-bold text-2xl">
+                  <div class="w-14 h-14 rounded-full bg-cobalt/10 text-cobalt flex items-center justify-center font-bold text-2xl">
                     +
                   </div>
                   <div class="text-center">
                     <span class="text-xs uppercase font-bold tracking-widest opacity-60 block">Weton Wanita</span>
-                    <span class="font-serif text-3xl font-bold mt-1 block" :style="{ color: activePrimary }">
+                    <span class="font-display text-3xl font-bold mt-1 block" :style="{ color: activePrimary }">
                       {{ currentSlide.wetonWanita || 'Minggu Legi (10)' }}
                     </span>
                   </div>
                 </div>
 
-                <div class="py-4 px-8 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-mocha font-serif text-3xl font-black mb-5">
+                <div class="py-4 px-8 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-cobalt font-display text-3xl font-black mb-5">
                   Hasil: "{{ currentSlide.wetonStatus || 'RATU (Neptu 18)' }}"
                 </div>
 
@@ -1117,7 +1117,7 @@
                   Realita Calon Pengantin
                 </span>
                 <h2
-                  :class="[currentSlide.fontFamily || 'font-serif', currentSlide.isUppercase ? 'uppercase' : '']"
+                  :class="[currentSlide.fontFamily || 'font-display', currentSlide.isUppercase ? 'uppercase' : '']"
                   :style="{ fontSize: `${(currentSlide.fontSize || 66) * 0.75}px`, color: activePrimary }"
                   class="font-black leading-tight"
                 >
@@ -1202,7 +1202,7 @@
                   Fitur Unggulan • Satu Undangan
                 </span>
                 <h2
-                  :class="[currentSlide.fontFamily || 'font-serif', currentSlide.isUppercase ? 'uppercase' : '']"
+                  :class="[currentSlide.fontFamily || 'font-display', currentSlide.isUppercase ? 'uppercase' : '']"
                   :style="{ fontSize: `${(currentSlide.fontSize || 66) * 0.75}px`, color: activePrimary }"
                   class="font-black leading-tight"
                 >
@@ -1245,7 +1245,7 @@
                   Tanya Jawab Manten • Satu Undangan
                 </span>
                 <h2
-                  :class="[currentSlide.fontFamily || 'font-serif', currentSlide.isUppercase ? 'uppercase' : '']"
+                  :class="[currentSlide.fontFamily || 'font-display', currentSlide.isUppercase ? 'uppercase' : '']"
                   :style="{ fontSize: `${(currentSlide.fontSize || 66) * 0.75}px`, color: activePrimary }"
                   class="font-black leading-tight"
                 >
@@ -1320,7 +1320,7 @@
                 </div>
 
                 <h2
-                  :class="[currentSlide.fontFamily || 'font-serif', currentSlide.isUppercase ? 'uppercase' : '']"
+                  :class="[currentSlide.fontFamily || 'font-display', currentSlide.isUppercase ? 'uppercase' : '']"
                   :style="{ fontSize: `${(currentSlide.fontSize || 66) * 0.85}px`, color: activePrimary }"
                   class="font-black leading-tight mb-4"
                 >
@@ -1352,7 +1352,7 @@
                   </div>
                   <div class="text-left">
                     <span class="font-bold text-2xl block text-stone-900">@satuundangan_id</span>
-                    <span class="text-sm text-mocha font-bold">{{ currentSlide.ctaAction || 'Klik Link di Bio Profil Instagram' }}</span>
+                    <span class="text-sm text-cobalt font-bold">{{ currentSlide.ctaAction || 'Klik Link di Bio Profil Instagram' }}</span>
                   </div>
                 </div>
               </div>
@@ -1403,7 +1403,7 @@
             class="relative w-20 h-20 rounded-2xl border-2 cursor-pointer transition-all shrink-0 flex flex-col justify-between p-2 overflow-hidden group shadow-xs"
             :class="
               currentSlideIndex === idx
-                ? 'border-mocha bg-mocha/5 shadow-md shadow-mocha/20 scale-105'
+                ? 'border-cobalt bg-cobalt/5 shadow-md shadow-cobalt/20 scale-105'
                 : 'border-stone-200 bg-stone-50 hover:border-stone-400'
             "
             :style="{ backgroundColor: s.customBg || '#fffaf3' }"
@@ -1417,7 +1417,7 @@
                 <!-- Duplicate -->
                 <button
                   @click.stop="duplicateSlide(idx)"
-                  class="w-4 h-4 rounded-full bg-stone-700 hover:bg-mocha text-white flex items-center justify-center"
+                  class="w-4 h-4 rounded-full bg-stone-700 hover:bg-cobalt-dark text-white flex items-center justify-center"
                   title="Duplikat Slide"
                 >
                   <i class="pi pi-copy text-[8px]"></i>
@@ -1443,7 +1443,7 @@
               <button
                 v-if="idx > 0"
                 @click.stop="moveSlide(idx, -1)"
-                class="hover:text-mocha p-0.5"
+                class="hover:text-cobalt p-0.5"
                 title="Pindah Kiri"
               >
                 ◀
@@ -1452,7 +1452,7 @@
               <button
                 v-if="idx < slides.length - 1"
                 @click.stop="moveSlide(idx, 1)"
-                class="hover:text-mocha p-0.5"
+                class="hover:text-cobalt p-0.5"
                 title="Pindah Kanan"
               >
                 ▶
@@ -1463,7 +1463,7 @@
           <!-- Add Slide Button -->
           <button
             @click="addNewSlide"
-            class="w-16 h-20 rounded-2xl border-2 border-dashed border-stone-300 hover:border-mocha bg-stone-50 hover:bg-mocha/5 text-stone-500 hover:text-mocha flex flex-col items-center justify-center gap-1 shrink-0 transition-all"
+            class="w-16 h-20 rounded-2xl border-2 border-dashed border-stone-300 hover:border-cobalt bg-stone-50 hover:bg-cobalt/5 text-stone-500 hover:text-cobalt flex flex-col items-center justify-center gap-1 shrink-0 transition-all"
             title="Tambah Slide Baru"
           >
             <i class="pi pi-plus text-sm"></i>
@@ -1477,14 +1477,14 @@
             @click="copyInstagramCaption"
             class="py-2.5 px-4 rounded-xl border border-stone-200 hover:border-stone-300 bg-stone-50 hover:bg-stone-100 text-stone-700 text-xs font-bold flex items-center gap-1.5 transition-colors shadow-xs"
           >
-            <i class="pi pi-copy text-xs text-mocha"></i>
+            <i class="pi pi-copy text-xs text-cobalt"></i>
             <span>Salin Caption</span>
           </button>
 
           <button
             @click="exportCurrentSlidePng"
             :disabled="isExporting"
-            class="py-2.5 px-4 rounded-xl border border-mocha/30 hover:border-mocha bg-mocha/5 hover:bg-mocha/10 text-mocha text-xs font-bold flex items-center gap-1.5 transition-colors disabled:opacity-50 shadow-xs"
+            class="py-2.5 px-4 rounded-xl border border-cobalt/30 hover:border-cobalt bg-cobalt/5 hover:bg-cobalt/10 text-cobalt text-xs font-bold flex items-center gap-1.5 transition-colors disabled:opacity-50 shadow-xs"
           >
             <i v-if="!isExporting" class="pi pi-image text-xs"></i>
             <i v-else class="pi pi-spin pi-spinner text-xs"></i>
@@ -1494,7 +1494,7 @@
           <button
             @click="exportAllSlidesZip"
             :disabled="isExporting"
-            class="py-2.5 px-5 rounded-xl bg-mocha hover:bg-dark text-white font-bold text-xs shadow-lg shadow-mocha/25 flex items-center gap-2 transition-all disabled:opacity-50"
+            class="py-2.5 px-5 rounded-xl bg-cobalt hover:bg-cobalt-dark text-white font-bold text-xs shadow-lg shadow-cobalt/25 flex items-center gap-2 transition-all disabled:opacity-50"
           >
             <i v-if="!isExporting" class="pi pi-download text-sm"></i>
             <i v-else class="pi pi-spin pi-spinner text-sm"></i>
@@ -1511,6 +1511,7 @@ import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { toPng } from 'html-to-image'
 import JSZip from 'jszip'
 import { useToast } from 'vue-toastification'
+import BrandLogo from '@/components/landing/BrandLogo.vue'
 
 const toast = useToast()
 const canvasRef = ref(null)

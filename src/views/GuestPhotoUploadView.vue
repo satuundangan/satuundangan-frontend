@@ -1,20 +1,20 @@
 <template>
-  <div class="min-h-screen bg-[#FAF8F5] text-stone-800 selection:bg-stone-200">
+  <div class="min-h-screen bg-surface text-stone-800 selection:bg-stone-200">
     <!-- Editorial Top Bar -->
-    <header class="border-b border-stone-200/80 bg-[#FAF8F5]/95 backdrop-blur-sm sticky top-0 z-20">
+    <header class="border-b border-border-subtle bg-surface/95 backdrop-blur-sm sticky top-0 z-20">
       <div class="max-w-2xl mx-auto px-5 py-4 flex items-center justify-between gap-4">
         <div class="min-w-0">
           <p class="text-[11px] uppercase tracking-[0.2em] text-stone-400 font-medium">
-            Memory Wall
+            Galeri Foto Tamu (Memory Wall)
           </p>
-          <h1 class="font-serif text-lg sm:text-xl text-stone-900 truncate">
-            {{ invitation?.coupleName || invitation?.title || 'Live Photo Stream' }}
+          <h1 class="font-display text-lg sm:text-xl text-ink truncate">
+            {{ invitation?.coupleName || invitation?.title || 'Bagikan Foto Momen' }}
           </h1>
         </div>
         <router-link
           v-if="slug"
           :to="`/${slug}`"
-          class="shrink-0 inline-flex items-center gap-1.5 text-xs font-medium text-stone-600 hover:text-stone-900 border border-stone-200 bg-white px-3 py-1.5 rounded-lg transition-colors"
+          class="shrink-0 inline-flex items-center gap-1.5 text-xs font-medium text-stone-600 hover:text-ink border border-border-subtle bg-white px-3 py-1.5 rounded-lg transition-colors"
         >
           <i class="fa-solid fa-arrow-left text-[11px]"></i>
           <span>Undangan</span>
@@ -32,10 +32,10 @@
       <!-- Not Found / Error -->
       <div
         v-else-if="loadError"
-        class="bg-white border border-stone-200/80 rounded-2xl p-8 text-center space-y-3"
+        class="bg-white border border-border-subtle rounded-2xl p-8 text-center space-y-3"
       >
         <i class="fa-regular fa-image text-2xl text-stone-400"></i>
-        <h2 class="font-serif text-xl text-stone-900">Halaman Tidak Ditemukan</h2>
+        <h2 class="font-display text-xl text-ink">Halaman Tidak Ditemukan</h2>
         <p class="text-sm text-stone-500 max-w-sm mx-auto">
           {{ loadError }}
         </p>
@@ -43,9 +43,9 @@
 
       <template v-else>
         <!-- Upload Card -->
-        <section class="bg-white border border-stone-200/80 rounded-2xl p-5 sm:p-7 space-y-5">
+        <section class="bg-white border border-border-subtle rounded-2xl p-5 sm:p-7 space-y-5">
           <div class="space-y-1">
-            <h2 class="font-serif text-xl sm:text-2xl text-stone-900">
+            <h2 class="font-display text-xl sm:text-2xl text-ink">
               Bagikan Momen Hari Ini
             </h2>
             <p class="text-sm text-stone-500 leading-relaxed">
@@ -91,9 +91,9 @@
                 @click="triggerFilePicker"
                 @keydown.enter.prevent="triggerFilePicker"
                 @keydown.space.prevent="triggerFilePicker"
-                class="border border-dashed border-stone-300 hover:border-stone-500 bg-[#FAF8F5]/70 rounded-xl p-8 text-center cursor-pointer transition-colors space-y-2.5"
+                class="border border-dashed border-stone-300 hover:border-stone-500 bg-surface/70 rounded-xl p-8 text-center cursor-pointer transition-colors space-y-2.5"
               >
-                <div class="w-11 h-11 rounded-full bg-white border border-stone-200 flex items-center justify-center mx-auto text-stone-700">
+                <div class="w-11 h-11 rounded-full bg-white border border-border-subtle flex items-center justify-center mx-auto text-stone-700">
                   <i class="fa-solid fa-camera text-base"></i>
                 </div>
                 <div>
@@ -106,7 +106,7 @@
                 </div>
               </div>
 
-              <div v-else class="relative rounded-xl overflow-hidden border border-stone-200 bg-stone-100">
+              <div v-else class="relative rounded-xl overflow-hidden border border-border-subtle bg-stone-100">
                 <img
                   :src="previewUrl"
                   alt="Pratinjau foto tamu"
@@ -115,7 +115,7 @@
                 <button
                   type="button"
                   @click="clearSelectedFile"
-                  class="absolute top-3 right-3 inline-flex items-center gap-1.5 bg-stone-900/80 hover:bg-stone-900 text-white text-xs font-medium px-3 py-1.5 rounded-lg transition-colors"
+                  class="absolute top-3 right-3 inline-flex items-center gap-1.5 bg-cobalt/80 hover:bg-cobalt text-white text-xs font-medium px-3 py-1.5 rounded-lg transition-colors"
                 >
                   <i class="fa-solid fa-xmark text-[11px]"></i>
                   <span>Ganti Foto</span>
@@ -134,7 +134,7 @@
                   type="text"
                   maxlength="80"
                   placeholder="Contoh: Raka & Nadya"
-                  class="w-full rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-stone-500 transition-colors"
+                  class="w-full rounded-xl border border-border-subtle bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-stone-400 focus:outline-none focus:border-stone-500 transition-colors"
                 />
               </div>
 
@@ -148,7 +148,7 @@
                   type="text"
                   maxlength="140"
                   placeholder="Momen manis di pelaminan"
-                  class="w-full rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-stone-500 transition-colors"
+                  class="w-full rounded-xl border border-border-subtle bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-stone-400 focus:outline-none focus:border-stone-500 transition-colors"
                 />
               </div>
             </div>
@@ -156,19 +156,19 @@
             <button
               type="submit"
               :disabled="!selectedFile || uploading"
-              class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-stone-900 hover:bg-stone-800 disabled:bg-stone-300 disabled:cursor-not-allowed text-white text-sm font-medium py-3 px-4 transition-colors"
+              class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-cobalt hover:bg-cobalt-dark disabled:bg-stone-300 disabled:cursor-not-allowed text-white text-sm font-medium py-3 px-4 transition-colors"
             >
               <i v-if="uploading" class="fa-solid fa-circle-notch animate-spin text-xs"></i>
               <i v-else class="fa-solid fa-arrow-up-from-bracket text-xs"></i>
-              <span>{{ uploading ? 'Mengunggah Foto...' : 'Kirim ke Memory Wall' }}</span>
+              <span>{{ uploading ? 'Mengunggah Foto...' : 'Kirim ke Galeri Tamu' }}</span>
             </button>
           </form>
         </section>
 
         <!-- Recent Approved Photos Grid -->
         <section class="space-y-4">
-          <div class="flex items-baseline justify-between border-b border-stone-200/80 pb-3">
-            <h3 class="font-serif text-lg text-stone-900">
+          <div class="flex items-baseline justify-between border-b border-border-subtle pb-3">
+            <h3 class="font-display text-lg text-ink">
               Galeri Tamu
             </h3>
             <span class="text-xs text-stone-500 tabular-nums">
@@ -178,7 +178,7 @@
 
           <div
             v-if="photos.length === 0"
-            class="bg-white border border-stone-200/80 rounded-2xl p-8 text-center space-y-2"
+            class="bg-white border border-border-subtle rounded-2xl p-8 text-center space-y-2"
           >
             <i class="fa-regular fa-images text-xl text-stone-400"></i>
             <p class="text-sm text-stone-500">
@@ -188,9 +188,9 @@
 
           <div v-else class="grid grid-cols-2 sm:grid-cols-3 gap-3">
             <article
-              v-for="photo in photos"
+              v-for="photo in visiblePhotos"
               :key="photo.id"
-              class="bg-white border border-stone-200/80 rounded-xl overflow-hidden flex flex-col"
+              class="bg-white border border-border-subtle rounded-xl overflow-hidden flex flex-col"
             >
               <div class="aspect-square bg-stone-100 overflow-hidden">
                 <img
@@ -198,6 +198,7 @@
                   :alt="photo.caption || `Foto dari ${photo.guestName || 'Tamu'}`"
                   loading="lazy"
                   class="w-full h-full object-cover"
+                  @error="markPhotoBroken(photo.id)"
                 />
               </div>
               <div class="p-2.5 space-y-0.5">
@@ -228,6 +229,15 @@ const loading = ref(true)
 const loadError = ref('')
 const invitation = ref(null)
 const photos = ref([])
+const brokenPhotoIds = ref(new Set())
+const visiblePhotos = computed(() => photos.value.filter((p) => !brokenPhotoIds.value.has(p.id)))
+
+function markPhotoBroken(id) {
+  if (!id) return
+  const next = new Set(brokenPhotoIds.value)
+  next.add(id)
+  brokenPhotoIds.value = next
+}
 
 const fileInputRef = ref(null)
 const selectedFile = ref(null)
@@ -326,7 +336,7 @@ async function handleSubmit() {
     caption.value = ''
     statusBanner.value = {
       type: 'success',
-      text: 'Foto berhasil dikirim ke Memory Wall.',
+      text: 'Foto berhasil dikirim ke Memory Wall. Foto akan muncul di Galeri Tamu & layar proyektor.',
     }
   } catch (err) {
     statusBanner.value = {

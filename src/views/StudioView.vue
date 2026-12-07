@@ -1,10 +1,10 @@
 <template>
-  <div class="flex flex-col h-screen bg-gray-50 font-sans overflow-hidden">
+  <div class="flex flex-col h-screen bg-surface font-sans overflow-hidden">
     <!-- Studio Header (Full Width) -->
-    <header class="bg-white border-b border-gray-100 px-3 sm:px-4 md:px-8 py-3 sm:py-4 flex items-center justify-between gap-2 shadow-sm shrink-0 z-40">
+    <header class="bg-white border-b border-border-subtle px-3 sm:px-4 md:px-8 py-3 sm:py-4 flex items-center justify-between gap-2 shadow-sm shrink-0 z-40">
       <div class="flex items-center gap-2 sm:gap-3 min-w-0">
-        <button @click="confirmExit" class="flex items-center gap-2 text-slate-400 hover:text-dark transition-all font-bold text-xs uppercase tracking-widest shrink-0">
-          <div class="w-8 h-8 rounded-full border border-slate-100 bg-white flex items-center justify-center hover:border-mocha hover:text-mocha transition-all shadow-sm">
+        <button @click="confirmExit" class="flex items-center gap-2 text-slate-400 hover:text-ink transition-all font-bold text-xs uppercase tracking-widest shrink-0">
+          <div class="w-8 h-8 rounded-full border border-border-subtle bg-white flex items-center justify-center hover:border-cobalt hover:text-cobalt transition-all shadow-sm">
             <i class="fa-solid fa-chevron-left text-[10px]"></i>
           </div>
           <span class="hidden sm:inline">Keluar</span>
@@ -12,14 +12,18 @@
         
         <div class="h-6 w-[1px] bg-slate-200 hidden sm:block"></div>
         
+        <div class="hidden md:flex shrink-0">
+          <BrandLogo variant="light" size="sm" />
+        </div>
+
         <div class="min-w-0">
-          <h1 class="text-xs sm:text-sm md:text-base font-bold text-dark flex items-center gap-1.5 sm:gap-2 truncate">
+          <h1 class="text-xs sm:text-sm md:text-base font-display font-bold text-ink flex items-center gap-1.5 sm:gap-2 truncate">
             <span class="truncate">Studio Editor</span>
-            <span class="text-[9px] bg-mocha/10 text-mocha px-2 py-0.5 rounded-full font-bold uppercase tracking-widest shrink-0 max-w-[110px] sm:max-w-none truncate">
+            <span class="text-[9px] bg-blue-50 text-cobalt border border-blue-200/70 px-2.5 py-0.5 rounded-full font-bold uppercase tracking-widest shrink-0 max-w-[110px] sm:max-w-none truncate">
               {{ selectedTemplate.name || 'Tema' }}
             </span>
           </h1>
-          <p class="text-[10px] text-slate-400 hidden sm:block">Buat dan edit undangan digitalmu secara real-time</p>
+          <p class="text-[10px] text-ink-muted hidden sm:block">Buat dan edit undangan digitalmu secara real-time</p>
         </div>
       </div>
 
@@ -28,7 +32,7 @@
         <button
           type="button"
           @click="startStudioTour({ force: true })"
-          class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-mocha/10 hover:bg-mocha/20 text-mocha text-[11px] font-bold transition-all cursor-pointer shadow-xs"
+          class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-cobalt/10 hover:bg-cobalt-dark text-cobalt text-[11px] font-bold transition-all cursor-pointer shadow-xs"
           title="Mulai Tur Panduan Studio"
         >
           <i class="fa-solid fa-circle-question text-xs"></i>
@@ -50,7 +54,7 @@
               class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-[10px] font-bold transition-colors cursor-pointer"
               title="Klik untuk info penyimpanan draf"
             >
-              <i class="fa-solid fa-cloud-arrow-up text-mocha text-[11px]"></i>
+              <i class="fa-solid fa-cloud-arrow-up text-cobalt text-[11px]"></i>
               <span class="hidden md:inline">{{ lastSavedFormatted ? `Draf Tersimpan (${lastSavedFormatted})` : 'Draf Otomatis Tersimpan' }}</span>
               <i class="fa-solid fa-circle-info text-[9px] text-slate-400 hidden sm:inline"></i>
             </button>
@@ -60,9 +64,9 @@
               v-if="showCrossDeviceInfo"
               class="absolute right-0 top-full mt-2 w-72 p-3 bg-white border border-slate-200 rounded-2xl shadow-xl z-50 text-left text-xs space-y-2 animate-scale-up"
             >
-              <div class="flex items-center justify-between pb-1 border-b border-slate-100">
+              <div class="flex items-center justify-between pb-1 border-b border-border-subtle">
                 <span class="font-extrabold text-slate-800 text-[11px] flex items-center gap-1.5">
-                  <i class="fa-solid fa-laptop text-mocha"></i> Info Penyimpanan Draf
+                  <i class="fa-solid fa-laptop text-cobalt"></i> Info Penyimpanan Draf
                 </span>
                 <button @click="showCrossDeviceInfo = false" class="text-slate-400 hover:text-slate-600">
                   <i class="fa-solid fa-xmark text-xs"></i>
@@ -76,7 +80,7 @@
               </div>
             </div>
           </div>
-          <button @click="saveAndPreview" :disabled="isUploading" class="bg-mocha text-white font-bold py-2 sm:py-2.5 px-3.5 sm:px-6 rounded-xl hover:bg-dark shadow-lg shadow-mocha/20 transition-all disabled:opacity-50 flex items-center gap-1.5 sm:gap-2 text-xs md:text-sm whitespace-nowrap">
+          <button @click="saveAndPreview" :disabled="isUploading" class="bg-cobalt text-white font-semibold py-2 sm:py-2.5 px-4 sm:px-6 rounded-full hover:bg-cobalt-dark shadow-sm shadow-cobalt/20 transition-all disabled:opacity-50 flex items-center gap-1.5 sm:gap-2 text-xs md:text-sm whitespace-nowrap cursor-pointer">
             <span v-if="isUploading" class="animate-spin w-3 h-3 border-2 border-white/30 border-t-white rounded-full"></span>
             <span class="sm:hidden">Simpan</span>
             <span class="hidden sm:inline">{{ route.params.id ? 'Simpan' : 'Simpan & Selesai' }}</span>
@@ -114,19 +118,19 @@
     <!-- Main Workspace -->
     <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
       <!-- Left Side: Editor Panel -->
-      <div class="w-full lg:w-[45%] xl:w-[40%] h-full overflow-y-auto relative custom-scrollbar flex flex-col shrink-0 border-r border-gray-100">
+      <div class="w-full lg:w-[45%] xl:w-[40%] h-full overflow-y-auto relative custom-scrollbar flex flex-col shrink-0 border-r border-border-subtle">
         
         <!-- Editor Content with Side Sub-Nav -->
         <div class="flex-1 flex overflow-hidden">
           <!-- Sidebar Sub-Nav (Desktop) -->
-          <nav data-tour="studio-tabs" class="w-[72px] md:w-20 bg-white border-r border-gray-100 flex flex-col items-center py-6 gap-2 shrink-0">
+          <nav data-tour="studio-tabs" class="w-[72px] md:w-20 bg-white border-r border-border-subtle flex flex-col items-center py-6 gap-2 shrink-0">
           <button v-for="tab in tabOptions" :key="tab.id" 
                   @click="activeTab = tab.id"
                   :class="[
-                    'w-14 h-14 rounded-2xl flex flex-col items-center justify-center gap-1 px-1 transition-all',
+                    'w-14 h-14 rounded-full flex flex-col items-center justify-center gap-1 px-1 transition-all cursor-pointer',
                     activeTab === tab.id 
-                      ? 'bg-mocha text-white shadow-lg shadow-mocha/20 scale-105' 
-                      : 'text-slate-400 hover:text-mocha hover:bg-slate-50'
+                      ? 'bg-cobalt text-white shadow-md shadow-cobalt/25 scale-105' 
+                      : 'text-ink-muted hover:text-cobalt hover:bg-surface'
                   ]"
                   :title="tab.label">
             <i :class="['fa-solid', tab.icon, 'text-base md:text-lg']"></i>
@@ -140,7 +144,7 @@
             
             <!-- Section Header -->
             <div class="mb-6">
-              <h2 class="text-xl md:text-2xl font-serif font-bold text-dark">
+              <h2 class="text-xl md:text-2xl font-display font-bold text-ink">
                 {{ tabOptions.find(t => t.id === activeTab)?.label }}
               </h2>
               <p class="text-xs md:text-sm text-slate-500 mt-1">
@@ -149,20 +153,20 @@
             </div>
 
             <!-- TAB 1: TEMA & KOMPONEN -->
-            <div v-if="activeTab === 'features'" class="bg-white p-5 md:p-8 rounded-[2rem] shadow-sm border border-gray-100 space-y-8 animate-fade-in">
+            <div v-if="activeTab === 'features'" class="bg-white p-5 md:p-8 rounded-[2rem] shadow-sm border border-border-subtle space-y-8 animate-fade-in">
               <!-- Template Info Card -->
-              <div class="flex flex-col sm:flex-row gap-5 items-start p-4 rounded-2xl bg-gray-50 border border-gray-100">
+              <div class="flex flex-col sm:flex-row gap-5 items-start p-4 rounded-2xl bg-surface border border-border-subtle">
                 <div class="w-full sm:w-32 aspect-[4/3] rounded-xl overflow-hidden shrink-0 shadow-sm bg-gray-200">
                   <img :src="templateImageUrl" class="w-full h-full object-cover" />
                 </div>
                 <div class="space-y-2">
-                  <h4 class="font-serif font-bold text-dark text-lg">{{ selectedTemplate.name }}</h4>
+                  <h4 class="font-display font-bold text-ink text-lg">{{ selectedTemplate.name }}</h4>
                   <div class="flex items-center gap-2 flex-wrap">
-                    <span class="rounded-lg bg-white px-2 py-1 text-[9px] font-bold uppercase text-mocha shadow-sm border border-mocha/5 inline-flex items-center gap-1">
+                    <span class="rounded-lg bg-white px-2 py-1 text-[9px] font-bold uppercase text-cobalt shadow-sm border border-cobalt/5 inline-flex items-center gap-1">
                       <i class="pi pi-sparkles text-[9px]" aria-hidden="true"></i> Bebas Coba Desain
                     </span>
                   </div>
-                  <button @click="goBackToTemplates" class="text-xs font-bold text-mocha hover:underline flex items-center gap-1.5 pt-1">
+                  <button @click="goBackToTemplates" class="text-xs font-bold text-cobalt hover:underline flex items-center gap-1.5 pt-1">
                     <i class="fa-solid fa-exchange text-[10px]"></i>
                     Ganti Template
                   </button>
@@ -172,9 +176,9 @@
               <!-- Section Checkboxes -->
               <div class="space-y-6">
                 <div class="flex items-center justify-between gap-2 border-b border-gray-50 pb-4">
-                  <h3 class="font-bold text-dark text-sm">Daftar Komponen</h3>
+                  <h3 class="font-bold text-ink text-sm">Daftar Komponen</h3>
                   <div class="flex items-center gap-2 shrink-0">
-                    <button @click="selectAll" class="px-2.5 py-1 rounded-lg bg-mocha/10 text-mocha text-[9px] font-bold uppercase tracking-wider hover:bg-mocha hover:text-white transition-all">Pilih Semua</button>
+                    <button @click="selectAll" class="px-2.5 py-1 rounded-lg bg-cobalt/10 text-cobalt text-[9px] font-bold uppercase tracking-wider hover:bg-cobalt-dark hover:text-white transition-all">Pilih Semua</button>
                     <button @click="deselectAll" class="px-2.5 py-1 rounded-lg bg-gray-100 text-gray-500 text-[9px] font-bold uppercase tracking-wider hover:bg-red-50 hover:text-red-500 transition-all">Hapus Semua</button>
                   </div>
                 </div>
@@ -183,23 +187,23 @@
                   <template v-for="(section, key) in sectionOptions" :key="key">
                     <label class="group relative flex items-center gap-2.5 p-3 rounded-xl border-2 cursor-pointer transition-all duration-300 overflow-hidden"
                            :class="sections[key] 
-                             ? 'border-mocha bg-mocha/5 shadow-sm shadow-mocha/5' 
-                             : 'border-gray-50 bg-gray-50/50 hover:border-mocha/20 hover:bg-white'">
+                             ? 'border-cobalt bg-cobalt/5 shadow-sm shadow-cobalt/5' 
+                             : 'border-gray-50 bg-surface/50 hover:border-cobalt/20 hover:bg-white'">
                       <input type="checkbox" v-model="sections[key]" class="hidden" />
                       
                       <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-all duration-300"
-                           :class="sections[key] ? 'bg-mocha text-white' : 'bg-white text-gray-400 group-hover:text-mocha border border-gray-100'">
+                           :class="sections[key] ? 'bg-cobalt text-white' : 'bg-white text-gray-400 group-hover:text-cobalt border border-border-subtle'">
                         <i :class="['fa-solid', getIcon(key), 'text-xs']"></i>
                       </div>
 
                       <div class="flex-1 min-w-0">
-                        <span class="text-xs font-bold text-dark group-hover:text-mocha transition-colors select-none leading-snug block">
+                        <span class="text-xs font-bold text-ink group-hover:text-cobalt transition-colors select-none leading-snug block">
                           {{ section }}
                         </span>
                       </div>
 
                       <div class="w-5 h-5 rounded-full border flex items-center justify-center shrink-0 transition-all duration-300"
-                           :class="sections[key] ? 'border-mocha bg-mocha text-white' : 'border-gray-200 text-transparent group-hover:border-mocha/30'">
+                           :class="sections[key] ? 'border-cobalt bg-cobalt text-white' : 'border-gray-200 text-transparent group-hover:border-cobalt/30'">
                         <i class="fa-solid fa-check text-[8px]"></i>
                       </div>
                     </label>
@@ -210,12 +214,12 @@
 
             <!-- TAB 2: IDENTITAS MEMPELAI -->
             <div v-if="activeTab === 'mempelai'" class="space-y-6">
-              <div class="bg-white p-5 md:p-8 rounded-[2rem] shadow-sm border border-gray-100 space-y-8 animate-fade-in">
+              <div class="bg-white p-5 md:p-8 rounded-[2rem] shadow-sm border border-border-subtle space-y-8 animate-fade-in">
                 
                 <div class="grid grid-cols-1 2xl:grid-cols-2 gap-6">
                   <!-- Wanita -->
                   <div class="space-y-5">
-                    <h3 class="font-serif font-bold text-base text-mocha flex items-center gap-2">
+                    <h3 class="font-display font-bold text-base text-cobalt flex items-center gap-2">
                       <span class="w-7 h-7 rounded-full bg-rose-50 shadow-sm flex items-center justify-center text-xs border border-rose-100 text-rose-500">
                         <i class="pi pi-heart text-[10px]" aria-hidden="true"></i>
                       </span> 
@@ -236,17 +240,17 @@
                         <label class="form-label">Foto Mempelai Wanita <span class="text-red-500">*</span></label>
                         <div class="relative group max-w-[140px]">
                           <input type="file" accept="image/*" @change="handleBridePhotoUpload" class="hidden" id="bridePhoto" />
-                          <label v-if="!formData.bridePhoto" for="bridePhoto" class="flex flex-col items-center justify-center w-full aspect-[3/4] border-2 border-dashed border-gray-200 rounded-2xl cursor-pointer hover:border-mocha hover:bg-mocha/5 transition-all overflow-hidden relative bg-gray-50">
+                          <label v-if="!formData.bridePhoto" for="bridePhoto" class="flex flex-col items-center justify-center w-full aspect-[3/4] border-2 border-dashed border-gray-200 rounded-2xl cursor-pointer hover:border-cobalt hover:bg-cobalt-dark transition-all overflow-hidden relative bg-surface">
                             <i class="fa-solid fa-camera text-xl mb-1.5 text-gray-400"></i>
                             <span class="text-[9px] font-bold uppercase tracking-widest text-gray-400">Pilih Foto</span>
                           </label>
-                          <div v-else class="relative group w-full aspect-[3/4] rounded-2xl overflow-hidden shadow-sm border border-gray-100 bg-gray-50">
+                          <div v-else class="relative group w-full aspect-[3/4] rounded-2xl overflow-hidden shadow-sm border border-border-subtle bg-surface">
                             <img :src="formData.bridePhoto" class="w-full h-full object-cover" />
                             <div class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity p-2">
-                              <button type="button" @click="reopenCropperForBride" class="w-full py-1 bg-white text-dark rounded-lg text-[9px] font-bold shadow hover:bg-mocha hover:text-white transition-all flex items-center justify-center gap-1">
+                              <button type="button" @click="reopenCropperForBride" class="w-full py-1 bg-white text-ink rounded-lg text-[9px] font-bold shadow hover:bg-cobalt-dark hover:text-white transition-all flex items-center justify-center gap-1">
                                 <i class="fa-solid fa-crop-simple"></i> Edit Crop
                               </button>
-                              <label for="bridePhoto" class="w-full py-1 bg-white text-dark rounded-lg text-[9px] font-bold shadow hover:bg-mocha hover:text-white transition-all flex items-center justify-center gap-1 cursor-pointer">
+                              <label for="bridePhoto" class="w-full py-1 bg-white text-ink rounded-lg text-[9px] font-bold shadow hover:bg-cobalt-dark hover:text-white transition-all flex items-center justify-center gap-1 cursor-pointer">
                                 <i class="fa-solid fa-arrow-up-from-bracket"></i> Ganti
                               </label>
                               <button type="button" @click="formData.bridePhoto = ''; formData.bridePhotoFile = null; validateField('bridePhoto')" class="w-full py-1 bg-red-500 text-white rounded-lg text-[9px] font-bold shadow hover:bg-red-600 transition-all flex items-center justify-center gap-1">
@@ -262,7 +266,7 @@
 
                   <!-- Pria -->
                   <div class="space-y-5">
-                    <h3 class="font-serif font-bold text-base text-mocha flex items-center gap-2">
+                    <h3 class="font-display font-bold text-base text-cobalt flex items-center gap-2">
                       <span class="w-7 h-7 rounded-full bg-blue-50 shadow-sm flex items-center justify-center text-xs border border-blue-100 text-blue-500">
                         <i class="pi pi-user text-[10px]" aria-hidden="true"></i>
                       </span> 
@@ -283,17 +287,17 @@
                         <label class="form-label">Foto Mempelai Pria <span class="text-red-500">*</span></label>
                         <div class="relative group max-w-[140px]">
                           <input type="file" accept="image/*" @change="handleGroomPhotoUpload" class="hidden" id="groomPhoto" />
-                          <label v-if="!formData.groomPhoto" for="groomPhoto" class="flex flex-col items-center justify-center w-full aspect-[3/4] border-2 border-dashed border-gray-200 rounded-2xl cursor-pointer hover:border-mocha hover:bg-mocha/5 transition-all overflow-hidden relative bg-gray-50">
+                          <label v-if="!formData.groomPhoto" for="groomPhoto" class="flex flex-col items-center justify-center w-full aspect-[3/4] border-2 border-dashed border-gray-200 rounded-2xl cursor-pointer hover:border-cobalt hover:bg-cobalt-dark transition-all overflow-hidden relative bg-surface">
                             <i class="fa-solid fa-camera text-xl mb-1.5 text-gray-400"></i>
                             <span class="text-[9px] font-bold uppercase tracking-widest text-gray-400">Pilih Foto</span>
                           </label>
-                          <div v-else class="relative group w-full aspect-[3/4] rounded-2xl overflow-hidden shadow-sm border border-gray-100 bg-gray-50">
+                          <div v-else class="relative group w-full aspect-[3/4] rounded-2xl overflow-hidden shadow-sm border border-border-subtle bg-surface">
                             <img :src="formData.groomPhoto" class="w-full h-full object-cover" />
                             <div class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity p-2">
-                              <button type="button" @click="reopenCropperForGroom" class="w-full py-1 bg-white text-dark rounded-lg text-[9px] font-bold shadow hover:bg-mocha hover:text-white transition-all flex items-center justify-center gap-1">
+                              <button type="button" @click="reopenCropperForGroom" class="w-full py-1 bg-white text-ink rounded-lg text-[9px] font-bold shadow hover:bg-cobalt-dark hover:text-white transition-all flex items-center justify-center gap-1">
                                 <i class="fa-solid fa-crop-simple"></i> Edit Crop
                               </button>
-                              <label for="groomPhoto" class="w-full py-1 bg-white text-dark rounded-lg text-[9px] font-bold shadow hover:bg-mocha hover:text-white transition-all flex items-center justify-center gap-1 cursor-pointer">
+                              <label for="groomPhoto" class="w-full py-1 bg-white text-ink rounded-lg text-[9px] font-bold shadow hover:bg-cobalt-dark hover:text-white transition-all flex items-center justify-center gap-1 cursor-pointer">
                                 <i class="fa-solid fa-arrow-up-from-bracket"></i> Ganti
                               </label>
                               <button type="button" @click="formData.groomPhoto = ''; formData.groomPhotoFile = null; validateField('groomPhoto')" class="w-full py-1 bg-red-500 text-white rounded-lg text-[9px] font-bold shadow hover:bg-red-600 transition-all flex items-center justify-center gap-1">
@@ -316,7 +320,7 @@
                       <input v-model="formData.title" @input="validateField('title')" type="text" placeholder="Contoh: The Wedding of Putri & Pangeran" class="form-input font-bold" :class="{ 'border-red-500': validationErrors.title }" />
                       <p v-if="validationErrors.title" class="form-error">{{ validationErrors.title }}</p>
                     </div>
-                    <button v-if="suggestedTitle && formData.title !== suggestedTitle" @click="formData.title = suggestedTitle" class="px-4 py-3 bg-mocha/5 text-mocha rounded-xl font-bold text-xs hover:bg-mocha hover:text-white transition-all whitespace-nowrap">Gunakan Saran</button>
+                    <button v-if="suggestedTitle && formData.title !== suggestedTitle" @click="formData.title = suggestedTitle" class="px-4 py-3 bg-cobalt/5 text-cobalt rounded-xl font-bold text-xs hover:bg-cobalt-dark hover:text-white transition-all whitespace-nowrap">Gunakan Saran</button>
                   </div>
                 </div>
               </div>
@@ -327,28 +331,28 @@
             </div>
 
             <!-- TAB 3: DETAIL ACARA -->
-            <div v-if="activeTab === 'acara'" class="bg-white p-5 md:p-8 rounded-[2rem] shadow-sm border border-gray-100 space-y-8 animate-fade-in">
+            <div v-if="activeTab === 'acara'" class="bg-white p-5 md:p-8 rounded-[2rem] shadow-sm border border-border-subtle space-y-8 animate-fade-in">
               <div data-field="isSingleEvent">
                 <label class="form-label mb-4 block">Format Acara Pernikahan <span class="text-red-500">*</span></label>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <label class="flex items-center gap-4 p-4 border-2 rounded-2xl cursor-pointer hover:bg-white hover:shadow-md transition-all group" :class="formData.isSingleEvent === true ? 'border-mocha bg-mocha/5' : 'border-gray-50 bg-gray-50/50'">
-                    <div class="w-5.5 h-5.5 rounded-full border-2 flex items-center justify-center transition-all shrink-0" :class="formData.isSingleEvent === true ? 'border-mocha bg-mocha text-white scale-105' : 'border-gray-300 bg-white group-hover:border-mocha/30'">
+                  <label class="flex items-center gap-4 p-4 border-2 rounded-2xl cursor-pointer hover:bg-white hover:shadow-md transition-all group" :class="formData.isSingleEvent === true ? 'border-cobalt bg-cobalt/5' : 'border-gray-50 bg-surface/50'">
+                    <div class="w-5.5 h-5.5 rounded-full border-2 flex items-center justify-center transition-all shrink-0" :class="formData.isSingleEvent === true ? 'border-cobalt bg-cobalt text-white scale-105' : 'border-gray-300 bg-white group-hover:border-cobalt/30'">
                       <i class="fa-solid fa-check text-[9px]" v-if="formData.isSingleEvent === true"></i>
                     </div>
                     <input type="radio" :value="true" v-model="formData.isSingleEvent" class="hidden" />
                     <div>
-                      <span class="font-bold block text-dark text-sm">Satu Lokasi</span>
+                      <span class="font-bold block text-ink text-sm">Satu Lokasi</span>
                       <span class="text-[10px] text-muted font-medium">Akad & Resepsi dilangsungkan di tempat sama</span>
                     </div>
                   </label>
                   
-                  <label class="flex items-center gap-4 p-4 border-2 rounded-2xl cursor-pointer hover:bg-white hover:shadow-md transition-all group" :class="formData.isSingleEvent === false ? 'border-mocha bg-mocha/5' : 'border-gray-50 bg-gray-50/50'">
-                    <div class="w-5.5 h-5.5 rounded-full border-2 flex items-center justify-center transition-all shrink-0" :class="formData.isSingleEvent === false ? 'border-mocha bg-mocha text-white scale-105' : 'border-gray-300 bg-white group-hover:border-mocha/30'">
+                  <label class="flex items-center gap-4 p-4 border-2 rounded-2xl cursor-pointer hover:bg-white hover:shadow-md transition-all group" :class="formData.isSingleEvent === false ? 'border-cobalt bg-cobalt/5' : 'border-gray-50 bg-surface/50'">
+                    <div class="w-5.5 h-5.5 rounded-full border-2 flex items-center justify-center transition-all shrink-0" :class="formData.isSingleEvent === false ? 'border-cobalt bg-cobalt text-white scale-105' : 'border-gray-300 bg-white group-hover:border-cobalt/30'">
                       <i class="fa-solid fa-check text-[9px]" v-if="formData.isSingleEvent === false"></i>
                     </div>
                     <input type="radio" :value="false" v-model="formData.isSingleEvent" class="hidden" />
                     <div>
-                      <span class="font-bold block text-dark text-sm">Acara Terpisah</span>
+                      <span class="font-bold block text-ink text-sm">Acara Terpisah</span>
                       <span class="text-[10px] text-muted font-medium">Akad & Resepsi berbeda waktu / tempat</span>
                     </div>
                   </label>
@@ -357,7 +361,7 @@
               </div>
 
               <!-- Single Event Fields -->
-              <div v-if="formData.isSingleEvent" class="bg-gray-50/50 p-5 md:p-8 rounded-2xl border border-gray-100 space-y-5 shadow-inner">
+              <div v-if="formData.isSingleEvent" class="bg-surface/50 p-5 md:p-8 rounded-2xl border border-border-subtle space-y-5 shadow-inner">
                 <div class="grid grid-cols-1 2xl:grid-cols-2 gap-4">
                   <div data-field="dateTime">
                     <label class="form-label">Tanggal & Waktu Akad/Resepsi <span class="text-red-500">*</span></label>
@@ -379,7 +383,7 @@
               <!-- Multi Event Fields -->
               <div v-if="formData.isSingleEvent === false" class="flex flex-col gap-6">
                 <!-- Akad Nikah Card -->
-                <div class="bg-white p-5 rounded-2xl border-2 border-gray-50 shadow-sm relative group hover:border-mocha/20 transition-all">
+                <div class="bg-white p-5 rounded-2xl border-2 border-gray-50 shadow-sm relative group hover:border-cobalt/20 transition-all">
                   <div class="absolute -top-3 left-5 px-3 py-1 bg-sage text-white text-[9px] font-bold uppercase tracking-widest rounded-full shadow-md">
                     Akad Nikah
                   </div>
@@ -402,8 +406,8 @@
                 </div>
 
                 <!-- Resepsi Card -->
-                <div class="bg-white p-5 rounded-2xl border-2 border-gray-50 shadow-sm relative group hover:border-mocha/20 transition-all">
-                  <div class="absolute -top-3 left-5 px-3 py-1 bg-mocha text-white text-[9px] font-bold uppercase tracking-widest rounded-full shadow-md">
+                <div class="bg-white p-5 rounded-2xl border-2 border-gray-50 shadow-sm relative group hover:border-cobalt/20 transition-all">
+                  <div class="absolute -top-3 left-5 px-3 py-1 bg-cobalt text-white text-[9px] font-bold uppercase tracking-widest rounded-full shadow-md">
                     Resepsi Pernikahan
                   </div>
                   <div class="space-y-4 mt-4">
@@ -430,7 +434,7 @@
             <div v-if="activeTab === 'media'" class="space-y-6">
               
               <!-- Images & Gallery Component -->
-              <div class="bg-white p-5 md:p-8 rounded-[2rem] shadow-sm border border-gray-100 space-y-6 animate-fade-in">
+              <div class="bg-white p-5 md:p-8 rounded-[2rem] shadow-sm border border-border-subtle space-y-6 animate-fade-in">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                   
                   <!-- photoCouple -->
@@ -438,24 +442,24 @@
                     <label class="form-label">Foto Sampul Utama / Cover (Hero) <span class="text-red-500">*</span></label>
 
                     <!-- State: Belum ada foto -->
-                    <label v-if="!formData.photoCouple" class="flex flex-col items-center justify-center w-full h-40 border-2 border-dashed border-gray-200 rounded-2xl cursor-pointer hover:border-mocha hover:bg-mocha/5 bg-gray-50 group transition-all">
+                    <label v-if="!formData.photoCouple" class="flex flex-col items-center justify-center w-full h-40 border-2 border-dashed border-gray-200 rounded-2xl cursor-pointer hover:border-cobalt hover:bg-cobalt-dark bg-surface group transition-all">
                       <input type="file" accept="image/*" @change="handleCouplePhotoUpload" class="hidden" id="couplePhoto" />
-                      <i class="fa-solid fa-image text-3xl text-gray-300 group-hover:text-mocha transition-colors mb-2"></i>
-                      <span class="text-xs text-gray-400 group-hover:text-mocha font-semibold">Klik untuk pilih foto sampul</span>
+                      <i class="fa-solid fa-image text-3xl text-gray-300 group-hover:text-cobalt transition-colors mb-2"></i>
+                      <span class="text-xs text-gray-400 group-hover:text-cobalt font-semibold">Klik untuk pilih foto sampul</span>
                     </label>
 
                     <!-- State: Sudah ada foto — preview natural ratio + tombol edit/hapus -->
-                    <div v-else class="relative group rounded-2xl overflow-hidden shadow-md border-2 border-gray-100 bg-gray-50">
+                    <div v-else class="relative group rounded-2xl overflow-hidden shadow-md border-2 border-border-subtle bg-surface">
                       <img :src="formData.photoCouple" class="w-full max-h-72 object-contain rounded-2xl" />
 
                       <!-- Overlay actions on hover -->
                       <div class="absolute inset-0 bg-black/40 flex items-center justify-center gap-3 opacity-0 group-hover:opacity-100 transition-all rounded-2xl">
                         <!-- Edit / re-crop -->
-                        <button type="button" @click="reopenCropperForCouple()" class="flex items-center gap-1.5 px-3 py-2 bg-white text-dark rounded-xl text-xs font-bold shadow hover:bg-mocha hover:text-white transition-all">
+                        <button type="button" @click="reopenCropperForCouple()" class="flex items-center gap-1.5 px-3 py-2 bg-white text-ink rounded-xl text-xs font-bold shadow hover:bg-cobalt-dark hover:text-white transition-all">
                           <i class="fa-solid fa-crop-simple"></i> Edit Crop
                         </button>
                         <!-- Ganti foto -->
-                        <label class="flex items-center gap-1.5 px-3 py-2 bg-white text-dark rounded-xl text-xs font-bold shadow hover:bg-mocha hover:text-white transition-all cursor-pointer">
+                        <label class="flex items-center gap-1.5 px-3 py-2 bg-white text-ink rounded-xl text-xs font-bold shadow hover:bg-cobalt-dark hover:text-white transition-all cursor-pointer">
                           <input type="file" accept="image/*" @change="handleCouplePhotoUpload" class="hidden" />
                           <i class="fa-solid fa-arrow-up-from-bracket"></i> Ganti Foto
                         </label>
@@ -472,7 +476,7 @@
                   <div v-if="isTiaraNoirInvitation" class="md:col-span-2 rounded-2xl border border-slate-200 bg-[#f8f7f4] p-5 md:p-6 space-y-5">
                     <div>
                       <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-slate-500">Khusus undangan Refda &amp; Tiara</p>
-                      <h3 class="mt-1 font-serif text-lg font-semibold text-dark">Gaya Noir Celestial</h3>
+                      <h3 class="mt-1 font-display text-lg font-semibold text-ink">Gaya Noir Celestial</h3>
                       <p class="mt-1 text-xs leading-relaxed text-slate-500">Atur tipografi dan media sampul. Foto akan tampil hitam-putih dengan kontras yang lembut.</p>
                     </div>
 
@@ -489,7 +493,7 @@
                       <label class="space-y-2">
                         <span class="form-label flex items-center justify-between">
                           <span>Ukuran nama</span>
-                          <span class="text-mocha">{{ Math.round(formData.designSettings.titleScale * 100) }}%</span>
+                          <span class="text-cobalt">{{ Math.round(formData.designSettings.titleScale * 100) }}%</span>
                         </span>
                         <input
                           v-model.number="formData.designSettings.titleScale"
@@ -516,7 +520,7 @@
                             <option value="video">Video MP4</option>
                           </select>
                         </label>
-                        <label class="flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 bg-white px-4 text-xs font-semibold text-slate-700 hover:border-mocha hover:text-mocha">
+                        <label class="flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 bg-white px-4 text-xs font-semibold text-slate-700 hover:border-cobalt hover:text-cobalt">
                           <input
                             type="file"
                             :accept="formData.designSettings.backgroundType === 'video' ? 'video/mp4,video/webm' : 'image/jpeg,image/png,image/webp'"
@@ -589,17 +593,17 @@
                     <label class="form-label">Denah Lokasi / Acara</label>
                     <div class="flex gap-4 items-end">
                       <input type="file" accept="image/*" @change="handleDenahUpload" class="hidden" id="denahUpload" />
-                      <label v-if="!formData.denah" for="denahUpload" class="w-28 h-28 flex-shrink-0 border-2 border-dashed border-gray-200 rounded-2xl flex flex-col items-center justify-center cursor-pointer hover:border-mocha hover:bg-mocha/5 bg-gray-50 group transition-all">
-                        <i class="fa-solid fa-map-location-dot text-2xl text-gray-300 group-hover:text-mocha transition-colors mb-1"></i>
+                      <label v-if="!formData.denah" for="denahUpload" class="w-28 h-28 flex-shrink-0 border-2 border-dashed border-gray-200 rounded-2xl flex flex-col items-center justify-center cursor-pointer hover:border-cobalt hover:bg-cobalt-dark bg-surface group transition-all">
+                        <i class="fa-solid fa-map-location-dot text-2xl text-gray-300 group-hover:text-cobalt transition-colors mb-1"></i>
                         <span class="text-[9px] text-gray-400 font-bold uppercase tracking-widest">Pilih Denah</span>
                       </label>
-                      <div v-else class="relative group w-28 h-28 rounded-2xl overflow-hidden shadow-md border-2 border-white bg-gray-50 flex-shrink-0">
+                      <div v-else class="relative group w-28 h-28 rounded-2xl overflow-hidden shadow-md border-2 border-white bg-surface flex-shrink-0">
                         <img :src="formData.denah" class="w-full h-full object-cover" />
                         <div class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity p-2">
-                          <button type="button" @click="reopenCropperForDenah" class="w-full py-0.5 bg-white text-dark rounded text-[9px] font-bold shadow hover:bg-mocha hover:text-white transition-all flex items-center justify-center gap-1">
+                          <button type="button" @click="reopenCropperForDenah" class="w-full py-0.5 bg-white text-ink rounded text-[9px] font-bold shadow hover:bg-cobalt-dark hover:text-white transition-all flex items-center justify-center gap-1">
                             <i class="fa-solid fa-crop-simple"></i> Crop
                           </button>
-                          <label for="denahUpload" class="w-full py-0.5 bg-white text-dark rounded text-[9px] font-bold shadow hover:bg-mocha hover:text-white transition-all flex items-center justify-center gap-1 cursor-pointer">
+                          <label for="denahUpload" class="w-full py-0.5 bg-white text-ink rounded text-[9px] font-bold shadow hover:bg-cobalt-dark hover:text-white transition-all flex items-center justify-center gap-1 cursor-pointer">
                             <i class="fa-solid fa-arrow-up-from-bracket"></i> Ganti
                           </label>
                           <button type="button" @click="formData.denah = ''; formData.denahFile = null" class="w-full py-0.5 bg-red-500 text-white rounded text-[9px] font-bold shadow hover:bg-red-600 transition-all flex items-center justify-center gap-1">
@@ -616,14 +620,14 @@
                   <label class="form-label">Galeri Foto Pendukung (Maksimal {{ pkgFeatures.galleryLimit }})</label>
 
                   <div v-if="canGallery" class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 gap-3">
-                    <label v-if="formData.gallery.length < pkgFeatures.galleryLimit" class="aspect-square border-2 border-dashed border-gray-200 rounded-xl flex flex-col items-center justify-center cursor-pointer hover:border-mocha hover:bg-mocha/5 bg-gray-50 transition-all group">
+                    <label v-if="formData.gallery.length < pkgFeatures.galleryLimit" class="aspect-square border-2 border-dashed border-gray-200 rounded-xl flex flex-col items-center justify-center cursor-pointer hover:border-cobalt hover:bg-cobalt-dark bg-surface transition-all group">
                       <input type="file" accept="image/*" multiple @change="handleGalleryUpload" class="hidden" />
-                      <i class="fa-solid fa-plus text-gray-300 group-hover:text-mocha"></i>
+                      <i class="fa-solid fa-plus text-gray-300 group-hover:text-cobalt"></i>
                     </label>
-                    <div v-for="(img, i) in formData.gallery" :key="i" class="aspect-square relative group rounded-xl overflow-hidden shadow-sm border border-gray-100 bg-gray-50">
+                    <div v-for="(img, i) in formData.gallery" :key="i" class="aspect-square relative group rounded-xl overflow-hidden shadow-sm border border-border-subtle bg-surface">
                       <img :src="img.preview" class="w-full h-full object-cover" />
                       <div class="absolute inset-0 bg-black/40 flex items-center justify-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <button type="button" @click="reopenCropperForGallery(i)" title="Edit Crop" class="w-7 h-7 rounded-full bg-white text-dark hover:bg-mocha hover:text-white flex items-center justify-center shadow text-xs transition-all">
+                        <button type="button" @click="reopenCropperForGallery(i)" title="Edit Crop" class="w-7 h-7 rounded-full bg-white text-ink hover:bg-cobalt-dark hover:text-white flex items-center justify-center shadow text-xs transition-all">
                           <i class="fa-solid fa-crop-simple"></i>
                         </button>
                         <button type="button" @click="removeGalleryImage(i)" title="Hapus" class="w-7 h-7 rounded-full bg-red-500 text-white hover:bg-red-600 flex items-center justify-center shadow text-xs transition-all">
@@ -647,13 +651,13 @@
               <LoveStorySection v-if="sections['love-story']" :loveStories="formData.loveStories" @add="addLoveStory" @remove="removeLoveStory" @upload="handleLoveStoryUpload" @edit-crop="reopenCropperForLoveStory" />
 
               <!-- YouTube Link Section -->
-              <div v-if="sections.video" class="bg-white p-5 md:p-8 rounded-[2rem] shadow-sm border border-gray-100 space-y-5 animate-fade-in">
+              <div v-if="sections.video" class="bg-white p-5 md:p-8 rounded-[2rem] shadow-sm border border-border-subtle space-y-5 animate-fade-in">
                 <div class="flex items-center gap-3 pb-3 border-b border-gray-50">
-                  <div class="w-10 h-10 bg-mocha/10 rounded-xl flex items-center justify-center text-mocha text-lg">
+                  <div class="w-10 h-10 bg-cobalt/10 rounded-xl flex items-center justify-center text-cobalt text-lg">
                     <i class="fa-solid fa-clapperboard"></i>
                   </div>
                   <div>
-                    <h3 class="font-bold text-dark text-sm">Video Prewedding</h3>
+                    <h3 class="font-bold text-ink text-sm">Video Prewedding</h3>
                     <p class="text-[9px] text-muted uppercase tracking-widest font-black">Video untuk undangan</p>
                   </div>
                 </div>
@@ -661,7 +665,7 @@
                 <div>
                   <div class="flex items-center justify-between mb-1.5">
                     <label class="form-label mb-0">URL Video YouTube atau MP4</label>
-                    <span class="text-[11px] text-mocha font-medium flex items-center gap-1">
+                    <span class="text-[11px] text-cobalt font-medium flex items-center gap-1">
                       <i class="fa-brands fa-youtube"></i> Mendukung Link & Shorts
                     </span>
                   </div>
@@ -703,13 +707,13 @@
               </div>
 
               <!-- Unified Background Music Section -->
-              <div v-if="sections.music" class="bg-white p-5 md:p-8 rounded-[2rem] shadow-sm border border-gray-100 space-y-6 animate-fade-in">
+              <div v-if="sections.music" class="bg-white p-5 md:p-8 rounded-[2rem] shadow-sm border border-border-subtle space-y-6 animate-fade-in">
                 <div class="flex items-center gap-3 pb-3 border-b border-gray-50">
-                  <div class="w-10 h-10 bg-mocha/10 rounded-xl flex items-center justify-center text-mocha text-lg">
+                  <div class="w-10 h-10 bg-cobalt/10 rounded-xl flex items-center justify-center text-cobalt text-lg">
                     <i class="fa-solid fa-music"></i>
                   </div>
                   <div>
-                    <h3 class="font-bold text-dark text-sm">Musik Latar Belakang</h3>
+                    <h3 class="font-bold text-ink text-sm">Musik Latar Belakang</h3>
                     <p class="text-[9px] text-muted uppercase tracking-widest font-black">Lagu Pengiring Undangan</p>
                   </div>
                 </div>
@@ -723,11 +727,11 @@
                       :class="[
                         'flex-1 py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer',
                         formData.music !== 'custom' 
-                          ? 'bg-white text-dark shadow-xs' 
-                          : 'text-slate-500 hover:text-dark'
+                          ? 'bg-white text-ink shadow-xs' 
+                          : 'text-slate-500 hover:text-ink'
                       ]"
                     >
-                      <i class="fa-solid fa-list-music text-mocha"></i>
+                      <i class="fa-solid fa-list-music text-cobalt"></i>
                       <span>Pustaka Musik ({{ audioList.length }})</span>
                     </button>
 
@@ -737,8 +741,8 @@
                       :class="[
                         'flex-1 py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer',
                         formData.music === 'custom' 
-                          ? 'bg-white text-mocha shadow-xs' 
-                          : 'text-slate-500 hover:text-dark'
+                          ? 'bg-white text-cobalt shadow-xs' 
+                          : 'text-slate-500 hover:text-ink'
                       ]"
                     >
                       <i class="fa-solid fa-cloud-arrow-up"></i>
@@ -758,7 +762,7 @@
                           v-model="musicSearchQuery"
                           type="text"
                           placeholder="Cari judul lagu, artis, atau genre..."
-                          class="w-full pl-10 pr-9 py-2.5 rounded-xl border border-gray-200 focus:border-mocha focus:ring-2 focus:ring-mocha/20 text-xs text-dark placeholder:text-gray-400 outline-none transition-all"
+                          class="w-full pl-10 pr-9 py-2.5 rounded-xl border border-gray-200 focus:border-cobalt focus:ring-2 focus:ring-cobalt/20 text-xs text-ink placeholder:text-gray-400 outline-none transition-all"
                         />
                         <div class="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs pointer-events-none">
                           <i class="fa-solid fa-magnifying-glass"></i>
@@ -781,7 +785,7 @@
                           :class="[
                             'px-2.5 py-1 rounded-lg text-[10px] font-bold transition-colors cursor-pointer',
                             musicCategoryFilter === 'all'
-                              ? 'bg-mocha text-white shadow-2xs'
+                              ? 'bg-cobalt text-white shadow-2xs'
                               : 'bg-gray-100 text-slate-600 hover:bg-gray-200'
                           ]"
                         >
@@ -795,7 +799,7 @@
                           :class="[
                             'px-2.5 py-1 rounded-lg text-[10px] font-bold capitalize transition-colors cursor-pointer',
                             musicCategoryFilter === cat
-                              ? 'bg-mocha text-white shadow-2xs'
+                              ? 'bg-cobalt text-white shadow-2xs'
                               : 'bg-gray-100 text-slate-600 hover:bg-gray-200'
                           ]"
                         >
@@ -805,7 +809,7 @@
                     </div>
 
                     <!-- Audio Tracks List / Selector -->
-                    <div class="max-h-60 overflow-y-auto space-y-1.5 pr-1 divide-y divide-gray-50 border border-gray-100 rounded-2xl p-2 bg-gray-50/40">
+                    <div class="max-h-60 overflow-y-auto space-y-1.5 pr-1 divide-y divide-gray-50 border border-border-subtle rounded-2xl p-2 bg-surface/40">
                       <div
                         v-for="audio in filteredAudioList"
                         :key="audio.id"
@@ -813,7 +817,7 @@
                         :class="[
                           'p-2.5 rounded-xl flex items-center justify-between gap-3 cursor-pointer transition-all',
                           formData.music === audio.url 
-                            ? 'bg-mocha/10 border border-mocha/30 text-mocha' 
+                            ? 'bg-cobalt/10 border border-cobalt/30 text-cobalt' 
                             : 'hover:bg-white text-slate-700'
                         ]"
                       >
@@ -821,7 +825,7 @@
                           <div 
                             :class="[
                               'w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-xs',
-                              formData.music === audio.url ? 'bg-mocha text-white' : 'bg-gray-200/80 text-gray-500'
+                              formData.music === audio.url ? 'bg-cobalt text-white' : 'bg-gray-200/80 text-gray-500'
                             ]"
                           >
                             <i :class="formData.music === audio.url ? 'fa-solid fa-volume-high' : 'fa-solid fa-music'"></i>
@@ -833,10 +837,10 @@
                         </div>
 
                         <div class="flex items-center gap-2 shrink-0">
-                          <span v-if="formData.music === audio.url" class="text-[10px] font-black bg-mocha text-white px-2 py-0.5 rounded-full">
+                          <span v-if="formData.music === audio.url" class="text-[10px] font-black bg-cobalt text-white px-2 py-0.5 rounded-full">
                             Terpilih
                           </span>
-                          <span v-else class="text-[10px] font-semibold text-slate-400 group-hover:text-mocha">
+                          <span v-else class="text-[10px] font-semibold text-slate-400 group-hover:text-cobalt">
                             Pilih
                           </span>
                         </div>
@@ -846,17 +850,17 @@
                       <div v-if="filteredAudioList.length === 0" class="py-6 text-center text-slate-400 space-y-1">
                         <i class="fa-solid fa-music-slash text-xl mb-1 text-slate-300"></i>
                         <p class="text-xs font-medium">Lagu "{{ musicSearchQuery }}" tidak ditemukan</p>
-                        <button type="button" @click="musicSearchQuery = ''; musicCategoryFilter = 'all'" class="text-[11px] text-mocha font-bold hover:underline cursor-pointer">
+                        <button type="button" @click="musicSearchQuery = ''; musicCategoryFilter = 'all'" class="text-[11px] text-cobalt font-bold hover:underline cursor-pointer">
                           Reset Pencarian
                         </button>
                       </div>
                     </div>
 
                     <!-- Audio preview player for preset music -->
-                    <div v-if="formData.music && formData.music !== 'custom'" class="flex flex-col bg-white p-4 rounded-2xl border border-mocha/20 shadow-xs animate-fade-in space-y-2">
+                    <div v-if="formData.music && formData.music !== 'custom'" class="flex flex-col bg-white p-4 rounded-2xl border border-cobalt/20 shadow-xs animate-fade-in space-y-2">
                       <div class="flex items-center justify-between text-xs">
-                        <span class="font-bold text-dark flex items-center gap-1.5">
-                          <i class="fa-solid fa-circle-play text-mocha"></i>
+                        <span class="font-bold text-ink flex items-center gap-1.5">
+                          <i class="fa-solid fa-circle-play text-cobalt"></i>
                           Pratinjau Lagu Terpilih
                         </span>
                         <button type="button" @click="formData.music = ''" class="text-[10px] font-bold text-red-500 hover:text-red-700 cursor-pointer">
@@ -871,13 +875,13 @@
                   <div v-else class="space-y-4 animate-fade-in">
                     <!-- Allowed Tier Upload Box -->
                     <div v-if="canCustomMusic" class="space-y-4">
-                      <div v-if="!formData.musicPreview" class="bg-gray-50 p-6 rounded-2xl border-2 border-dashed border-gray-200 hover:border-mocha/40 transition-colors text-center">
+                      <div v-if="!formData.musicPreview" class="bg-surface p-6 rounded-2xl border-2 border-dashed border-gray-200 hover:border-cobalt/40 transition-colors text-center">
                         <input type="file" accept="audio/mp3,audio/mpeg,audio/wav" @change="handleMusicUpload" class="hidden" id="musicUpload" />
                         <label for="musicUpload" class="cursor-pointer flex flex-col items-center">
-                          <div class="w-14 h-14 bg-white rounded-2xl shadow-sm flex items-center justify-center text-mocha text-2xl mb-2.5">
+                          <div class="w-14 h-14 bg-white rounded-2xl shadow-sm flex items-center justify-center text-cobalt text-2xl mb-2.5">
                             <i class="fa-solid fa-cloud-arrow-up"></i>
                           </div>
-                          <p class="text-xs font-bold text-dark mb-0.5">Klik untuk Upload File Musik Sendiri</p>
+                          <p class="text-xs font-bold text-ink mb-0.5">Klik untuk Upload File Musik Sendiri</p>
                           <p class="text-[10px] text-gray-500">Format MP3 / WAV, Maksimal 10MB</p>
                           <span class="mt-2.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[9px] font-extrabold uppercase tracking-wider">
                             <i class="fa-solid fa-circle-check text-[8px]"></i> Akses {{ formData.package === 'eksklusif' ? 'Eksklusif' : 'Premium' }} Aktif
@@ -886,13 +890,13 @@
                       </div>
 
                       <div v-else class="bg-white p-5 rounded-2xl border border-gray-200 shadow-xs space-y-4">
-                        <div class="flex items-center justify-between pb-3 border-b border-gray-100">
+                        <div class="flex items-center justify-between pb-3 border-b border-border-subtle">
                           <div class="flex items-center gap-3 min-w-0">
-                            <div class="w-10 h-10 bg-mocha text-white rounded-xl flex items-center justify-center text-base shrink-0">
+                            <div class="w-10 h-10 bg-cobalt text-white rounded-xl flex items-center justify-center text-base shrink-0">
                               <i class="fa-solid fa-file-audio"></i>
                             </div>
                             <div class="min-w-0">
-                              <p class="text-xs font-bold text-dark truncate">{{ formData.musicFile?.name || 'Lagu Custom Pengantin' }}</p>
+                              <p class="text-xs font-bold text-ink truncate">{{ formData.musicFile?.name || 'Lagu Custom Pengantin' }}</p>
                               <p class="text-[10px] text-emerald-600 font-semibold flex items-center gap-1">
                                 <i class="fa-solid fa-check"></i> Musik Siap Digunakan
                               </p>
@@ -954,7 +958,7 @@
 
               <!-- Extra components and configs -->
               <div v-if="sections['dress-code'] || sections['extended-family'] || sections.likes" 
-                   class="bg-white p-5 md:p-8 rounded-[2rem] shadow-sm border border-gray-100 space-y-6 animate-fade-in">
+                   class="bg-white p-5 md:p-8 rounded-[2rem] shadow-sm border border-border-subtle space-y-6 animate-fade-in">
                 <div v-if="sections['dress-code']" class="space-y-4">
                   <div>
                     <label class="form-label">Dress Code (Aturan Busana)</label>
@@ -973,43 +977,43 @@
               </div>
 
               <!-- Footer text Customization -->
-              <div v-if="sections.footer" class="bg-white p-5 md:p-8 rounded-[2rem] shadow-sm border border-gray-100 space-y-4 animate-fade-in">
+              <div v-if="sections.footer" class="bg-white p-5 md:p-8 rounded-[2rem] shadow-sm border border-border-subtle space-y-4 animate-fade-in">
                 <label class="form-label">Teks Penutup Undangan</label>
                 <textarea v-model="formData.footerText" placeholder="Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu berkenan hadir..." class="form-input h-20 resize-none"></textarea>
               </div>
 
               <!-- Guestbook/RSVP Toggles -->
-              <div class="bg-white p-5 md:p-8 rounded-[2rem] shadow-sm border border-gray-100 space-y-5 animate-fade-in">
-                <h3 class="font-bold text-dark text-sm border-b border-gray-50 pb-3">Pengaturan Ucapan &amp; Kehadiran Tamu</h3>
+              <div class="bg-white p-5 md:p-8 rounded-[2rem] shadow-sm border border-border-subtle space-y-5 animate-fade-in">
+                <h3 class="font-bold text-ink text-sm border-b border-gray-50 pb-3">Pengaturan Ucapan &amp; Kehadiran Tamu</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div class="flex items-center justify-between p-3.5 bg-gray-50 rounded-xl border border-gray-100">
+                  <div class="flex items-center justify-between p-3.5 bg-surface rounded-xl border border-border-subtle">
                     <div>
-                      <span class="text-xs font-bold block text-dark">Buku Ucapan</span>
+                      <span class="text-xs font-bold block text-ink">Buku Ucapan</span>
                       <span class="text-[9px] text-slate-400">Tamu bisa menulis ucapan doa</span>
                     </div>
                     <label class="relative inline-flex items-center cursor-pointer select-none">
                       <input type="checkbox" v-model="formData.wishesState" class="sr-only peer" />
-                      <div class="w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-mocha"></div>
+                      <div class="w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-cobalt"></div>
                     </label>
                   </div>
                   
-                  <div class="flex items-center justify-between p-3.5 bg-gray-50 rounded-xl border border-gray-100">
+                  <div class="flex items-center justify-between p-3.5 bg-surface rounded-xl border border-border-subtle">
                     <div>
-                      <span class="text-xs font-bold block text-dark">Konfirmasi Kehadiran Tamu</span>
+                      <span class="text-xs font-bold block text-ink">Konfirmasi Kehadiran Tamu</span>
                       <span class="text-[9px] text-slate-400">Tamu bisa konfirmasi kehadiran</span>
                     </div>
                     <label class="relative inline-flex items-center cursor-pointer select-none">
                       <input type="checkbox" v-model="formData.rsvpState" class="sr-only peer" />
-                      <div class="w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-mocha"></div>
+                      <div class="w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-cobalt"></div>
                     </label>
                   </div>
                 </div>
 
                 <!-- Mini Trivia Quiz Pengantin (SAT-70) -->
-                <div class="pt-4 border-t border-gray-100 space-y-4">
+                <div class="pt-4 border-t border-border-subtle space-y-4">
                   <div class="flex items-center justify-between gap-3">
                     <div>
-                      <span class="text-xs font-bold block text-dark">Mini Trivia Quiz Pengantin</span>
+                      <span class="text-xs font-bold block text-ink">Mini Trivia Quiz Pengantin</span>
                       <span class="text-[10px] text-slate-400">Kuis interaktif 3-5 pertanyaan seru seputar perjalanan cinta Anda</span>
                     </div>
                     <label class="relative inline-flex items-center cursor-pointer select-none">
@@ -1019,11 +1023,11 @@
                         @change="onToggleTriviaQuiz"
                         class="sr-only peer"
                       />
-                      <div class="w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-mocha"></div>
+                      <div class="w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-cobalt"></div>
                     </label>
                   </div>
 
-                  <div v-if="formData.designSettings.triviaQuiz?.enabled" class="space-y-3 rounded-2xl border border-stone-200/80 bg-[#FAF8F5] p-4">
+                  <div v-if="formData.designSettings.triviaQuiz?.enabled" class="space-y-3 rounded-2xl border border-stone-200/80 bg-surface p-4">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                       <input
                         v-model="formData.designSettings.triviaQuiz.title"
@@ -1104,10 +1108,10 @@
               </div>
 
               <!-- Custom Subdomain (Premium & Eksklusif, per PACKAGE_FEATURES) -->
-              <div v-if="pkgFeatures.subdomain" class="bg-white p-5 md:p-8 rounded-[2rem] shadow-sm border border-gray-100 space-y-4 animate-fade-in">
+              <div v-if="pkgFeatures.subdomain" class="bg-white p-5 md:p-8 rounded-[2rem] shadow-sm border border-border-subtle space-y-4 animate-fade-in">
                 <div class="flex items-center justify-between border-b border-gray-50 pb-3">
-                  <h3 class="font-bold text-dark text-sm flex items-center gap-2">
-                    <i class="fa-solid fa-globe text-mocha/60"></i> Link Khusus Undangan
+                  <h3 class="font-bold text-ink text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-globe text-cobalt/60"></i> Link Khusus Undangan
                   </h3>
                   <span class="text-[9px] font-black uppercase tracking-wider bg-amber-100 text-amber-700 px-2 py-1 rounded-full">{{ formData.package === 'eksklusif' ? 'Eksklusif' : 'Premium' }}</span>
                 </div>
@@ -1117,13 +1121,13 @@
 
                 <div class="flex items-stretch rounded-xl border-2 transition-colors overflow-hidden"
                      :class="{
-                       'border-gray-100 focus-within:border-mocha': subdomainStatus.state === 'idle' || subdomainStatus.state === 'checking',
+                       'border-border-subtle focus-within:border-cobalt': subdomainStatus.state === 'idle' || subdomainStatus.state === 'checking',
                        'border-emerald-300': subdomainStatus.state === 'available',
                        'border-red-300': subdomainStatus.state === 'taken' || subdomainStatus.state === 'invalid',
                      }">
                   <input v-model="formData.subdomain" type="text" placeholder="namapasangan"
                          class="flex-1 min-w-0 px-3.5 py-2.5 text-sm outline-none bg-transparent" autocomplete="off" />
-                  <span class="flex items-center px-3 bg-gray-50 text-xs text-slate-400 border-l border-gray-100 select-none">.satuundangan.id</span>
+                  <span class="flex items-center px-3 bg-surface text-xs text-slate-400 border-l border-border-subtle select-none">.satuundangan.id</span>
                 </div>
 
                 <!-- Status line -->
@@ -1140,17 +1144,17 @@
             </div>
 
             <!-- Navigation Bar (Footer Form) -->
-            <div class="mt-8 pt-6 border-t border-gray-100 flex justify-between items-center">
-              <button v-if="activeTabIndex > 0" @click="activeTab = tabOptions[activeTabIndex - 1].id" class="px-5 py-3 rounded-xl font-bold text-xs md:text-sm text-slate-400 hover:text-dark transition-all">
+            <div class="mt-8 pt-6 border-t border-border-subtle flex justify-between items-center">
+              <button v-if="activeTabIndex > 0" @click="activeTab = tabOptions[activeTabIndex - 1].id" class="px-5 py-3 rounded-xl font-bold text-xs md:text-sm text-slate-400 hover:text-ink transition-all">
                 <i class="fa-solid fa-arrow-left mr-1.5"></i> Sebelumnya
               </button>
               <div v-else></div>
 
-              <button v-if="activeTabIndex < tabOptions.length - 1" @click="activeTab = tabOptions[activeTabIndex + 1].id" class="bg-mocha text-white font-bold py-3 px-8 rounded-xl hover:bg-dark shadow-md shadow-mocha/10 transition-all text-xs md:text-sm flex items-center gap-2">
+              <button v-if="activeTabIndex < tabOptions.length - 1" @click="activeTab = tabOptions[activeTabIndex + 1].id" class="bg-cobalt text-white font-bold py-3 px-8 rounded-xl hover:bg-ink shadow-md shadow-cobalt/10 transition-all text-xs md:text-sm flex items-center gap-2">
                 <span>Lanjut</span>
                 <i class="fa-solid fa-arrow-right text-[10px]"></i>
               </button>
-              <button v-else @click="saveAndPreview" :disabled="isUploading" class="bg-mocha text-white font-bold py-3 px-8 rounded-xl hover:bg-dark shadow-md shadow-mocha/10 transition-all disabled:opacity-50 text-xs md:text-sm flex items-center gap-2">
+              <button v-else @click="saveAndPreview" :disabled="isUploading" class="bg-cobalt text-white font-bold py-3 px-8 rounded-xl hover:bg-ink shadow-md shadow-cobalt/10 transition-all disabled:opacity-50 text-xs md:text-sm flex items-center gap-2">
                 <span v-if="isUploading" class="animate-spin w-3 h-3 border-2 border-white/30 border-t-white rounded-full"></span>
                 <span>{{ route.params.id ? 'Simpan' : 'Simpan & Preview' }}</span>
                 <i v-if="!isUploading" class="fa-solid fa-wand-magic-sparkles text-xs"></i>
@@ -1168,10 +1172,10 @@
       <!-- Device Switcher Header -->
       <div class="w-full flex items-center justify-between border-b border-gray-200/50 pb-4 mb-4 shrink-0">
         <!-- Live Sync Status -->
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-mocha/10 text-mocha rounded-full">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-cobalt/10 text-cobalt rounded-full">
           <span class="relative flex h-2 w-2">
-             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-mocha opacity-75"></span>
-             <span class="relative inline-flex rounded-full h-2 w-2 bg-mocha"></span>
+             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cobalt opacity-75"></span>
+             <span class="relative inline-flex rounded-full h-2 w-2 bg-cobalt"></span>
           </span>
           <span class="text-[9px] font-black uppercase tracking-widest">Pratinjau Aktif</span>
         </div>
@@ -1182,8 +1186,8 @@
                   :class="[
                     'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all duration-200',
                     previewMode === 'mobile' 
-                      ? 'bg-white text-mocha shadow-sm' 
-                      : 'text-slate-500 hover:text-dark'
+                      ? 'bg-white text-cobalt shadow-sm' 
+                      : 'text-slate-500 hover:text-ink'
                   ]">
             <i class="fa-solid fa-mobile-screen-button"></i>
             <span>Mobile</span>
@@ -1192,8 +1196,8 @@
                   :class="[
                     'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all duration-200',
                     previewMode === 'desktop' 
-                      ? 'bg-white text-mocha shadow-sm' 
-                      : 'text-slate-500 hover:text-dark'
+                      ? 'bg-white text-cobalt shadow-sm' 
+                      : 'text-slate-500 hover:text-ink'
                   ]">
             <i class="fa-solid fa-laptop text-xs"></i>
             <span>Desktop</span>
@@ -1213,8 +1217,8 @@
             :class="[
               'px-2 py-1 rounded-lg text-[10px] font-bold transition-all',
               userZoom === zoom
-                ? 'bg-white text-mocha shadow-sm' 
-                : 'text-slate-500 hover:text-dark'
+                ? 'bg-white text-cobalt shadow-sm' 
+                : 'text-slate-500 hover:text-ink'
             ]"
             :title="`Atur zoom pratinjau ke ${zoom}%`"
           >
@@ -1224,7 +1228,7 @@
 
         <!-- Refresh button -->
         <div class="text-right">
-          <button @click="refreshPreview" class="w-8 h-8 rounded-full border border-gray-200 hover:border-mocha hover:text-mocha bg-white flex items-center justify-center transition-all shadow-sm ml-auto" title="Muat Ulang Pratinjau">
+          <button @click="refreshPreview" class="w-8 h-8 rounded-full border border-gray-200 hover:border-cobalt hover:text-cobalt bg-white flex items-center justify-center transition-all shadow-sm ml-auto" title="Muat Ulang Pratinjau">
             <i class="fa-solid fa-rotate-right text-xs"></i>
           </button>
         </div>
@@ -1236,11 +1240,11 @@
         <div :class="[
           'overflow-hidden flex flex-col shadow-2xl',
           previewMode === 'mobile'
-            ? 'bg-dark rounded-[3rem] border-[12px] border-dark ring-4 ring-slate-200/50 flex-shrink-0'
+            ? 'bg-ink rounded-[3rem] border-[12px] border-ink ring-4 ring-slate-200/50 flex-shrink-0'
             : 'bg-white rounded-2xl border border-slate-200 shadow-xl'
         ]" :style="wrapperStyle">
           <!-- Phone Notch (Mobile only) -->
-          <div v-if="previewMode === 'mobile'" class="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-5 bg-dark rounded-b-xl z-20"></div>
+          <div v-if="previewMode === 'mobile'" class="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-5 bg-ink rounded-b-xl z-20"></div>
 
           <!-- Browser address bar simulation (Desktop only) -->
           <div v-if="previewMode === 'desktop'" class="w-full bg-slate-50 border-b border-gray-200/50 px-4 py-2 flex items-center gap-3 shrink-0 select-none">
@@ -1273,8 +1277,8 @@
             <!-- Loading Overlay Inside Mockup -->
             <Transition name="fade">
                <div v-if="isPreviewLoading" class="absolute inset-0 bg-white flex flex-col items-center justify-center z-10">
-                  <div class="w-10 h-10 border-3 border-mocha/20 border-t-mocha rounded-full animate-spin mb-3"></div>
-                  <p class="text-[9px] font-black text-mocha uppercase tracking-widest">Sinkronisasi...</p>
+                  <div class="w-10 h-10 border-3 border-cobalt/20 border-t-cobalt rounded-full animate-spin mb-3"></div>
+                  <p class="text-[9px] font-black text-cobalt uppercase tracking-widest">Sinkronisasi...</p>
                </div>
             </Transition>
           </div>
@@ -1292,7 +1296,7 @@
   </div> <!-- Closes Main Workspace Div -->
 
     <!-- Floating Preview Trigger Button for Mobile devices -->
-    <button @click="showMobilePreview = true" class="lg:hidden fixed bottom-6 right-6 z-40 w-12 h-12 bg-mocha text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-105 transition-all" aria-label="Buka Pratinjau Mobile">
+    <button @click="showMobilePreview = true" class="lg:hidden fixed bottom-6 right-6 z-40 w-12 h-12 bg-cobalt text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-105 transition-all" aria-label="Buka Pratinjau Mobile">
        <i class="fa-solid fa-eye text-base"></i>
     </button>
 
@@ -1311,7 +1315,7 @@
            </div>
            
            <div class="flex-1 px-4 pb-4 min-h-0">
-              <div class="w-full h-full bg-white rounded-2xl border-4 border-dark overflow-hidden relative">
+              <div class="w-full h-full bg-white rounded-2xl border-4 border-ink overflow-hidden relative">
                  <iframe 
                     ref="mobilePreviewIframe"
                     :src="previewUrl"
@@ -1322,8 +1326,8 @@
                  
                  <Transition name="fade">
                     <div v-if="isPreviewLoading" class="absolute inset-0 bg-white flex flex-col items-center justify-center">
-                       <div class="w-10 h-10 border-3 border-mocha/20 border-t-mocha rounded-full animate-spin mb-3"></div>
-                       <p class="text-[9px] font-black text-mocha uppercase tracking-widest">Memuat...</p>
+                       <div class="w-10 h-10 border-3 border-cobalt/20 border-t-cobalt rounded-full animate-spin mb-3"></div>
+                       <p class="text-[9px] font-black text-cobalt uppercase tracking-widest">Memuat...</p>
                     </div>
                  </Transition>
               </div>
@@ -1336,16 +1340,16 @@
     <Teleport to="body">
       <Transition name="fade">
         <div v-if="showChangeTemplateConfirm" class="fixed inset-0 z-[9995] flex items-center justify-center p-4 bg-slate-900/75" @click.self="showChangeTemplateConfirm = false">
-          <div class="w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl border border-gray-100 space-y-4">
-            <h3 class="text-base font-bold text-dark">Ganti Template Undangan?</h3>
+          <div class="w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl border border-border-subtle space-y-4">
+            <h3 class="text-base font-bold text-ink">Ganti Template Undangan?</h3>
             <p class="text-xs text-slate-500 leading-relaxed">
               Mengganti template akan menyetel ulang beberapa pengaturan fitur khusus pada draf ini. Lanjutkan ke katalog template?
             </p>
             <div class="flex gap-3 pt-2">
-              <button type="button" @click="showChangeTemplateConfirm = false" class="flex-1 py-2.5 rounded-xl border border-gray-200 text-xs font-bold text-slate-600 hover:bg-gray-50 transition-colors cursor-pointer">
+              <button type="button" @click="showChangeTemplateConfirm = false" class="flex-1 py-2.5 rounded-xl border border-gray-200 text-xs font-bold text-slate-600 hover:bg-surface transition-colors cursor-pointer">
                 Batal
               </button>
-              <button type="button" @click="confirmChangeTemplate" class="flex-1 py-2.5 rounded-xl bg-mocha text-white text-xs font-bold hover:bg-dark transition-colors cursor-pointer">
+              <button type="button" @click="confirmChangeTemplate" class="flex-1 py-2.5 rounded-xl bg-cobalt text-white text-xs font-bold hover:bg-ink transition-colors cursor-pointer">
                 Ya, Ganti Template
               </button>
             </div>
@@ -1367,8 +1371,8 @@
     <Transition name="modal">
        <div v-if="uploadProgress.show" class="fixed inset-0 z-[110] flex items-center justify-center p-4">
           <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-md"></div>
-          <div class="relative w-full max-w-sm bg-white rounded-3xl p-6 text-center shadow-2xl overflow-hidden border border-gray-100">
-             <div class="absolute -top-20 -left-20 w-40 h-40 bg-mocha/5 rounded-full blur-3xl animate-pulse"></div>
+          <div class="relative w-full max-w-sm bg-white rounded-3xl p-6 text-center shadow-2xl overflow-hidden border border-border-subtle">
+             <div class="absolute -top-20 -left-20 w-40 h-40 bg-cobalt/5 rounded-full blur-3xl animate-pulse"></div>
              
              <div class="relative z-10 space-y-4">
                 <div class="relative inline-block">
@@ -1377,23 +1381,23 @@
                       <circle cx="40" cy="40" r="32" stroke="currentColor" stroke-width="6" fill="transparent" 
                          :stroke-dasharray="2 * Math.PI * 32"
                          :stroke-dashoffset="2 * Math.PI * 32 * (1 - uploadProgress.percentage / 100)"
-                         stroke-linecap="round" class="text-mocha transition-all duration-500" />
+                         stroke-linecap="round" class="text-cobalt transition-all duration-500" />
                    </svg>
-                   <div class="absolute inset-0 flex items-center justify-center font-black text-dark text-lg">
+                   <div class="absolute inset-0 flex items-center justify-center font-black text-ink text-lg">
                       {{ uploadProgress.percentage }}%
                    </div>
                 </div>
                 
-                <h3 class="text-lg font-black text-dark uppercase tracking-tight">Menyimpan Perubahan...</h3>
+                <h3 class="text-lg font-black text-ink uppercase tracking-tight">Menyimpan Perubahan...</h3>
                 <p class="text-xs text-slate-400 leading-snug">{{ uploadProgress.message }}</p>
                 
-                <div class="flex items-center gap-3 bg-slate-50 p-3 rounded-xl border border-slate-100 text-left">
-                   <div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center text-mocha shadow-sm shrink-0">
+                <div class="flex items-center gap-3 bg-slate-50 p-3 rounded-xl border border-border-subtle text-left">
+                   <div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center text-cobalt shadow-sm shrink-0">
                       <i class="fa-solid fa-cloud-arrow-up animate-bounce text-sm"></i>
                    </div>
                    <div class="min-w-0 flex-1">
                       <p class="text-[8px] font-bold text-slate-400 uppercase tracking-widest leading-none mb-1">Nama File</p>
-                      <p class="text-xs font-bold text-dark truncate">{{ uploadProgress.currentFile }}</p>
+                      <p class="text-xs font-bold text-ink truncate">{{ uploadProgress.currentFile }}</p>
                    </div>
                 </div>
              </div>
@@ -1440,6 +1444,7 @@ import { useDebounceFn } from '@vueuse/core'
 import { useRouter, useRoute, onBeforeRouteLeave } from 'vue-router'
 import { useToast } from 'vue-toastification'
 import { useAuthStore } from '@/stores/auth'
+import BrandLogo from '@/components/landing/BrandLogo.vue'
 import { analytics } from '@/api/analytics'
 import { uploadFileApi } from '@/api/file'
 import { getInvitationById, createInvitation, updateInvitation, checkSubdomainAvailability } from '@/api/invitation'

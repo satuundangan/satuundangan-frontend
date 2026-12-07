@@ -1,5 +1,5 @@
 <template>
-  <div v-if="showDock" class="fixed bottom-5 left-4 z-40 flex flex-wrap items-center gap-2 pointer-events-auto">
+  <div v-if="showDock" class="fixed bottom-36 sm:bottom-20 left-4 sm:left-6 z-40 flex flex-wrap items-center gap-2 pointer-events-auto">
     <button
       v-if="hasTrivia"
       type="button"
@@ -34,7 +34,7 @@
           <div class="px-5 py-4 border-b border-stone-200/80 bg-white flex items-center justify-between gap-3">
             <div>
               <p class="text-[10px] uppercase tracking-[0.2em] text-stone-400 font-semibold">
-                {{ activePanel === 'trivia' ? 'Mini Trivia Quiz' : 'Playlist Resepsi' }}
+                {{ activePanel === 'trivia' ? 'Kuis Seru' : 'Playlist Resepsi' }}
               </p>
               <h3 class="font-serif text-lg text-stone-900">
                 {{
