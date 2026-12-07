@@ -65,7 +65,7 @@
             <input
               v-model="searchQuery"
               type="text"
-              placeholder="Cari judul, slug, atau nama mempelai..."
+              placeholder="Cari judul, link undangan, atau nama mempelai..."
               class="w-full pl-9 pr-8 py-2 bg-white border border-stone-200/90 rounded-lg text-xs text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-[#8f5e38] focus:ring-1 focus:ring-[#8f5e38]/30 transition-colors"
             />
             <button
@@ -205,15 +205,15 @@
           <div class="flex gap-4">
             <div class="w-9 h-9 shrink-0 rounded-xl bg-[#a47148] text-white flex items-center justify-center font-bold text-xs">2</div>
             <div>
-              <h4 class="font-bold text-slate-900 text-xs">Publish Undangan</h4>
-              <p class="text-xs text-slate-500 leading-relaxed mt-0.5">Klik tombol <b>Publish</b> (ikon roket) untuk memproses pembayaran dan mengaktifkan link publik undanganmu.</p>
+              <h4 class="font-bold text-slate-900 text-xs">Aktifkan Undangan</h4>
+              <p class="text-xs text-slate-500 leading-relaxed mt-0.5">Klik tombol <b>Publish / Aktifkan</b> untuk memilih paket pembayaran dan mengaktifkan link publik undanganmu.</p>
             </div>
           </div>
           <div class="flex gap-4">
             <div class="w-9 h-9 shrink-0 rounded-xl bg-[#a47148] text-white flex items-center justify-center font-bold text-xs">3</div>
             <div>
               <h4 class="font-bold text-slate-900 text-xs">Sebarkan ke Tamu</h4>
-              <p class="text-xs text-slate-500 leading-relaxed mt-0.5">Setelah berstatus <b>Published</b>, buka menu <b>Daftar Tamu</b> untuk mengirimkan ucapan & link khusus via WhatsApp.</p>
+              <p class="text-xs text-slate-500 leading-relaxed mt-0.5">Setelah berstatus <b>Aktif</b>, buka menu <b>Daftar Tamu</b> untuk menyiapkan pesan & link khusus via WhatsApp.</p>
             </div>
           </div>
         </div>
@@ -260,16 +260,15 @@ function toggleViewMode(mode) {
 const activeInvitationsCount = computed(() => invitations.value.filter(inv => inv.isPublished).length)
 const pendingOrDraftCount = computed(() => invitations.value.filter(inv => !inv.isPublished).length)
 const totalGuestsRegistered = computed(() => invitations.value.reduce((acc, inv) => acc + Number(inv.guestCount || 0), 0))
-const totalRsvpHadir = computed(() => invitations.value.reduce((acc, inv) => acc + Number(inv.confirmedGuestCount || 0), 0))
 
 const filteredInvitations = computed(() => {
   let list = invitations.value
   if (activeFilter.value === 'published') {
     list = list.filter(inv => inv.isPublished)
   } else if (activeFilter.value === 'pending') {
-    list = list.filter(inv => !inv.isPublished && (inv.paymentStatus === 'pending' || inv.latestPaymentStatus === 'pending' || inv.latestOrderId))
+    list = list.filter(inv => !inv.isPublished && (inv.paymentStatus === 'pending' || inv.latestPaymentStatus === 'pending' || Boolean(inv.latestOrderId)))
   } else if (activeFilter.value === 'draft') {
-    list = list.filter(inv => !inv.isPublished && inv.paymentStatus !== 'pending' && inv.latestPaymentStatus !== 'pending')
+    list = list.filter(inv => !inv.isPublished && inv.paymentStatus !== 'pending' && inv.latestPaymentStatus !== 'pending' && !inv.latestOrderId)
   }
 
   if (searchQuery.value && searchQuery.value.trim()) {
@@ -330,11 +329,14 @@ async function handleDelete(id) {
 
   if (!result.isConfirmed) return
 
+  const previousInvitations = [...invitations.value]
+  invitations.value = invitations.value.filter(inv => inv.id !== id)
+
   try {
     await deleteInvitation(id)
     toast.success("Undangan berhasil dihapus")
-    await fetchInvitations()
   } catch (error) {
+    invitations.value = previousInvitations
     console.error(error)
     toast.error("Gagal menghapus undangan: " + (error.message || "Terjadi kesalahan"))
   }

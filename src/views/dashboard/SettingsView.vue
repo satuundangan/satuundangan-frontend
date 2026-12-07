@@ -45,15 +45,15 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div class="lg:col-span-2 space-y-6">
             <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
-              <div class="flex items-center gap-4 mb-6 pb-6 border-b border-gray-50">
+              <div class="flex items-center gap-4 mb-6 pb-6 border-b border-gray-50 min-w-0">
                 <div
-                  class="h-16 w-16 rounded-2xl bg-mocha/10 flex items-center justify-center text-mocha text-2xl font-bold border-2 border-white shadow-sm"
+                  class="h-16 w-16 rounded-2xl bg-mocha/10 flex items-center justify-center text-mocha text-2xl font-bold border-2 border-white shadow-sm shrink-0"
                 >
-                  {{ userName.charAt(0) }}
+                  {{ userName.charAt(0).toUpperCase() }}
                 </div>
-                <div>
-                  <h3 class="font-bold text-dark">{{ userName }}</h3>
-                  <p class="text-xs text-muted">{{ userEmail }}</p>
+                <div class="min-w-0">
+                  <h3 class="font-bold text-dark truncate">{{ userName }}</h3>
+                  <p class="text-xs text-muted break-all">{{ userEmail }}</p>
                 </div>
               </div>
 
@@ -102,6 +102,19 @@
                 <i class="fa-solid fa-shield-halved text-mocha"></i> Keamanan Akun
               </h3>
               <form @submit.prevent="handleUpdatePassword" class="space-y-4">
+                <div v-if="requiresCurrentPassword">
+                  <label
+                    class="text-[10px] font-bold text-gray-400 uppercase tracking-widest block mb-1"
+                    >Password Lama</label
+                  >
+                  <input
+                    v-model="passwordForm.currentPassword"
+                    type="password"
+                    autocomplete="current-password"
+                    class="w-full border border-gray-100 rounded-xl p-3 bg-gray-50 focus:ring-2 focus:ring-mocha/20 outline-none text-sm"
+                    placeholder="Masukkan password saat ini"
+                  />
+                </div>
                 <div>
                   <label
                     class="text-[10px] font-bold text-gray-400 uppercase tracking-widest block mb-1"
@@ -110,6 +123,7 @@
                   <input
                     v-model="passwordForm.newPassword"
                     type="password"
+                    autocomplete="new-password"
                     class="w-full border border-gray-100 rounded-xl p-3 bg-gray-50 focus:ring-2 focus:ring-mocha/20 outline-none text-sm"
                     placeholder="Minimal 6 karakter"
                   />
@@ -122,6 +136,7 @@
                   <input
                     v-model="passwordForm.confirmPassword"
                     type="password"
+                    autocomplete="new-password"
                     class="w-full border border-gray-100 rounded-xl p-3 bg-gray-50 focus:ring-2 focus:ring-mocha/20 outline-none text-sm"
                     placeholder="Ulangi password baru"
                   />
@@ -147,8 +162,9 @@
                   Punya kendala dengan akunmu? Tim support kami siap membantumu kapan saja.
                 </p>
                 <a
-                  href="https://wa.me/628123456789"
+                  href="https://wa.me/6281284488383"
                   target="_blank"
+                  rel="noopener noreferrer"
                   class="inline-flex items-center gap-2 bg-white text-mocha px-4 py-2 rounded-xl text-xs font-bold shadow-md"
                 >
                   <i class="fa-brands fa-whatsapp text-sm"></i> Chat Support
@@ -216,7 +232,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, watch } from 'vue'
 import Sidebar from '@/components/dashboard/SidebarDashboard.vue'
 import Topbar from '@/components/dashboard/TopbarDashboard.vue'
 import BottomNav from '@/components/dashboard/BottomNav.vue'
@@ -237,6 +253,10 @@ const userEmail = computed(() => auth.user?.email || 'email@example.com')
 const isEmailVerified = computed(
   () => auth.user?.provider === 'google' || Boolean(auth.user?.emailVerifiedAt),
 )
+const requiresCurrentPassword = computed(() => {
+  if (typeof auth.user?.hasPassword === 'boolean') return auth.user.hasPassword
+  return auth.user?.provider !== 'google'
+})
 
 const loadingProfile = ref(false)
 const loadingPassword = ref(false)
@@ -250,7 +270,18 @@ const profileForm = ref({
   email: auth.user?.email || '',
 })
 
+watch(
+  () => auth.user,
+  (user) => {
+    if (!user) return
+    if (!profileForm.value.name && user.name) profileForm.value.name = user.name
+    if (user.email) profileForm.value.email = user.email
+  },
+  { immediate: true },
+)
+
 const passwordForm = ref({
+  currentPassword: '',
   newPassword: '',
   confirmPassword: '',
 })
@@ -296,24 +327,38 @@ async function resumeCheckout() {
   localStorage.removeItem('pendingCheckoutPath')
 }
 
+function friendlySettingsError(err, fallback) {
+  const raw = Array.isArray(err?.message) ? err.message.join(', ') : String(err?.message || '')
+  if (!raw) return fallback
+  if (/password must be longer/i.test(raw)) return 'Password baru minimal terdiri dari 6 karakter.'
+  if (/network|failed to fetch/i.test(raw)) return 'Koneksi terputus. Periksa jaringan Anda lalu coba lagi.'
+  if (/unauthorized|token/i.test(raw)) return 'Sesi Anda telah berakhir. Silakan login kembali.'
+  if (/^\s*[{[]/.test(raw)) return fallback
+  return raw
+}
+
 async function handleUpdateProfile() {
   if (!profileForm.value.name.trim()) {
-    toast.warning('Nama tidak boleh kosong')
+    toast.warning('Nama lengkap tidak boleh kosong')
     return
   }
   loadingProfile.value = true
   try {
-    await updateProfile({ name: profileForm.value.name })
+    await updateProfile({ name: profileForm.value.name.trim() })
     toast.success('Profil berhasil diperbarui')
     await auth.fetchProfile()
   } catch (err) {
-    toast.error(err.message || 'Gagal memperbarui profil')
+    toast.error(friendlySettingsError(err, 'Gagal memperbarui profil'))
   } finally {
     loadingProfile.value = false
   }
 }
 
 async function handleUpdatePassword() {
+  if (requiresCurrentPassword.value && !passwordForm.value.currentPassword) {
+    toast.warning('Masukkan password lama terlebih dahulu')
+    return
+  }
   if (passwordForm.value.newPassword.length < 6) {
     toast.warning('Password minimal 6 karakter')
     return
@@ -324,12 +369,16 @@ async function handleUpdatePassword() {
   }
   loadingPassword.value = true
   try {
-    await updateProfile({ password: passwordForm.value.newPassword })
+    const payload = { password: passwordForm.value.newPassword }
+    if (requiresCurrentPassword.value) {
+      payload.currentPassword = passwordForm.value.currentPassword
+    }
+    await updateProfile(payload)
     toast.success('Password berhasil diganti')
-    passwordForm.value = { newPassword: '', confirmPassword: '' }
+    passwordForm.value = { currentPassword: '', newPassword: '', confirmPassword: '' }
     await auth.fetchProfile()
   } catch (err) {
-    toast.error(err.message || 'Gagal mengganti password')
+    toast.error(friendlySettingsError(err, 'Gagal mengganti password'))
   } finally {
     loadingPassword.value = false
   }
@@ -344,7 +393,7 @@ async function handleResendVerification() {
     toast.success(res.message || 'Link verifikasi email dikirim')
     await auth.fetchProfile()
   } catch (err) {
-    toast.error(err.message || 'Gagal mengirim link verifikasi')
+    toast.error(friendlySettingsError(err, 'Gagal mengirim link verifikasi'))
   } finally {
     resendingVerification.value = false
   }

@@ -505,7 +505,7 @@
           </div>
           <div>
             <div class="text-xs font-semibold text-stone-900">{{ Number(invite.views || 0).toLocaleString('id-ID') }}</div>
-            <div class="text-[10px] text-stone-500">Views</div>
+            <div class="text-[10px] text-stone-500">Tayangan</div>
           </div>
           <div>
             <div class="text-xs font-semibold text-stone-900">{{ invite.wishesCount ?? 0 }}</div>
@@ -544,7 +544,7 @@
         <!-- Slug & Date Details -->
         <div class="grid grid-cols-2 gap-3 py-2 border-y border-stone-100 text-xs">
           <div>
-            <div class="text-[10px] text-stone-400 font-medium mb-0.5">Slug</div>
+            <div class="text-[10px] text-stone-400 font-medium mb-0.5">Link Undangan</div>
             <div class="text-stone-800 font-mono text-[11px] truncate flex items-center gap-1">
               <a :href="getInvitationPublicUrl(invite)" target="_blank" class="truncate hover:underline">
                 {{ getInvitationPublicUrl(invite) }}
@@ -670,10 +670,14 @@ function getCoupleNames(invite) {
   return ''
 }
 
-function copyLink(invitation) {
+async function copyLink(invitation) {
   const fullUrl = getInvitationPublicUrl(invitation)
-  navigator.clipboard.writeText(fullUrl)
-  toast.success('Link undangan berhasil disalin')
+  try {
+    await navigator.clipboard.writeText(fullUrl)
+    toast.success('Link undangan berhasil disalin')
+  } catch {
+    toast.error('Gagal menyalin link otomatis. Silakan salin langsung dari tautan.')
+  }
 }
 
 function isPendingPayment(invite) {
