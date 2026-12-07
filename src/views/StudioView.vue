@@ -1315,7 +1315,7 @@
                  <iframe 
                     ref="mobilePreviewIframe"
                     :src="previewUrl"
-                    class="w-full h-full"
+                    class="w-full h-full bg-white"
                     frameborder="0"
                     @load="onIframeLoad"
                  ></iframe>

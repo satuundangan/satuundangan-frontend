@@ -21,8 +21,9 @@
          </div>
 
          <button @click="toggleFullscreen" 
-            class="ml-2 w-10 h-10 flex items-center justify-center rounded-lg bg-surface text-ink-muted hover:bg-border-subtle hover:text-cobalt transition-colors"
-            :title="isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'">
+            class="ml-2 w-10 h-10 flex items-center justify-center rounded-lg bg-surface text-ink-muted hover:bg-border-subtle hover:text-cobalt transition-colors cursor-pointer"
+            :title="isFullscreen ? 'Keluar Layar Penuh' : 'Layar Penuh'"
+            :aria-label="isFullscreen ? 'Keluar Layar Penuh' : 'Layar Penuh'">
             <i :class="isFullscreen ? 'fa-solid fa-compress' : 'fa-solid fa-expand'"></i>
          </button>
       </div>
@@ -37,11 +38,31 @@
             style="background-image: radial-gradient(#2563EB 1px, transparent 1px); background-size: 20px 20px;">
        </div>
 
+       <!-- Empty State when no preview draft / slug is available -->
+       <div v-if="isLoaded && !iframeUrl" class="relative z-10 max-w-md w-full mx-4 bg-white rounded-3xl p-8 border border-border-subtle shadow-xl text-center space-y-4">
+          <div class="w-14 h-14 rounded-2xl bg-cobalt/10 text-cobalt flex items-center justify-center mx-auto text-2xl">
+             <i class="pi pi-eye-slash" aria-hidden="true"></i>
+          </div>
+          <h1 class="font-display text-xl font-bold text-ink">Belum Ada Pratinjau Undangan</h1>
+          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">
+             Pilih desain dan isi data undangan terlebih dahulu untuk melihat pratinjau penuh undanganmu.
+          </p>
+          <div class="pt-2 flex flex-col sm:flex-row gap-2.5 justify-center">
+             <router-link to="/create" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-cobalt text-white text-xs font-bold hover:bg-cobalt-dark transition-colors">
+                <i class="pi pi-plus text-xs" aria-hidden="true"></i>
+                <span>Buat Undangan Sekarang</span>
+             </router-link>
+             <router-link to="/templates" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-border-subtle text-ink text-xs font-bold hover:bg-surface transition-colors">
+                <span>Lihat Katalog Desain</span>
+             </router-link>
+          </div>
+       </div>
+
        <!-- The Frame -->
-       <div :class="[
+       <div v-else-if="iframeUrl" :class="[
           'transition-all duration-500 ease-in-out shadow-2xl relative bg-white overflow-hidden', 
           viewMode === 'Mobile' 
-            ? 'w-full md:w-[375px] h-full md:h-[80vh] md:rounded-[2.5rem] md:border-[8px] md:border-dark' 
+            ? 'w-full md:w-[375px] h-full md:h-[80vh] md:rounded-[2.5rem] md:border-[8px] md:border-ink' 
             : 'w-full h-full'
        ]">
            <!-- Notch (Mobile Mode Only) -->
@@ -49,13 +70,13 @@
            
            <!-- Content -->
            <div class="w-full h-full overflow-hidden">
-              <iframe v-if="iframeUrl" :src="iframeUrl" class="w-full h-full border-none" allow="autoplay" sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-popups-to-escape-sandbox"></iframe>
+              <iframe :src="iframeUrl" class="w-full h-full border-none bg-white" allow="autoplay" sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-popups-to-escape-sandbox"></iframe>
            </div>
        </div>
     </main>
 
     <!-- Bottom Action Bar -->
-    <div class="fixed bottom-0 left-0 right-0 p-4 md:bottom-8 md:p-0 z-[60] flex justify-center pointer-events-none">
+    <div v-if="iframeUrl || invitationId" class="fixed bottom-0 left-0 right-0 p-4 md:bottom-8 md:p-0 z-[60] flex justify-center pointer-events-none">
         
         <!-- Toggle Button (Show) -->
         <button v-if="!isActionBarVisible" @click="isActionBarVisible = true"
@@ -98,12 +119,14 @@
 import { ref, computed, onMounted } from 'vue'
 import { useAuthStore } from '@/stores/auth'
 import { useRouter, useRoute } from 'vue-router'
+import { useToast } from 'vue-toastification'
 import AuthModal from '@/components/modal/AuthModal.vue'
 
 const auth = useAuthStore()
 const userName = computed(() => auth.user?.name || null)
 const router = useRouter()
 const route = useRoute()
+const toast = useToast()
 
 const viewMode = ref('Mobile')
 const isPublishing = ref(false)
@@ -112,6 +135,7 @@ const authMode = ref('login')
 const isFullscreen = ref(false)
 const previewContainer = ref(null)
 const iframeUrl = ref('')
+const isLoaded = ref(false)
 const invitationId = ref(null)
 const isPublished = ref(false)
 const isActionBarVisible = ref(true)
@@ -119,7 +143,7 @@ const isActionBarVisible = ref(true)
 function goBack() {
    const id = invitationId.value || route.query.id
    analytics.trackAction('Preview - Edit Clicked', { invitation_id: Number(id) || undefined })
-   router.push(id ? `/invitation/${id}/edit` : '/invitations')
+   router.push(id ? `/invitation/${id}/edit` : '/create')
 }
 
 function toggleFullscreen() {
@@ -153,7 +177,7 @@ const handlePublish = async () => {
     const slug = route.query.slug
     
     if (!slug) {
-       alert("Data undangan tidak ditemukan.")
+       toast.error('Data undangan tidak ditemukan.')
        return
     }
 
@@ -162,8 +186,7 @@ const handlePublish = async () => {
     })
     router.push(isPublished.value ? '/invitations' : `/checkout?slug=${slug}`)
   } catch (error) {
-    console.error('Publish error:', error)
-    alert('Gagal memproses undangan: ' + (error.response?.data?.message || error.message))
+    toast.error('Gagal memproses undangan: ' + (error.response?.data?.message || error.message || 'Coba beberapa saat lagi.'))
   } finally {
     isPublishing.value = false
   }
@@ -181,8 +204,7 @@ onMounted(async () => {
         invitationId.value = data.id || null
         isPublished.value = Boolean(data.isPublished ?? data.is_published)
         iframeUrl.value = `/${data.slug}?preview=true&frame=true`
-     } catch (err) {
-        console.error("Failed to fetch invitation for preview", err)
+     } catch {
         // Fallback to localStorage if backend fetch fails
         const stored = localStorage.getItem('finalPayload')
         if (stored) {
@@ -200,6 +222,7 @@ onMounted(async () => {
         iframeUrl.value = `/${slug}?preview=true&frame=true`
      }
   }
+  isLoaded.value = true
   
   document.addEventListener('fullscreenchange', () => {
     isFullscreen.value = !!document.fullscreenElement;

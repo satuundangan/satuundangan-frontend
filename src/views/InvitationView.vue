@@ -491,8 +491,13 @@ onMounted(async () => {
       ) {
         isDraftLocked.value = true
       } else {
-        error.value = serverMsg || 'Undangan tidak ditemukan atau terjadi kesalahan.'
-        console.error(err)
+        const isNotFound =
+          status === 404 ||
+          lowerMsg.includes('not found') ||
+          lowerMsg.includes('tidak ditemukan')
+        error.value = isNotFound
+          ? 'Undangan tidak ditemukan atau link belum aktif. Pastikan alamat tautan sudah benar, atau hubungi pengirim undangan.'
+          : serverMsg || 'Terjadi kendala saat memuat undangan. Coba muat ulang beberapa saat lagi.'
       }
     }
   } finally {
@@ -876,10 +881,14 @@ function getLocalPreviewPayload(slug) {
         </div>
         <h2 class="text-xl font-serif font-black text-slate-900">Undangan Tidak Tersedia</h2>
         <p class="text-xs text-slate-500 leading-relaxed">{{ error }}</p>
-        <div class="pt-2">
-          <a href="/" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-mocha text-white text-xs font-bold rounded-xl hover:bg-mocha/90 transition-colors">
+        <div class="pt-2 flex flex-col sm:flex-row gap-2.5 justify-center">
+          <a href="/" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-mocha text-white text-xs font-bold rounded-xl hover:bg-mocha/90 transition-colors">
             <i class="pi pi-home text-xs" aria-hidden="true"></i>
             <span>Kembali ke Beranda</span>
+          </a>
+          <a href="/create" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 border border-slate-200 text-slate-700 text-xs font-bold rounded-xl hover:bg-slate-50 transition-colors">
+            <i class="pi pi-plus text-xs" aria-hidden="true"></i>
+            <span>Buat Undangan Sendiri</span>
           </a>
         </div>
       </div>
