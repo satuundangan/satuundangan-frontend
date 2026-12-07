@@ -455,16 +455,16 @@
                       Live Preview Modal Exit-Intent Pengunjung
                     </div>
                     <div class="mx-auto max-w-sm rounded-xl bg-white p-4 shadow-sm border border-[#E5E0D8]">
-                      <div class="mx-auto mb-2 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F4F0E6] text-[#A67C52]">
+                      <div class="mx-auto mb-2 inline-flex h-10 w-10 items-center justify-center rounded-full bg-blue-50 text-cobalt-dark">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
                         </svg>
                       </div>
-                      <h5 class="font-serif text-base font-semibold text-slate-900">Tunggu Sebentar!</h5>
-                      <p class="mt-1 text-xs text-slate-600 line-clamp-2">
+                      <h5 class="font-display text-base font-semibold text-ink">Tunggu Sebentar!</h5>
+                      <p class="mt-1 text-xs text-ink-muted line-clamp-2">
                         {{ form.exit_intent_text || 'Khusus untuk Anda yang mendaftar hari ini, dapatkan potongan harga spesial.' }}
                       </p>
-                      <div class="mt-3 rounded-lg border border-dashed border-[#A67C52] bg-[#FDFBF7] p-2 text-center">
+                      <div class="mt-3 rounded-lg border border-dashed border-cobalt bg-surface p-2 text-center">
                         <div class="text-[9px] uppercase tracking-wider text-slate-500 font-medium">Gunakan Kode Promo</div>
                         <div class="text-lg font-bold font-mono tracking-widest text-[#A67C52]">{{ form.code || 'CONTOH50' }}</div>
                         <div class="mt-1 inline-block rounded-full bg-[#F4F0E6] px-2 py-0.5 text-[10px] font-medium text-slate-700">
