@@ -1,7 +1,7 @@
 <template>
   <section class="space-y-6">
     <div v-if="sections.photoCouple" class="space-y-2" data-field="photoCouple">
-      <label class="block text-mocha font-semibold">Foto Mempelai (Background Awal) <span class="text-red-500">*</span></label>
+      <label class="block text-cobalt font-semibold">Foto Mempelai (Background Awal) <span class="text-red-500">*</span></label>
       <input
         type="file"
         accept="image/*"
@@ -16,7 +16,7 @@
     </div>
 
     <div v-if="sections.music" class="space-y-2" data-field="music">
-      <label class="block text-mocha font-semibold">Musik Latar</label>
+      <label class="block text-cobalt font-semibold">Musik Latar</label>
       <select v-model="formData.music" class="w-full rounded-xl border border-gray-300 bg-white p-2">
         <option disabled value="">Pilih Musik</option>
         <option value="romantic">Romantic Instrumental</option>
@@ -26,7 +26,7 @@
       </select>
       <p v-if="validationErrors.music" class="text-sm text-red-500">{{ validationErrors.music }}</p>
       <div v-if="formData.music === 'custom' && isPremiumTemplate" class="space-y-1">
-        <label class="block text-sm font-semibold text-mocha">Upload File Musik</label>
+        <label class="block text-sm font-semibold text-cobalt">Upload File Musik</label>
         <input type="file" accept="audio/*" class="w-full rounded-xl border border-gray-300 bg-white p-2" @change="emit('upload-music', $event)" />
         <p v-if="formData.musicFileName" class="text-sm text-gray-500">{{ formData.musicFileName }}</p>
       </div>
@@ -36,7 +36,7 @@
     </div>
 
     <div class="space-y-3" data-field="gallery">
-      <label class="block text-mocha font-semibold">Galeri Foto Mempelai</label>
+      <label class="block text-cobalt font-semibold">Galeri Foto Mempelai</label>
       <input type="file" accept="image/*" multiple class="w-full rounded-xl border border-gray-300 bg-white p-2" @change="emit('upload-gallery', $event)" />
       <p v-if="validationErrors.gallery" class="text-sm text-red-500">{{ validationErrors.gallery }}</p>
       <div v-if="formData.gallery.length" class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
@@ -54,7 +54,7 @@
     </div>
 
     <div v-if="sections.denah" class="space-y-2" data-field="denah">
-      <label class="block text-mocha font-semibold">Gambar Denah Ruangan <span class="text-red-500">*</span></label>
+      <label class="block text-cobalt font-semibold">Gambar Denah Ruangan <span class="text-red-500">*</span></label>
       <input
         type="file"
         accept="image/*"
@@ -85,7 +85,7 @@ const { formData, validationErrors, sections, isPremiumTemplate } = toRefs(props
 
 function inputClass(error) {
   return [
-    'w-full rounded-xl border bg-white p-2 outline-none focus:border-mocha focus:ring focus:ring-mocha/20',
+    'w-full rounded-xl border bg-white p-2 outline-none focus:border-cobalt focus:ring focus:ring-cobalt/20',
     error ? 'border-red-500' : 'border-gray-300',
   ]
 }
