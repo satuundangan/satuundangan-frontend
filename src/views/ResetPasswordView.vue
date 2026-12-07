@@ -117,7 +117,9 @@ async function handleResetPassword() {
     toast.success(res.message || 'Password berhasil direset. Silakan login kembali.')
     goToLogin()
   } catch (error) {
-    toast.error(error.message || 'Gagal reset password.')
+    const rawMsg = error?.response?.data?.message
+    const msg = Array.isArray(rawMsg) ? rawMsg[0] : rawMsg
+    toast.error(msg || 'Link reset kata sandi sudah kedaluwarsa atau tidak valid. Silakan minta link baru.')
     console.error(error)
   } finally {
     loading.value = false
