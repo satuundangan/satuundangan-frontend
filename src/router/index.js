@@ -484,7 +484,7 @@ router.beforeEach(async (to, _from, next) => {
 
   // Legal Consent Check
   if (requiresApproval && !authStore.isApproved && to.name !== 'legal-consent') {
-    next({ name: 'legal-consent' })
+    next({ name: 'legal-consent', query: { redirect: to.fullPath } })
     return
   }
 

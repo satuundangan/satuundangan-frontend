@@ -10,10 +10,12 @@
         >
           <!-- Close Button -->
           <button
+            type="button"
             @click="$emit('close')"
-            class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-black/10 hover:bg-black/20 text-white md:text-ink-muted flex items-center justify-center transition-colors"
+            aria-label="Tutup jendela masuk"
+            class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-[#F7F8FA] hover:bg-[#EAECEF] border border-[#EAECEF] text-[#111315] flex items-center justify-center transition-colors cursor-pointer"
           >
-            <i class="pi pi-times" aria-hidden="true"></i>
+            <i class="pi pi-times text-xs" aria-hidden="true"></i>
           </button>
 
           <!-- Left Side: Image/Brand (Hidden on Mobile) -->
@@ -87,14 +89,14 @@
                   <input
                     v-model="name"
                     type="text"
-                    placeholder="John Doe"
+                    placeholder="cth: Raka Pratama"
                     class="w-full border border-border-subtle rounded-full px-4 py-3 focus:outline-none focus:border-cobalt focus:ring-1 focus:ring-cobalt transition-colors bg-surface focus:bg-white text-ink"
                   />
                 </div>
 
                 <div class="space-y-1">
                   <label class="text-xs font-bold text-ink-muted uppercase tracking-wide"
-                    >Email Address</label
+                    >Alamat Email</label
                   >
                   <input
                     v-model="email"
@@ -418,6 +420,21 @@ const handleLogin = async () => {
   }
 }
 
+function formatFriendlyAuthError(err, fallback) {
+  const raw = err?.response?.data?.message || err?.message
+  const text = Array.isArray(raw) ? String(raw[0] || '') : String(raw || '')
+  if (!text || /^request failed with status code/i.test(text) || /network error/i.test(text)) {
+    return fallback
+  }
+  if (/already exists|sudah terdaftar/i.test(text)) {
+    return 'Email ini sudah terdaftar. Silakan masuk dengan akun tersebut atau gunakan Lupa Password.'
+  }
+  if (/invalid credentials|unauthorized/i.test(text)) {
+    return 'Email atau kata sandi belum sesuai. Silakan periksa kembali.'
+  }
+  return text
+}
+
 const handleRegister = async () => {
   if (!name.value || !email.value || !password.value) {
     analytics.trackAction('Registration Failed', { method: 'password', reason: 'empty_fields' })
@@ -471,14 +488,24 @@ const handleRegister = async () => {
       turnstileToken: turnstileToken.value,
     })
     devVerificationUrl.value = res.verificationUrl || ''
-    toast.success('Akun berhasil dibuat. Silakan cek email untuk verifikasi.')
-    if (!devVerificationUrl.value) emit('close')
+    toast.success('Akun berhasil dibuat! Kamu bisa langsung lanjut.')
+    if (!devVerificationUrl.value) {
+      emit('close')
+      const queryRedirect = router.currentRoute.value.query.redirect
+      const storedRedirect = localStorage.getItem('redirect_after_login')
+      if (typeof queryRedirect === 'string' && queryRedirect.startsWith('/') && !queryRedirect.startsWith('//')) {
+        router.push(queryRedirect)
+      } else if (storedRedirect && storedRedirect.startsWith('/') && !storedRedirect.startsWith('//')) {
+        localStorage.removeItem('redirect_after_login')
+        router.push(storedRedirect)
+      }
+    }
   } catch (e) {
     analytics.trackAction('Registration Failed', {
       method: 'password',
       error_code: String(e?.response?.status || e?.status || 'register_failed'),
     })
-    toast.error(e.response?.data?.message || 'Registrasi gagal. Email mungkin sudah terdaftar.')
+    toast.error(formatFriendlyAuthError(e, 'Pendaftaran gagal. Email mungkin sudah terdaftar atau periksa kembali datamu.'))
     console.error(e)
   } finally {
     loading.value = false
@@ -523,7 +550,7 @@ const handleForgotPassword = async () => {
     devResetUrl.value = res.resetUrl || ''
     toast.success(res.message || 'Jika email terdaftar, instruksi reset password akan dikirim.')
   } catch (e) {
-    toast.error(e.message || 'Gagal meminta reset password.')
+    toast.error(formatFriendlyAuthError(e, 'Gagal mengirim tautan reset password. Pastikan email terdaftar atau coba beberapa saat lagi.'))
     console.error(e)
   } finally {
     loading.value = false
@@ -532,8 +559,16 @@ const handleForgotPassword = async () => {
 }
 
 const handleGoogleLogin = () => {
-  // Simpan path saat ini agar bisa kembali setelah login Google
-  localStorage.setItem('redirect_after_login', router.currentRoute.value.fullPath)
+  // Prioritaskan tujuan redirect asli agar user tidak nyasar balik ke /?login=true
+  const current = router.currentRoute.value
+  const queryRedirect = typeof current.query.redirect === 'string' ? current.query.redirect : ''
+  let target = '/dashboard'
+  if (queryRedirect && queryRedirect.startsWith('/') && !queryRedirect.startsWith('//')) {
+    target = queryRedirect
+  } else if (current.path && current.path !== '/' && current.path !== '/login') {
+    target = current.fullPath
+  }
+  localStorage.setItem('redirect_after_login', target)
   window.location.href = import.meta.env.VITE_GOOGLE_AUTH_URL || `${BASE_URL}/auth/google`
 }
 

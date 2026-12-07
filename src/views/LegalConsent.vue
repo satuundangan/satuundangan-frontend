@@ -42,9 +42,10 @@
           </div>
         </div>
 
-        <div class="text-[10px] text-ink-muted italic">
-          Metadata Sesi: IP Address dan User-Agent akan dicatat untuk kebutuhan log persetujuan legal (UU ITE & UU PDP).
-        </div>
+        <p class="text-[11px] text-ink-muted leading-relaxed">
+          Persetujuan ini dicatat aman untuk melindungi privasi dan keamanan akunmu sesuai peraturan
+          yang berlaku.
+        </p>
 
         <button 
           @click="submitConsent"
@@ -58,7 +59,7 @@
             </svg>
             Memproses...
           </span>
-          <span v-else>Setuju & Lanjut ke Dashboard</span>
+          <span v-else>{{ continueLabel }}</span>
         </button>
       </div>
     </div>
@@ -66,19 +67,34 @@
 </template>
 
 <script setup>
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useAuthStore } from '@/stores/auth'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { useToast } from 'vue-toastification'
 import { analytics } from '@/api/analytics'
 
 const auth = useAuthStore()
+const route = useRoute()
 const router = useRouter()
 const toast = useToast()
 
 const agreedToTos = ref(false)
 const agreedToPrivacy = ref(false)
 const loading = ref(false)
+
+const safeRedirectTarget = computed(() => {
+  const fromQuery = typeof route.query.redirect === 'string' ? route.query.redirect : ''
+  const fromStorage = typeof localStorage !== 'undefined' ? localStorage.getItem('redirect_after_login') || '' : ''
+  const candidate = fromQuery || fromStorage
+  if (candidate && candidate.startsWith('/') && !candidate.startsWith('//') && candidate !== '/legal-consent') {
+    return candidate
+  }
+  return ''
+})
+
+const continueLabel = computed(() =>
+  safeRedirectTarget.value ? 'Setuju & Lanjutkan' : 'Setuju & Lanjut ke Dashboard',
+)
 
 const submitConsent = async () => {
   loading.value = true
@@ -90,7 +106,13 @@ const submitConsent = async () => {
 
     analytics.trackAction('Legal Consent - Accepted')
     toast.success('Persetujuan berhasil dicatat!')
-    router.push({ name: 'dashboard' })
+    const target = safeRedirectTarget.value
+    if (target) {
+      localStorage.removeItem('redirect_after_login')
+      router.push(target)
+    } else {
+      router.push({ name: 'dashboard' })
+    }
 
   } catch (error) {
     analytics.trackAction('Legal Consent - Failed', { error_code: 'consent_error' })
