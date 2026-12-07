@@ -853,15 +853,15 @@
               </span>
               <div>
                 <h3 class="font-black text-base sm:text-lg text-slate-900">
-                  Mode Sebar Cepat WhatsApp
+                  Asisten Sebar WhatsApp
                 </h3>
                 <span class="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full font-bold border border-emerald-100">
-                  Batch Sequence Dispatcher
+                  Kirim Satu per Satu
                 </span>
               </div>
             </div>
-            <p class="text-[11px] text-slate-400 mt-1">
-              Buka WhatsApp otomatis, tandai status terkirim seketika, dan lanjut ke tamu berikutnya dengan satu tombol atau <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded font-mono text-[9px]">Space</kbd> / <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded font-mono text-[9px]">Enter</kbd>.
+            <p class="text-[11px] text-slate-500 mt-1">
+              Membuka chat WhatsApp per tamu dengan pesan siap kirim untuk Anda tinjau dan tekan Kirim sendiri, lalu tandai terkirim setelah selesai.
             </p>
           </div>
           <button
@@ -922,7 +922,7 @@
           </div>
           <div class="space-y-1">
             <h4 class="text-xl font-black text-slate-900">
-              {{ queueFilterStatus === 'unsent' ? 'Semua Tamu Selesai Dikirim!' : 'Tidak Ada Tamu Sesuai Filter' }}
+              {{ queueFilterStatus === 'unsent' ? 'Semua Tamu Ditandai Terkirim! 🎉' : 'Tidak Ada Tamu Sesuai Filter' }}
             </h4>
             <p class="text-xs text-slate-500 max-w-sm mx-auto">
               {{ queueFilterStatus === 'unsent'
@@ -1030,7 +1030,7 @@
             <!-- WhatsApp Message Preview -->
             <div>
               <span class="text-[10px] font-black text-slate-400 uppercase tracking-wider block mb-1">
-                Preview Pesan WhatsApp (VIP Personalized):
+                Pratinjau Pesan WhatsApp Tamu:
               </span>
               <div class="bg-[#efeae2] rounded-xl p-3 max-h-40 overflow-y-auto custom-scrollbar border border-slate-200/50">
                 <div class="bg-white rounded-xl rounded-tl-none p-3 shadow-xs max-w-[95%] text-xs text-slate-800 whitespace-pre-wrap leading-relaxed select-none break-words">
@@ -1042,17 +1042,23 @@
 
           <!-- Main Unified Action Buttons -->
           <div v-if="currentQueueGuest" class="space-y-2 pt-1">
-            <!-- Primary Single-Action Button -->
+            <!-- Primary Action: Open WhatsApp without falsely marking sent -->
             <button
               type="button"
-              @click="dispatchCurrentAndAdvance"
+              @click="openQueueWhatsApp"
               class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white rounded-2xl font-black text-sm flex items-center justify-center gap-2.5 shadow-lg shadow-emerald-600/25 transition-all cursor-pointer group"
             >
               <i class="fa-brands fa-whatsapp text-lg group-hover:scale-110 transition-transform"></i>
-              <span>Kirim via WA Web & Lanjut</span>
-              <span class="inline-flex items-center gap-1 ml-1.5 px-2 py-0.5 rounded-lg bg-emerald-700/60 text-[10px] font-mono tracking-tighter">
-                Enter ↵ / Space ␣
-              </span>
+              <span>Buka WhatsApp</span>
+            </button>
+
+            <button
+              v-if="queueWhatsAppOpened"
+              type="button"
+              @click="markSentOnlyAndAdvance"
+              class="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition-colors cursor-pointer"
+            >
+              Saya sudah menekan Kirim di WhatsApp — Tandai Terkirim
             </button>
 
             <!-- Secondary Actions Row -->
@@ -1454,6 +1460,10 @@
         </div>
 
         <div v-if="importSummary.failed.length > 0" class="space-y-2">
+          <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900 space-y-1">
+            <p class="font-bold">Petunjuk Format Kolom Excel:</p>
+            <p>Pastikan baris pertama memiliki kolom <b>Nama</b> (wajib) serta kolom opsional <b>WhatsApp</b>, <b>Kategori</b>, <b>Sesi</b>, dan <b>No. Meja</b>.</p>
+          </div>
           <h4 class="text-xs font-bold text-slate-700">Detail Alasan Penolakan:</h4>
           <div class="max-h-52 overflow-y-auto rounded-xl border border-slate-100 bg-slate-50 p-2 divide-y divide-slate-100 text-xs custom-scrollbar">
             <div v-for="(item, idx) in importSummary.failed" :key="idx" class="py-1.5 px-2 flex items-center justify-between gap-2">
@@ -1468,12 +1478,22 @@
           </div>
         </div>
 
-        <button
-          @click="showImportSummaryModal = false"
-          class="w-full py-2.5 bg-slate-900 text-white rounded-xl text-xs font-bold hover:bg-slate-800 transition-colors"
-        >
-          Tutup
-        </button>
+        <div class="flex gap-2">
+          <button
+            v-if="importSummary.failed.length > 0"
+            type="button"
+            @click="downloadTemplate"
+            class="flex-1 py-2.5 border border-emerald-200 bg-emerald-50 text-emerald-700 rounded-xl text-xs font-bold hover:bg-emerald-100 transition-colors cursor-pointer"
+          >
+            Unduh Template Contoh
+          </button>
+          <button
+            @click="showImportSummaryModal = false"
+            class="flex-1 py-2.5 bg-slate-900 text-white rounded-xl text-xs font-bold hover:bg-slate-800 transition-colors cursor-pointer"
+          >
+            Tutup
+          </button>
+        </div>
       </div>
     </div>
 
@@ -1632,14 +1652,12 @@ import {
   deleteGuest,
   bulkDeleteGuests,
   getGuestShareLink,
-  importGuests,
 } from '@/api/guest'
 import { useToast } from 'vue-toastification'
 import * as XLSX from 'xlsx'
 import {
   PRESET_TEMPLATES as PRESETS,
   buildWhatsAppUrl,
-  getCoupleDisplayName as utilGetCoupleDisplayName,
   getGuestUrl as utilGetGuestUrl,
   formatGuestMessage as utilFormatGuestMessage,
 } from '@/utils/whatsappDistribution'
@@ -1728,6 +1746,7 @@ const queueIndex = ref(0)
 const queueFilterStatus = ref('unsent')
 const queueFilterGroup = ref('all')
 const queueFilterSession = ref('all')
+const queueWhatsAppOpened = ref(false)
 const quickPhoneInput = ref('')
 const isSavingQuickPhone = ref(false)
 
@@ -1903,11 +1922,7 @@ async function deleteSelectedGuestsHandler() {
   }
 }
 
-// Unsent Guests & Active Queue List (SAT-71: Mode Sebar Cepat)
-const unsentGuests = computed(() => {
-  return guests.value.filter((g) => g.statusSend !== 'sent')
-})
-
+// Active Queue List (SAT-71: Asisten Sebar WhatsApp)
 const activeQueueList = computed(() => {
   let list = guests.value
   if (queueFilterStatus.value === 'unsent') {
@@ -1982,7 +1997,11 @@ async function fetchInvitations() {
     const data = Array.isArray(res) ? res : res.data || []
     invitations.value = data
     if (data.length > 0 && !selectedInvitationId.value) {
-      selectedInvitationId.value = data.find((inv) => inv.slug === route.query.slug)?.id || data[0].id
+      const qInvId = Number(route.query.invitationId)
+      const matched =
+        (qInvId ? data.find((inv) => Number(inv.id) === qInvId) : null) ||
+        (route.query.slug ? data.find((inv) => inv.slug === route.query.slug) : null)
+      selectedInvitationId.value = matched?.id || data[0].id
     }
   } catch (error) {
     toast.error('Gagal memuat undangan')
@@ -2007,10 +2026,6 @@ async function fetchGuests(invId) {
 }
 
 // URL & Message Formatting Helpers
-function getCoupleDisplayName(invitation) {
-  return utilGetCoupleDisplayName(invitation || currentInvitation.value)
-}
-
 function getGuestUrl(guest) {
   return utilGetGuestUrl(guest, currentInvitation.value)
 }
@@ -2103,6 +2118,7 @@ function startQueueRunner() {
     return
   }
   queueIndex.value = 0
+  queueWhatsAppOpened.value = false
   quickPhoneInput.value = ''
   showQueueModal.value = true
   window.addEventListener('keydown', handleQueueKeydown)
@@ -2110,6 +2126,7 @@ function startQueueRunner() {
 
 function closeQueueModal() {
   showQueueModal.value = false
+  queueWhatsAppOpened.value = false
   window.removeEventListener('keydown', handleQueueKeydown)
 }
 
@@ -2144,44 +2161,21 @@ async function markGuestAsSent(guest) {
   }
 }
 
-async function dispatchCurrentAndAdvance() {
+function openQueueWhatsApp() {
   const guest = currentQueueGuest.value
   if (!guest) return
 
-  // 1. Open WhatsApp Web if phone number exists
   if (guest.phoneNumber) {
     const message = formatGuestMessage(currentInvitation.value?.whatsappMessageTemplate, guest)
     const waUrl = buildWhatsAppUrl(guest.phoneNumber, message)
     window.open(waUrl, '_blank')
+    queueWhatsAppOpened.value = true
+    analytics.trackAction('Invitation - Shared WhatsApp', {
+      invitation_id: Number(selectedInvitationId.value) || undefined,
+      method: 'whatsapp',
+    })
   } else {
-    toast.warning(`Nomor HP ${guest.name} belum diisi`)
-  }
-
-  // 2. Optimistic UI update (0ms synchronous)
-  const prevStatus = guest.statusSend
-  guest.statusSend = 'sent'
-  toast.success(`Terkirim: ${guest.name}`)
-  analytics.trackAction('Invitation - Shared WhatsApp', {
-    invitation_id: Number(selectedInvitationId.value) || undefined,
-    method: 'whatsapp',
-  })
-
-  // 3. Background Sync (Zero-Latency)
-  updateGuest(guest.id, { statusSend: 'sent' }).catch((err) => {
-    console.error('Failed to sync guest status:', err)
-    guest.statusSend = prevStatus
-    toast.error(`Gagal sinkron status terkirim untuk ${guest.name}`)
-  })
-
-  // 4. Advance queue
-  if (queueFilterStatus.value === 'all') {
-    if (queueIndex.value < activeQueueList.value.length - 1) {
-      queueIndex.value++
-    }
-  } else {
-    if (queueIndex.value >= activeQueueList.value.length - 1) {
-      queueIndex.value = Math.max(0, activeQueueList.value.length - 2)
-    }
+    toast.warning(`Nomor HP ${guest.name} belum diisi. Isi nomor HP atau gunakan "Tandai Saja".`)
   }
 }
 
@@ -2191,6 +2185,7 @@ function markSentOnlyAndAdvance() {
 
   const prevStatus = guest.statusSend
   guest.statusSend = 'sent'
+  queueWhatsAppOpened.value = false
   toast.success(`Ditandai terkirim: ${guest.name}`)
 
   updateGuest(guest.id, { statusSend: 'sent' }).catch((err) => {
@@ -2213,12 +2208,14 @@ function markSentOnlyAndAdvance() {
 function nextInQueue() {
   if (queueIndex.value < activeQueueList.value.length - 1) {
     queueIndex.value++
+    queueWhatsAppOpened.value = false
   }
 }
 
 function prevInQueue() {
   if (queueIndex.value > 0) {
     queueIndex.value--
+    queueWhatsAppOpened.value = false
   }
 }
 
@@ -2231,7 +2228,11 @@ function handleQueueKeydown(event) {
 
   if (event.key === ' ' || event.key === 'Enter') {
     event.preventDefault()
-    dispatchCurrentAndAdvance()
+    if (queueWhatsAppOpened.value) {
+      markSentOnlyAndAdvance()
+    } else {
+      openQueueWhatsApp()
+    }
   } else if (event.key === 'ArrowRight') {
     event.preventDefault()
     nextInQueue()
@@ -2253,18 +2254,20 @@ async function copyExportList() {
   await copyText(exportListText.value, 'Daftar Link Undangan')
 }
 
-// Toggle Guest Public Access
+// Toggle Guest Public Access (Optimistic UI)
 async function toggleGuestAccess() {
   const invitation = currentInvitation.value
   if (!invitation || updatingGuestAccess.value) return
 
+  const prevPublic = invitation.isGuestPublic
   const isGuestPublic = invitation.isGuestPublic === false
+  invitation.isGuestPublic = isGuestPublic
   updatingGuestAccess.value = true
   try {
     await updateInvitation(invitation.id, { isGuestPublic })
-    invitation.isGuestPublic = isGuestPublic
     toast.success(isGuestPublic ? 'Akses publik diaktifkan' : 'Undangan sekarang privat')
   } catch (error) {
+    invitation.isGuestPublic = prevPublic
     toast.error(error?.message || 'Gagal mengubah akses undangan')
   } finally {
     updatingGuestAccess.value = false
@@ -2426,6 +2429,12 @@ async function handleExcelImport(event) {
   const file = event.target.files[0]
   if (!file) return
 
+  if (!/\.(xlsx|xls)$/i.test(file.name)) {
+    toast.error('Format file harus Excel (.xlsx atau .xls). Unduh template contoh jika diperlukan.')
+    if (excelInput.value) excelInput.value.value = ''
+    return
+  }
+
   const reader = new FileReader()
   reader.onload = async (e) => {
     try {
@@ -2435,7 +2444,24 @@ async function handleExcelImport(event) {
       const jsonData = XLSX.utils.sheet_to_json(workbook.Sheets[firstSheet])
 
       if (jsonData.length === 0) {
-        toast.warning('File Excel kosong')
+        toast.warning('File Excel kosong. Isi minimal 1 baris data dengan kolom "Nama".')
+        return
+      }
+
+      const headers = Object.keys(jsonData[0] || {}).map((k) => k.trim().toLowerCase())
+      if (!headers.some((h) => ['nama', 'name'].includes(h))) {
+        importSummary.value = {
+          success: 0,
+          failed: [
+            {
+              row: 1,
+              name: 'Header Kolom',
+              reason: 'Kolom "Nama" tidak ditemukan. Gunakan kolom Nama, WhatsApp, Kategori, Sesi, No. Meja.',
+            },
+          ],
+        }
+        showImportSummaryModal.value = true
+        toast.error('Kolom "Nama" tidak ditemukan di baris pertama file Excel.')
         return
       }
 
@@ -2626,12 +2652,17 @@ async function deleteGuestHandler(id) {
   })
   if (!result.isConfirmed) return
 
+  const prevGuests = [...guests.value]
+  const prevSelected = [...selectedGuestIds.value]
+  guests.value = guests.value.filter((g) => g.id !== id)
+  selectedGuestIds.value = selectedGuestIds.value.filter((gid) => gid !== id)
+
   try {
     await deleteGuest(id)
     toast.success('Tamu berhasil dihapus')
-    selectedGuestIds.value = selectedGuestIds.value.filter((gid) => gid !== id)
-    await fetchGuests(selectedInvitationId.value)
   } catch (error) {
+    guests.value = prevGuests
+    selectedGuestIds.value = prevSelected
     toast.error('Gagal menghapus tamu')
     console.error(error)
   }
@@ -2660,7 +2691,7 @@ async function openShareModal(guest) {
     } else {
       shareMessage.value = formatGuestMessage(currentInvitation.value?.whatsappMessageTemplate, guest)
     }
-  } catch (error) {
+  } catch {
     shareUrl.value = getGuestUrl(guest)
     shareMessage.value = formatGuestMessage(currentInvitation.value?.whatsappMessageTemplate, guest)
   } finally {
