@@ -1,9 +1,9 @@
 <template>
   <div class="flex flex-col h-screen bg-gray-50 font-sans overflow-hidden">
     <!-- Studio Header (Full Width) -->
-    <header class="bg-white border-b border-gray-100 px-4 md:px-8 py-4 flex items-center justify-between shadow-sm shrink-0 z-40">
-      <div class="flex items-center gap-3">
-        <button @click="confirmExit" class="flex items-center gap-2 text-slate-400 hover:text-dark transition-all font-bold text-xs uppercase tracking-widest">
+    <header class="bg-white border-b border-gray-100 px-3 sm:px-4 md:px-8 py-3 sm:py-4 flex items-center justify-between gap-2 shadow-sm shrink-0 z-40">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <button @click="confirmExit" class="flex items-center gap-2 text-slate-400 hover:text-dark transition-all font-bold text-xs uppercase tracking-widest shrink-0">
           <div class="w-8 h-8 rounded-full border border-slate-100 bg-white flex items-center justify-center hover:border-mocha hover:text-mocha transition-all shadow-sm">
             <i class="fa-solid fa-chevron-left text-[10px]"></i>
           </div>
@@ -12,10 +12,10 @@
         
         <div class="h-6 w-[1px] bg-slate-200 hidden sm:block"></div>
         
-        <div>
-          <h1 class="text-sm md:text-base font-bold text-dark flex items-center gap-2">
-            Studio Editor
-            <span class="text-[9px] bg-mocha/10 text-mocha px-2 py-0.5 rounded-full font-bold uppercase tracking-widest">
+        <div class="min-w-0">
+          <h1 class="text-xs sm:text-sm md:text-base font-bold text-dark flex items-center gap-1.5 sm:gap-2 truncate">
+            <span class="truncate">Studio Editor</span>
+            <span class="text-[9px] bg-mocha/10 text-mocha px-2 py-0.5 rounded-full font-bold uppercase tracking-widest shrink-0 max-w-[110px] sm:max-w-none truncate">
               {{ selectedTemplate.name || 'Tema' }}
             </span>
           </h1>
@@ -23,12 +23,12 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-3 md:gap-4">
+      <div class="flex items-center gap-1.5 sm:gap-3 md:gap-4 shrink-0">
         <!-- Tour Guide Trigger Button -->
         <button
           type="button"
           @click="startStudioTour({ force: true })"
-          class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-mocha/10 hover:bg-mocha/20 text-mocha text-[11px] font-bold transition-all cursor-pointer shadow-xs"
+          class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-mocha/10 hover:bg-mocha/20 text-mocha text-[11px] font-bold transition-all cursor-pointer shadow-xs"
           title="Mulai Tur Panduan Studio"
         >
           <i class="fa-solid fa-circle-question text-xs"></i>
@@ -47,13 +47,12 @@
             <button
               type="button"
               @click="showCrossDeviceInfo = !showCrossDeviceInfo"
-              class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-[10px] font-bold transition-colors cursor-pointer"
+              class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-[10px] font-bold transition-colors cursor-pointer"
               title="Klik untuk info penyimpanan draf"
             >
               <i class="fa-solid fa-cloud-arrow-up text-mocha text-[11px]"></i>
               <span class="hidden md:inline">{{ lastSavedFormatted ? `Draf Tersimpan (${lastSavedFormatted})` : 'Draf Otomatis Tersimpan' }}</span>
-              <span class="md:hidden">Draf Tersimpan</span>
-              <i class="fa-solid fa-circle-info text-[9px] text-slate-400"></i>
+              <i class="fa-solid fa-circle-info text-[9px] text-slate-400 hidden sm:inline"></i>
             </button>
 
             <!-- Cross Device Info Popover -->
@@ -77,9 +76,10 @@
               </div>
             </div>
           </div>
-          <button @click="saveAndPreview" :disabled="isUploading" class="bg-mocha text-white font-bold py-2.5 px-6 rounded-xl hover:bg-dark shadow-lg shadow-mocha/20 transition-all disabled:opacity-50 flex items-center gap-2 text-xs md:text-sm">
+          <button @click="saveAndPreview" :disabled="isUploading" class="bg-mocha text-white font-bold py-2 sm:py-2.5 px-3.5 sm:px-6 rounded-xl hover:bg-dark shadow-lg shadow-mocha/20 transition-all disabled:opacity-50 flex items-center gap-1.5 sm:gap-2 text-xs md:text-sm whitespace-nowrap">
             <span v-if="isUploading" class="animate-spin w-3 h-3 border-2 border-white/30 border-t-white rounded-full"></span>
-            <span>{{ route.params.id ? 'Simpan' : 'Simpan & Selesai' }}</span>
+            <span class="sm:hidden">Simpan</span>
+            <span class="hidden sm:inline">{{ route.params.id ? 'Simpan' : 'Simpan & Selesai' }}</span>
             <i v-if="!isUploading" class="fa-solid fa-wand-magic-sparkles text-xs"></i>
           </button>
         </div>
@@ -119,18 +119,18 @@
         <!-- Editor Content with Side Sub-Nav -->
         <div class="flex-1 flex overflow-hidden">
           <!-- Sidebar Sub-Nav (Desktop) -->
-          <nav data-tour="studio-tabs" class="w-16 md:w-20 bg-white border-r border-gray-100 flex flex-col items-center py-6 gap-2 shrink-0">
+          <nav data-tour="studio-tabs" class="w-[72px] md:w-20 bg-white border-r border-gray-100 flex flex-col items-center py-6 gap-2 shrink-0">
           <button v-for="tab in tabOptions" :key="tab.id" 
                   @click="activeTab = tab.id"
                   :class="[
-                    'w-12 h-12 md:w-14 md:h-14 rounded-2xl flex flex-col items-center justify-center gap-1 transition-all',
+                    'w-14 h-14 rounded-2xl flex flex-col items-center justify-center gap-1 px-1 transition-all',
                     activeTab === tab.id 
                       ? 'bg-mocha text-white shadow-lg shadow-mocha/20 scale-105' 
                       : 'text-slate-400 hover:text-mocha hover:bg-slate-50'
                   ]"
                   :title="tab.label">
             <i :class="['fa-solid', tab.icon, 'text-base md:text-lg']"></i>
-            <span class="text-[8px] font-bold uppercase tracking-wider scale-90 md:scale-100">{{ tab.shortLabel }}</span>
+            <span class="text-[9px] font-bold leading-tight text-center truncate max-w-full">{{ tab.shortLabel }}</span>
           </button>
         </nav>
 
@@ -171,17 +171,17 @@
 
               <!-- Section Checkboxes -->
               <div class="space-y-6">
-                <div class="flex items-center justify-between border-b border-gray-50 pb-4">
-                  <h3 class="font-bold text-dark text-sm">Pilihan Komponen Undangan</h3>
-                  <div class="flex items-center gap-2">
+                <div class="flex items-center justify-between gap-2 border-b border-gray-50 pb-4">
+                  <h3 class="font-bold text-dark text-sm">Daftar Komponen</h3>
+                  <div class="flex items-center gap-2 shrink-0">
                     <button @click="selectAll" class="px-2.5 py-1 rounded-lg bg-mocha/10 text-mocha text-[9px] font-bold uppercase tracking-wider hover:bg-mocha hover:text-white transition-all">Pilih Semua</button>
                     <button @click="deselectAll" class="px-2.5 py-1 rounded-lg bg-gray-100 text-gray-500 text-[9px] font-bold uppercase tracking-wider hover:bg-red-50 hover:text-red-500 transition-all">Hapus Semua</button>
                   </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[400px] overflow-y-auto pr-2 custom-scrollbar p-0.5">
+                <div class="grid grid-cols-1 2xl:grid-cols-2 gap-3 max-h-[400px] overflow-y-auto pr-2 custom-scrollbar p-0.5">
                   <template v-for="(section, key) in sectionOptions" :key="key">
-                    <label class="group relative flex items-center gap-3 p-3 rounded-xl border-2 cursor-pointer transition-all duration-300"
+                    <label class="group relative flex items-center gap-2.5 p-3 rounded-xl border-2 cursor-pointer transition-all duration-300 overflow-hidden"
                            :class="sections[key] 
                              ? 'border-mocha bg-mocha/5 shadow-sm shadow-mocha/5' 
                              : 'border-gray-50 bg-gray-50/50 hover:border-mocha/20 hover:bg-white'">
@@ -192,15 +192,15 @@
                         <i :class="['fa-solid', getIcon(key), 'text-xs']"></i>
                       </div>
 
-                      <div class="flex-1 pt-0.5">
-                        <span class="text-xs font-bold text-dark group-hover:text-mocha transition-colors select-none leading-none block">
+                      <div class="flex-1 min-w-0">
+                        <span class="text-xs font-bold text-dark group-hover:text-mocha transition-colors select-none leading-snug block">
                           {{ section }}
                         </span>
                       </div>
 
-                      <div class="w-4.5 h-4.5 rounded-full border flex items-center justify-center shrink-0 transition-all duration-300"
-                           :class="sections[key] ? 'border-mocha bg-mocha text-white scale-105' : 'border-gray-200 text-transparent group-hover:border-mocha/30'">
-                        <i class="fa-solid fa-check text-[7px]"></i>
+                      <div class="w-5 h-5 rounded-full border flex items-center justify-center shrink-0 transition-all duration-300"
+                           :class="sections[key] ? 'border-mocha bg-mocha text-white' : 'border-gray-200 text-transparent group-hover:border-mocha/30'">
+                        <i class="fa-solid fa-check text-[8px]"></i>
                       </div>
                     </label>
                   </template>
@@ -212,7 +212,7 @@
             <div v-if="activeTab === 'mempelai'" class="space-y-6">
               <div class="bg-white p-5 md:p-8 rounded-[2rem] shadow-sm border border-gray-100 space-y-8 animate-fade-in">
                 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="grid grid-cols-1 2xl:grid-cols-2 gap-6">
                   <!-- Wanita -->
                   <div class="space-y-5">
                     <h3 class="font-serif font-bold text-base text-mocha flex items-center gap-2">
@@ -308,9 +308,9 @@
                   </div>
                 </div>
 
-                <!-- Slug / Link -->
+                <!-- Judul & Nama Tautan -->
                 <div data-field="title" class="pt-6 border-t border-gray-50">
-                  <label class="form-label">Judul Undangan (Nama Link / Slug) <span class="text-red-500">*</span></label>
+                  <label class="form-label">Judul Undangan &amp; Nama Tautan <span class="text-red-500">*</span></label>
                   <div class="flex flex-col sm:flex-row gap-3">
                     <div class="flex-1">
                       <input v-model="formData.title" @input="validateField('title')" type="text" placeholder="Contoh: The Wedding of Putri & Pangeran" class="form-input font-bold" :class="{ 'border-red-500': validationErrors.title }" />
@@ -358,7 +358,7 @@
 
               <!-- Single Event Fields -->
               <div v-if="formData.isSingleEvent" class="bg-gray-50/50 p-5 md:p-8 rounded-2xl border border-gray-100 space-y-5 shadow-inner">
-                <div class="grid md:grid-cols-2 gap-5">
+                <div class="grid grid-cols-1 2xl:grid-cols-2 gap-4">
                   <div data-field="dateTime">
                     <label class="form-label">Tanggal & Waktu Akad/Resepsi <span class="text-red-500">*</span></label>
                     <input v-model="formData.dateTime" type="datetime-local" class="form-input" :class="{ 'border-red-500': validationErrors.dateTime }" />
@@ -980,7 +980,7 @@
 
               <!-- Guestbook/RSVP Toggles -->
               <div class="bg-white p-5 md:p-8 rounded-[2rem] shadow-sm border border-gray-100 space-y-5 animate-fade-in">
-                <h3 class="font-bold text-dark text-sm border-b border-gray-50 pb-3">Konfigurasi Interaksi Tamu</h3>
+                <h3 class="font-bold text-dark text-sm border-b border-gray-50 pb-3">Pengaturan Ucapan &amp; Kehadiran Tamu</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div class="flex items-center justify-between p-3.5 bg-gray-50 rounded-xl border border-gray-100">
                     <div>
@@ -995,8 +995,8 @@
                   
                   <div class="flex items-center justify-between p-3.5 bg-gray-50 rounded-xl border border-gray-100">
                     <div>
-                      <span class="text-xs font-bold block text-dark">Konfirmasi RSVP</span>
-                      <span class="text-[9px] text-slate-400">Tamu bisa melakukan RSVP</span>
+                      <span class="text-xs font-bold block text-dark">Konfirmasi Kehadiran Tamu</span>
+                      <span class="text-[9px] text-slate-400">Tamu bisa konfirmasi kehadiran</span>
                     </div>
                     <label class="relative inline-flex items-center cursor-pointer select-none">
                       <input type="checkbox" v-model="formData.rsvpState" class="sr-only peer" />
@@ -1107,7 +1107,7 @@
               <div v-if="pkgFeatures.subdomain" class="bg-white p-5 md:p-8 rounded-[2rem] shadow-sm border border-gray-100 space-y-4 animate-fade-in">
                 <div class="flex items-center justify-between border-b border-gray-50 pb-3">
                   <h3 class="font-bold text-dark text-sm flex items-center gap-2">
-                    <i class="fa-solid fa-globe text-mocha/60"></i> Subdomain Custom
+                    <i class="fa-solid fa-globe text-mocha/60"></i> Link Khusus Undangan
                   </h3>
                   <span class="text-[9px] font-black uppercase tracking-wider bg-amber-100 text-amber-700 px-2 py-1 rounded-full">{{ formData.package === 'eksklusif' ? 'Eksklusif' : 'Premium' }}</span>
                 </div>
@@ -1173,7 +1173,7 @@
              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-mocha opacity-75"></span>
              <span class="relative inline-flex rounded-full h-2 w-2 bg-mocha"></span>
           </span>
-          <span class="text-[9px] font-black uppercase tracking-widest">Live Sync</span>
+          <span class="text-[9px] font-black uppercase tracking-widest">Pratinjau Aktif</span>
         </div>
 
         <!-- Mode Toggle (Mobile / Desktop) -->
@@ -1253,7 +1253,7 @@
             <!-- Browser address input -->
             <div class="flex-1 max-w-md mx-auto bg-white border border-slate-200/60 rounded-lg px-3 py-1 text-[10px] text-slate-400 text-center truncate shadow-sm flex items-center justify-center gap-1">
               <i class="fa-solid fa-lock text-[8px] text-emerald-500"></i>
-              <span>{{ previewHost }}/inv/{{ formData.slug || 'slug-undangan' }}</span>
+              <span>{{ previewHost }}/inv/{{ formData.slug || 'nama-pasangan' }}</span>
             </div>
             <!-- Empty placeholder to balance spacing -->
             <div class="w-12"></div>
@@ -1292,43 +1292,67 @@
   </div> <!-- Closes Main Workspace Div -->
 
     <!-- Floating Preview Trigger Button for Mobile devices -->
-    <button @click="showMobilePreview = true" class="lg:hidden fixed bottom-6 right-6 z-50 w-12 h-12 bg-mocha text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-105 transition-all">
+    <button @click="showMobilePreview = true" class="lg:hidden fixed bottom-6 right-6 z-40 w-12 h-12 bg-mocha text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-105 transition-all" aria-label="Buka Pratinjau Mobile">
        <i class="fa-solid fa-eye text-base"></i>
     </button>
 
     <!-- Fullscreen Mobile Preview Sheet -->
-    <Transition name="fade">
-      <div v-if="showMobilePreview" class="lg:hidden fixed inset-0 z-[100] bg-slate-900/90 backdrop-blur-sm flex flex-col">
-         <div class="flex items-center justify-between p-4 text-white">
-            <div class="flex items-center gap-2">
-               <div class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></div>
-               <span class="text-[10px] font-black uppercase tracking-widest">Pratinjau Mobile</span>
+    <Teleport to="body">
+      <Transition name="fade">
+        <div v-if="showMobilePreview" class="lg:hidden fixed inset-0 z-[9990] bg-slate-950 flex flex-col">
+           <div class="flex items-center justify-between p-4 text-white shrink-0">
+              <div class="flex items-center gap-2">
+                 <div class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></div>
+                 <span class="text-[10px] font-black uppercase tracking-widest">Pratinjau Mobile</span>
+              </div>
+              <button @click="showMobilePreview = false" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20" aria-label="Tutup Pratinjau Mobile">
+                 <i class="fa-solid fa-times text-xs"></i>
+              </button>
+           </div>
+           
+           <div class="flex-1 px-4 pb-4 min-h-0">
+              <div class="w-full h-full bg-white rounded-2xl border-4 border-dark overflow-hidden relative">
+                 <iframe 
+                    ref="mobilePreviewIframe"
+                    :src="previewUrl"
+                    class="w-full h-full"
+                    frameborder="0"
+                    @load="onIframeLoad"
+                 ></iframe>
+                 
+                 <Transition name="fade">
+                    <div v-if="isPreviewLoading" class="absolute inset-0 bg-white flex flex-col items-center justify-center">
+                       <div class="w-10 h-10 border-3 border-mocha/20 border-t-mocha rounded-full animate-spin mb-3"></div>
+                       <p class="text-[9px] font-black text-mocha uppercase tracking-widest">Memuat...</p>
+                    </div>
+                 </Transition>
+              </div>
+           </div>
+        </div>
+      </Transition>
+    </Teleport>
+
+    <!-- Change Template Confirmation Modal -->
+    <Teleport to="body">
+      <Transition name="fade">
+        <div v-if="showChangeTemplateConfirm" class="fixed inset-0 z-[9995] flex items-center justify-center p-4 bg-slate-900/75" @click.self="showChangeTemplateConfirm = false">
+          <div class="w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl border border-gray-100 space-y-4">
+            <h3 class="text-base font-bold text-dark">Ganti Template Undangan?</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Mengganti template akan menyetel ulang beberapa pengaturan fitur khusus pada draf ini. Lanjutkan ke katalog template?
+            </p>
+            <div class="flex gap-3 pt-2">
+              <button type="button" @click="showChangeTemplateConfirm = false" class="flex-1 py-2.5 rounded-xl border border-gray-200 text-xs font-bold text-slate-600 hover:bg-gray-50 transition-colors cursor-pointer">
+                Batal
+              </button>
+              <button type="button" @click="confirmChangeTemplate" class="flex-1 py-2.5 rounded-xl bg-mocha text-white text-xs font-bold hover:bg-dark transition-colors cursor-pointer">
+                Ya, Ganti Template
+              </button>
             </div>
-            <button @click="showMobilePreview = false" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20">
-               <i class="fa-solid fa-times text-xs"></i>
-            </button>
-         </div>
-         
-         <div class="flex-1 px-4 pb-4">
-            <div class="w-full h-full bg-white rounded-2xl border-4 border-dark overflow-hidden relative">
-               <iframe 
-                  ref="mobilePreviewIframe"
-                  :src="previewUrl"
-                  class="w-full h-full"
-                  frameborder="0"
-                  @load="onIframeLoad"
-               ></iframe>
-               
-               <Transition name="fade">
-                  <div v-if="isPreviewLoading" class="absolute inset-0 bg-white flex flex-col items-center justify-center">
-                     <div class="w-10 h-10 border-3 border-mocha/20 border-t-mocha rounded-full animate-spin mb-3"></div>
-                     <p class="text-[9px] font-black text-mocha uppercase tracking-widest">Memuat...</p>
-                  </div>
-               </Transition>
-            </div>
-         </div>
-      </div>
-    </Transition>
+          </div>
+        </div>
+      </Transition>
+    </Teleport>
 
     <!-- Crop Image Modal Container -->
     <ImageCropperModal
@@ -1677,8 +1701,8 @@ const tabOptions = [
   { id: 'features', shortLabel: 'Komponen', label: 'Pilihan Komponen Undangan', description: 'Pilih bagian / komponen yang ingin Anda tampilkan di halaman undangan pernikahan Anda.', icon: 'fa-wand-magic-sparkles' },
   { id: 'mempelai', shortLabel: 'Mempelai', label: 'Identitas Mempelai', description: 'Masukkan biodata lengkap dan foto dari kedua mempelai pengantin serta kutipan ayat.', icon: 'fa-user-friends' },
   { id: 'acara', shortLabel: 'Acara', label: 'Detail Momen Acara', description: 'Tentukan lokasi dan waktu berlangsungnya acara Akad Nikah dan Resepsi pernikahan Anda.', icon: 'fa-calendar-alt' },
-  { id: 'media', shortLabel: 'Media', label: 'Galeri & Lagu Latar', description: 'Tambahkan galeri foto kebersamaan, video prewedding, dan musik latar belakang pengiring.', icon: 'fa-images' },
-  { id: 'ekstra', shortLabel: 'Ekstra', label: 'Hadiah & Pengaturan', description: 'Kelola amplop digital, detail dress code, himbauan protokol kesehatan, serta pesan/ucapan dari tamu.', icon: 'fa-gift' }
+  { id: 'media', shortLabel: 'Media', label: 'Galeri & Lagu Latar', description: 'Tambahkan galeri foto kebersamaan. Video dan musik latar akan tampil jika komponen terkait diaktifkan.', icon: 'fa-images' },
+  { id: 'ekstra', shortLabel: 'Ekstra', label: 'Hadiah & Pengaturan', description: 'Kelola amplop digital, daftar kado pilihan, dress code, serta pengaturan ucapan dan kehadiran tamu.', icon: 'fa-gift' }
 ]
 
 const activeTabIndex = computed(() => tabOptions.findIndex(t => t.id === activeTab.value))
@@ -1899,23 +1923,23 @@ const templateImageUrl = computed(() => (
 
 const sectionOptionsLabelMap = {
   quote: 'Quote Ayat / Mutiara',
-  'love-story': 'Love Story (Cerita Cinta)',
+  'love-story': 'Cerita Cinta',
   photoCouple: 'Profil & Foto Mempelai',
   couple: 'Profil & Foto Mempelai',
   music: 'Musik Latar',
   map: 'Peta Lokasi (Google Maps)',
   'event-details': 'Detail Acara Lengkap',
   event: 'Detail Acara & Peta',
-  rsvp: 'Konfirmasi Kehadiran (RSVP)',
+  rsvp: 'Konfirmasi Kehadiran Tamu',
   wishes: 'Kolom Ucapan & Doa',
   countdown: 'Hitung Mundur Acara',
-  'dress-code': 'Panduan Dress Code',
+  'dress-code': 'Panduan Busana (Dress Code)',
   denah: 'Denah Lokasi / Ruangan',
   encryptedGuest: 'Enkripsi Nama Tamu',
   menu: 'Daftar Menu Makanan',
   gift: 'Amplop Digital & Kado',
-  cover: 'Halaman Sampul (Cover)',
-  hero: 'Halaman Sampul (Cover)',
+  cover: 'Halaman Sampul',
+  hero: 'Halaman Sampul',
   gallery: 'Galeri Foto',
   'live-streaming': 'Live Streaming Link',
   'likes': 'Fitur Like / Suka',
@@ -1940,8 +1964,8 @@ const defaultCommonSections = [
 const getIcon = (key) => {
   const iconMap = {
     quote: 'fa-quote-left',
-    'love-story': 'fa-book-heart',
-    story: 'fa-book-heart',
+    'love-story': 'fa-heart',
+    story: 'fa-heart',
     photoCouple: 'fa-user-group',
     couple: 'fa-user-group',
     music: 'fa-music',
@@ -2052,9 +2076,9 @@ const syncDataToPreview = (data = formData.value) => {
         template_slug: selectedTemplate.value.slug || 'dark-elegant',
         brideName: data.brideName || 'Nama Wanita',
         groomName: data.groomName || 'Nama Pria',
-        photoCoupleUrl: data.photoCouple || '/default-couple.jpg',
-        bridePhotoUrl: data.bridePhoto || '/default-bride.jpg',
-        groomPhotoUrl: data.groomPhoto || '/default-groom.jpg',
+        photoCoupleUrl: data.photoCouple || 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80',
+        bridePhotoUrl: data.bridePhoto || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80',
+        groomPhotoUrl: data.groomPhoto || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80',
         parents: {
           brideParents: data.brideParents || 'Bpk. ... & Ibu ...',
           groomParents: data.groomParents || 'Bpk. ... & Ibu ...'
@@ -2263,7 +2287,7 @@ onMounted(async () => {
         const enabledKeys = []
         
         selectedTemplate.value.sections.forEach(s => {
-          if (s.is_enabled) {
+          if (s.is_enabled !== false) {
             const sectionKey = s.section?.key || s.key
             const sectionLabel = s.section?.label || s.label || sectionOptionsLabelMap[sectionKey] || sectionKey
             if (sectionKey) {
@@ -2272,12 +2296,18 @@ onMounted(async () => {
             }
           }
         })
-        sectionOptions.value = newOptions
-        
-        // Setup initial default sections
-        enabledKeys.forEach(k => {
-          sections.value[k] = defaultCommonSections.includes(k)
-        })
+        if (Object.keys(newOptions).length === 0) {
+          sectionOptions.value = { ...sectionOptionsLabelMap }
+          Object.keys(sectionOptions.value).forEach(k => {
+            sections.value[k] = defaultCommonSections.includes(k)
+          })
+        } else {
+          sectionOptions.value = newOptions
+          // Setup initial default sections
+          enabledKeys.forEach(k => {
+            sections.value[k] = defaultCommonSections.includes(k)
+          })
+        }
       } else {
         try {
           const apiSections = await getSections()
@@ -2621,7 +2651,7 @@ function validateField(field) {
    const data = formData.value
    if (field === 'brideName' && !data.brideName?.trim()) message = 'Nama mempelai wanita wajib diisi'
    if (field === 'groomName' && !data.groomName?.trim()) message = 'Nama mempelai pria wajib diisi'
-   if (field === 'title' && !data.title?.trim()) message = 'Judul / Slug undangan wajib diisi'
+   if (field === 'title' && !data.title?.trim()) message = 'Judul undangan wajib diisi'
    validationErrors.value[field] = message
    return !message
 }
@@ -2678,11 +2708,16 @@ function confirmExit() {
   }
 }
 
+const showChangeTemplateConfirm = ref(false)
+
 function goBackToTemplates() {
-  if (confirm("Ganti template akan menyetel ulang beberapa pengaturan fitur khusus. Lanjutkan?")) {
-    clearDraft()
-    router.push('/templates')
-  }
+  showChangeTemplateConfirm.value = true
+}
+
+function confirmChangeTemplate() {
+  showChangeTemplateConfirm.value = false
+  clearDraft()
+  router.push('/templates')
 }
 
 // Media upload and handlers

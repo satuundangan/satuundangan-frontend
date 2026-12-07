@@ -643,9 +643,9 @@ const syncDataToPreview = (data) => {
             template_slug: selectedTemplateRef.value.slug || 'dark-elegant',
             brideName: data.brideName || 'Nama Wanita',
             groomName: data.groomName || 'Nama Pria',
-            photoCoupleUrl: data.photoCouple || '/default-couple.jpg',
-            bridePhotoUrl: data.bridePhoto || '/default-bride.jpg',
-            groomPhotoUrl: data.groomPhoto || '/default-groom.jpg',
+            photoCoupleUrl: data.photoCouple || 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80',
+            bridePhotoUrl: data.bridePhoto || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80',
+            groomPhotoUrl: data.groomPhoto || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80',
             parents: {
                brideParents: data.brideParents || 'Bpk. ... & Ibu ...',
                groomParents: data.groomParents || 'Bpk. ... & Ibu ...'

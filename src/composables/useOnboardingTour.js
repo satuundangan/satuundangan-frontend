@@ -100,20 +100,24 @@ export async function startStudioTour(options = {}) {
         align: 'center',
       },
     },
-    {
-      element: '[data-tour="studio-preview-frame"]',
-      popover: {
-        title: '3. Pratinjau Interaktif Real-time',
-        description:
-          'Layar ponsel tiruan ini menampilkan hasil undangan secara langsung. Setiap ketikan dan foto langsung tampil seketika!',
-        side: 'left',
-        align: 'center',
-      },
-    },
+    ...(typeof window !== 'undefined' && window.innerWidth >= 1024
+      ? [
+          {
+            element: '[data-tour="studio-preview-frame"]',
+            popover: {
+              title: '3. Pratinjau Interaktif Real-time',
+              description:
+                'Layar ponsel tiruan ini menampilkan hasil undangan secara langsung. Setiap ketikan dan foto langsung tampil seketika!',
+              side: 'left',
+              align: 'center',
+            },
+          },
+        ]
+      : []),
     {
       element: '[data-tour="studio-save-action"]',
       popover: {
-        title: '4. Draf Tersimpan Aman',
+        title: typeof window !== 'undefined' && window.innerWidth >= 1024 ? '4. Draf Tersimpan Aman' : '3. Draf Tersimpan Aman',
         description:
           'Drafmu otomatis tersimpan di peramban ini. Klik tombol "Simpan" kapan saja untuk menyimpan perubahan dan melangkah ke tahap sebar undangan.',
         side: 'bottom',

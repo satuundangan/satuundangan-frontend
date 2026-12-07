@@ -54,10 +54,13 @@
     <!-- Studio / Live Preview Quick Gate Toggle Bar (Visible only inside iframe) -->
     <div
       v-if="isInsideFrame"
-      class="fixed top-3 left-3 z-[80] flex items-center gap-2 bg-[#1B1B1B]/90 text-[#F5F2EC] px-3 py-1.5 rounded-full text-[10px] font-semibold tracking-wider shadow-lg backdrop-blur-xs border border-white/20 select-none animate-fade-in"
+      :class="[
+        'fixed z-[80] flex items-center gap-2 bg-[#1B1B1B]/90 text-[#F5F2EC] px-3 py-1.5 rounded-full text-[10px] font-semibold tracking-wider shadow-lg backdrop-blur-xs border border-white/20 select-none animate-fade-in whitespace-nowrap',
+        showWelcome ? 'top-2.5 left-1/2 -translate-x-1/2' : 'top-3 right-3'
+      ]"
     >
       <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-      <span>Studio Preview</span>
+      <span>Pratinjau</span>
       <button
         type="button"
         @click="toggleGate"
@@ -95,7 +98,10 @@
     <transition name="fade">
       <div
         v-if="showWelcome"
-        class="fixed inset-0 z-[70] w-full h-full min-h-screen flex flex-col items-center justify-between text-center px-4 sm:px-6 py-6 sm:py-8 md:py-10 bg-[#F5F2EC] overflow-y-auto transition-all duration-1000 select-none"
+        :class="[
+          'fixed inset-0 z-[70] w-full h-full min-h-screen flex flex-col items-center justify-between text-center px-4 sm:px-6 pb-6 sm:pb-8 md:pb-10 bg-[#F5F2EC] overflow-y-auto transition-all duration-1000 select-none',
+          isInsideFrame ? 'pt-14 sm:pt-14' : 'pt-6 sm:pt-8 md:pt-10'
+        ]"
       >
         <!-- Floating Subtle Botanical Line Flourishes for Desktop / Tablet -->
         <div class="hidden md:block absolute top-8 left-10 w-24 h-24 lg:w-32 lg:h-32 opacity-25 pointer-events-none -rotate-12">
