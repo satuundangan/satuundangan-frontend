@@ -404,7 +404,9 @@ async function fetchItems() {
   }
 
   // Live preview or demo mock data
-  if ((!invId && !slug) || invId === 'live-preview' || invId === 0) {
+  const isDemoRoute =
+    typeof window !== 'undefined' && window.location?.pathname?.startsWith('/demo/')
+  if ((!invId && !slug) || isDemoRoute || invId === 'live-preview' || invId === 0) {
     items.value = [
       {
         id: 'demo-1',

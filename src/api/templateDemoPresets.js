@@ -16,6 +16,8 @@ export const TEMPLATE_DEMO_PRESETS = {
     brideName: 'Raden Roro Sekar Kinanthi, S.Ked.',
     groomNickname: 'Arya',
     brideNickname: 'Sekar',
+    groomNickname: 'Arya',
+    brideNickname: 'Sekar',
     parents: {
       groomParents: 'Bpk. K.R.T. Suryo Hadiningrat & Ibu Hj. Retno Palupi',
       brideParents: 'Bpk. Ir. H. Bambang Widjojanto & Ibu Sri Handayani',
@@ -993,19 +995,19 @@ export const TEMPLATE_DEMO_PRESETS = {
     quoteText:
       'Dan di antara tanda-tanda kebesaran-Nya, Dia menciptakan pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.',
     quoteSource: 'QS. Ar-Rum: 21',
-    dateTime: '2028-02-28T15:00:00.000Z',
+    dateTime: '2028-02-28T08:00:00.000Z',
     heroImage: '/assets/templates/love-line/68257d80-cb47-11f1-8e64-a9fec9085fda.jpg',
     groomPhoto: '/assets/templates/love-line/684b7c10-cb47-11f1-8e64-a9fec9085fda.jpg',
     bridePhoto: '/assets/templates/love-line/685f2b20-cb47-11f1-8e64-a9fec9085fda.jpg',
     akadLocation: {
       mapUrl: 'https://maps.app.goo.gl/uXvG7T7uYxM2YxXz5',
       description: 'Villa Mawar, Jl. Bukit Indah No. 8, Bogor',
-      dateTime: '2028-02-28T15:00:00.000Z',
+      dateTime: '2028-02-28T08:00:00.000Z',
     },
     resepsiLocation: {
       mapUrl: 'https://maps.app.goo.gl/uXvG7T7uYxM2YxXz5',
       description: 'Villa Mawar, Jl. Bukit Indah No. 8, Bogor',
-      dateTime: '2028-02-28T18:00:00.000Z',
+      dateTime: '2028-02-28T11:00:00.000Z',
     },
     rundown: [
       { time: '15:00', title: 'Akad nikah' },

@@ -968,7 +968,7 @@ function getLocalPreviewPayload(slug) {
       <!-- Floating Wishlist Kado Impian (SAT-68) -->
       <div
         v-if="!isInsideFrame && invitationData && (invitationData.slug || invitationData.id)"
-        class="fixed bottom-6 left-6 z-40 transition-all duration-300"
+        class="fixed bottom-24 sm:bottom-6 left-4 sm:left-6 z-40 transition-all duration-300"
       >
         <GiftRegistryCard
           :data="invitationData"
@@ -984,7 +984,7 @@ function getLocalPreviewPayload(slug) {
       <!-- Floating Ticket & QR Action Button for Personal Guest -->
       <div
         v-if="isPersonalGuest && isTicketQrEnabled && !isInsideFrame"
-        class="fixed bottom-6 right-6 z-40 transition-all duration-300"
+        class="fixed bottom-24 sm:bottom-6 right-4 sm:right-6 z-40 transition-all duration-300"
       >
         <button
           type="button"

@@ -25,9 +25,12 @@
         </div>
         <TemplateCatalog
           v-model:category="selectedCategory"
+          v-model:style="selectedStyle"
+          v-model:searchQuery="searchQuery"
           v-model:sort="selectedSort"
           :items="filteredTemplates"
           :categories="categories"
+          :styles="styleFilters"
           :loading="loading"
           :resolve-image-url="resolveImageUrl"
           @select="goToCreate"
@@ -62,9 +65,12 @@
     <main class="max-w-7xl mx-auto px-5 sm:px-6 py-10 md:py-14">
       <TemplateCatalog
         v-model:category="selectedCategory"
+        v-model:style="selectedStyle"
+        v-model:searchQuery="searchQuery"
         v-model:sort="selectedSort"
         :items="filteredTemplates"
         :categories="categories"
+        :styles="styleFilters"
         :loading="loading"
         :resolve-image-url="resolveImageUrl"
         @select="goToCreate"
@@ -84,6 +90,7 @@ import BottomNav from "@/components/dashboard/BottomNav.vue"
 import { getTemplateDesigns } from '@/api/templateDesign'
 import { getCategories } from '@/api/category'
 import { resolveTemplateThumbnail } from '@/utils/templateRegistry'
+import { buildStyleFilters, filterTemplates } from '@/utils/templateFilters'
 import { analytics } from '@/api/analytics'
 import { useDashboardSidebar } from "@/composables/useDashboardSidebar"
 import { useAuthStore } from '@/stores/auth'
@@ -98,8 +105,17 @@ const { isSidebarOpen, toggleSidebar, closeSidebar } = useDashboardSidebar()
 const templates = ref([])
 const categories = ref([{ id: 'all', name: 'Semua' }])
 const selectedCategory = ref('all')
+const selectedStyle = ref('all')
+const searchQuery = ref('')
 const selectedSort = ref('newest')
 const loading = ref(true)
+
+const styleFilters = computed(() =>
+  buildStyleFilters(templates.value, undefined, {
+    activePackage: selectedCategory.value,
+    searchQuery: searchQuery.value,
+  })
+)
 
 onMounted(async () => {
   try {
@@ -120,23 +136,15 @@ onMounted(async () => {
   }
 })
 
-const filteredTemplates = computed(() => {
-  let list = templates.value
-  if (selectedCategory.value !== 'all') {
-    list = list.filter(t => t.category && t.category.toLowerCase() === selectedCategory.value.toLowerCase())
-  }
-
-  const sorted = [...list]
-  if (selectedSort.value === 'oldest') {
-    sorted.sort((a, b) => (Number(a.id) || 0) - (Number(b.id) || 0))
-  } else if (selectedSort.value === 'name_asc') {
-    sorted.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'id'))
-  } else {
-    // Default: 'newest' (highest id first)
-    sorted.sort((a, b) => (Number(b.id) || 0) - (Number(a.id) || 0))
-  }
-  return sorted
-})
+const filteredTemplates = computed(() =>
+  filterTemplates(
+    templates.value,
+    selectedStyle.value,
+    selectedCategory.value,
+    searchQuery.value,
+    selectedSort.value,
+  )
+)
 
 function resolveImageUrl(item) {
   let url = item?.thumbnailUrl || item?.previewUrl
@@ -145,8 +153,9 @@ function resolveImageUrl(item) {
     if (resolved) url = resolved
   }
   if (!url) return 'https://via.placeholder.com/400x500?text=No+Preview'
-  if (url.startsWith('http')) return url
-  const baseUrl = import.meta.env.VITE_API_URL ? import.meta.env.VITE_API_URL.replace('/api', '') : ''
+  if (url.startsWith('http') || url.startsWith('data:') || url.startsWith('/assets/')) return url
+  const rawApi = import.meta.env.VITE_API_URL || ''
+  const baseUrl = rawApi.replace(/\/api\/?$/, '')
   return `${baseUrl}${url.startsWith('/') ? '' : '/'}${url}`
 }
 
