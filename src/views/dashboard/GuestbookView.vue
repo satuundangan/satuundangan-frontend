@@ -408,7 +408,7 @@
                   Ingin Menggunakan Tiket Masuk Khusus Per Tamu (VIP / Meja Khusus)?
                 </h4>
                 <p class="text-xs text-slate-500 mt-0.5 max-w-2xl leading-relaxed">
-                  Jika Anda mengundang tamu dengan link personal ber-token, masing-masing tamu otomatis memiliki tiket QR tersendiri di dalam undangan mereka yang dapat di-scan oleh panitia resepsi.
+                  Jika Anda mengundang tamu lewat link undangan personal, masing-masing tamu otomatis memiliki tiket QR tersendiri di dalam undangan mereka yang dapat dipindai oleh panitia resepsi.
                 </p>
               </div>
             </div>
@@ -1179,7 +1179,7 @@
                   class="px-3 py-1.5 rounded-lg bg-ink hover:bg-cobalt-dark text-white text-xs font-medium transition-colors cursor-pointer"
                 >
                   <i class="fa-solid fa-download mr-1.5"></i>
-                  <span>Export CSV</span>
+                  <span>Unduh Data (.CSV)</span>
                 </button>
               </div>
             </div>
@@ -1826,7 +1826,7 @@
               >
                 <i v-if="isSubmittingWalkIn" class="fa-solid fa-circle-notch animate-spin text-xs"></i>
                 <i v-else class="fa-solid fa-check text-xs"></i>
-                <span>Check-in Sekarang (0ms Live)</span>
+                <span>Catat Hadir Sekarang</span>
               </button>
             </div>
           </form>

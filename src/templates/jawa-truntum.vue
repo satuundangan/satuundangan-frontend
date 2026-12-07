@@ -46,7 +46,7 @@
           :class="activeSection === item.id ? 'text-[#e5c17b] scale-105' : 'text-[#a89880] hover:text-[#e5c17b]'"
         >
           <i :class="[item.icon, 'text-base md:text-lg']"></i>
-          <span class="max-w-full truncate text-[8px] font-bold uppercase tracking-wider font-sans">{{ item.label }}</span>
+          <span class="max-w-full truncate text-[8px] font-bold uppercase tracking-normal sm:tracking-wider font-sans">{{ item.label }}</span>
           <span
             class="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#c5a059] transition-all"
             :class="activeSection === item.id ? 'opacity-100' : 'opacity-0'"
@@ -801,7 +801,7 @@ const mockStories = [
 const navItems = computed(() => {
   const list = [
     { id: 'home', label: 'Bebuka', icon: 'fa-solid fa-house' },
-    { id: 'couple', label: 'Penganten', icon: 'fa-solid fa-heart' },
+    { id: 'couple', label: 'Mempelai', icon: 'fa-solid fa-heart' },
     { id: 'event', label: 'Acara', icon: 'fa-solid fa-calendar-check' },
   ]
   if (isSectionEnabled('love-story')) list.push({ id: 'story', label: 'Crita', icon: 'fa-solid fa-book-open' })

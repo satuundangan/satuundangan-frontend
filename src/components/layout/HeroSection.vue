@@ -125,7 +125,7 @@
             class="absolute -left-5 top-3 w-full aspect-[3/4] rounded-[22px] overflow-hidden border border-[#EAECEF] bg-white p-1.5 shadow-md -rotate-6 transition-transform duration-300 group-hover:-rotate-8"
           >
             <img
-              src="/assets/templates/jawa-truntum.webp?v=20261108b"
+              src="/assets/templates/jawa-truntum.webp?v=20261207a"
               alt="Template Adat Jawa"
               width="220"
               height="290"
@@ -141,7 +141,7 @@
           >
             <div class="relative aspect-[3/4] rounded-[18px] overflow-hidden bg-[#1E2421]">
               <img
-                src="/assets/templates/elysian-parallax.webp?v=20261108b"
+                src="/assets/templates/elysian-parallax.webp?v=20261207a"
                 alt="Pratinjau Desain Undangan Mewah"
                 width="240"
                 height="320"
@@ -151,7 +151,7 @@
                 @error="
                   (e) => {
                     e.target.onerror = null
-                    e.target.src = '/assets/templates/royal-emerald.webp?v=20261108b'
+                    e.target.src = '/assets/templates/royal-emerald.webp?v=20261207a'
                   }
                 "
               />
@@ -289,7 +289,7 @@
               class="absolute right-0 top-1 w-12 h-16 object-cover object-top rounded-xl border border-white shadow-sm rotate-6"
             />
             <img
-              src="/assets/templates/love-line.webp?v=20261108b"
+              src="/assets/templates/love-line.webp?v=20261207a"
               alt="Desain Modern"
               width="56"
               height="74"

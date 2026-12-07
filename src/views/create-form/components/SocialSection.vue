@@ -21,7 +21,7 @@
     </div>
 
     <div>
-      <label class="block text-cobalt font-semibold">Link Live Streaming</label>
+      <label class="block text-cobalt font-semibold">Tautan Siaran Langsung (Live Streaming)</label>
       <input
         v-model="formData.liveStreamingLink"
         type="url"
