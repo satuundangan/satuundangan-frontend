@@ -740,8 +740,8 @@
                   'bg-white rounded-2xl overflow-hidden cursor-pointer transition-all duration-200 border flex flex-col group',
                 ]"
               >
-                <div class="relative aspect-[16/11] bg-[#F5F7FA] p-2.5 border-b border-[#EAECEF]">
-                  <div class="w-full h-full rounded-lg overflow-hidden bg-white border border-[#EAECEF] flex flex-col relative">
+                <div class="relative aspect-[16/11] bg-[#F5F7FA] border-b border-[#EAECEF]">
+                  <div class="absolute inset-2.5 rounded-lg overflow-hidden bg-white border border-[#EAECEF] flex flex-col">
                     <img
                       :src="resolveImageUrl(item.thumbnailUrl || item.previewUrl, item)"
                       :alt="item.name"

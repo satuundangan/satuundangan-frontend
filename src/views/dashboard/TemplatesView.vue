@@ -145,8 +145,9 @@ function resolveImageUrl(item) {
     if (resolved) url = resolved
   }
   if (!url) return 'https://via.placeholder.com/400x500?text=No+Preview'
-  if (url.startsWith('http')) return url
-  const baseUrl = import.meta.env.VITE_API_URL ? import.meta.env.VITE_API_URL.replace('/api', '') : ''
+  if (url.startsWith('http') || url.startsWith('data:') || url.startsWith('/assets/')) return url
+  const rawApi = import.meta.env.VITE_API_URL || ''
+  const baseUrl = rawApi.replace(/\/api\/?$/, '')
   return `${baseUrl}${url.startsWith('/') ? '' : '/'}${url}`
 }
 

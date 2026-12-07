@@ -611,7 +611,7 @@
             <div class="relative w-44 h-44 sm:w-48 sm:h-48 mt-2">
               <div class="w-full h-full rounded-full overflow-hidden border-4 border-[#FFF3EA] ring-2 ring-[#4A4E69]/30 shadow-md bg-[#FFF3EA] flex items-center justify-center">
                 <img
-                  :src="data.groomPhoto || '/assets/images/sample-groom.jpg'"
+                  :src="data.groomPhoto || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80'"
                   :alt="data.groomName"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   @error="onImageError($event, 'groom')"
@@ -663,7 +663,7 @@
             <div class="relative w-44 h-44 sm:w-48 sm:h-48 mt-2">
               <div class="w-full h-full rounded-full overflow-hidden border-4 border-[#FFF3EA] ring-2 ring-[#E76F51]/30 shadow-md bg-[#FFF3EA] flex items-center justify-center">
                 <img
-                  :src="data.bridePhoto || '/assets/images/sample-bride.jpg'"
+                  :src="data.bridePhoto || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80'"
                   :alt="data.brideName"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   @error="onImageError($event, 'bride')"
@@ -1988,10 +1988,10 @@ const galleryItems = computed(() => {
     }))
   }
   return [
-    { src: '/assets/images/sample-gallery-1.jpg', thumbnail: '/assets/images/sample-gallery-1.jpg', caption: 'Kebersamaan Manis 🐾' },
-    { src: '/assets/images/sample-gallery-2.jpg', thumbnail: '/assets/images/sample-gallery-2.jpg', caption: 'Tawa & Dengkuran Hangat 🐱' },
-    { src: '/assets/images/sample-gallery-3.jpg', thumbnail: '/assets/images/sample-gallery-3.jpg', caption: 'Menuju Hari Bahagia' },
-    { src: '/assets/images/sample-gallery-4.jpg', thumbnail: '/assets/images/sample-gallery-4.jpg', caption: 'Jejak Kasih Selamanya' }
+    { src: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80', thumbnail: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=400&q=80', caption: 'Kebersamaan Manis 🐾' },
+    { src: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80', thumbnail: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=400&q=80', caption: 'Tawa & Dengkuran Hangat 🐱' },
+    { src: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80', thumbnail: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=80', caption: 'Menuju Hari Bahagia' },
+    { src: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80', thumbnail: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=400&q=80', caption: 'Jejak Kasih Selamanya' }
   ]
 })
 
@@ -2052,7 +2052,9 @@ function copyText(text, label = 'Teks') {
 }
 
 function onImageError(e, type) {
-  e.target.src = type === 'groom' ? '/assets/images/sample-groom.jpg' : '/assets/images/sample-bride.jpg'
+  e.target.src = type === 'groom'
+    ? 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80'
+    : 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80'
 }
 
 const calendarUrl = computed(() => {
