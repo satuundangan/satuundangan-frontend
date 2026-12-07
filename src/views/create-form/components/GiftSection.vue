@@ -61,7 +61,7 @@
             <img :src="formData.qrisImageUrl || formData.qrisImage" alt="Barcode QRIS" class="h-44 w-44 object-contain rounded-lg" />
             <div class="absolute inset-0 bg-black/40 flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity rounded-xl">
               <button type="button" @click="emit('qris-crop')" class="px-3 py-1.5 bg-white text-gray-800 rounded-lg text-xs font-bold shadow hover:bg-amber-500 hover:text-white transition-all flex items-center gap-1">
-                <i class="fa-solid fa-crop-simple"></i> Crop
+                <i class="fa-solid fa-crop-simple"></i> Potong
               </button>
               <button type="button" @click="emit('remove-qris')" class="px-3 py-1.5 bg-red-500 text-white rounded-lg text-xs font-bold shadow hover:bg-red-600 transition-all flex items-center gap-1">
                 <i class="fa-solid fa-trash"></i> Hapus
@@ -75,7 +75,7 @@
             <p class="leading-relaxed">Tombol <strong>"Scan QRIS"</strong> akan tampil otomatis pada bagian Amplop Digital di undangan pernikahan Anda.</p>
             <div class="pt-2 flex items-center gap-2">
               <button type="button" @click="emit('qris-crop')" class="px-3 py-1.5 border border-gray-300 rounded-lg text-xs font-medium hover:bg-white bg-white/80 transition-colors">
-                Ubah / Crop
+                Ubah / Potong
               </button>
               <button type="button" @click="emit('remove-qris')" class="px-3 py-1.5 text-red-600 text-xs font-medium hover:underline">
                 Hapus QRIS
@@ -112,7 +112,7 @@
             <input v-model="wallet.wallet_number" type="text" class="w-full rounded-md border border-gray-300 p-2" placeholder="Contoh: 08123456789" />
           </div>
           <div>
-            <label class="block text-sm font-medium text-cobalt">Upload Gambar QRIS / Screenshot</label>
+            <label class="block text-sm font-medium text-cobalt">Unggah Gambar QRIS</label>
             <input type="file" accept="image/*" class="w-full rounded-md border border-gray-300 p-2" @change="emit('wallet-upload', $event, index)" />
             <div v-if="wallet.wallet_image" class="pt-2 relative group inline-block rounded-lg overflow-hidden">
               <img :src="wallet.wallet_image" alt="QRIS" class="h-48 w-full rounded-lg object-contain shadow bg-surface" />

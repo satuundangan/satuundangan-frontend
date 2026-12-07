@@ -4,7 +4,7 @@
       <div class="w-10 h-10 bg-cobalt/10 rounded-full flex items-center justify-center text-cobalt text-base">
         <i class="pi pi-book" aria-hidden="true"></i>
       </div>
-      <h2 class="text-xl font-bold text-ink">Quote / Ayat</h2>
+      <h2 class="text-xl font-bold text-ink">Kutipan &amp; Ayat Suci</h2>
     </div>
 
     <div class="grid md:grid-cols-3 gap-6">
@@ -20,7 +20,7 @@
             v-model="formData.quoteType"
             class="text-cobalt focus:ring-cobalt"
           />
-          <span class="font-medium text-sm">Quote Default</span>
+          <span class="font-medium text-sm">Kutipan Bawaan</span>
         </label>
 
         <label

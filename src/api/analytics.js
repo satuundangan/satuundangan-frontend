@@ -20,7 +20,7 @@ async function getMixpanel() {
 const MIXPANEL_TOKEN = import.meta.env.VITE_MIXPANEL_TOKEN || '6930e65c99814590474a355354a87d03'
 const SCHEMA_VERSION = '2'
 const GA_MEASUREMENT_ID = 'G-Q5RSPLGGJ5'
-const PUBLIC_PATHS = /^\/(?:$|blog(?:\/|$)|templates$|tema(?:\/|$)|tools\/love-calculator$|wedding-planner$|tentang-kami$|terms$|privacy$|syarat-ketentuan$|kebijakan-privasi$)/
+const PUBLIC_PATHS = /^\/(?:$|blog(?:\/|$)|templates$|tema(?:\/|$)|tools\/(?:love-calculator|kalkulator-cinta|kalkulator-weton)$|kalkulator-(?:cinta|weton)$|wedding-planner$|tentang-kami$|terms$|privacy$|syarat-ketentuan$|kebijakan-privasi$)/
 const SAFE_KEYS = new Set([
   'template_id',
   'templateId',

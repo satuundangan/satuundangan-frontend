@@ -526,7 +526,7 @@
             <!-- Progress Banner -->
             <div class="p-5 sm:p-6 rounded-xl bg-cobalt text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-stone-800">
               <div>
-                <span class="text-[11px] font-medium text-amber-300">Countdown & Progress Persiapan</span>
+                <span class="text-[11px] font-medium text-amber-300">Hitung Mundur &amp; Progres Persiapan</span>
                 <h3 class="text-base sm:text-lg font-semibold mt-0.5 tabular-nums">
                   {{ completedChecklistCount }} dari {{ totalChecklistCount }} Tugas Selesai ({{ checklistPercent }}%)
                 </h3>

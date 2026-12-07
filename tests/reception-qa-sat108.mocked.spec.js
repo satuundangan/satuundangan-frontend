@@ -142,7 +142,7 @@ test.describe('SAT-108: Hari-H Reception Operations QA (/guestbook, /snap/:slug,
     await page.locator('button:has-text("Tamu Datang Langsung (Walk-in)")').first().click()
     await expect(page.locator('h3', { hasText: 'Check-in Tamu Walk-in' })).toBeVisible()
     await page.locator('input[placeholder*="Bapak Joko"]').fill('Pak Joko Walkin')
-    await page.locator('button:has-text("Check-in Sekarang (0ms Live)")').click()
+    await page.locator('button:has-text("Catat Hadir Sekarang")').click()
     await expect.poll(() => walkInPayload).not.toBeNull()
     expect(walkInPayload.name).toBe('Pak Joko Walkin')
 

@@ -55,8 +55,8 @@
     <div
       v-if="isInsideFrame"
       :class="[
-        'fixed z-[80] flex items-center gap-2 bg-[#1B1B1B]/90 text-[#F5F2EC] px-3 py-1.5 rounded-full text-[10px] font-semibold tracking-wider shadow-lg backdrop-blur-xs border border-white/20 select-none animate-fade-in whitespace-nowrap',
-        showWelcome ? 'top-2.5 left-1/2 -translate-x-1/2' : 'top-3 right-3'
+        'fixed z-[80] flex items-center gap-2 bg-[#1B1B1B]/90 text-[#F5F2EC] px-3 py-1 rounded-full text-[10px] font-semibold tracking-wider shadow-lg backdrop-blur-xs border border-white/20 select-none animate-fade-in whitespace-nowrap',
+        showWelcome ? 'top-7 left-1/2 -translate-x-1/2' : 'top-3 right-3'
       ]"
     >
       <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -99,7 +99,7 @@
       <div
         v-if="showWelcome"
         :class="[
-          'fixed inset-0 z-[70] w-full h-full min-h-screen flex flex-col items-center justify-between text-center px-4 sm:px-6 pb-6 sm:pb-8 md:pb-10 bg-[#F5F2EC] overflow-y-auto transition-all duration-1000 select-none',
+          'fixed inset-0 z-[70] w-full h-full min-h-screen flex flex-col items-center justify-between text-center px-4 sm:px-6 pb-5 sm:pb-8 md:pb-10 bg-[#F5F2EC] overflow-y-auto transition-all duration-1000 select-none',
           isInsideFrame ? 'pt-14 sm:pt-14' : 'pt-6 sm:pt-8 md:pt-10'
         ]"
       >
@@ -134,7 +134,7 @@
         </div>
 
         <!-- Center Couple Calligraphy & Continuous Line Illustration -->
-        <div class="my-auto py-2 sm:py-4 flex flex-col items-center space-y-2 sm:space-y-4 relative z-10 animate-fade-in-up w-full max-w-xl">
+        <div class="my-auto py-1 sm:py-3 flex flex-col items-center space-y-1.5 sm:space-y-3 relative z-10 animate-fade-in-up w-full max-w-xl">
           <!-- Staggered Diagonal Calligraphy Names matching our-wedding.link -->
           <div class="relative py-1 w-full max-w-[280px] sm:max-w-[340px] md:max-w-[400px] mx-auto text-left">
             <h1 class="font-dafoe text-5xl sm:text-6xl md:text-7xl text-[#1B1B1B] leading-none pl-4">
