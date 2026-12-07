@@ -104,7 +104,7 @@
             </div>
             <h3 class="font-bold text-base text-ink">Transparansi Biaya &amp; Coba Gratis</h3>
             <p class="text-xs text-ink-muted leading-relaxed">
-              Kamu bebas mencoba, mendesain, dan mengedit template sepuasnya secara gratis tanpa perlu kartu kredit di awal. <strong>Kamu hanya membayar saat undangan siap disebarkan</strong>. Tidak ada biaya langganan berulang (*no recurring fees*).
+              Kamu bebas mencoba, mendesain, dan mengedit template sepuasnya secara gratis tanpa perlu kartu kredit di awal. <strong>Kamu hanya membayar saat undangan siap disebarkan</strong>. Tidak ada biaya langganan berulang (tanpa biaya tersembunyi).
             </p>
             <div class="pt-2 text-xs text-ink-muted font-medium">
               <span class="inline-flex items-center gap-1.5 text-blue-800">

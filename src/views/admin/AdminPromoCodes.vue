@@ -35,7 +35,7 @@
         </div>
         <div class="mt-2 text-2xl font-bold text-slate-900">{{ summary.total_redemptions }}</div>
         <div class="mt-1 text-xs text-slate-500">Counter kuota: {{ summary.total_reserved_slots_count }}</div>
-        <div class="text-xs text-amber-600">Checkout pending: {{ summary.total_pending_reservations }}</div>
+        <div class="text-xs text-amber-800">Checkout pending: {{ summary.total_pending_reservations }}</div>
       </div>
 
       <div class="rounded-xl border border-slate-200/80 bg-white p-4 shadow-sm">
@@ -54,7 +54,7 @@
       <div class="rounded-xl border border-slate-200/80 bg-white p-4 shadow-sm">
         <div class="flex items-center justify-between">
           <span class="text-xs font-medium text-slate-500 uppercase tracking-wider">Omzet dari Promo</span>
-          <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
+          <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-amber-50 text-amber-800">
             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
             </svg>
@@ -163,7 +163,7 @@
           <span class="text-[10px] text-slate-500">
             Counter kuota: {{ item.reserved_slots_count ?? item.used_count ?? 0 }}
           </span>
-          <span class="text-[10px] text-amber-600">
+          <span class="text-[10px] text-amber-800">
             {{ item.pending_reservations_count ?? 0 }} checkout pending
           </span>
           <span class="text-[10px] text-slate-400">
@@ -286,7 +286,7 @@
             </div>
             <div class="rounded-lg bg-slate-50 p-3 border border-slate-100">
               <div class="text-[11px] font-medium text-slate-500 uppercase">Checkout Pending</div>
-              <div class="mt-1 text-lg font-bold text-amber-600">{{ selectedPromo?.pending_reservations_count ?? 0 }}</div>
+              <div class="mt-1 text-lg font-bold text-amber-800">{{ selectedPromo?.pending_reservations_count ?? 0 }}</div>
               <div class="text-[10px] text-slate-400">menunggu pembayaran</div>
             </div>
             <div class="rounded-lg bg-slate-50 p-3 border border-slate-100">
