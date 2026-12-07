@@ -1,5 +1,5 @@
 <template>
-  <div class="flex h-screen bg-[#FAF8F5] overflow-hidden pb-20 md:pb-0 font-sans">
+  <div class="flex h-screen bg-surface overflow-hidden pb-20 md:pb-0 font-sans">
     <Sidebar :isOpen="isSidebarOpen" @close="closeSidebar" class="no-print" />
 
     <div :class="['flex-1 flex flex-col transition-all duration-300 min-w-0', isSidebarOpen ? 'md:ml-64' : 'md:ml-0']">
@@ -7,10 +7,10 @@
 
       <main class="p-4 md:p-8 space-y-6 overflow-y-auto custom-scrollbar flex-1 max-w-6xl w-full mx-auto">
         <!-- 1. Header Section -->
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-stone-200/80">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-border-subtle">
           <div>
             <div class="flex flex-wrap items-center gap-2.5">
-              <h2 class="text-2xl md:text-3xl font-serif font-semibold text-stone-900 tracking-tight">
+              <h2 class="text-2xl md:text-3xl font-display font-semibold text-ink tracking-tight">
                 Wedding Planner
               </h2>
               <span v-if="isUnlocked" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
@@ -58,7 +58,7 @@
         </div>
 
         <!-- 2. LOCKED STATE GATE / MODAL -->
-        <div v-if="!loading && !isUnlocked" class="rounded-xl bg-stone-900 text-white p-6 md:p-10 border border-stone-800">
+        <div v-if="!loading && !isUnlocked" class="rounded-xl bg-cobalt text-white p-6 md:p-10 border border-stone-800">
           <div class="max-w-2xl mx-auto text-center space-y-6">
             <!-- Badge -->
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-stone-800 border border-stone-700 text-amber-300 text-xs font-semibold">
@@ -66,7 +66,7 @@
               <span>Akses Gratis</span>
             </div>
 
-            <h3 class="text-2xl md:text-3xl font-serif font-semibold tracking-tight leading-tight">
+            <h3 class="text-2xl md:text-3xl font-display font-semibold tracking-tight leading-tight">
               Buka Akses Wedding Planner Terpadu
             </h3>
 
@@ -92,7 +92,7 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   @click="hasClickedFollow = true"
-                  class="w-full py-2.5 px-3 rounded-lg bg-[#8f5e38] hover:bg-[#a47148] text-white text-xs font-semibold transition-colors text-center flex items-center justify-center gap-2 cursor-pointer"
+                  class="w-full py-2.5 px-3 rounded-lg bg-cobalt hover:bg-cobalt text-white text-xs font-semibold transition-colors text-center flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <i class="fa-brands fa-instagram text-sm"></i>
                   <span>{{ hasClickedFollow ? 'Sudah Diklik (Cek IG)' : 'Buka Instagram Kami' }}</span>
@@ -175,7 +175,7 @@
         <!-- 3. UNLOCKED TOOL INTERFACE -->
         <div v-else-if="!loading && isUnlocked" class="space-y-6">
           <!-- MINI DASHBOARD / PROGRESS SUMMARY BANNER -->
-          <div class="p-6 rounded-xl bg-stone-900 text-white border border-stone-800">
+          <div class="p-6 rounded-xl bg-cobalt text-white border border-stone-800">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
               <!-- Left: Wedding Overview Info -->
               <div class="space-y-3">
@@ -524,7 +524,7 @@
           <!-- TAB 2: CHECKLIST COUNTDOWN H-180 -->
           <div v-else-if="activeTab === 'checklist'" class="space-y-6">
             <!-- Progress Banner -->
-            <div class="p-5 sm:p-6 rounded-xl bg-stone-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-stone-800">
+            <div class="p-5 sm:p-6 rounded-xl bg-cobalt text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-stone-800">
               <div>
                 <span class="text-[11px] font-medium text-amber-300">Countdown & Progress Persiapan</span>
                 <h3 class="text-base sm:text-lg font-semibold mt-0.5 tabular-nums">
@@ -537,7 +537,7 @@
               <button
                 type="button"
                 @click="openAddChecklistModal"
-                class="px-4 py-2 rounded-lg bg-white text-stone-900 font-semibold text-xs hover:bg-stone-100 transition-colors shrink-0 cursor-pointer flex items-center justify-center gap-1.5"
+                class="px-4 py-2 rounded-lg bg-white text-ink font-semibold text-xs hover:bg-stone-100 transition-colors shrink-0 cursor-pointer flex items-center justify-center gap-1.5"
               >
                 <i class="fa-solid fa-plus text-xs"></i>
                 <span>Tambah Tugas Baru</span>
@@ -550,7 +550,7 @@
               <div
                 @click="checklistFilter = checklistFilter === 'groom' ? 'all' : 'groom'"
                 class="p-3.5 rounded-xl border transition-colors cursor-pointer flex items-center justify-between gap-3"
-                :class="checklistFilter === 'groom' ? 'bg-stone-100 border-stone-400' : 'bg-white border-stone-200/80 hover:border-stone-300'"
+                :class="checklistFilter === 'groom' ? 'bg-stone-100 border-stone-400' : 'bg-white border-border-subtle hover:border-stone-300'"
               >
                 <div class="flex items-center gap-2.5 min-w-0">
                   <div class="w-8 h-8 rounded-lg bg-stone-100 text-stone-700 flex items-center justify-center text-xs shrink-0">
@@ -558,7 +558,7 @@
                   </div>
                   <div class="min-w-0">
                     <p class="text-[11px] font-medium text-stone-500 truncate">Tugas Pria</p>
-                    <p class="text-xs font-semibold text-stone-900 tabular-nums">{{ groomCompletedCount }}/{{ groomTasksCount }} Selesai</p>
+                    <p class="text-xs font-semibold text-ink tabular-nums">{{ groomCompletedCount }}/{{ groomTasksCount }} Selesai</p>
                   </div>
                 </div>
                 <i class="fa-solid fa-chevron-right text-[10px] text-stone-300"></i>
@@ -568,7 +568,7 @@
               <div
                 @click="checklistFilter = checklistFilter === 'bride' ? 'all' : 'bride'"
                 class="p-3.5 rounded-xl border transition-colors cursor-pointer flex items-center justify-between gap-3"
-                :class="checklistFilter === 'bride' ? 'bg-stone-100 border-stone-400' : 'bg-white border-stone-200/80 hover:border-stone-300'"
+                :class="checklistFilter === 'bride' ? 'bg-stone-100 border-stone-400' : 'bg-white border-border-subtle hover:border-stone-300'"
               >
                 <div class="flex items-center gap-2.5 min-w-0">
                   <div class="w-8 h-8 rounded-lg bg-stone-100 text-stone-700 flex items-center justify-center text-xs shrink-0">
@@ -576,7 +576,7 @@
                   </div>
                   <div class="min-w-0">
                     <p class="text-[11px] font-medium text-stone-500 truncate">Tugas Wanita</p>
-                    <p class="text-xs font-semibold text-stone-900 tabular-nums">{{ brideCompletedCount }}/{{ brideTasksCount }} Selesai</p>
+                    <p class="text-xs font-semibold text-ink tabular-nums">{{ brideCompletedCount }}/{{ brideTasksCount }} Selesai</p>
                   </div>
                 </div>
                 <i class="fa-solid fa-chevron-right text-[10px] text-stone-300"></i>
@@ -586,15 +586,15 @@
               <div
                 @click="checklistFilter = checklistFilter === 'both' ? 'all' : 'both'"
                 class="p-3.5 rounded-xl border transition-colors cursor-pointer flex items-center justify-between gap-3"
-                :class="checklistFilter === 'both' ? 'bg-stone-100 border-stone-400' : 'bg-white border-stone-200/80 hover:border-stone-300'"
+                :class="checklistFilter === 'both' ? 'bg-stone-100 border-stone-400' : 'bg-white border-border-subtle hover:border-stone-300'"
               >
                 <div class="flex items-center gap-2.5 min-w-0">
-                  <div class="w-8 h-8 rounded-lg bg-stone-100 text-[#8f5e38] flex items-center justify-center text-xs shrink-0">
+                  <div class="w-8 h-8 rounded-lg bg-stone-100 text-cobalt flex items-center justify-center text-xs shrink-0">
                     <i class="fa-solid fa-user-group"></i>
                   </div>
                   <div class="min-w-0">
                     <p class="text-[11px] font-medium text-stone-500 truncate">Tugas Bersama</p>
-                    <p class="text-xs font-semibold text-stone-900 tabular-nums">{{ bothCompletedCount }}/{{ bothTasksCount }} Selesai</p>
+                    <p class="text-xs font-semibold text-ink tabular-nums">{{ bothCompletedCount }}/{{ bothTasksCount }} Selesai</p>
                   </div>
                 </div>
                 <i class="fa-solid fa-chevron-right text-[10px] text-stone-300"></i>
@@ -604,7 +604,7 @@
               <div
                 @click="checklistFilter = checklistFilter === 'urgent' ? 'all' : 'urgent'"
                 class="p-3.5 rounded-xl border transition-colors cursor-pointer flex items-center justify-between gap-3"
-                :class="checklistFilter === 'urgent' ? 'bg-rose-50 border-rose-300' : 'bg-white border-stone-200/80 hover:border-stone-300'"
+                :class="checklistFilter === 'urgent' ? 'bg-rose-50 border-rose-300' : 'bg-white border-border-subtle hover:border-stone-300'"
               >
                 <div class="flex items-center gap-2.5 min-w-0">
                   <div class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 flex items-center justify-center text-xs shrink-0">
@@ -612,7 +612,7 @@
                   </div>
                   <div class="min-w-0">
                     <p class="text-[11px] font-medium text-rose-600 truncate">Tugas Urgent</p>
-                    <p class="text-xs font-semibold text-stone-900 tabular-nums">{{ urgentTasksCount }} Pending</p>
+                    <p class="text-xs font-semibold text-ink tabular-nums">{{ urgentTasksCount }} Pending</p>
                   </div>
                 </div>
                 <i class="fa-solid fa-chevron-right text-[10px] text-stone-300"></i>
@@ -626,7 +626,7 @@
                 type="button"
                 @click="checklistFilter = 'all'"
                 class="px-3 py-1.5 rounded-lg border transition-colors shrink-0 cursor-pointer tabular-nums"
-                :class="checklistFilter === 'all' ? 'bg-stone-900 text-white border-stone-900' : 'bg-white text-stone-600 border-stone-200/80 hover:bg-stone-50'"
+                :class="checklistFilter === 'all' ? 'bg-cobalt text-white border-stone-900' : 'bg-white text-stone-600 border-border-subtle hover:bg-stone-50'"
               >
                 Semua ({{ totalChecklistCount }})
               </button>
@@ -634,7 +634,7 @@
                 type="button"
                 @click="checklistFilter = 'groom'"
                 class="px-3 py-1.5 rounded-lg border transition-colors shrink-0 cursor-pointer flex items-center gap-1.5 tabular-nums"
-                :class="checklistFilter === 'groom' ? 'bg-stone-900 text-white border-stone-900' : 'bg-white text-stone-600 border-stone-200/80 hover:bg-stone-50'"
+                :class="checklistFilter === 'groom' ? 'bg-cobalt text-white border-stone-900' : 'bg-white text-stone-600 border-border-subtle hover:bg-stone-50'"
               >
                 <i class="fa-solid fa-user-tie text-[10px]"></i>
                 <span>Pengantin Pria</span>
@@ -646,7 +646,7 @@
                 type="button"
                 @click="checklistFilter = 'bride'"
                 class="px-3 py-1.5 rounded-lg border transition-colors shrink-0 cursor-pointer flex items-center gap-1.5 tabular-nums"
-                :class="checklistFilter === 'bride' ? 'bg-stone-900 text-white border-stone-900' : 'bg-white text-stone-600 border-stone-200/80 hover:bg-stone-50'"
+                :class="checklistFilter === 'bride' ? 'bg-cobalt text-white border-stone-900' : 'bg-white text-stone-600 border-border-subtle hover:bg-stone-50'"
               >
                 <i class="fa-solid fa-user text-[10px]"></i>
                 <span>Pengantin Wanita</span>
@@ -658,7 +658,7 @@
                 type="button"
                 @click="checklistFilter = 'both'"
                 class="px-3 py-1.5 rounded-lg border transition-colors shrink-0 cursor-pointer flex items-center gap-1.5 tabular-nums"
-                :class="checklistFilter === 'both' ? 'bg-stone-900 text-white border-stone-900' : 'bg-white text-stone-600 border-stone-200/80 hover:bg-stone-50'"
+                :class="checklistFilter === 'both' ? 'bg-cobalt text-white border-stone-900' : 'bg-white text-stone-600 border-border-subtle hover:bg-stone-50'"
               >
                 <i class="fa-solid fa-user-group text-[10px]"></i>
                 <span>Bersama</span>
@@ -670,7 +670,7 @@
                 type="button"
                 @click="checklistFilter = 'family'"
                 class="px-3 py-1.5 rounded-lg border transition-colors shrink-0 cursor-pointer flex items-center gap-1.5"
-                :class="checklistFilter === 'family' ? 'bg-stone-900 text-white border-stone-900' : 'bg-white text-stone-600 border-stone-200/80 hover:bg-stone-50'"
+                :class="checklistFilter === 'family' ? 'bg-cobalt text-white border-stone-900' : 'bg-white text-stone-600 border-border-subtle hover:bg-stone-50'"
               >
                 <i class="fa-solid fa-users text-[10px]"></i>
                 <span>Keluarga/Panitia</span>
@@ -691,7 +691,7 @@
                 type="button"
                 @click="checklistFilter = 'pending'"
                 class="px-3 py-1.5 rounded-lg border transition-colors shrink-0 cursor-pointer flex items-center gap-1.5"
-                :class="checklistFilter === 'pending' ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-white text-stone-600 border-stone-200/80 hover:bg-stone-50'"
+                :class="checklistFilter === 'pending' ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-white text-stone-600 border-border-subtle hover:bg-stone-50'"
               >
                 <i class="fa-regular fa-clock text-[10px]"></i>
                 <span>Belum Selesai</span>
@@ -740,13 +740,13 @@
                           <!-- Assignee Badge -->
                           <span
                             v-if="task.assignee === 'groom'"
-                            class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-stone-100 text-stone-700 border border-stone-200 inline-flex items-center gap-1"
+                            class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-stone-100 text-stone-700 border border-border-subtle inline-flex items-center gap-1"
                           >
                             <i class="fa-solid fa-user-tie text-[9px] text-stone-500"></i> Pria
                           </span>
                           <span
                             v-else-if="task.assignee === 'bride'"
-                            class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-stone-100 text-stone-700 border border-stone-200 inline-flex items-center gap-1"
+                            class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-stone-100 text-stone-700 border border-border-subtle inline-flex items-center gap-1"
                           >
                             <i class="fa-solid fa-user text-[9px] text-stone-500"></i> Wanita
                           </span>
@@ -758,13 +758,13 @@
                           </span>
                           <span
                             v-else
-                            class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-stone-100 text-[#8f5e38] border border-stone-200 inline-flex items-center gap-1"
+                            class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-stone-100 text-cobalt border border-border-subtle inline-flex items-center gap-1"
                           >
                             <i class="fa-solid fa-user-group text-[9px]"></i> Bersama
                           </span>
 
                           <!-- Category Badge -->
-                          <span v-if="task.category" class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-stone-100 text-stone-600 border border-stone-200">
+                          <span v-if="task.category" class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-stone-100 text-stone-600 border border-border-subtle">
                             {{ task.category }}
                           </span>
 
@@ -775,7 +775,7 @@
                         </div>
 
                         <!-- Notes / Panduan -->
-                        <p v-if="task.notes" class="text-[11px] text-stone-600 mt-1 leading-relaxed bg-[#FAF8F5] p-2 rounded-lg border border-stone-200/70 flex items-start gap-1.5">
+                        <p v-if="task.notes" class="text-[11px] text-stone-600 mt-1 leading-relaxed bg-surface p-2 rounded-lg border border-border-subtle flex items-start gap-1.5">
                           <i class="fa-regular fa-note-sticky text-stone-400 mt-0.5 text-[10px] shrink-0"></i>
                           <span>{{ task.notes }}</span>
                         </p>
@@ -914,7 +914,7 @@
                 <button
                   type="button"
                   @click="handleShareWoRundown"
-                  class="px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer"
+                  class="px-3.5 py-2 rounded-xl bg-cobalt hover:bg-cobalt-dark text-white text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer"
                 >
                   <i class="fa-solid fa-share-nodes text-[11px]"></i>
                   <span>Bagikan Link WO</span>
@@ -1191,7 +1191,7 @@
                 <div class="grid grid-cols-2 gap-3">
                   <div>
                     <label class="font-bold text-slate-700 block mb-1">Penanggung Jawab (PIC)</label>
-                    <select v-model="checklistForm.assignee" class="w-full border border-stone-200 rounded-lg p-2.5 bg-stone-50 font-medium text-stone-800">
+                    <select v-model="checklistForm.assignee" class="w-full border border-border-subtle rounded-lg p-2.5 bg-stone-50 font-medium text-stone-800">
                       <option value="both">Bersama (Groom & Bride)</option>
                       <option value="groom">Pengantin Pria (Groom)</option>
                       <option value="bride">Pengantin Wanita (Bride)</option>
