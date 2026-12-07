@@ -1,11 +1,12 @@
 import { flushPromises, mount, RouterLinkStub } from '@vue/test-utils'
 import { reactive } from 'vue'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import PaymentFinishPage from '@/views/PaymentFinishPage.vue'
 
 const api = vi.hoisted(() => ({
   getPaymentStatus: vi.fn(),
   push: vi.fn(),
+  trackAction: vi.fn(),
 }))
 
 const routeState = reactive({
@@ -17,6 +18,12 @@ vi.mock('@/api/payment', () => ({
   getPaymentStatus: api.getPaymentStatus,
 }))
 
+vi.mock('@/api/analytics', () => ({
+  analytics: {
+    trackAction: api.trackAction,
+  },
+}))
+
 vi.mock('vue-router', async (original) => ({
   ...(await original()),
   useRoute: () => routeState,
@@ -26,6 +33,7 @@ vi.mock('vue-router', async (original) => ({
 describe('PaymentFinishPage.vue (ADM-096)', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    window.sessionStorage.clear()
     routeState.query = {}
     routeState.name = 'payment-finish'
   })
@@ -179,5 +187,54 @@ describe('PaymentFinishPage.vue (ADM-096)', () => {
     await flushPromises()
 
     expect(wrapper.text()).toContain('Koneksi verifikasi terkendala')
+    expect(wrapper.text()).toContain('Cek Ulang Status')
+  })
+
+  it('shows Cek Ulang Status (not Ulangi Pembayaran) when settlement query is present but API fails', async () => {
+    routeState.query = { order_id: 'INV-105-NET', transaction_status: 'settlement' }
+    api.getPaymentStatus.mockRejectedValue(new Error('Network Error'))
+
+    const wrapper = mount(PaymentFinishPage, {
+      global: {
+        stubs: {
+          RouterLink: RouterLinkStub,
+        },
+      },
+    })
+
+    await flushPromises()
+
+    expect(wrapper.text()).toContain('Koneksi verifikasi terkendala')
+    expect(wrapper.text()).toContain('Cek Ulang Status')
+    expect(wrapper.text()).not.toContain('Ulangi Pembayaran')
+  })
+
+  it('deduplicates Payment - Completed tracking per order_id across remounts', async () => {
+    routeState.query = { order_id: 'INV-106-DEDUP', transaction_status: 'settlement' }
+    api.getPaymentStatus.mockResolvedValue({
+      orderId: 'INV-106-DEDUP',
+      status: 'settlement',
+      invitationSlug: 'test-couple',
+      amount: 79000,
+      package: 'premium',
+      paymentMethod: 'qris',
+    })
+
+    const w1 = mount(PaymentFinishPage, {
+      global: { stubs: { RouterLink: RouterLinkStub } },
+    })
+    await flushPromises()
+    w1.unmount()
+
+    const w2 = mount(PaymentFinishPage, {
+      global: { stubs: { RouterLink: RouterLinkStub } },
+    })
+    await flushPromises()
+    w2.unmount()
+
+    const completedCalls = api.trackAction.mock.calls.filter(
+      ([eventName]) => eventName === 'Payment - Completed',
+    )
+    expect(completedCalls).toHaveLength(1)
   })
 })
