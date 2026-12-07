@@ -251,10 +251,9 @@ onMounted(async () => {
         guestName: route.query.to || orangutanData.guestName,
       }
     } else if (isDemoMode.value) {
-      const [{ demoData }, { getDemoPreset }, { orangutanData }] = await Promise.all([
+      const [{ demoData }, { getDemoPreset }] = await Promise.all([
         import('@/api/demoData'),
         import('@/api/templateDemoPresets'),
-        import('@/api/orangutanData'),
       ])
       // Handle Demo Mode — render immediately with local demo data to eliminate waiting latency
       const templateSlug = route.params.templateSlug
@@ -586,6 +585,7 @@ const weddingCoupleNames = computed(() => {
   if (!d) return 'The Wedding'
   if (d.groomName && d.brideName) return `${d.groomName} & ${d.brideName}`
   if (d.groom_name && d.bride_name) return `${d.groom_name} & ${d.bride_name}`
+  if (d.coupleName) return d.coupleName
   if (d.couple_name) return d.couple_name
   if (d.title) return d.title
   return 'The Wedding'
