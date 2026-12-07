@@ -5,10 +5,10 @@
       <div class="max-w-4xl mx-auto px-5 py-4 flex items-center justify-between gap-4">
         <div class="min-w-0">
           <p class="text-[11px] uppercase tracking-[0.2em] text-stone-400 font-medium">
-            Technical Rundown Panitia & WO
+            Panduan Panitia &amp; WO
           </p>
           <h1 class="font-serif text-lg sm:text-xl text-stone-900 truncate">
-            Jadwal Teknis Hari-H
+            Susunan Acara &amp; Kontak Panitia Hari-H
           </h1>
         </div>
         <button
@@ -26,7 +26,7 @@
     <main class="max-w-4xl mx-auto px-5 py-7 space-y-8">
       <div v-if="loading" class="py-16 text-center space-y-3">
         <i class="fa-solid fa-circle-notch animate-spin text-xl text-stone-400"></i>
-        <p class="text-sm text-stone-500">Memuat rundown teknis...</p>
+        <p class="text-sm text-stone-500">Memuat susunan acara hari-H...</p>
       </div>
 
       <div
@@ -205,7 +205,7 @@ async function fetchRundown() {
     const res = await getPublicWoRundown(token.value)
     data.value = res || {}
   } catch (err) {
-    loadError.value = err?.message || 'Rundown teknis tidak ditemukan.'
+    loadError.value = err?.message || 'Susunan acara panitia tidak ditemukan.'
   } finally {
     loading.value = false
   }

@@ -438,7 +438,7 @@ const router = createRouter({
       path: '/wo-rundown/:token',
       name: 'PublicWoRundown',
       component: () => import('@/views/PublicWoRundownView.vue'),
-      meta: { title: 'Technical Rundown Panitia' },
+      meta: { title: 'Susunan Acara & Kontak Panitia Hari-H' },
     },
     {
       path: '/:slug',

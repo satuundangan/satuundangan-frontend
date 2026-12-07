@@ -157,6 +157,17 @@
                 <i class="fa-solid fa-lock text-[10px]"></i>
                 <span>Tanpa kartu kredit. Akses terbuka instan dan tersimpan di akun Anda.</span>
               </p>
+              <p class="text-[11px] text-stone-400">
+                Tidak punya Instagram atau butuh bantuan?
+                <a
+                  href="https://wa.me/6281284488383?text=Halo%20Admin%20Satu%20Undangan%2C%20saya%20butuh%20bantuan%20membuka%20akses%20Wedding%20Planner."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-amber-300 underline hover:text-amber-200 font-semibold ml-1"
+                >
+                  Chat Admin WhatsApp
+                </a>
+              </p>
             </div>
           </div>
         </div>
@@ -1449,12 +1460,10 @@ import {
   updateWeddingPlanner,
   createRundownShareLink,
 } from '@/api/weddingPlanner'
-import { useAuthStore } from '@/stores/auth'
 import { useToast } from 'vue-toastification'
 import Swal from 'sweetalert2'
 import { useDashboardSidebar } from '@/composables/useDashboardSidebar'
 
-const auth = useAuthStore()
 const toast = useToast()
 const { isSidebarOpen, toggleSidebar, closeSidebar } = useDashboardSidebar()
 

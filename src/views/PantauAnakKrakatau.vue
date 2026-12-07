@@ -88,7 +88,7 @@ function loadLeaflet() {
 }
 async function initMap() {
   const L = await loadLeaflet()
-  if (!mapViewport.value) return
+  if (!L || !mapViewport.value) return
   map = L.map(mapViewport.value, { zoomControl: false, attributionControl: true }).setView([-5.919, 106.479], 9)
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors' }).addTo(map)
   const volcano = L.latLng(-6.102, 105.423)
