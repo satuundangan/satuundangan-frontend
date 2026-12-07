@@ -17,13 +17,13 @@
         </div>
 
         <div class="min-w-0">
-          <h1 class="text-xs sm:text-sm md:text-base font-display font-bold text-ink flex items-center gap-1.5 sm:gap-2 truncate">
-            <span class="truncate">Studio Editor</span>
-            <span class="text-[9px] bg-blue-50 text-cobalt border border-blue-200/70 px-2.5 py-0.5 rounded-full font-bold uppercase tracking-widest shrink-0 max-w-[110px] sm:max-w-none truncate">
+          <h1 class="text-xs sm:text-sm md:text-base font-display font-bold text-ink flex flex-col sm:flex-row sm:items-center items-start gap-0.5 sm:gap-2">
+            <span class="whitespace-nowrap">Studio Editor</span>
+            <span class="text-[9px] bg-blue-50 text-cobalt border border-blue-200/70 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider shrink-0 max-w-[140px] sm:max-w-none truncate">
               {{ selectedTemplate.name || 'Tema' }}
             </span>
           </h1>
-          <p class="text-[10px] text-ink-muted hidden sm:block">Buat dan edit undangan digitalmu secara real-time</p>
+          <p class="text-[10px] text-ink-muted hidden sm:block">Buat dan edit undangan digitalmu secara langsung</p>
         </div>
       </div>
 
@@ -42,7 +42,7 @@
         <!-- Free Design & Preview Reassurance Pill -->
         <div class="hidden lg:flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-[10px] font-bold">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span>Gratis Desain &amp; Preview • Bayar Hanya Saat Sebar</span>
+          <span>Gratis Desain &amp; Pratinjau • Bayar Hanya Saat Sebar</span>
         </div>
 
         <!-- Draft status indicator with timestamp & cross-device popover (ADM-094) -->
@@ -168,14 +168,14 @@
                   </div>
                   <button @click="goBackToTemplates" class="text-xs font-bold text-cobalt hover:underline flex items-center gap-1.5 pt-1">
                     <i class="fa-solid fa-exchange text-[10px]"></i>
-                    Ganti Template
+                    Ganti Desain
                   </button>
                 </div>
               </div>
 
               <!-- Section Checkboxes -->
-              <div class="space-y-6">
-                <div class="flex items-center justify-between gap-2 border-b border-gray-50 pb-4">
+              <div class="space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-50 pb-4">
                   <h3 class="font-bold text-ink text-sm">Daftar Komponen</h3>
                   <div class="flex items-center gap-2 shrink-0">
                     <button @click="selectAll" class="px-2.5 py-1 rounded-lg bg-cobalt/10 text-cobalt text-[9px] font-bold uppercase tracking-wider hover:bg-cobalt-dark hover:text-white transition-all">Pilih Semua</button>
@@ -183,8 +183,13 @@
                   </div>
                 </div>
 
-                <div class="grid grid-cols-1 2xl:grid-cols-2 gap-3 max-h-[400px] overflow-y-auto pr-2 custom-scrollbar p-0.5">
-                  <template v-for="(section, key) in sectionOptions" :key="key">
+                <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-blue-50/70 border border-blue-100 text-[11px] text-cobalt font-medium">
+                  <i class="fa-solid fa-lock text-[10px] shrink-0"></i>
+                  <span>Halaman Sampul Pembuka selalu aktif untuk semua desain undangan.</span>
+                </div>
+
+                <div class="grid grid-cols-1 2xl:grid-cols-2 gap-3 max-h-[400px] overflow-y-auto pr-1 custom-scrollbar p-0.5">
+                  <template v-for="(section, key) in toggleableSectionOptions" :key="key">
                     <label class="group relative flex items-center gap-2.5 p-3 rounded-xl border-2 cursor-pointer transition-all duration-300 overflow-hidden"
                            :class="sections[key] 
                              ? 'border-cobalt bg-cobalt/5 shadow-sm shadow-cobalt/5' 
@@ -248,7 +253,7 @@
                             <img :src="formData.bridePhoto" class="w-full h-full object-cover" />
                             <div class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity p-2">
                               <button type="button" @click="reopenCropperForBride" class="w-full py-1 bg-white text-ink rounded-lg text-[9px] font-bold shadow hover:bg-cobalt-dark hover:text-white transition-all flex items-center justify-center gap-1">
-                                <i class="fa-solid fa-crop-simple"></i> Edit Crop
+                                <i class="fa-solid fa-crop-simple"></i> Potong Foto
                               </button>
                               <label for="bridePhoto" class="w-full py-1 bg-white text-ink rounded-lg text-[9px] font-bold shadow hover:bg-cobalt-dark hover:text-white transition-all flex items-center justify-center gap-1 cursor-pointer">
                                 <i class="fa-solid fa-arrow-up-from-bracket"></i> Ganti
@@ -295,7 +300,7 @@
                             <img :src="formData.groomPhoto" class="w-full h-full object-cover" />
                             <div class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity p-2">
                               <button type="button" @click="reopenCropperForGroom" class="w-full py-1 bg-white text-ink rounded-lg text-[9px] font-bold shadow hover:bg-cobalt-dark hover:text-white transition-all flex items-center justify-center gap-1">
-                                <i class="fa-solid fa-crop-simple"></i> Edit Crop
+                                <i class="fa-solid fa-crop-simple"></i> Potong Foto
                               </button>
                               <label for="groomPhoto" class="w-full py-1 bg-white text-ink rounded-lg text-[9px] font-bold shadow hover:bg-cobalt-dark hover:text-white transition-all flex items-center justify-center gap-1 cursor-pointer">
                                 <i class="fa-solid fa-arrow-up-from-bracket"></i> Ganti
@@ -439,7 +444,7 @@
                   
                   <!-- photoCouple -->
                   <div data-field="photoCouple" class="md:col-span-2">
-                    <label class="form-label">Foto Sampul Utama / Cover (Hero) <span class="text-red-500">*</span></label>
+                    <label class="form-label">Foto Sampul Utama <span class="text-red-500">*</span></label>
 
                     <!-- State: Belum ada foto -->
                     <label v-if="!formData.photoCouple" class="flex flex-col items-center justify-center w-full h-40 border-2 border-dashed border-gray-200 rounded-2xl cursor-pointer hover:border-cobalt hover:bg-cobalt-dark bg-surface group transition-all">
@@ -456,7 +461,7 @@
                       <div class="absolute inset-0 bg-black/40 flex items-center justify-center gap-3 opacity-0 group-hover:opacity-100 transition-all rounded-2xl">
                         <!-- Edit / re-crop -->
                         <button type="button" @click="reopenCropperForCouple()" class="flex items-center gap-1.5 px-3 py-2 bg-white text-ink rounded-xl text-xs font-bold shadow hover:bg-cobalt-dark hover:text-white transition-all">
-                          <i class="fa-solid fa-crop-simple"></i> Edit Crop
+                          <i class="fa-solid fa-crop-simple"></i> Potong Foto
                         </button>
                         <!-- Ganti foto -->
                         <label class="flex items-center gap-1.5 px-3 py-2 bg-white text-ink rounded-xl text-xs font-bold shadow hover:bg-cobalt-dark hover:text-white transition-all cursor-pointer">
@@ -555,7 +560,7 @@
                       <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-slate-500">Teks &amp; waktu acara</p>
 
                       <label class="block space-y-2">
-                        <span class="form-label">Teks sambutan di halaman awal (hero)</span>
+                        <span class="form-label">Teks sambutan di halaman pembuka</span>
                         <textarea
                           v-model="formData.designSettings.heroCopy"
                           rows="3"
@@ -664,7 +669,7 @@
 
                 <div>
                   <div class="flex items-center justify-between mb-1.5">
-                    <label class="form-label mb-0">URL Video YouTube atau MP4</label>
+                    <label class="form-label mb-0">Tautan (Link) Video YouTube atau MP4</label>
                     <span class="text-[11px] text-cobalt font-medium flex items-center gap-1">
                       <i class="fa-brands fa-youtube"></i> Mendukung Link & Shorts
                     </span>
@@ -695,13 +700,13 @@
                     <span>Ingin video hanya bisa ditonton di undangan (Privat)?</span>
                   </div>
                   <p class="text-amber-800 leading-relaxed text-[11px]">
-                    Kamu bisa mengatur visibilitas video di YouTube menjadi <strong>"Tidak Publik" (Unlisted)</strong> agar video tidak muncul di pencarian publik YouTube, tapi tetap bisa diputar di undangan:
+                    Kamu bisa mengatur pilihan tayang video di YouTube menjadi <strong>"Tidak Publik"</strong> agar video tidak muncul di pencarian umum YouTube, tapi tetap bisa diputar di undangan:
                   </p>
                   <ol class="list-decimal list-inside space-y-1 text-amber-900/90 text-[11px] leading-relaxed pl-1 font-medium">
                     <li>Buka <strong>YouTube Studio</strong> (studio.youtube.com) atau aplikasi YouTube di HP.</li>
-                    <li>Upload video prewedding kamu seperti biasa.</li>
-                    <li>Pada tahap <strong>Visibilitas (Visibility)</strong>, pilih opsi <strong>"Tidak Publik" (Unlisted)</strong>.</li>
-                    <li>Salin link video tersebut lalu tempel (paste) ke kolom URL di atas. Selesai!</li>
+                    <li>Unggah video prewedding kamu seperti biasa.</li>
+                    <li>Pada tahap <strong>Visibilitas / Pengaturan Tayang</strong>, pilih opsi <strong>"Tidak Publik"</strong>.</li>
+                    <li>Salin tautan video tersebut lalu tempel ke kolom di atas. Selesai!</li>
                   </ol>
                 </div>
               </div>
@@ -746,7 +751,7 @@
                       ]"
                     >
                       <i class="fa-solid fa-cloud-arrow-up"></i>
-                      <span>Upload Lagu Sendiri</span>
+                      <span>Unggah Lagu Sendiri</span>
                       <span v-if="!canCustomMusic" class="text-[9px] bg-amber-100 text-amber-800 font-extrabold px-1.5 py-0.5 rounded-full flex items-center gap-1">
                         <i class="fa-solid fa-gem text-[8px]"></i> Premium
                       </span>
@@ -881,7 +886,7 @@
                           <div class="w-14 h-14 bg-white rounded-2xl shadow-sm flex items-center justify-center text-cobalt text-2xl mb-2.5">
                             <i class="fa-solid fa-cloud-arrow-up"></i>
                           </div>
-                          <p class="text-xs font-bold text-ink mb-0.5">Klik untuk Upload File Musik Sendiri</p>
+                          <p class="text-xs font-bold text-ink mb-0.5">Klik untuk Unggah File Musik Sendiri</p>
                           <p class="text-[10px] text-gray-500">Format MP3 / WAV, Maksimal 10MB</p>
                           <span class="mt-2.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[9px] font-extrabold uppercase tracking-wider">
                             <i class="fa-solid fa-circle-check text-[8px]"></i> Akses {{ formData.package === 'eksklusif' ? 'Eksklusif' : 'Premium' }} Aktif
@@ -896,7 +901,7 @@
                               <i class="fa-solid fa-file-audio"></i>
                             </div>
                             <div class="min-w-0">
-                              <p class="text-xs font-bold text-ink truncate">{{ formData.musicFile?.name || 'Lagu Custom Pengantin' }}</p>
+                              <p class="text-xs font-bold text-ink truncate">{{ formData.musicFile?.name || 'Lagu Pilihan Pengantin' }}</p>
                               <p class="text-[10px] text-emerald-600 font-semibold flex items-center gap-1">
                                 <i class="fa-solid fa-check"></i> Musik Siap Digunakan
                               </p>
@@ -929,7 +934,7 @@
                       <div class="space-y-1">
                         <h4 class="font-bold text-amber-950 text-sm">Fitur Khusus Paket Premium &amp; Eksklusif</h4>
                         <p class="text-[11px] text-amber-800/90 leading-relaxed max-w-md mx-auto">
-                          Upload file musik custom (.mp3 pilihanmu sendiri) hanya tersedia untuk <strong>Paket Premium &amp; Eksklusif</strong>. Paket Basic dapat menggunakan puluhan lagu romantis di <strong>Pustaka Musik</strong> gratis.
+                          <strong>Unggah musik pilihan sendiri (.mp3)</strong> hanya tersedia untuk <strong>Paket Premium &amp; Eksklusif</strong>. Paket Basic dapat menggunakan puluhan lagu romantis di <strong>Pustaka Musik</strong> gratis.
                         </p>
                       </div>
                       <div class="pt-1 flex items-center justify-center gap-2">
@@ -961,7 +966,7 @@
                    class="bg-white p-5 md:p-8 rounded-[2rem] shadow-sm border border-border-subtle space-y-6 animate-fade-in">
                 <div v-if="sections['dress-code']" class="space-y-4">
                   <div>
-                    <label class="form-label">Dress Code (Aturan Busana)</label>
+                    <label class="form-label">Aturan Busana Tamu (Dress Code)</label>
                     <input v-model="formData.dressCode" type="text" placeholder="Contoh: Putih / Batik Modern" class="form-input" />
                   </div>
                   <!-- Visual Color Swatches Picker (SAT-63) -->
@@ -1341,16 +1346,16 @@
       <Transition name="fade">
         <div v-if="showChangeTemplateConfirm" class="fixed inset-0 z-[9995] flex items-center justify-center p-4 bg-slate-900/75" @click.self="showChangeTemplateConfirm = false">
           <div class="w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl border border-border-subtle space-y-4">
-            <h3 class="text-base font-bold text-ink">Ganti Template Undangan?</h3>
+            <h3 class="text-base font-bold text-ink">Ganti Desain Undangan?</h3>
             <p class="text-xs text-slate-500 leading-relaxed">
-              Mengganti template akan menyetel ulang beberapa pengaturan fitur khusus pada draf ini. Lanjutkan ke katalog template?
+              Mengganti desain akan menyetel ulang beberapa pengaturan fitur khusus pada draf ini. Lanjutkan ke katalog desain?
             </p>
             <div class="flex gap-3 pt-2">
               <button type="button" @click="showChangeTemplateConfirm = false" class="flex-1 py-2.5 rounded-xl border border-gray-200 text-xs font-bold text-slate-600 hover:bg-surface transition-colors cursor-pointer">
                 Batal
               </button>
               <button type="button" @click="confirmChangeTemplate" class="flex-1 py-2.5 rounded-xl bg-cobalt text-white text-xs font-bold hover:bg-ink transition-colors cursor-pointer">
-                Ya, Ganti Template
+                Ya, Ganti Desain
               </button>
             </div>
           </div>
@@ -1927,7 +1932,7 @@ const templateImageUrl = computed(() => (
 ))
 
 const sectionOptionsLabelMap = {
-  quote: 'Quote Ayat / Mutiara',
+  quote: 'Kutipan Ayat / Mutiara',
   'love-story': 'Cerita Cinta',
   photoCouple: 'Profil & Foto Mempelai',
   couple: 'Profil & Foto Mempelai',
@@ -1938,20 +1943,28 @@ const sectionOptionsLabelMap = {
   rsvp: 'Konfirmasi Kehadiran Tamu',
   wishes: 'Kolom Ucapan & Doa',
   countdown: 'Hitung Mundur Acara',
-  'dress-code': 'Panduan Busana (Dress Code)',
+  'dress-code': 'Aturan Busana Tamu',
   denah: 'Denah Lokasi / Ruangan',
-  encryptedGuest: 'Enkripsi Nama Tamu',
+  encryptedGuest: 'Privasi Nama Tamu',
   menu: 'Daftar Menu Makanan',
   gift: 'Amplop Digital & Kado',
   cover: 'Halaman Sampul',
   hero: 'Halaman Sampul',
   gallery: 'Galeri Foto',
-  'live-streaming': 'Live Streaming Link',
-  'likes': 'Fitur Like / Suka',
+  'live-streaming': 'Tautan Siaran Langsung',
+  'likes': 'Tombol Suka (Like)',
   footer: 'Halaman Penutup',
   'extended-family': 'Turut Mengundang',
   video: 'Video Prewedding'
 }
+
+const LOCKED_SECTION_KEYS = new Set(['hero', 'cover'])
+
+const toggleableSectionOptions = computed(() =>
+  Object.fromEntries(
+    Object.entries(sectionOptions.value).filter(([k]) => !LOCKED_SECTION_KEYS.has(k))
+  )
+)
 
 const defaultCommonSections = [
   'quote',
@@ -2001,6 +2014,8 @@ const getIcon = (key) => {
 const getCanonicalSelectedSections = () => {
   const activeKeys = Object.keys(sections.value).filter(k => sections.value[k])
   const expanded = new Set(activeKeys)
+  expanded.add('hero')
+  expanded.add('cover')
 
   const aliasPairs = [
     ['couple', 'photoCouple'],
@@ -2030,10 +2045,13 @@ const getCanonicalSelectedSections = () => {
 
 const selectAll = () => {
   Object.keys(sectionOptions.value).forEach(k => sections.value[k] = true)
+  LOCKED_SECTION_KEYS.forEach(k => { sections.value[k] = true })
 }
 
 const deselectAll = () => {
-  Object.keys(sectionOptions.value).forEach(k => sections.value[k] = false)
+  Object.keys(sectionOptions.value).forEach(k => {
+    sections.value[k] = LOCKED_SECTION_KEYS.has(k)
+  })
 }
 
 // Syncing wishesState & rsvpState to database strings 'ya' / 'tidak'
@@ -2294,7 +2312,7 @@ onMounted(async () => {
         selectedTemplate.value.sections.forEach(s => {
           if (s.is_enabled !== false) {
             const sectionKey = s.section?.key || s.key
-            const sectionLabel = s.section?.label || s.label || sectionOptionsLabelMap[sectionKey] || sectionKey
+            const sectionLabel = sectionOptionsLabelMap[sectionKey] || s.section?.label || s.label || sectionKey
             if (sectionKey) {
               newOptions[sectionKey] = sectionLabel
               enabledKeys.push(sectionKey)
@@ -2304,13 +2322,13 @@ onMounted(async () => {
         if (Object.keys(newOptions).length === 0) {
           sectionOptions.value = { ...sectionOptionsLabelMap }
           Object.keys(sectionOptions.value).forEach(k => {
-            sections.value[k] = defaultCommonSections.includes(k)
+            sections.value[k] = defaultCommonSections.includes(k) || LOCKED_SECTION_KEYS.has(k)
           })
         } else {
           sectionOptions.value = newOptions
           // Setup initial default sections
           enabledKeys.forEach(k => {
-            sections.value[k] = defaultCommonSections.includes(k)
+            sections.value[k] = defaultCommonSections.includes(k) || LOCKED_SECTION_KEYS.has(k)
           })
         }
       } else {
@@ -2319,7 +2337,7 @@ onMounted(async () => {
           if (Array.isArray(apiSections) && apiSections.length > 0) {
             const newOptions = {}
             apiSections.forEach(s => {
-              newOptions[s.key] = s.label || sectionOptionsLabelMap[s.key] || s.key
+              newOptions[s.key] = sectionOptionsLabelMap[s.key] || s.label || s.key
             })
             sectionOptions.value = newOptions
           } else {
@@ -2330,9 +2348,10 @@ onMounted(async () => {
         }
         
         Object.keys(sectionOptions.value).forEach(k => {
-          sections.value[k] = defaultCommonSections.includes(k)
+          sections.value[k] = defaultCommonSections.includes(k) || LOCKED_SECTION_KEYS.has(k)
         })
       }
+      LOCKED_SECTION_KEYS.forEach(k => { sections.value[k] = true })
     } catch {
       router.push('/templates')
       return
@@ -2495,7 +2514,7 @@ function mapPayloadToFormData(payload) {
       sectionOptions.value = templateSections.length
          ? Object.fromEntries(templateSections.filter(s => s.is_enabled !== false).map(s => {
               const key = s.section?.key || s.key
-              return [key, s.section?.label || s.label || sectionOptionsLabelMap[key] || key]
+              return [key, sectionOptionsLabelMap[key] || s.section?.label || s.label || key]
            }).filter(([key]) => key))
          : { ...sectionOptionsLabelMap }
    }

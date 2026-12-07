@@ -731,7 +731,7 @@
           <!-- 4 Quick Preset Buttons -->
           <div>
             <label class="text-[10px] font-black text-slate-400 uppercase tracking-wider block mb-2">
-              4 Pilihan Preset Cepat
+              4 Contoh Pesan Siap Pakai
             </label>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <button
@@ -788,7 +788,7 @@
             <!-- Right: Real-time WhatsApp Preview -->
             <div>
               <label class="text-[10px] font-black text-slate-400 uppercase tracking-wider block mb-1.5 flex items-center justify-between">
-                <span>Real-Time Preview</span>
+                <span>Pratinjau Pesan Langsung</span>
                 <span class="text-slate-400 font-normal">Tampilan di WhatsApp Tamu</span>
               </label>
               <div class="border border-slate-200 rounded-2xl bg-[#efeae2] p-3 sm:p-4 overflow-y-auto shadow-inner flex flex-col justify-end max-h-[260px] custom-scrollbar">
@@ -1588,7 +1588,7 @@
             <div>
               <h4 class="font-bold text-slate-900 text-xs sm:text-sm">Input & Import Tamu</h4>
               <p class="text-xs text-gray-500 leading-relaxed">
-                Gunakan tombol <b>Tambah</b> untuk satu orang, <b>Massal</b> untuk paste banyak nama sekaligus, atau <b>Import Excel</b>.
+                Gunakan tombol <b>Tambah</b> untuk satu orang, <b>Massal</b> untuk tempel banyak nama sekaligus, atau <b>Impor Excel</b>.
               </p>
             </div>
           </div>
