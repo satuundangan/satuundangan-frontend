@@ -5,10 +5,10 @@
       <div class="max-w-2xl mx-auto px-5 py-4 flex items-center justify-between gap-4">
         <div class="min-w-0">
           <p class="text-[11px] uppercase tracking-[0.2em] text-stone-400 font-medium">
-            Memory Wall
+            Galeri Foto Tamu (Memory Wall)
           </p>
           <h1 class="font-serif text-lg sm:text-xl text-stone-900 truncate">
-            {{ invitation?.coupleName || invitation?.title || 'Live Photo Stream' }}
+            {{ invitation?.coupleName || invitation?.title || 'Bagikan Foto Momen' }}
           </h1>
         </div>
         <router-link
@@ -160,7 +160,7 @@
             >
               <i v-if="uploading" class="fa-solid fa-circle-notch animate-spin text-xs"></i>
               <i v-else class="fa-solid fa-arrow-up-from-bracket text-xs"></i>
-              <span>{{ uploading ? 'Mengunggah Foto...' : 'Kirim ke Memory Wall' }}</span>
+              <span>{{ uploading ? 'Mengunggah Foto...' : 'Kirim ke Galeri Tamu' }}</span>
             </button>
           </form>
         </section>
@@ -188,7 +188,7 @@
 
           <div v-else class="grid grid-cols-2 sm:grid-cols-3 gap-3">
             <article
-              v-for="photo in photos"
+              v-for="photo in visiblePhotos"
               :key="photo.id"
               class="bg-white border border-stone-200/80 rounded-xl overflow-hidden flex flex-col"
             >
@@ -198,6 +198,7 @@
                   :alt="photo.caption || `Foto dari ${photo.guestName || 'Tamu'}`"
                   loading="lazy"
                   class="w-full h-full object-cover"
+                  @error="markPhotoBroken(photo.id)"
                 />
               </div>
               <div class="p-2.5 space-y-0.5">
@@ -228,6 +229,15 @@ const loading = ref(true)
 const loadError = ref('')
 const invitation = ref(null)
 const photos = ref([])
+const brokenPhotoIds = ref(new Set())
+const visiblePhotos = computed(() => photos.value.filter((p) => !brokenPhotoIds.value.has(p.id)))
+
+function markPhotoBroken(id) {
+  if (!id) return
+  const next = new Set(brokenPhotoIds.value)
+  next.add(id)
+  brokenPhotoIds.value = next
+}
 
 const fileInputRef = ref(null)
 const selectedFile = ref(null)
@@ -326,7 +336,7 @@ async function handleSubmit() {
     caption.value = ''
     statusBanner.value = {
       type: 'success',
-      text: 'Foto berhasil dikirim ke Memory Wall.',
+      text: 'Foto berhasil dikirim ke Memory Wall. Foto akan muncul di Galeri Tamu & layar proyektor.',
     }
   } catch (err) {
     statusBanner.value = {

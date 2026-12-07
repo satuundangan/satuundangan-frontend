@@ -99,7 +99,7 @@
                 title="Kelola foto candid tamu yang tampil di layar proyektor"
               >
                 <i class="fa-solid fa-images text-stone-700 text-xs"></i>
-                <span>Memory Wall</span>
+                <span>Galeri Tamu (Memory Wall)</span>
                 <span
                   v-if="guestPhotos.length > 0"
                   class="ml-1 px-1.5 py-0.2 text-[10px] rounded-full font-bold tabular-nums bg-stone-200 text-stone-800"
@@ -638,8 +638,17 @@
                       <i class="fa-solid fa-camera"></i>
                     </div>
                     <div>
-                      <p class="text-xs font-black text-white">Kamera Belum Aktif</p>
-                      <p class="text-[11px] text-white/50 mt-1 max-w-xs leading-relaxed">
+                      <p class="text-xs font-black text-white">
+                        {{ cameraError ? 'Kamera Tidak Dapat Diakses' : 'Kamera Belum Aktif' }}
+                      </p>
+                      <p
+                        v-if="cameraError"
+                        data-testid="camera-error-message"
+                        class="text-[11px] text-amber-200 mt-1.5 max-w-xs leading-relaxed bg-amber-950/60 border border-amber-500/40 rounded-lg px-2.5 py-2"
+                      >
+                        {{ cameraError }}
+                      </p>
+                      <p v-else class="text-[11px] text-white/50 mt-1 max-w-xs leading-relaxed">
                         Klik tombol <strong>"Mulai Kamera"</strong> untuk memindai QR code tiket tamu secara otomatis.
                       </p>
                     </div>
@@ -650,7 +659,7 @@
                       class="px-4 py-2 bg-[#a47148] hover:bg-[#8e5e38] text-white rounded-xl text-xs font-bold transition-all shadow-md inline-flex items-center gap-2 cursor-pointer"
                     >
                       <i class="fa-solid fa-play text-[10px]"></i>
-                      <span>Aktifkan Scanner</span>
+                      <span>{{ cameraError ? 'Coba Aktifkan Lagi' : 'Aktifkan Scanner' }}</span>
                     </button>
                   </div>
 
@@ -933,7 +942,7 @@
                     title="Tambah dan langsung check-in tamu walk-in / di luar kontak"
                   >
                     <i class="fa-solid fa-user-plus text-[10px]"></i>
-                    <span>+ Tamu Walk-in</span>
+                    <span>+ Tamu Datang Langsung (Walk-in)</span>
                   </button>
                 </div>
 
@@ -1902,6 +1911,7 @@ const summaryData = ref(null)
 let html5QrCode = null
 const isScanning = ref(false)
 const isCameraStarting = ref(false)
+const cameraError = ref('')
 const availableCameras = ref([])
 const selectedCameraId = ref('')
 const recentScanResult = ref(null)
@@ -2409,6 +2419,7 @@ async function loadCameras() {
 
 async function startCamera() {
   if (isScanning.value || isCameraStarting.value) return
+  cameraError.value = ''
   isCameraStarting.value = true
 
   try {
@@ -2448,7 +2459,18 @@ async function startCamera() {
     isScanning.value = true
   } catch (err) {
     console.error('Failed to start camera:', err)
-    toast.error('Gagal mengakses kamera: ' + (err.message || 'Izin kamera ditolak'))
+    const rawMsg = String(err?.message || err || '')
+    const isPermissionError =
+      err?.name === 'NotAllowedError' ||
+      /permission|denied|izin|notallowed/i.test(rawMsg)
+    const isMissingDevice = err?.name === 'NotFoundError' || /notfound|no camera|tidak ditemukan/i.test(rawMsg)
+    const friendlyMsg = isPermissionError
+      ? 'Izin kamera ditolak oleh browser. Aktifkan izin kamera pada ikon gembok di bilah alamat, lalu klik Coba Aktifkan Lagi — atau gunakan kolom Pencarian Nama Tamu di sebelah kanan untuk check-in manual.'
+      : isMissingDevice
+        ? 'Perangkat kamera tidak ditemukan. Gunakan kolom Pencarian Nama Tamu di sebelah kanan untuk check-in manual atau tambah tamu datang langsung (Walk-in).'
+        : `Gagal mengakses kamera (${rawMsg || 'perangkat sibuk'}). Gunakan Pencarian Nama Tamu di sebelah kanan sebagai alternatif.`
+    cameraError.value = friendlyMsg
+    toast.error(friendlyMsg)
   } finally {
     isCameraStarting.value = false
   }

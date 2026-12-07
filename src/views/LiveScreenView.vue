@@ -13,12 +13,14 @@
     <!-- ============================================== -->
     <div class="absolute inset-0 overflow-hidden" data-testid="ambient-slideshow">
       <transition-group name="kenburns-fade">
-        <div
+        <img
           v-for="(photo, index) in slidePhotos"
           v-show="currentSlideIndex === index"
           :key="photo"
-          class="absolute inset-0 bg-cover bg-center transition-all duration-1000 transform will-change-transform ken-burns-layer"
-          :style="{ backgroundImage: `url(${photo})` }"
+          :src="photo"
+          alt="Latar Proyektor Resepsi"
+          class="absolute inset-0 w-full h-full object-cover transition-all duration-1000 transform will-change-transform ken-burns-layer"
+          @error="markBrokenSlide(photo)"
         />
       </transition-group>
 
@@ -48,7 +50,7 @@
         class="absolute bottom-6 left-6 z-20 max-w-sm rounded-xl border border-white/15 bg-stone-950/75 px-4 py-2.5 backdrop-blur-md text-left"
       >
         <p class="text-[10px] uppercase tracking-[0.18em] text-stone-300/80 font-medium">
-          Memory Wall · Foto oleh {{ currentSlideAttribution.guestName }}
+          Galeri Foto Tamu · Foto oleh {{ currentSlideAttribution.guestName }}
         </p>
         <p v-if="currentSlideAttribution.caption" class="text-xs text-white/95 mt-0.5 line-clamp-1">
           {{ currentSlideAttribution.caption }}
@@ -85,7 +87,7 @@
         <!-- Center: Branding -->
         <div class="hidden md:flex items-center gap-2 font-serif tracking-widest uppercase text-[11px]" :class="themeClasses.toolbarBadge">
           <span class="w-1.5 h-1.5 rounded-full" :class="themeClasses.brandDivider"></span>
-          <span>SatuUndangan Live Stage Projector</span>
+          <span>Layar Sapa Proyektor · Satu Undangan</span>
           <span class="w-1.5 h-1.5 rounded-full" :class="themeClasses.brandDivider"></span>
         </div>
 
@@ -185,7 +187,7 @@
         <div class="w-1/3 text-left">
           <!-- Subtle Top Left Brand Mark -->
           <span class="inline-flex items-center gap-2 text-xs md:text-sm font-light tracking-[0.25em] uppercase" :class="themeClasses.stageSubheader">
-            Wedding Reception
+            Layar Sambutan Resepsi
           </span>
         </div>
 
@@ -550,7 +552,9 @@ function loadSavedTheme(slug) {
         return
       }
     }
-  } catch {}
+  } catch {
+    // ignore storage access errors
+  }
   currentTheme.value = 'dark'
 }
 
@@ -781,11 +785,19 @@ let greetingTimer = null
 
 // Ambient Slideshow State
 const currentSlideIndex = ref(0)
+const brokenSlideUrls = ref(new Set())
 const defaultSlides = [
-  'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1920&q=80',
-  'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1920&q=80',
-  'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1920&q=80',
+  '/assets/templates/royal-emerald.webp',
+  '/assets/templates/editorial-magazine.webp',
+  '/assets/templates/bali-payas-agung.webp',
 ]
+
+function markBrokenSlide(url) {
+  if (!url || defaultSlides.includes(url)) return
+  const next = new Set(brokenSlideUrls.value)
+  next.add(url)
+  brokenSlideUrls.value = next
+}
 
 // Wishes Ticker State
 const currentWishIndex = ref(0)
@@ -854,9 +866,10 @@ const slidePhotos = computed(() => {
   const list = []
   const seen = new Set()
   const addUrl = (url) => {
-    if (typeof url === 'string' && url.trim() && !seen.has(url.trim())) {
-      seen.add(url.trim())
-      list.push(url.trim())
+    const clean = typeof url === 'string' ? url.trim() : ''
+    if (clean && !brokenSlideUrls.value.has(clean) && !seen.has(clean)) {
+      seen.add(clean)
+      list.push(clean)
     }
   }
 
@@ -1304,7 +1317,9 @@ onUnmounted(() => {
   if (audioCtx.value) {
     try {
       audioCtx.value.close().catch(() => {})
-    } catch {}
+    } catch {
+      // ignore AudioContext cleanup errors
+    }
     audioCtx.value = null
   }
 })

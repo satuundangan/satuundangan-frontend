@@ -432,7 +432,7 @@ const router = createRouter({
       path: '/snap/:slug',
       name: 'GuestPhotoUpload',
       component: () => import('@/views/GuestPhotoUploadView.vue'),
-      meta: { title: 'Memory Wall' },
+      meta: { title: 'Galeri Foto Tamu' },
     },
     {
       path: '/wo-rundown/:token',
