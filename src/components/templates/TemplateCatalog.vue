@@ -1,46 +1,95 @@
 <template>
-  <div class="space-y-8">
-    <!-- Filter & sort -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <div
-        class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar select-none"
-        role="tablist"
-        aria-label="Kategori template"
-      >
-        <button
-          v-for="cat in categories"
-          :key="cat.id"
-          type="button"
-          role="tab"
-          :aria-selected="category === cat.id"
-          @click="$emit('update:category', cat.id)"
-          :class="[
-            'whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold transition-all border cursor-pointer',
-            category === cat.id
-              ? 'bg-ink text-white border-ink'
-              : 'bg-white text-ink-muted border-border-subtle hover:border-ink hover:text-ink',
-          ]"
-        >
-          {{ cat.name }}
-        </button>
+  <div class="space-y-6">
+    <!-- Search, Gaya & Paket filter + sort -->
+    <div class="space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <!-- Search Input -->
+        <div class="relative w-full md:max-w-xs">
+          <label for="template-search" class="sr-only">Cari desain undangan</label>
+          <i
+            class="pi pi-search absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-ink-muted pointer-events-none"
+            aria-hidden="true"
+          ></i>
+          <input
+            id="template-search"
+            type="search"
+            :value="searchQuery"
+            @input="$emit('update:searchQuery', $event.target.value)"
+            placeholder="Cari nama tema atau gaya..."
+            class="w-full bg-white border border-border-subtle text-ink placeholder:text-ink-dim text-xs rounded-full pl-9 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-cobalt/20 focus:border-cobalt transition-all"
+          />
+        </div>
+
+        <div class="flex items-center justify-between md:justify-end gap-3">
+          <div
+            class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar select-none"
+            role="tablist"
+            aria-label="Kategori paket template"
+          >
+            <button
+              v-for="cat in categories"
+              :key="cat.id"
+              type="button"
+              role="tab"
+              :aria-selected="category === cat.id"
+              @click="$emit('update:category', cat.id)"
+              :class="[
+                'whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold transition-all border cursor-pointer',
+                category === cat.id
+                  ? 'bg-ink text-white border-ink'
+                  : 'bg-white text-ink-muted border-border-subtle hover:border-ink hover:text-ink',
+              ]"
+            >
+              {{ cat.name }}
+            </button>
+          </div>
+
+          <div class="relative shrink-0">
+            <label for="template-sort" class="sr-only">Urutkan template</label>
+            <select
+              id="template-sort"
+              :value="sort"
+              @change="$emit('update:sort', $event.target.value)"
+              class="appearance-none bg-white border border-border-subtle text-ink text-xs font-semibold rounded-full pl-4 pr-9 py-2 focus:outline-none focus:ring-2 focus:ring-cobalt/20 focus:border-cobalt cursor-pointer transition-all"
+            >
+              <option value="newest">Terbaru</option>
+              <option value="name_asc">Nama (A-Z)</option>
+              <option value="oldest">Terlama</option>
+            </select>
+            <i
+              class="pi pi-chevron-down absolute right-3.5 top-1/2 -translate-y-1/2 text-[10px] text-ink-muted pointer-events-none"
+              aria-hidden="true"
+            ></i>
+          </div>
+        </div>
       </div>
 
-      <div class="relative shrink-0 self-start md:self-auto">
-        <label for="template-sort" class="sr-only">Urutkan template</label>
-        <select
-          id="template-sort"
-          :value="sort"
-          @change="$emit('update:sort', $event.target.value)"
-          class="appearance-none bg-white border border-border-subtle text-ink text-xs font-semibold rounded-full pl-4 pr-9 py-2 focus:outline-none focus:ring-2 focus:ring-cobalt/20 focus:border-cobalt cursor-pointer transition-all"
+      <!-- Gaya Filter Pills -->
+      <div
+        v-if="styles.length > 1"
+        class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar select-none"
+        role="tablist"
+        aria-label="Filter gaya desain"
+      >
+        <span class="text-[11px] font-semibold text-ink-muted uppercase tracking-wider shrink-0 mr-1">
+          Gaya:
+        </span>
+        <button
+          v-for="st in styles"
+          :key="st.id"
+          type="button"
+          role="tab"
+          :aria-selected="style === st.id"
+          @click="$emit('update:style', st.id)"
+          :class="[
+            'whitespace-nowrap px-3.5 py-1.5 rounded-full text-[11px] font-semibold transition-all border cursor-pointer',
+            style === st.id
+              ? 'bg-cobalt text-white border-cobalt'
+              : 'bg-surface text-ink-muted border-border-subtle hover:border-ink hover:text-ink',
+          ]"
         >
-          <option value="newest">Terbaru</option>
-          <option value="name_asc">Nama (A-Z)</option>
-          <option value="oldest">Terlama</option>
-        </select>
-        <i
-          class="pi pi-chevron-down absolute right-3.5 top-1/2 -translate-y-1/2 text-[10px] text-ink-muted pointer-events-none"
-          aria-hidden="true"
-        ></i>
+          {{ st.label || st.name }}
+        </button>
       </div>
     </div>
 
@@ -144,11 +193,14 @@ defineProps({
   items: { type: Array, default: () => [] },
   categories: { type: Array, default: () => [] },
   category: { type: String, default: 'all' },
+  styles: { type: Array, default: () => [] },
+  style: { type: String, default: 'all' },
+  searchQuery: { type: String, default: '' },
   sort: { type: String, default: 'newest' },
   loading: { type: Boolean, default: false },
   resolveImageUrl: { type: Function, required: true },
 })
-defineEmits(['update:category', 'update:sort', 'select'])
+defineEmits(['update:category', 'update:style', 'update:searchQuery', 'update:sort', 'select'])
 
 const FALLBACK_PIXEL =
   'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII='
