@@ -1,7 +1,8 @@
 <template>
-  <Transition name="modal">
-    <div v-if="show" class="fixed inset-0 z-[100] flex items-center justify-center p-4">
-      <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" @click="emit('close')"></div>
+  <Teleport to="body">
+    <Transition name="modal">
+      <div v-if="show" class="fixed inset-0 z-[9999] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-slate-900/75 backdrop-blur-sm" @click="emit('close')"></div>
       
       <div class="relative w-full max-w-2xl overflow-hidden rounded-[2.5rem] bg-white shadow-2xl transition-all">
         <div class="bg-mocha p-6 text-white flex items-center justify-between">
@@ -71,8 +72,9 @@
           </div>
         </div>
       </div>
-    </div>
-  </Transition>
+      </div>
+    </Transition>
+  </Teleport>
 </template>
 
 <script setup>
@@ -121,14 +123,21 @@ const cropImage = () => {
   setTimeout(() => {
     try {
       const { canvas } = cropperRef.value.getResult()
-      if (canvas) {
+      if (canvas && canvas.width > 0 && canvas.height > 0) {
+        let dataUrl = canvas.toDataURL('image/webp', 0.85)
+        if (!dataUrl || dataUrl === 'data:,') {
+          dataUrl = canvas.toDataURL('image/png')
+        }
+        if (!dataUrl || dataUrl === 'data:,') {
+          dataUrl = props.imageSrc
+        }
         canvas.toBlob((blob) => {
           emit('crop', {
-            blob: blob,
-            preview: canvas.toDataURL('image/webp', 0.8)
+            blob: blob || new Blob([props.imageSrc || ''], { type: 'image/png' }),
+            preview: dataUrl
           })
           isProcessing.value = false
-        }, 'image/webp', 0.8)
+        }, 'image/webp', 0.85)
       } else {
         // Fallback for invalid/mocked images in testing environments
         console.warn('Canvas is undefined, falling back to original imageSrc')
