@@ -124,4 +124,32 @@ describe('InvitationsView.vue UX Polish', () => {
     await wrapper.find('button[title="Reset pencarian"]').trigger('click')
     expect(wrapper.vm.filteredInvitations.length).toBe(3)
   })
+
+  it('keeps Pending and Draft filters mutually exclusive and matches status cards', async () => {
+    const wrapper = mount(InvitationsView, {
+      global: {
+        stubs: {
+          RouterLink: RouterLinkStub,
+          Sidebar: { template: '<div class="sidebar-stub"></div>' },
+          Topbar: { template: '<div class="topbar-stub"></div>' },
+          BottomNav: { template: '<div class="bottomnav-stub"></div>' },
+        },
+      },
+    })
+
+    await new Promise((r) => setTimeout(r, 10))
+    await wrapper.vm.$nextTick()
+
+    const activeBtn = wrapper.findAll('button').find((b) => b.text().startsWith('Aktif'))
+    await activeBtn.trigger('click')
+    expect(wrapper.vm.filteredInvitations.map((i) => i.id)).toEqual([1])
+
+    const pendingBtn = wrapper.findAll('button').find((b) => b.text().trim() === 'Menunggu Bayar')
+    await pendingBtn.trigger('click')
+    expect(wrapper.vm.filteredInvitations.map((i) => i.id)).toEqual([2])
+
+    const draftBtn = wrapper.findAll('button').find((b) => b.text().trim() === 'Draft')
+    await draftBtn.trigger('click')
+    expect(wrapper.vm.filteredInvitations.map((i) => i.id)).toEqual([3])
+  })
 })

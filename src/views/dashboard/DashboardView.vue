@@ -179,8 +179,10 @@
                  <div class="flex items-center gap-3.5 min-w-0">
                     <img 
                       :src="getInvitationThumbnail(inv)" 
+                      :alt="inv.title || 'Pratinjau Undangan'"
                       class="w-12 h-12 rounded-lg object-cover bg-stone-100 border border-stone-200/80 shrink-0" 
                       loading="lazy"
+                      @error="onThumbnailError(inv.id)"
                     />
                     <div class="min-w-0">
                        <div class="flex items-center gap-2 flex-wrap">
@@ -208,6 +210,24 @@
                  </div>
 
                  <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-auto flex-wrap">
+                    <router-link
+                      v-if="!inv.isPublished && isInvitationPending(inv)"
+                      :to="getPendingPaymentPath(inv)"
+                      class="px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white rounded-lg transition-colors text-xs font-medium flex items-center gap-1.5"
+                    >
+                      <i class="fa-solid fa-credit-card text-[11px]"></i>
+                      <span>Lanjut Bayar</span>
+                    </router-link>
+
+                    <router-link
+                      v-else-if="!inv.isPublished"
+                      :to="`/checkout?slug=${encodeURIComponent(inv.slug)}`"
+                      class="px-3 py-1.5 bg-[#8f5e38] hover:bg-[#734a2b] text-white rounded-lg transition-colors text-xs font-medium flex items-center gap-1.5"
+                    >
+                      <i class="fa-solid fa-rocket text-[11px]"></i>
+                      <span>Aktifkan</span>
+                    </router-link>
+
                     <button 
                       @click="copyLink(inv)"
                       class="px-2.5 py-1.5 text-stone-600 hover:text-stone-900 hover:bg-stone-50 rounded-lg transition-colors border border-stone-200/80 text-xs flex items-center gap-1.5 cursor-pointer"
@@ -218,6 +238,7 @@
                     </button>
 
                     <router-link 
+                      v-if="inv.isPublished"
                       :to="`/guests?invitationId=${inv.id}`"
                       class="px-2.5 py-1.5 bg-white hover:bg-stone-50 text-stone-700 border border-stone-200/80 rounded-lg transition-colors text-xs font-medium flex items-center gap-1.5"
                       title="Sebar WhatsApp & Kelola Tamu"
@@ -307,7 +328,20 @@ const stats = computed(() => {
   }
 })
 
+const DEFAULT_DASHBOARD_THUMBNAIL =
+  resolveTemplateThumbnail({ slug: 'royal-emerald' }) || '/assets/templates/royal-emerald.webp?v=20261108b'
+const failedThumbnailIds = ref(new Set())
+
+function onThumbnailError(id) {
+  if (!failedThumbnailIds.value.has(id)) {
+    const next = new Set(failedThumbnailIds.value)
+    next.add(id)
+    failedThumbnailIds.value = next
+  }
+}
+
 function getInvitationThumbnail(inv) {
+  if (failedThumbnailIds.value.has(inv.id)) return DEFAULT_DASHBOARD_THUMBNAIL
   const regThumb = inv.templateDesign
     ? resolveTemplateThumbnail(inv.templateDesign)
     : inv.templateName || inv.template
@@ -321,14 +355,32 @@ function getInvitationThumbnail(inv) {
     inv.groomPhotoUrl ||
     inv.templateDesign?.thumbnailUrl ||
     inv.templateDesign?.previewUrl ||
-    '/default-thumbnail.jpg'
+    DEFAULT_DASHBOARD_THUMBNAIL
   )
 }
 
-function copyLink(invitation) {
+function isInvitationPending(inv) {
+  return (
+    !inv.isPublished &&
+    (inv.paymentStatus === 'pending' || inv.latestPaymentStatus === 'pending' || Boolean(inv.latestOrderId))
+  )
+}
+
+function getPendingPaymentPath(inv) {
+  if (inv.latestOrderId) {
+    return `/payment/pending?order_id=${encodeURIComponent(inv.latestOrderId)}`
+  }
+  return `/checkout?slug=${encodeURIComponent(inv.slug)}`
+}
+
+async function copyLink(invitation) {
   const fullUrl = getInvitationPublicUrl(invitation)
-  navigator.clipboard.writeText(fullUrl)
-  toast.success('Link undangan berhasil disalin!')
+  try {
+    await navigator.clipboard.writeText(fullUrl)
+    toast.success('Link undangan berhasil disalin!')
+  } catch {
+    toast.error('Tidak dapat menyalin link otomatis. Silakan salin dari halaman Undangan.')
+  }
 }
 
 onMounted(async () => {
@@ -343,8 +395,8 @@ onMounted(async () => {
     } else {
       invitationRequiresLogin.value = invRes.reason?.status === 401
       invitationLoadError.value = invitationRequiresLogin.value
-        ? 'Sesi login sudah tidak berlaku. Masuk kembali dengan akun Tiara untuk melihat undangan.'
-        : 'Periksa koneksi, lalu muat ulang halaman dashboard.'
+        ? 'Sesi login sudah berakhir. Silakan masuk kembali untuk melihat undangan Anda.'
+        : 'Periksa koneksi internet, lalu muat ulang halaman dashboard.'
     }
     
     if (statsRes.status === 'fulfilled') {

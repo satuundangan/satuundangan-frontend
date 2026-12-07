@@ -160,8 +160,8 @@ const step1Completed = computed(() => {
 const step2Completed = computed(() => {
   const inv = latestInvitation.value
   if (!inv) return false
-  const groom = (inv.groomName || inv.groom_name || '').trim()
-  const bride = (inv.brideName || inv.bride_name || '').trim()
+  const groom = (inv.groomName || inv.groom_name || inv.content?.groomName || '').trim()
+  const bride = (inv.brideName || inv.bride_name || inv.content?.brideName || '').trim()
   return Boolean(groom && bride)
 })
 
@@ -194,8 +194,8 @@ const steps = computed(() => {
   // Step 2 Status Text
   let s2Text = 'Isi nama calon mempelai dan detail akad/resepsi.'
   if (step2Completed.value) {
-    const groom = (inv.groomName || inv.groom_name || '').trim()
-    const bride = (inv.brideName || inv.bride_name || '').trim()
+    const groom = (inv.groomName || inv.groom_name || inv.content?.groomName || '').trim()
+    const bride = (inv.brideName || inv.bride_name || inv.content?.brideName || '').trim()
     s2Text = `${groom} & ${bride}`
   }
 
@@ -205,10 +205,30 @@ const steps = computed(() => {
     s3Text = `${props.stats?.guests || 0} tamu telah didaftarkan`
   }
 
-  // Step 4 Status Text
+  // Step 4 Status Text & Target
+  const isPending = Boolean(
+    inv &&
+      !inv.isPublished &&
+      (inv.paymentStatus === 'pending' ||
+        inv.latestPaymentStatus === 'pending' ||
+        inv.latestOrderId),
+  )
   let s4Text = 'Aktifkan paket undangan dan bagikan ke kerabat.'
+  let s4ActionLabel = 'Aktifkan Undangan'
+  let s4ActionTo = inv?.slug ? `/checkout?slug=${encodeURIComponent(inv.slug)}` : '/templates'
   if (step4Completed.value) {
     s4Text = 'Undangan sudah aktif & siap disebarkan'
+    s4ActionLabel = 'Sebar WhatsApp'
+    s4ActionTo = invId ? `/guests?invitationId=${invId}` : '/guests'
+  } else if (isPending) {
+    s4Text = 'Pembayaran menunggu penyelesaian agar undangan aktif.'
+    s4ActionLabel = 'Lanjutkan Pembayaran'
+    s4ActionTo = inv.latestOrderId
+      ? `/payment/pending?order_id=${encodeURIComponent(inv.latestOrderId)}`
+      : `/checkout?slug=${encodeURIComponent(inv.slug)}`
+  } else if (inv) {
+    s4Text = 'Aktifkan paket undangan agar link bisa dibuka semua tamu.'
+    s4ActionLabel = 'Lanjutkan Pembayaran'
   }
 
   return [
@@ -245,8 +265,8 @@ const steps = computed(() => {
       completed: step4Completed.value,
       icon: 'fa-solid fa-paper-plane',
       statusText: s4Text,
-      actionLabel: step4Completed.value ? 'Sebar WhatsApp' : 'Uji & Sebar',
-      actionTo: invId ? `/guests?invitationId=${invId}` : '/templates'
+      actionLabel: s4ActionLabel,
+      actionTo: s4ActionTo
     }
   ]
 })
@@ -316,7 +336,7 @@ function toggleCollapse() {
   isCollapsed.value = !isCollapsed.value
   try {
     localStorage.setItem(STORAGE_KEY, String(isCollapsed.value))
-  } catch (e) {
+  } catch {
     // Ignore localStorage errors (e.g. quota or sandbox)
   }
 }
@@ -330,7 +350,7 @@ onMounted(() => {
       // Default to collapsed when 100% completed so experienced users have a clean dashboard
       isCollapsed.value = true
     }
-  } catch (e) {
+  } catch {
     // Ignore localStorage errors
   }
 })
