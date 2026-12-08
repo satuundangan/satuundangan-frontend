@@ -522,9 +522,18 @@ const isDraftPreview = computed(() => {
   return Boolean((isOwnerPreview.value || isPreviewMode.value) && !invitationData.value?.is_published)
 })
 
+const rootAppOrigin = computed(() => {
+  if (!props.subdomainMode || typeof window === 'undefined') return ''
+  const host = window.location.hostname.toLowerCase()
+  const port = window.location.port ? `:${window.location.port}` : ''
+  if (host.endsWith('.satuundangan.id')) return 'https://satuundangan.id'
+  if (host.endsWith('.localhost')) return `${window.location.protocol}//localhost${port}`
+  return ''
+})
+
 const loginRedirectUrl = computed(() => {
   const currentPath = route.fullPath || `/${slug || ''}`
-  return `/login?redirect=${encodeURIComponent(currentPath)}`
+  return `${rootAppOrigin.value}/login?redirect=${encodeURIComponent(currentPath)}`
 })
 
 function triggerDraftInteractionNotice() {
@@ -845,7 +854,7 @@ function getLocalPreviewPayload(slug) {
         <!-- Action Buttons -->
         <div class="space-y-3 pt-2">
           <a
-            href="/"
+            :href="`${rootAppOrigin}/`"
             data-test="draft-back-home-btn"
             class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-slate-900 to-slate-800 hover:from-black hover:to-slate-900 text-white font-bold text-xs sm:text-sm shadow-xl shadow-slate-900/15 transition-all flex items-center justify-center gap-2 cursor-pointer transform hover:-translate-y-0.5"
           >
@@ -854,7 +863,7 @@ function getLocalPreviewPayload(slug) {
           </a>
 
           <a
-            href="/templates"
+            :href="`${rootAppOrigin}/templates`"
             data-test="draft-create-own-btn"
             class="w-full py-3 px-6 rounded-2xl bg-[#a47148]/10 hover:bg-[#a47148]/20 text-[#a47148] border border-[#a47148]/30 font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
@@ -889,11 +898,11 @@ function getLocalPreviewPayload(slug) {
         <h2 class="text-xl font-serif font-black text-slate-900">Undangan Tidak Tersedia</h2>
         <p class="text-xs text-slate-500 leading-relaxed">{{ error }}</p>
         <div class="pt-2 flex flex-col sm:flex-row gap-2.5 justify-center">
-          <a href="/" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-mocha text-white text-xs font-bold rounded-xl hover:bg-mocha/90 transition-colors">
+          <a :href="`${rootAppOrigin}/`" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-mocha text-white text-xs font-bold rounded-xl hover:bg-mocha/90 transition-colors">
             <i class="pi pi-home text-xs" aria-hidden="true"></i>
             <span>Kembali ke Beranda</span>
           </a>
-          <a href="/create" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 border border-slate-200 text-slate-700 text-xs font-bold rounded-xl hover:bg-slate-50 transition-colors">
+          <a :href="`${rootAppOrigin}/create`" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 border border-slate-200 text-slate-700 text-xs font-bold rounded-xl hover:bg-slate-50 transition-colors">
             <i class="pi pi-plus text-xs" aria-hidden="true"></i>
             <span>Buat Undangan Sendiri</span>
           </a>
