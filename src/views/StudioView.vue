@@ -1,8 +1,8 @@
 <template>
   <div class="flex flex-col h-screen bg-surface font-sans overflow-hidden">
     <!-- Studio Header (Full Width) -->
-    <header class="bg-white border-b border-border-subtle px-3 sm:px-4 md:px-8 py-3 sm:py-4 flex items-center justify-between gap-2 shadow-sm shrink-0 z-40">
-      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+    <header class="bg-white border-b border-border-subtle px-3 sm:px-5 xl:px-8 py-3 flex items-center justify-between gap-2 sm:gap-3 shadow-sm shrink-0 z-40">
+      <div class="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
         <button @click="confirmExit" class="flex items-center gap-2 text-slate-400 hover:text-ink transition-all font-bold text-xs uppercase tracking-widest shrink-0">
           <div class="w-8 h-8 rounded-full border border-border-subtle bg-white flex items-center justify-center hover:border-cobalt hover:text-cobalt transition-all shadow-sm">
             <i class="fa-solid fa-chevron-left text-[10px]"></i>
@@ -10,43 +10,53 @@
           <span class="hidden sm:inline">Keluar</span>
         </button>
         
-        <div class="h-6 w-[1px] bg-slate-200 hidden sm:block"></div>
+        <div class="h-5 w-[1px] bg-slate-200 hidden xl:block shrink-0"></div>
         
-        <div class="hidden md:flex shrink-0">
+        <div class="hidden xl:flex shrink-0">
           <BrandLogo variant="light" size="sm" />
         </div>
 
-        <div class="min-w-0">
-          <h1 class="text-xs sm:text-sm md:text-base font-display font-bold text-ink flex flex-col sm:flex-row sm:items-center items-start gap-0.5 sm:gap-2">
-            <span class="whitespace-nowrap">Studio Editor</span>
-            <span class="text-[9px] bg-blue-50 text-cobalt border border-blue-200/70 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider shrink-0 max-w-[140px] sm:max-w-none truncate">
+        <div class="flex-1 min-w-0">
+          <h1 class="text-sm md:text-base font-display font-bold text-ink flex items-center gap-2 min-w-0">
+            <span class="truncate">Studio Editor</span>
+            <span class="text-[9px] bg-blue-50 text-cobalt border border-blue-200/70 px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider shrink-0 max-w-[130px] sm:max-w-[200px] truncate">
               {{ selectedTemplate.name || 'Tema' }}
             </span>
           </h1>
-          <p class="text-[10px] text-ink-muted hidden sm:block">Buat dan edit undangan digitalmu secara langsung</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 sm:gap-3 md:gap-4 shrink-0">
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <!-- Pratinjau Button (Tablet / < xl header trigger) -->
+        <button
+          type="button"
+          @click="showMobilePreview = true"
+          class="hidden md:inline-flex xl:hidden items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface hover:bg-slate-200 border border-border-subtle text-ink text-xs font-bold transition-all cursor-pointer shrink-0"
+          aria-label="Buka Pratinjau Undangan"
+        >
+          <i class="fa-solid fa-eye text-cobalt text-xs"></i>
+          <span>Pratinjau</span>
+        </button>
+
         <!-- Tour Guide Trigger Button -->
         <button
           type="button"
           @click="startStudioTour({ force: true })"
-          class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-cobalt/10 hover:bg-cobalt-dark text-cobalt text-[11px] font-bold transition-all cursor-pointer shadow-xs"
+          class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-cobalt/10 hover:bg-cobalt-dark text-cobalt hover:text-white text-[11px] font-bold transition-all cursor-pointer shrink-0"
           title="Mulai Tur Panduan Studio"
         >
           <i class="fa-solid fa-circle-question text-xs"></i>
           <span class="hidden sm:inline">Panduan</span>
         </button>
 
-        <!-- Free Design & Preview Reassurance Pill -->
-        <div class="hidden lg:flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-[10px] font-bold">
+        <!-- Free Design Reassurance Pill (2xl+ only to keep header uncluttered) -->
+        <div class="hidden 2xl:flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-[10px] font-bold shrink-0">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
           <span>Gratis Desain &amp; Pratinjau • Bayar Hanya Saat Sebar</span>
         </div>
 
         <!-- Draft status indicator with timestamp & cross-device popover (ADM-094) -->
-        <div data-tour="studio-save-action" class="flex items-center gap-2.5">
+        <div data-tour="studio-save-action" class="flex items-center gap-2 shrink-0">
           <div class="relative">
             <button
               type="button"
@@ -55,7 +65,8 @@
               title="Klik untuk info penyimpanan draf"
             >
               <i class="fa-solid fa-cloud-arrow-up text-cobalt text-[11px]"></i>
-              <span class="hidden md:inline">{{ lastSavedFormatted ? `Draf Tersimpan (${lastSavedFormatted})` : 'Draf Otomatis Tersimpan' }}</span>
+              <span class="hidden xl:inline">{{ lastSavedFormatted ? `Draf Tersimpan (${lastSavedFormatted})` : 'Draf Tersimpan' }}</span>
+              <span class="hidden sm:inline xl:hidden">Draf</span>
               <i class="fa-solid fa-circle-info text-[9px] text-slate-400 hidden sm:inline"></i>
             </button>
 
@@ -116,25 +127,25 @@
     </div>
 
     <!-- Main Workspace -->
-    <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+    <div class="flex-1 flex flex-col xl:flex-row overflow-hidden">
       <!-- Left Side: Editor Panel -->
-      <div class="w-full lg:w-[45%] xl:w-[40%] h-full overflow-y-auto relative custom-scrollbar flex flex-col shrink-0 border-r border-border-subtle">
+      <div class="w-full xl:w-[44%] 2xl:w-[42%] h-full overflow-y-auto relative custom-scrollbar flex flex-col shrink-0 xl:border-r border-border-subtle">
         
         <!-- Editor Content with Side Sub-Nav -->
         <div class="flex-1 flex overflow-hidden">
-          <!-- Sidebar Sub-Nav (Desktop) -->
-          <nav data-tour="studio-tabs" class="w-[72px] md:w-20 bg-white border-r border-border-subtle flex flex-col items-center py-6 gap-2 shrink-0">
+          <!-- Sidebar Sub-Nav -->
+          <nav data-tour="studio-tabs" class="w-[74px] sm:w-[82px] bg-white border-r border-border-subtle flex flex-col items-center py-5 gap-2.5 shrink-0">
           <button v-for="tab in tabOptions" :key="tab.id" 
                   @click="activeTab = tab.id"
                   :class="[
-                    'w-14 h-14 rounded-full flex flex-col items-center justify-center gap-1 px-1 transition-all cursor-pointer',
+                    'w-16 py-2 rounded-2xl flex flex-col items-center justify-center gap-1.5 px-1 transition-all cursor-pointer',
                     activeTab === tab.id 
-                      ? 'bg-cobalt text-white shadow-md shadow-cobalt/25 scale-105' 
+                      ? 'bg-cobalt text-white shadow-sm shadow-cobalt/20' 
                       : 'text-ink-muted hover:text-cobalt hover:bg-surface'
                   ]"
                   :title="tab.label">
-            <i :class="['fa-solid', tab.icon, 'text-base md:text-lg']"></i>
-            <span class="text-[9px] font-bold leading-tight text-center truncate max-w-full">{{ tab.shortLabel }}</span>
+            <i :class="['fa-solid', tab.icon, 'text-base sm:text-lg']"></i>
+            <span class="text-[9px] font-bold leading-tight text-center tracking-normal">{{ tab.shortLabel }}</span>
           </button>
         </nav>
 
@@ -153,47 +164,47 @@
             </div>
 
             <!-- TAB 1: TEMA & KOMPONEN -->
-            <div v-if="activeTab === 'features'" class="bg-white p-5 md:p-8 rounded-[2rem] shadow-sm border border-border-subtle space-y-8 animate-fade-in">
+            <div v-if="activeTab === 'features'" class="space-y-6 animate-fade-in">
               <!-- Template Info Card -->
-              <div class="flex flex-col sm:flex-row gap-5 items-start p-4 rounded-2xl bg-surface border border-border-subtle">
-                <div class="w-full sm:w-32 aspect-[4/3] rounded-xl overflow-hidden shrink-0 shadow-sm bg-gray-200">
-                  <img :src="templateImageUrl" class="w-full h-full object-cover" />
-                </div>
-                <div class="space-y-2">
-                  <h4 class="font-display font-bold text-ink text-lg">{{ selectedTemplate.name }}</h4>
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <span class="rounded-lg bg-white px-2 py-1 text-[9px] font-bold uppercase text-cobalt shadow-sm border border-cobalt/5 inline-flex items-center gap-1">
-                      <i class="pi pi-sparkles text-[9px]" aria-hidden="true"></i> Bebas Coba Desain
-                    </span>
+              <div class="flex flex-col sm:flex-row gap-4 sm:items-center justify-between p-4 rounded-2xl bg-white border border-border-subtle">
+                <div class="flex items-center gap-4 min-w-0">
+                  <div class="w-20 sm:w-24 aspect-[4/3] rounded-xl overflow-hidden shrink-0 bg-surface border border-border-subtle">
+                    <img :src="templateImageUrl" class="w-full h-full object-cover" />
                   </div>
-                  <button @click="goBackToTemplates" class="text-xs font-bold text-cobalt hover:underline flex items-center gap-1.5 pt-1">
-                    <i class="fa-solid fa-exchange text-[10px]"></i>
-                    Ganti Desain
-                  </button>
+                  <div class="min-w-0 space-y-1">
+                    <p class="text-[10px] font-semibold uppercase tracking-wider text-ink-muted">Desain Terpilih</p>
+                    <h4 class="font-display font-bold text-ink text-base sm:text-lg truncate">{{ selectedTemplate.name }}</h4>
+                    <p class="text-[11px] text-cobalt font-medium">Bebas edit gratis • Bayar saat sebar</p>
+                  </div>
                 </div>
+                <button @click="goBackToTemplates" class="self-start sm:self-center shrink-0 px-3.5 py-2 rounded-xl border border-border-subtle text-xs font-bold text-ink hover:border-cobalt hover:text-cobalt transition-colors flex items-center gap-1.5 cursor-pointer">
+                  <i class="fa-solid fa-exchange text-[10px]"></i>
+                  <span>Ganti Desain</span>
+                </button>
               </div>
 
               <!-- Section Checkboxes -->
-              <div class="space-y-5">
-                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-50 pb-4">
-                  <h3 class="font-bold text-ink text-sm">Daftar Komponen</h3>
+              <div class="bg-white p-4 sm:p-6 rounded-3xl border border-border-subtle space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle pb-3">
+                  <div>
+                    <h3 class="font-bold text-ink text-sm">Daftar Komponen</h3>
+                    <p class="text-[11px] text-ink-muted mt-0.5 flex items-center gap-1.5">
+                      <i class="fa-solid fa-lock text-[9px] text-cobalt"></i>
+                      <span>Halaman Sampul selalu aktif pada semua desain.</span>
+                    </p>
+                  </div>
                   <div class="flex items-center gap-2 shrink-0">
-                    <button @click="selectAll" class="px-2.5 py-1 rounded-lg bg-cobalt/10 text-cobalt text-[9px] font-bold uppercase tracking-wider hover:bg-cobalt-dark hover:text-white transition-all">Pilih Semua</button>
-                    <button @click="deselectAll" class="px-2.5 py-1 rounded-lg bg-gray-100 text-gray-500 text-[9px] font-bold uppercase tracking-wider hover:bg-red-50 hover:text-red-500 transition-all">Hapus Semua</button>
+                    <button @click="selectAll" class="px-2.5 py-1 rounded-lg bg-cobalt/10 text-cobalt text-[10px] font-bold hover:bg-cobalt hover:text-white transition-all cursor-pointer">Pilih Semua</button>
+                    <button @click="deselectAll" class="px-2.5 py-1 rounded-lg bg-surface text-ink-muted text-[10px] font-bold hover:bg-red-50 hover:text-red-500 transition-all cursor-pointer">Hapus Semua</button>
                   </div>
                 </div>
 
-                <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-blue-50/70 border border-blue-100 text-[11px] text-cobalt font-medium">
-                  <i class="fa-solid fa-lock text-[10px] shrink-0"></i>
-                  <span>Halaman Sampul Pembuka selalu aktif untuk semua desain undangan.</span>
-                </div>
-
-                <div class="grid grid-cols-1 2xl:grid-cols-2 gap-3 max-h-[400px] overflow-y-auto pr-1 custom-scrollbar p-0.5">
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-1 2xl:grid-cols-2 gap-2.5 max-h-[420px] overflow-y-auto pr-1 custom-scrollbar">
                   <template v-for="(section, key) in toggleableSectionOptions" :key="key">
-                    <label class="group relative flex items-center gap-2.5 p-3 rounded-xl border-2 cursor-pointer transition-all duration-300 overflow-hidden"
+                    <label class="group relative flex items-center gap-2.5 p-3 rounded-xl border cursor-pointer transition-all duration-200 overflow-hidden"
                            :class="sections[key] 
-                             ? 'border-cobalt bg-cobalt/5 shadow-sm shadow-cobalt/5' 
-                             : 'border-gray-50 bg-surface/50 hover:border-cobalt/20 hover:bg-white'">
+                             ? 'border-cobalt bg-cobalt/5' 
+                             : 'border-border-subtle bg-surface/40 hover:border-cobalt/30 hover:bg-white'">
                       <input type="checkbox" v-model="sections[key]" class="hidden" />
                       
                       <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-all duration-300"
@@ -221,7 +232,7 @@
             <div v-if="activeTab === 'mempelai'" class="space-y-6">
               <div class="bg-white p-5 md:p-8 rounded-[2rem] shadow-sm border border-border-subtle space-y-8 animate-fade-in">
                 
-                <div class="grid grid-cols-1 2xl:grid-cols-2 gap-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-1 2xl:grid-cols-2 gap-6">
                   <!-- Wanita -->
                   <div class="space-y-5">
                     <h3 class="font-display font-bold text-base text-cobalt flex items-center gap-2">
@@ -339,7 +350,7 @@
             <div v-if="activeTab === 'acara'" class="bg-white p-5 md:p-8 rounded-[2rem] shadow-sm border border-border-subtle space-y-8 animate-fade-in">
               <div data-field="isSingleEvent">
                 <label class="form-label mb-4 block">Format Acara Pernikahan <span class="text-red-500">*</span></label>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 2xl:grid-cols-2 gap-4">
                   <label class="flex items-center gap-4 p-4 border-2 rounded-2xl cursor-pointer hover:bg-white hover:shadow-md transition-all group" :class="formData.isSingleEvent === true ? 'border-cobalt bg-cobalt/5' : 'border-gray-50 bg-surface/50'">
                     <div class="w-5.5 h-5.5 rounded-full border-2 flex items-center justify-center transition-all shrink-0" :class="formData.isSingleEvent === true ? 'border-cobalt bg-cobalt text-white scale-105' : 'border-gray-300 bg-white group-hover:border-cobalt/30'">
                       <i class="fa-solid fa-check text-[9px]" v-if="formData.isSingleEvent === true"></i>
@@ -367,7 +378,7 @@
 
               <!-- Single Event Fields -->
               <div v-if="formData.isSingleEvent" class="bg-surface/50 p-5 md:p-8 rounded-2xl border border-border-subtle space-y-5 shadow-inner">
-                <div class="grid grid-cols-1 2xl:grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-1 2xl:grid-cols-2 gap-4">
                   <div data-field="dateTime">
                     <label class="form-label">Tanggal & Waktu Akad/Resepsi <span class="text-red-500">*</span></label>
                     <input v-model="formData.dateTime" type="datetime-local" class="form-input" :class="{ 'border-red-500': validationErrors.dateTime }" />
@@ -990,7 +1001,7 @@
               <!-- Guestbook/RSVP Toggles -->
               <div class="bg-white p-5 md:p-8 rounded-[2rem] shadow-sm border border-border-subtle space-y-5 animate-fade-in">
                 <h3 class="font-bold text-ink text-sm border-b border-gray-50 pb-3">Pengaturan Ucapan &amp; Kehadiran Tamu</h3>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 2xl:grid-cols-2 gap-4">
                   <div class="flex items-center justify-between p-3.5 bg-surface rounded-xl border border-border-subtle">
                     <div>
                       <span class="text-xs font-bold block text-ink">Buku Ucapan</span>
@@ -1172,24 +1183,15 @@
 
     </div>
 
-    <!-- Right Side: Live Preview Container (Desktop Only) -->
-    <div class="hidden lg:flex flex-1 bg-slate-100 border-l border-gray-200 h-full flex-col items-center p-6 overflow-hidden">
+    <!-- Right Side: Live Preview Container (xl+ Desktop Split View) -->
+    <div class="hidden xl:flex flex-1 bg-slate-100 border-l border-gray-200 h-full flex-col items-center p-5 overflow-hidden">
       <!-- Device Switcher Header -->
-      <div class="w-full flex items-center justify-between border-b border-gray-200/50 pb-4 mb-4 shrink-0">
-        <!-- Live Sync Status -->
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-cobalt/10 text-cobalt rounded-full">
-          <span class="relative flex h-2 w-2">
-             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cobalt opacity-75"></span>
-             <span class="relative inline-flex rounded-full h-2 w-2 bg-cobalt"></span>
-          </span>
-          <span class="text-[9px] font-black uppercase tracking-widest">Pratinjau Aktif</span>
-        </div>
-
+      <div class="w-full flex flex-wrap items-center justify-between gap-2 border-b border-gray-200/70 pb-3.5 mb-3 shrink-0">
         <!-- Mode Toggle (Mobile / Desktop) -->
         <div class="flex items-center bg-slate-200/60 p-0.5 rounded-xl border border-slate-200">
           <button @click="previewMode = 'mobile'" 
                   :class="[
-                    'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all duration-200',
+                    'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer',
                     previewMode === 'mobile' 
                       ? 'bg-white text-cobalt shadow-sm' 
                       : 'text-slate-500 hover:text-ink'
@@ -1199,7 +1201,7 @@
           </button>
           <button @click="previewMode = 'desktop'" 
                   :class="[
-                    'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all duration-200',
+                    'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer',
                     previewMode === 'desktop' 
                       ? 'bg-white text-cobalt shadow-sm' 
                       : 'text-slate-500 hover:text-ink'
@@ -1209,31 +1211,31 @@
           </button>
         </div>
 
-        <!-- Zoom Level Controller -->
-        <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
-          <span class="text-[9px] font-bold text-slate-400 px-1.5 flex items-center gap-1">
-            <i class="fa-solid fa-magnifying-glass text-[8px]"></i>
-            <span class="hidden sm:inline">Zoom</span>
-          </span>
-          <button 
-            v-for="zoom in [70, 80, 90, 100]" 
-            :key="zoom"
-            @click="setZoom(zoom)"
-            :class="[
-              'px-2 py-1 rounded-lg text-[10px] font-bold transition-all',
-              userZoom === zoom
-                ? 'bg-white text-cobalt shadow-sm' 
-                : 'text-slate-500 hover:text-ink'
-            ]"
-            :title="`Atur zoom pratinjau ke ${zoom}%`"
-          >
-            {{ zoom }}%
-          </button>
-        </div>
+        <div class="flex items-center gap-2">
+          <!-- Zoom Level Controller -->
+          <div class="flex items-center gap-1 bg-slate-200/50 p-1 rounded-xl">
+            <span class="text-[9px] font-bold text-slate-500 px-1.5 flex items-center gap-1">
+              <i class="fa-solid fa-magnifying-glass text-[8px]"></i>
+              <span>Zoom</span>
+            </span>
+            <button 
+              v-for="zoom in [70, 80, 90, 100]" 
+              :key="zoom"
+              @click="setZoom(zoom)"
+              :class="[
+                'px-2 py-1 rounded-lg text-[10px] font-bold transition-all cursor-pointer',
+                userZoom === zoom
+                  ? 'bg-white text-cobalt shadow-sm' 
+                  : 'text-slate-500 hover:text-ink'
+              ]"
+              :title="`Atur zoom pratinjau ke ${zoom}%`"
+            >
+              {{ zoom }}%
+            </button>
+          </div>
 
-        <!-- Refresh button -->
-        <div class="text-right">
-          <button @click="refreshPreview" class="w-8 h-8 rounded-full border border-gray-200 hover:border-cobalt hover:text-cobalt bg-white flex items-center justify-center transition-all shadow-sm ml-auto" title="Muat Ulang Pratinjau">
+          <!-- Refresh button -->
+          <button @click="refreshPreview" class="w-8 h-8 rounded-full border border-gray-200 hover:border-cobalt hover:text-cobalt bg-white flex items-center justify-center transition-all shadow-sm shrink-0 cursor-pointer" title="Muat Ulang Pratinjau" aria-label="Muat Ulang Pratinjau">
             <i class="fa-solid fa-rotate-right text-xs"></i>
           </button>
         </div>
@@ -1300,27 +1302,49 @@
 
   </div> <!-- Closes Main Workspace Div -->
 
-    <!-- Floating Preview Trigger Button for Mobile devices -->
-    <button @click="showMobilePreview = true" class="lg:hidden fixed bottom-6 right-6 z-40 w-12 h-12 bg-cobalt text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-105 transition-all" aria-label="Buka Pratinjau Mobile">
+    <!-- Floating Preview Trigger Button for Mobile devices (< md; tablet uses header Pratinjau btn) -->
+    <button @click="showMobilePreview = true" class="md:hidden fixed bottom-6 right-6 z-40 w-12 h-12 bg-cobalt text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-105 transition-all" aria-label="Buka Pratinjau Mobile">
        <i class="fa-solid fa-eye text-base"></i>
     </button>
 
-    <!-- Fullscreen Mobile Preview Sheet -->
+    <!-- Fullscreen Mobile & Tablet Preview Sheet (< xl) -->
     <Teleport to="body">
       <Transition name="fade">
-        <div v-if="showMobilePreview" class="lg:hidden fixed inset-0 z-[9990] bg-slate-950 flex flex-col">
-           <div class="flex items-center justify-between p-4 text-white shrink-0">
+        <div v-if="showMobilePreview" class="xl:hidden fixed inset-0 z-[9990] bg-slate-950 flex flex-col">
+           <div class="flex items-center justify-between px-4 py-3 text-white shrink-0 border-b border-white/10">
               <div class="flex items-center gap-2">
                  <div class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></div>
-                 <span class="text-[10px] font-black uppercase tracking-widest">Pratinjau Mobile</span>
+                 <span class="text-[11px] font-bold uppercase tracking-widest">Pratinjau Undangan</span>
               </div>
-              <button @click="showMobilePreview = false" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20" aria-label="Tutup Pratinjau Mobile">
+
+              <!-- Tablet Width Switcher inside Modal -->
+              <div class="hidden md:flex items-center bg-white/10 p-0.5 rounded-xl border border-white/10">
+                <button
+                  type="button"
+                  @click="tabletSheetMode = 'mobile'"
+                  :class="['px-3 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer', tabletSheetMode === 'mobile' ? 'bg-white text-ink' : 'text-white/70 hover:text-white']"
+                >
+                  Tampilan HP
+                </button>
+                <button
+                  type="button"
+                  @click="tabletSheetMode = 'full'"
+                  :class="['px-3 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer', tabletSheetMode === 'full' ? 'bg-white text-ink' : 'text-white/70 hover:text-white']"
+                >
+                  Layar Penuh
+                </button>
+              </div>
+
+              <button @click="showMobilePreview = false" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 cursor-pointer" aria-label="Tutup Pratinjau Mobile">
                  <i class="fa-solid fa-times text-xs"></i>
               </button>
            </div>
            
-           <div class="flex-1 px-4 pb-4 min-h-0">
-              <div class="w-full h-full bg-white rounded-2xl border-4 border-ink overflow-hidden relative">
+           <div class="flex-1 p-3 sm:p-4 min-h-0 flex justify-center">
+              <div :class="[
+                'h-full bg-white rounded-2xl border-4 border-ink overflow-hidden relative transition-all duration-300',
+                tabletSheetMode === 'mobile' ? 'w-full md:w-[390px]' : 'w-full'
+              ]">
                  <iframe 
                     ref="mobilePreviewIframe"
                     :src="previewUrl"
@@ -1569,6 +1593,7 @@ const discardDraftRecovery = () => {
 
 // Preview States
 const showMobilePreview = ref(false)
+const tabletSheetMode = ref('mobile')
 const isPreviewLoading = ref(true)
 const previewIframe = ref(null)
 const mobilePreviewIframe = ref(null)

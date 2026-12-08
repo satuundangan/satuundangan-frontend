@@ -41,17 +41,17 @@
     <div class="space-y-6">
       <!-- Barcode QRIS Utama (Amplop Digital) - SAT-66 -->
       <div class="space-y-3 rounded-2xl border border-amber-200/80 bg-amber-50/40 p-5">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2.5">
-            <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 font-bold">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div class="flex items-start gap-2.5 min-w-0 flex-1">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 font-bold shrink-0">
               <i class="fa-solid fa-qrcode text-lg"></i>
             </span>
-            <div>
+            <div class="min-w-0">
               <h4 class="text-sm font-bold text-gray-800">Barcode QRIS Amplop Digital</h4>
-              <p class="text-xs text-gray-500">Tamu dapat langsung scan QRIS dari m-banking atau e-wallet tanpa repot salin nomor.</p>
+              <p class="text-xs text-gray-500 leading-relaxed">Tamu dapat langsung scan QRIS dari m-banking atau e-wallet tanpa repot salin nomor.</p>
             </div>
           </div>
-          <span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-bold text-amber-800 uppercase tracking-wider">
+          <span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-bold text-amber-800 uppercase tracking-wider shrink-0">
             Rekomendasi
           </span>
         </div>

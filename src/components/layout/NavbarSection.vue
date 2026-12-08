@@ -15,7 +15,7 @@
 
       <!-- Desktop Centered Hairline Pill Menu -->
       <ul
-        class="hidden md:flex items-center gap-1 bg-[#F7F8FA] border border-[#EAECEF] rounded-full p-1"
+        class="hidden lg:flex items-center gap-1 bg-[#F7F8FA] border border-[#EAECEF] rounded-full p-1"
       >
         <li>
           <a
@@ -126,7 +126,7 @@
       </ul>
 
       <!-- CTA & User (Desktop) -->
-      <div class="hidden md:flex items-center gap-2.5 shrink-0">
+      <div class="hidden lg:flex items-center gap-2.5 shrink-0">
         <template v-if="userName">
           <div class="relative">
             <button
@@ -197,10 +197,10 @@
         </template>
       </div>
 
-      <!-- Mobile Menu Button -->
+      <!-- Mobile & Tablet Menu Button -->
       <button
         @click="sidebarOpen = true"
-        class="md:hidden w-10 h-10 rounded-full border border-[#EAECEF] bg-[#F7F8FA] text-[#111315] hover:border-[#111315] transition-colors flex items-center justify-center shrink-0 cursor-pointer"
+        class="lg:hidden w-10 h-10 rounded-full border border-[#EAECEF] bg-[#F7F8FA] text-[#111315] hover:border-[#111315] transition-colors flex items-center justify-center shrink-0 cursor-pointer"
         aria-label="Menu Navigasi"
       >
         <i class="pi pi-bars text-sm" aria-hidden="true"></i>

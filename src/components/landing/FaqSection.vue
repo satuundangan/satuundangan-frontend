@@ -18,7 +18,7 @@
 
       <div class="space-y-3">
         <div
-          v-for="(faq, index) in faqs"
+          v-for="(faq, index) in visibleFaqs"
           :key="index"
           class="bg-white rounded-2xl overflow-hidden border transition-all duration-200"
           :class="
@@ -56,14 +56,27 @@
           </div>
         </div>
       </div>
+
+      <div v-if="faqs.length > 6" class="text-center mt-8">
+        <button
+          type="button"
+          @click="showAllFaqs = !showAllFaqs"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-[#EAECEF] hover:border-[#111315] text-xs sm:text-sm font-medium text-[#111315] transition-colors cursor-pointer"
+        >
+          <span>{{ showAllFaqs ? 'Tampilkan Lebih Sedikit' : `Lihat ${faqs.length - 6} Pertanyaan Lainnya` }}</span>
+          <i :class="['pi text-[11px]', showAllFaqs ? 'pi-chevron-up' : 'pi-chevron-down']" aria-hidden="true"></i>
+        </button>
+      </div>
     </div>
   </section>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 
 const openIndex = ref(null)
+const showAllFaqs = ref(false)
+const visibleFaqs = computed(() => (showAllFaqs.value ? faqs : faqs.slice(0, 6)))
 
 const toggle = (index) => {
   openIndex.value = openIndex.value === index ? null : index
