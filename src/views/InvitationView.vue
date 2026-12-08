@@ -494,9 +494,16 @@ onMounted(async () => {
           status === 404 ||
           lowerMsg.includes('not found') ||
           lowerMsg.includes('tidak ditemukan')
+        const isNetworkError =
+          lowerMsg.includes('failed to fetch') ||
+          lowerMsg.includes('networkerror') ||
+          lowerMsg.includes('load failed') ||
+          lowerMsg.includes('network request failed')
         error.value = isNotFound
           ? 'Undangan tidak ditemukan atau link belum aktif. Pastikan alamat tautan sudah benar, atau hubungi pengirim undangan.'
-          : serverMsg || 'Terjadi kendala saat memuat undangan. Coba muat ulang beberapa saat lagi.'
+          : isNetworkError
+            ? 'Tidak dapat terhubung ke server undangan. Periksa koneksi internet Anda lalu muat ulang halaman.'
+            : serverMsg || 'Terjadi kendala saat memuat undangan. Coba muat ulang beberapa saat lagi.'
       }
     }
   } finally {
@@ -694,7 +701,7 @@ async function fetchInvitationData(slug) {
   try {
     let response
     if (props.subdomainMode && subdomainLabel) {
-      response = await getInvitationBySubdomain(subdomainLabel)
+      response = await getInvitationBySubdomain(subdomainLabel, route.params.guestSlug)
     } else if (isPreviewMode.value) {
       response = await getMyInvitationBySlug(slug)
       isOwnerPreview.value = true

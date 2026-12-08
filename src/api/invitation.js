@@ -41,8 +41,11 @@ export const checkSubdomainAvailability = (value, excludeId) => {
 }
 
 // Public resolve by custom subdomain (host-based routing).
-export const getInvitationBySubdomain = (subdomain) =>
-  apiFetch(`/invitation/subdomain/${subdomain}`)
+export const getInvitationBySubdomain = (subdomain, guestSlug = '') => {
+  const cleanGuest = String(guestSlug || '').trim()
+  const qs = cleanGuest ? `?guest=${encodeURIComponent(cleanGuest)}` : ''
+  return apiFetch(`/invitation/subdomain/${encodeURIComponent(subdomain)}${qs}`)
+}
 
 // Root domains where a subdomain is NOT a custom invitation (app itself).
 const ROOT_HOSTS = ['satuundangan.id', 'www.satuundangan.id', 'dev.satuundangan.id', 'localhost']
