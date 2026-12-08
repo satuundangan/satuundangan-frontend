@@ -1867,6 +1867,7 @@ import Swal from "sweetalert2"
 import { Html5Qrcode } from "html5-qrcode"
 import * as XLSX from "xlsx"
 import { extractQrToken } from "@/utils/qrCheckIn"
+import { getInvitationPublicUrl } from "@/utils/invitationUrls"
 import QRCode from "qrcode"
 import { trackAction } from "@/utils/telemetry.js"
 import { useDashboardSidebar } from "@/composables/useDashboardSidebar"
@@ -2042,8 +2043,7 @@ const matchingGuests = computed(() => {
 // Standee Computations & Actions
 const guestbookUrl = computed(() => {
   if (!currentInvitation.value?.slug) return ''
-  const origin = window.location.origin
-  return `${origin}/inv/${currentInvitation.value.slug}`
+  return getInvitationPublicUrl(currentInvitation.value)
 })
 
 async function generateStandeeQr() {

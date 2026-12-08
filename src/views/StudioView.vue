@@ -1132,7 +1132,7 @@
                   <span class="text-[9px] font-black uppercase tracking-wider bg-amber-100 text-amber-700 px-2 py-1 rounded-full">{{ formData.package === 'eksklusif' ? 'Eksklusif' : 'Premium' }}</span>
                 </div>
                 <p class="text-[11px] text-slate-400 leading-relaxed">
-                  Alamat khusus undangan kamu. Kosongkan kalau mau pakai link biasa.
+                  Alamat khusus undangan kamu (huruf kecil, angka, atau tanda hubung <code class="px-1 py-0.5 rounded bg-surface text-ink font-mono text-[10px]">-</code>, min. 3 karakter). Kosongkan kalau mau pakai link biasa.
                 </p>
 
                 <div class="flex items-stretch rounded-xl border-2 transition-colors overflow-hidden"
@@ -1141,7 +1141,7 @@
                        'border-emerald-300': subdomainStatus.state === 'available',
                        'border-red-300': subdomainStatus.state === 'taken' || subdomainStatus.state === 'invalid',
                      }">
-                  <input v-model="formData.subdomain" type="text" placeholder="namapasangan"
+                  <input :value="formData.subdomain" @input="handleSubdomainInput" @blur="handleSubdomainBlur" type="text" placeholder="namapasangan"
                          class="flex-1 min-w-0 px-3.5 py-2.5 text-sm outline-none bg-transparent" autocomplete="off" />
                   <span class="flex items-center px-3 bg-surface text-xs text-slate-400 border-l border-border-subtle select-none">.satuundangan.id</span>
                 </div>
@@ -1156,6 +1156,27 @@
                 <p v-else-if="subdomainStatus.state === 'taken' || subdomainStatus.state === 'invalid'" class="text-[11px] text-red-500 font-medium flex items-center gap-1.5">
                   <i class="fa-solid fa-circle-xmark"></i> {{ subdomainStatus.message }}
                 </p>
+              </div>
+
+              <!-- Locked Subdomain Preview for Basic Tier -->
+              <div v-else class="bg-gradient-to-br from-amber-50 to-orange-50/50 p-5 md:p-7 rounded-[2rem] border border-amber-200/80 space-y-3 animate-fade-in">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-bold text-amber-950 text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-lock text-amber-600"></i> Link Khusus Undangan (.satuundangan.id)
+                  </h3>
+                  <span class="text-[9px] font-black uppercase tracking-wider bg-amber-200/70 text-amber-900 px-2.5 py-1 rounded-full">Premium &amp; Eksklusif</span>
+                </div>
+                <p class="text-[11px] text-amber-900/85 leading-relaxed">
+                  Buat alamat undangan pribadi seperti <span class="font-semibold">namapasangan.satuundangan.id</span>. Fitur ini tersedia di paket <strong>Premium &amp; Eksklusif</strong>; paket Basic tetap mendapatkan link standar <span class="font-mono text-[10px]">satuundangan.id/namapasangan</span>.
+                </p>
+                <button
+                  type="button"
+                  @click="formData.package = 'premium'"
+                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-amber-300 text-amber-900 font-bold text-xs hover:bg-amber-100/60 transition-colors cursor-pointer"
+                >
+                  <i class="fa-solid fa-crown text-amber-600"></i>
+                  <span>Aktifkan Paket Premium untuk Pakai Subdomain</span>
+                </button>
               </div>
             </div>
 
@@ -1894,9 +1915,30 @@ const noirVideoPreviewUrl = computed(() => {
   return source.startsWith('blob:') || /\.(?:mp4|webm)(?:[?#]|$)/i.test(source) ? source : ''
 })
 
-// Custom subdomain live availability check (tier Eksklusif)
+// Custom subdomain live availability check (tier Premium & Eksklusif)
+const initialSubdomain = ref('')
 const subdomainStatus = ref({ state: 'idle', message: '', normalized: '' })
 let subdomainTimer = null
+
+function sanitizeSubdomainInput(val, trimEdges = false) {
+  let clean = String(val || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9-]/g, '-')
+    .replace(/-{2,}/g, '-')
+    .replace(/^-+/, '')
+  if (trimEdges) clean = clean.replace(/-+$/, '')
+  return clean.slice(0, 32)
+}
+
+function handleSubdomainInput(e) {
+  const clean = sanitizeSubdomainInput(e.target.value, false)
+  formData.value.subdomain = clean
+  if (e.target.value !== clean) e.target.value = clean
+}
+
+function handleSubdomainBlur() {
+  formData.value.subdomain = sanitizeSubdomainInput(formData.value.subdomain, true)
+}
 
 watch(() => formData.value.subdomain, (val) => {
   clearTimeout(subdomainTimer)
@@ -1905,10 +1947,15 @@ watch(() => formData.value.subdomain, (val) => {
     subdomainStatus.value = { state: 'idle', message: '', normalized: '' }
     return
   }
+  const editId = route.params.id || localStorage.getItem('editInvitationId')
+  if (editId && initialSubdomain.value && raw === initialSubdomain.value) {
+    subdomainStatus.value = { state: 'available', message: '', normalized: raw }
+    return
+  }
   subdomainStatus.value = { state: 'checking', message: '', normalized: '' }
   subdomainTimer = setTimeout(async () => {
     try {
-      const excludeId = route.params.id || localStorage.getItem('editInvitationId') || undefined
+      const excludeId = editId || undefined
       const res = await checkSubdomainAvailability(raw, excludeId)
       const data = res.data || res
       if (data.available) {
@@ -2308,10 +2355,17 @@ onMounted(async () => {
     try {
       selectedTemplate.value = JSON.parse(template) || {}
 
-      // Carry pricing tier chosen on the homepage (new invitations only; edit mode loads its own package).
+      // Carry pricing tier chosen via ?plan= query or homepage pricing (new invitations only; edit mode loads its own package).
       if (!route.params.id) {
-        const chosenPkg = localStorage.getItem('selectedPackage')
-        if (chosenPkg) formData.value.package = chosenPkg
+        const queryPlan = String(route.query.plan || '').trim().toLowerCase()
+        const validPlans = ['basic', 'premium', 'eksklusif']
+        if (validPlans.includes(queryPlan)) {
+          formData.value.package = queryPlan
+          localStorage.setItem('selectedPackage', queryPlan)
+        } else {
+          const chosenPkg = localStorage.getItem('selectedPackage')
+          if (chosenPkg) formData.value.package = chosenPkg
+        }
 
         const heroCoupleHint = localStorage.getItem('hero_couple_prefill')
         if (heroCoupleHint && heroCoupleHint.trim()) {
@@ -2412,6 +2466,15 @@ onMounted(async () => {
                  applyDraftRecovery(false)
               } else {
                  applyDraftRecovery(true)
+              }
+              const explicitPlan = String(route.query.plan || '').trim().toLowerCase()
+              if (['basic', 'premium', 'eksklusif'].includes(explicitPlan)) {
+                 formData.value.package = explicitPlan
+              } else {
+                 const chosenPkg = localStorage.getItem('selectedPackage')
+                 if (chosenPkg && ['basic', 'premium', 'eksklusif'].includes(chosenPkg)) {
+                    formData.value.package = chosenPkg
+                 }
               }
            } else { clearDraft() }
         } else { clearDraft() }
@@ -2611,6 +2674,7 @@ function mapPayloadToFormData(payload) {
      }
    }
    formData.value.subdomain = payload.subdomain || payload.content?.subdomain || ''
+   initialSubdomain.value = formData.value.subdomain
    formData.value.package = payload.package || payload.content?.package || 'basic'
    formData.value.brideName = payload.brideName || ''
    formData.value.bridePhoto = payload.slug === 'refda-tiara' && /\/default-bride\./i.test(payload.bridePhotoUrl || '')
@@ -3134,8 +3198,10 @@ async function saveAndPreview() {
       return
    }
    if (!validateForm()) return
-   // Block save if a custom subdomain was typed but isn't confirmed available
-   if (formData.value.subdomain?.trim() && subdomainStatus.value.state !== 'available') {
+   // Block save if a custom subdomain was typed on an allowed tier but isn't confirmed available
+   const hasSubdomainInput = pkgFeatures.value.subdomain && Boolean(formData.value.subdomain?.trim())
+   const isUnchangedEditSubdomain = Boolean((route.params.id || localStorage.getItem('editInvitationId')) && initialSubdomain.value && formData.value.subdomain?.trim() === initialSubdomain.value)
+   if (hasSubdomainInput && !isUnchangedEditSubdomain && subdomainStatus.value.state !== 'available') {
       if (subdomainStatus.value.state === 'checking') {
          toast.warning('Tunggu pengecekan subdomain selesai.')
       } else {
@@ -3185,7 +3251,7 @@ async function saveAndPreview() {
             ...formData.value.designSettings,
             qrisImageUrl: formData.value.qrisImageUrl || formData.value.designSettings?.qrisImageUrl || ''
          },
-         subdomain: formData.value.subdomain ? subdomainStatus.value.normalized : '',
+         subdomain: pkgFeatures.value.subdomain && formData.value.subdomain ? (subdomainStatus.value.normalized || sanitizeSubdomainInput(formData.value.subdomain, true)) : '',
          package: formData.value.package || 'basic'
       }
       

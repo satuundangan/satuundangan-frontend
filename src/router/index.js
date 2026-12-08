@@ -46,7 +46,7 @@ const router = createRouter({
     customSubdomain
       ? {
           path: '/',
-          name: 'invitation',
+          name: 'invitation.subdomain',
           component: Invitation,
           props: { subdomainMode: true },
           meta: { title: 'Undangan' },
@@ -440,11 +440,19 @@ const router = createRouter({
       component: () => import('@/views/PublicWoRundownView.vue'),
       meta: { title: 'Susunan Acara & Kontak Panitia Hari-H' },
     },
-    {
-      path: '/:slug',
-      name: 'invitation',
-      component: Invitation,
-    },
+    customSubdomain
+      ? {
+          path: '/:guestSlug',
+          name: 'invitation.subdomain.guest',
+          component: Invitation,
+          props: { subdomainMode: true },
+          meta: { title: 'Undangan' },
+        }
+      : {
+          path: '/:slug',
+          name: 'invitation',
+          component: Invitation,
+        },
   ],
 })
 
