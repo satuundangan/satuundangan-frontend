@@ -57,7 +57,7 @@
     <main class="max-w-7xl mx-auto px-6 py-12 md:py-16">
       <!-- Category Filter Chips -->
       <section class="mb-12" aria-label="Kategori Artikel">
-        <div class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-3 scrollbar-none">
+        <div class="flex flex-wrap items-center justify-center gap-2 pb-2">
           <button
             v-for="cat in categories"
             :key="cat"

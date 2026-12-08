@@ -22,7 +22,7 @@
 
         <div class="flex items-center justify-between md:justify-end gap-3">
           <div
-            class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar select-none"
+            class="flex items-center gap-2 overflow-x-auto md:overflow-visible md:flex-wrap pb-1 no-scrollbar select-none"
             role="tablist"
             aria-label="Kategori paket template"
           >
@@ -50,16 +50,12 @@
               id="template-sort"
               :value="sort"
               @change="$emit('update:sort', $event.target.value)"
-              class="appearance-none bg-white border border-border-subtle text-ink text-xs font-semibold rounded-full pl-4 pr-9 py-2 focus:outline-none focus:ring-2 focus:ring-cobalt/20 focus:border-cobalt cursor-pointer transition-all"
+              class="bg-white border border-border-subtle text-ink text-xs font-semibold rounded-full pl-4 pr-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-cobalt/20 focus:border-cobalt cursor-pointer transition-all"
             >
               <option value="newest">Terbaru</option>
               <option value="name_asc">Nama (A-Z)</option>
               <option value="oldest">Terlama</option>
             </select>
-            <i
-              class="pi pi-chevron-down absolute right-3.5 top-1/2 -translate-y-1/2 text-[10px] text-ink-muted pointer-events-none"
-              aria-hidden="true"
-            ></i>
           </div>
         </div>
       </div>
@@ -67,7 +63,7 @@
       <!-- Gaya Filter Pills -->
       <div
         v-if="styles.length > 1"
-        class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar select-none"
+        class="flex items-center gap-2 overflow-x-auto md:overflow-visible md:flex-wrap pb-1 no-scrollbar select-none"
         role="tablist"
         aria-label="Filter gaya desain"
       >
