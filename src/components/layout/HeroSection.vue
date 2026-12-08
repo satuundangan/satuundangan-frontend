@@ -329,7 +329,7 @@
       class="relative z-10 max-w-5xl w-full mx-auto px-5 sm:px-6 mt-8 pt-6 border-t border-[#EAECEF]"
     >
       <div
-        class="flex flex-wrap items-center justify-center sm:justify-between gap-x-8 gap-y-4 text-[#8A909A]"
+        class="flex flex-wrap items-center justify-center lg:justify-between gap-x-6 sm:gap-x-8 gap-y-3 text-[#8A909A]"
       >
         <div
           v-for="item in trustCapabilities"

@@ -60,7 +60,7 @@
         <!-- Filter Pills -->
         <div class="space-y-3 mb-10">
           <!-- Gaya -->
-          <div class="flex items-center gap-2 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-1">
+          <div class="flex items-center gap-2 overflow-x-auto md:overflow-visible md:flex-wrap snap-x snap-mandatory no-scrollbar pb-1">
             <span class="text-xs font-medium text-[#6B7280] shrink-0 mr-1 hidden sm:inline">
               Gaya:
             </span>
@@ -83,7 +83,7 @@
           </div>
 
           <!-- Paket -->
-          <div class="flex items-center gap-2 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-1">
+          <div class="flex items-center gap-2 overflow-x-auto md:overflow-visible md:flex-wrap snap-x snap-mandatory no-scrollbar pb-1">
             <span class="text-xs font-medium text-[#6B7280] shrink-0 mr-1 hidden sm:inline">
               Paket:
             </span>
@@ -178,10 +178,10 @@
           </div>
         </div>
 
-        <!-- Templates Grid -->
+        <!-- Templates Grid (6 curated cards for calm homepage pacing) -->
         <div v-else class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
           <div
-            v-for="item in filteredTemplates.slice(0, 12)"
+            v-for="item in filteredTemplates.slice(0, 6)"
             :key="item.id"
             class="bg-white rounded-[24px] overflow-hidden border border-[#EAECEF] hover:border-[#D3D8E0] hover:-translate-y-1 transition-all duration-300 group flex flex-col shadow-[0_6px_20px_rgba(17,19,21,0.03)] hover:shadow-[0_18px_40px_-14px_rgba(17,19,21,0.1)]"
           >
@@ -351,7 +351,7 @@
         </div>
 
         <!-- 3 Pricing Tier Cards -->
-        <div class="grid md:grid-cols-3 gap-6 items-stretch">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch max-w-xl mx-auto lg:max-w-none">
           <div
             v-for="plan in pricingPlans"
             :key="plan.id"
@@ -482,7 +482,7 @@
           </h2>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <div
             v-for="item in testimonials"
             :key="item.id"
