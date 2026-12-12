@@ -282,6 +282,15 @@
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-bold border border-slate-200">
                   <i class="fa-solid fa-hourglass-half text-[10px]"></i> Menunggu: {{ rsvpPendingCount }}
                 </span>
+                <button
+                  type="button"
+                  @click="exportGuestsExcel"
+                  :disabled="!selectedInvitationId || guests.length === 0"
+                  class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white text-slate-700 text-[11px] font-bold border border-slate-300 hover:bg-slate-50 disabled:opacity-50 transition-colors cursor-pointer"
+                  title="Unduh rincian jumlah orang per tamu (Excel)"
+                >
+                  <i class="fa-solid fa-file-excel text-[10px] text-emerald-600"></i> Unduh Rincian per Tamu
+                </button>
               </div>
             </div>
           </div>
@@ -503,6 +512,7 @@
                       class="flex items-center gap-1.5 text-green-600 font-bold text-xs"
                     >
                       <i class="fa-solid fa-circle-check"></i> Hadir
+                      <span class="font-semibold text-green-700/80">· {{ guestHeadcountLabel(guest) }}</span>
                     </div>
                     <div
                       v-else-if="guest.rsvpStatus === 'tidak'"
@@ -641,6 +651,7 @@
                       class="flex items-center gap-1.5 text-green-600 font-bold"
                     >
                       <i class="fa-solid fa-circle-check"></i> Hadir
+                      <span class="font-semibold text-green-700/80">· {{ guestHeadcountLabel(guest) }}</span>
                     </div>
                     <div
                       v-else-if="guest.rsvpStatus === 'tidak'"
@@ -1656,6 +1667,11 @@ import {
 import { useToast } from 'vue-toastification'
 import * as XLSX from 'xlsx'
 import {
+  guestHeadcountCell,
+  guestHeadcountLabel,
+  totalAttendingHeadcount,
+} from '@/utils/guestHeadcount'
+import {
   PRESET_TEMPLATES as PRESETS,
   buildWhatsAppUrl,
   getGuestUrl as utilGetGuestUrl,
@@ -1774,11 +1790,7 @@ const sentPercentage = computed(() => {
 })
 
 const rsvpAttendingCount = computed(() => guests.value.filter((g) => g.rsvpStatus === 'hadir').length)
-const rsvpAttendingPax = computed(() =>
-  guests.value
-    .filter((g) => g.rsvpStatus === 'hadir')
-    .reduce((total, guest) => total + Math.max(1, Number(guest.pax) || 1), 0),
-)
+const rsvpAttendingPax = computed(() => totalAttendingHeadcount(guests.value))
 const rsvpDeclinedCount = computed(() => guests.value.filter((g) => g.rsvpStatus === 'tidak').length)
 const rsvpPendingCount = computed(
   () => guests.value.filter((g) => g.rsvpStatus !== 'hadir' && g.rsvpStatus !== 'tidak').length,
@@ -2615,6 +2627,7 @@ function exportGuestsExcel() {
     'No. Meja': guest.tableNumber || '-',
     'Status Kirim': guest.statusSend === 'sent' ? 'Sudah Terkirim' : 'Belum Terkirim',
     'Status RSVP': guest.rsvpStatus || 'Belum',
+    'Jumlah Orang': guestHeadcountCell(guest),
     'Souvenir Diberikan': guest.souvenirGiven ? 'Sudah' : 'Belum',
     'Kado Fisik/Amplop': guest.physicalGiftNotes || '-',
     'Link Undangan': getGuestUrl(guest),

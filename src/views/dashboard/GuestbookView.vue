@@ -1423,6 +1423,7 @@
                 <th class="py-2 px-2">Nomor HP</th>
                 <th class="py-2 px-2">Kategori</th>
                 <th class="py-2 px-2">RSVP</th>
+                <th class="py-2 px-2">Jml Orang</th>
                 <th class="py-2 px-2">Status</th>
                 <th class="py-2 pl-2">Waktu Check-in</th>
               </tr>
@@ -1435,6 +1436,7 @@
                 <td class="py-2 px-2 text-slate-600">{{ g.phoneNumber || '-' }}</td>
                 <td class="py-2 px-2">{{ g.group || 'Umum' }}</td>
                 <td class="py-2 px-2 uppercase text-[10px] font-bold">{{ g.rsvpStatus || '-' }}</td>
+                <td class="py-2 px-2 font-bold">{{ guestHeadcountCell(g) }}</td>
                 <td class="py-2 px-2 font-bold" :class="g.checkedInAt ? 'text-emerald-700' : 'text-slate-400'">
                   {{ g.checkedInAt ? 'HADIR' : 'Belum Hadir' }}
                 </td>
@@ -1868,6 +1870,7 @@ import { Html5Qrcode } from "html5-qrcode"
 import * as XLSX from "xlsx"
 import { extractQrToken } from "@/utils/qrCheckIn"
 import { getInvitationPublicUrl } from "@/utils/invitationUrls"
+import { guestHeadcountCell } from "@/utils/guestHeadcount"
 import QRCode from "qrcode"
 import { trackAction } from "@/utils/telemetry.js"
 import { useDashboardSidebar } from "@/composables/useDashboardSidebar"
@@ -2925,6 +2928,7 @@ function exportToExcel() {
       'Sesi': g.sessionName || g.session || '-',
       'No. Meja': g.tableNumber || '-',
       'Status RSVP': g.rsvpStatus || 'Belum Respon',
+      'Jumlah Orang': guestHeadcountCell(g),
       'Status Kehadiran': g.checkedInAt ? 'Hadir di Lokasi' : 'Belum Check-in',
       'Waktu Check-in': g.checkedInAt ? formatDateTime(g.checkedInAt) : '-',
       'Souvenir Diberikan': g.souvenirGiven ? 'Sudah' : 'Belum',
@@ -2959,6 +2963,7 @@ function printRekap() {
       <td style="padding: 6px 8px; border-bottom: 1px solid #e2e8f0; color: #64748b;">${g.phoneNumber || '-'}</td>
       <td style="padding: 6px 8px; border-bottom: 1px solid #e2e8f0;">${g.group || 'Umum'}</td>
       <td style="padding: 6px 8px; border-bottom: 1px solid #e2e8f0; text-transform: uppercase; font-size: 10px; font-weight: 700;">${g.rsvpStatus || '-'}</td>
+      <td style="padding: 6px 8px; border-bottom: 1px solid #e2e8f0; font-weight: 700; text-align: center;">${guestHeadcountCell(g)}</td>
       <td style="padding: 6px 8px; border-bottom: 1px solid #e2e8f0; font-weight: 700; color: ${g.checkedInAt ? '#047857' : '#94a3b8'};">
         ${g.checkedInAt ? 'HADIR' : 'Belum Hadir'}
       </td>
@@ -3001,6 +3006,7 @@ function printRekap() {
         <th>Nomor HP</th>
         <th>Kategori</th>
         <th>RSVP</th>
+        <th>Jml Orang</th>
         <th>Status</th>
         <th>Waktu Check-in</th>
         <th>Souvenir</th>

@@ -285,7 +285,7 @@
                 <span>{{ getStatusText(invite) }}</span>
               </span>
               <span v-if="getDaysUntil(invite.akadLocation?.dateTime || invite.dateTime)" class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-ink/80 text-white tabular-nums">
-                {{ getDaysUntil(invite.akadLocation?.dateTime || invite.dateTime) }}
+                {{ getEventCountdownLabel(invite.akadLocation?.dateTime || invite.dateTime) }}
               </span>
             </div>
 
@@ -562,7 +562,7 @@
               {{ invite.isPublished ? getExpiryLabel(invite) : formatDate(invite.akadLocation?.dateTime || invite.dateTime) }}
             </div>
             <div v-if="getDaysUntil(invite.akadLocation?.dateTime || invite.dateTime)" class="text-[10px] font-medium mt-0.5 text-cobalt">
-              {{ getDaysUntil(invite.akadLocation?.dateTime || invite.dateTime) }}
+              {{ invite.isPublished ? getEventCountdownLabel(invite.akadLocation?.dateTime || invite.dateTime) : getDaysUntil(invite.akadLocation?.dateTime || invite.dateTime) }}
             </div>
           </div>
         </div>
@@ -766,6 +766,14 @@ function getDaysUntil(date) {
   } catch {
     return null
   }
+}
+
+// Countdown to the event date, worded so it is not read as the remaining active period
+// (published cards show "Masa Aktif <expiry>" right above it). "21 hari lagi" -> "Acara 21 hari lagi".
+function getEventCountdownLabel(date) {
+  const str = getDaysUntil(date)
+  if (!str) return null
+  return `Acara ${str.charAt(0).toLowerCase()}${str.slice(1)}`
 }
 
 function getDaysUntilTextClass(date) {

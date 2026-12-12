@@ -73,6 +73,33 @@ describe('InvitationsTable.vue (ADM-097)', () => {
     expect(receiptLink).toBeDefined()
   })
 
+  it('words the event countdown as "Acara ..." so it is not read as the remaining Masa Aktif', () => {
+    const inDays = (n) => new Date(Date.now() + n * 24 * 60 * 60 * 1000).toISOString()
+    const mount1 = (dateTime) =>
+      mount(InvitationsTable, {
+        props: {
+          invitations: [
+            {
+              id: 7,
+              title: 'Pernikahan Nelson & Fransis',
+              slug: 'our-wedding',
+              isPublished: true,
+              package: 'premium',
+              expiresAt: '2027-10-30T00:00:00Z',
+              dateTime,
+            },
+          ],
+        },
+        global: { stubs: { RouterLink: RouterLinkStub } },
+      })
+
+    const upcoming = mount1(inDays(21)).text()
+    expect(upcoming).toContain('Acara 21 hari lagi')
+    expect(upcoming).toContain('2027') // Masa Aktif date unchanged
+
+    expect(mount1(inDays(-3)).text()).toContain('Acara selesai')
+  })
+
   it('renders pending payment status and Lanjut Bayar button for unpaid invitation with pending order', () => {
     const mockInvitations = [
       {
