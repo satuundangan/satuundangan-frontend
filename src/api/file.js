@@ -41,7 +41,7 @@ const getCompressedFileName = (fileName) => {
   return `${baseName}.webp`
 }
 
-const compressImageForUpload = async (file) => {
+export const compressImageForUpload = async (file) => {
   if (!isCompressibleImage(file)) {
     return file
   }
