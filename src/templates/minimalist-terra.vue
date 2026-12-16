@@ -473,17 +473,25 @@ let interval = null
 
 const vObserve = {
   mounted: (el) => {
+    const reveal = () => {
+      el.classList.remove('opacity-0', 'scale-95')
+      el.classList.add('opacity-100', 'scale-100')
+    }
+    if (isPreviewMode.value) {
+      reveal()
+      return
+    }
     el.classList.add('opacity-0', 'scale-95', 'transition-all', 'duration-[1.2s]', 'ease-out')
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          el.classList.remove('opacity-0', 'scale-95')
-          el.classList.add('opacity-100', 'scale-100')
+          reveal()
           observer.unobserve(el)
         }
       })
-    }, { threshold: 0.1 })
+    }, { threshold: 0.05 })
     observer.observe(el)
+    setTimeout(reveal, 900)
   }
 }
 

@@ -128,7 +128,7 @@
           </p>
 
           <!-- Countdown -->
-          <div v-if="isBuiltInOrEnabled('countdown')" class="flex justify-center gap-4 md:gap-6 mt-16">
+          <div class="flex justify-center gap-4 md:gap-6 mt-16">
             <div
               v-for="(val, label) in countdown"
               :key="label"
@@ -144,7 +144,7 @@
       </section>
 
       <!-- QUOTE -->
-      <section v-if="isBuiltInOrEnabled('quote') && (data.quoteText || data.quote || isPreviewMode)" class="py-16 md:py-24 px-6 bg-white/40" v-observe>
+      <section v-if="data.quoteText || data.quote || isPreviewMode" class="py-16 md:py-24 px-6 bg-white/40" v-observe>
         <div class="max-w-2xl mx-auto text-center border-l-4 border-[#ffb6c1] pl-8">
           <p class="text-xl md:text-3xl text-[#5e3a45] italic leading-snug font-shippori mb-6">
             "{{ data.quoteText || data.quote || 'Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup agar kamu merasa tenteram di sampingnya.' }}"
