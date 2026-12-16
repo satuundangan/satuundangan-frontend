@@ -913,7 +913,7 @@
       <!-- ========================================== -->
       <section
         id="gallery"
-        v-if="isSectionEnabled('gallery') && galleryImages.length"
+        v-if="isSectionEnabled('gallery') && (galleryImages.length || isPreviewMode)"
         class="py-24 px-4 relative bg-[#0b1622] border-y border-[#d4af37]/30"
         v-observe
       >
@@ -1237,6 +1237,7 @@
 </template>
 
 <script setup>
+import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Marcellus&family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap')
@@ -1273,28 +1274,7 @@ const activeSection = ref('home')
 const submittingRsvp = ref(false)
 
 // Section normalization rule
-function isSectionEnabled(key) {
-  const sections = data.value?.selectedSections
-  if (sections === undefined || sections === null) return true
-  if (!Array.isArray(sections)) return true
-  const aliasMap = {
-    couple: ['couple', 'photoCouple'],
-    event: ['event', 'event-details', 'map'],
-    hero: ['hero', 'cover'],
-    'love-story': ['love-story', 'story'],
-    'dress-code': ['dress-code', 'dressCode'],
-    'extended-family': ['extended-family', 'turut-mengundang'],
-    video: ['video', 'video-prewedding'],
-    'live-streaming': ['live-streaming', 'live-stream'],
-    countdown: ['countdown', 'timer'],
-    gallery: ['gallery', 'galleryInvitation'],
-    gift: ['gift', 'amplop', 'kado'],
-    rsvp: ['rsvp', 'guestbook', 'wishes'],
-    quote: ['quote', 'ayat', 'doa'],
-  }
-  const aliases = aliasMap[key] || [key]
-  return aliases.some((a) => sections.includes(a))
-}
+const isSectionEnabled = (key) => checkSectionEnabled(data.value, key)
 
 // Couple Names & Photos
 const groomShortName = computed(() => {

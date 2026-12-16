@@ -437,7 +437,7 @@
           </div>
 
           <div
-            v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length)"
+            v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length || isPreviewMode)"
             class="mt-2 text-center bg-[#020111] px-8 py-3 md:px-12 md:py-6 rounded-2xl md:rounded-[2rem] border border-[#ff8a00]/20 shadow-lg w-full max-w-[360px] md:max-w-md mx-auto space-y-2"
           >
             <p class="text-[#ff8a00] text-[8px] md:text-[10px] font-black uppercase tracking-[0.5em] mb-1">
@@ -451,7 +451,7 @@
 
       <!-- 7. GALLERY -->
       <section
-        v-if="isSectionEnabled('gallery') && galleryImages.length"
+        v-if="isSectionEnabled('gallery') && (galleryImages.length || isPreviewMode)"
         id="gallery"
         class="snap-start relative min-h-[100svh] w-full flex flex-col items-center justify-center pt-8 pb-32 md:pt-12 md:pb-24 px-6 bg-[#020111] overflow-hidden"
         v-observe
@@ -658,6 +658,7 @@
 </template>
 
 <script setup>
+import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,700;1,400&display=swap')
@@ -867,10 +868,7 @@ function formatTime(dateStr) {
     : date.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
 }
 
-function isSectionEnabled(key) {
-  if (data.value.selectedSections === undefined || data.value.selectedSections === null) return true
-  return data.value.selectedSections.includes(key)
-}
+const isSectionEnabled = (key) => checkSectionEnabled(data.value, key)
 
 function formatInstagramUrl(handle) {
   return handle ? `https://instagram.com/${handle.replace('@', '')}` : '#'

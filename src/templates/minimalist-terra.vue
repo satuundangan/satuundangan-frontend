@@ -169,11 +169,11 @@
       </section>
 
       <!-- EXTENDED FAMILY -->
-      <section v-if="isSectionEnabled('extended-family') && data.extendedFamily?.length" class="py-16 md:py-24 px-6 bg-white/40 text-center border-y border-[#f2cc8f]/20">
+      <section v-if="isSectionEnabled('extended-family') && (data.extendedFamily?.length || isPreviewMode)" class="py-16 md:py-24 px-6 bg-white/40 text-center border-y border-[#f2cc8f]/20">
          <div class="max-w-4xl mx-auto space-y-10" v-observe>
             <h3 class="text-xl md:text-3xl font-playfair italic text-[#3d405b]">The Family Circle</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-               <div v-for="(person, idx) in data.extendedFamily" :key="idx" class="p-5 bg-[#f4f1ea] rounded-[2rem] text-sm text-[#5d4037] font-medium tracking-wide">
+               <div v-for="(person, idx) in (data.extendedFamily?.length ? data.extendedFamily : ['Keluarga Besar Mempelai Pria', 'Keluarga Besar Mempelai Wanita'])" :key="idx" class="p-5 bg-[#f4f1ea] rounded-[2rem] text-sm text-[#5d4037] font-medium tracking-wide">
                   {{ person }}
                </div>
             </div>
@@ -235,18 +235,18 @@
           </div>
 
           <!-- DRESS CODE -->
-          <div v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length)" class="mt-14 md:mt-16 text-center space-y-4" v-observe>
+          <div v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length || isPreviewMode)" class="mt-14 md:mt-16 text-center space-y-4" v-observe>
              <h3 class="text-xs uppercase tracking-[0.3em] font-bold text-[#f2cc8f]">Dress Code</h3>
-             <div v-if="data.dressCode" class="p-6 border border-white/10 rounded-[2.5rem] inline-block px-10">
+             <div v-if="data.dressCode || isPreviewMode" class="p-6 border border-white/10 rounded-[2.5rem] inline-block px-10">
                 <i class="fa-solid fa-shirt text-[#81b29a] text-2xl mb-3 block"></i>
-                <p class="text-white text-xs md:text-sm font-medium">{{ data.dressCode }}</p>
+                <p class="text-white text-xs md:text-sm font-medium">{{ data.dressCode || 'Earth Tone / Sand & Terracotta' }}</p>
              </div>
              <DressCodeSwatches :colors="data.designSettings?.dressCodeColors || data.dressCodeColors" />
           </div>
 
           <!-- LIVE STREAMING -->
-          <div v-if="isSectionEnabled('live-streaming') && data.liveStreamingUrl" class="mt-14 md:mt-16 text-center" v-observe>
-             <a :href="data.liveStreamingUrl" target="_blank" class="inline-flex items-center gap-4 px-10 py-4 bg-[#f2cc8f] text-[#3d405b] rounded-full hover:bg-white transition-all shadow-xl hover:-translate-y-1">
+          <div v-if="isSectionEnabled('live-streaming') && (data.liveStreamingLink || data.liveStreamingUrl || isPreviewMode)" class="mt-14 md:mt-16 text-center" v-observe>
+             <a :href="data.liveStreamingLink || data.liveStreamingUrl || '#'" target="_blank" class="inline-flex items-center gap-4 px-10 py-4 bg-[#f2cc8f] text-[#3d405b] rounded-full hover:bg-white transition-all shadow-xl hover:-translate-y-1">
                 <i class="fa-solid fa-video animate-pulse"></i>
                 <span class="text-xs font-black uppercase tracking-[0.3em]">Watch Stream</span>
              </a>
@@ -262,13 +262,16 @@
       </section>
 
       <!-- GALLERY -->
-      <section id="gallery" v-if="isSectionEnabled('gallery') && galleryImages.length" class="py-16 md:py-24 px-4 bg-[#f4f1ea]">
+      <section id="gallery" v-if="isSectionEnabled('gallery') && (galleryImages.length || isPreviewMode)" class="py-16 md:py-24 px-4 bg-[#f4f1ea]">
         <div class="max-w-6xl mx-auto">
           <div class="flex flex-col items-center mb-12 md:mb-16 space-y-3 text-center">
             <h2 class="text-3xl md:text-4xl font-playfair italic text-[#3d405b]" v-observe>Moments</h2>
             <div class="w-16 h-1 bg-[#e07a5f] rounded-full"></div>
           </div>
-          <GalleryInvitation :items="galleryImages" />
+          <GalleryInvitation v-if="galleryImages.length" :items="galleryImages" />
+          <div v-else class="max-w-md mx-auto bg-white/80 rounded-3xl p-8 text-center border border-dashed border-[#e07a5f]/40 text-xs text-gray-500">
+            Foto galeri yang Anda unggah di tab Media akan tampil di sini.
+          </div>
         </div>
       </section>
 
@@ -314,21 +317,24 @@
       </section>
 
       <!-- VIDEO PREWEDDING -->
-      <section v-if="data.videoPrewedding && isSectionEnabled('video')" class="py-16 md:py-24 px-6 bg-[#f4f1ea]">
+      <section v-if="isSectionEnabled('video') && (data.videoPrewedding || isPreviewMode)" class="py-16 md:py-24 px-6 bg-[#f4f1ea]">
         <div class="max-w-4xl mx-auto text-center">
           <h2 class="text-3xl font-playfair italic text-[#3d405b] mb-8" v-observe>Video Prewedding</h2>
-          <div class="relative w-full aspect-video rounded-3xl overflow-hidden shadow-2xl border border-[#f2cc8f]/20">
+          <div v-if="data.videoPrewedding" class="relative w-full aspect-video rounded-3xl overflow-hidden shadow-2xl border border-[#f2cc8f]/20">
             <iframe :src="getEmbedUrlVideo(data.videoPrewedding)" class="absolute inset-0 w-full h-full" frameborder="0" allowfullscreen></iframe>
+          </div>
+          <div v-else class="max-w-md mx-auto bg-white/80 rounded-3xl p-8 text-center border border-dashed border-[#e07a5f]/40 text-xs text-gray-500">
+            Tempel tautan YouTube Prewedding di tab Media untuk menampilkan pemutar video di sini.
           </div>
         </div>
       </section>
 
       <!-- MENU -->
-      <section v-if="data.menu?.items?.length && isSectionEnabled('menu')" class="py-16 md:py-24 px-6 bg-white/40">
+      <section v-if="isSectionEnabled('menu') && (data.menu?.items?.length || isPreviewMode)" class="py-16 md:py-24 px-6 bg-white/40">
         <div class="max-w-3xl mx-auto text-center">
-          <h2 class="text-3xl font-playfair italic text-[#3d405b] mb-8" v-observe>{{ data.menu.title || 'Menu Hidangan' }}</h2>
+          <h2 class="text-3xl font-playfair italic text-[#3d405b] mb-8" v-observe>{{ data.menu?.title || 'Menu Hidangan' }}</h2>
           <div class="grid gap-4 md:grid-cols-2">
-            <div v-for="(item, idx) in data.menu.items" :key="idx"
+            <div v-for="(item, idx) in (data.menu?.items?.length ? data.menu.items : ['Hidangan Pembuka', 'Hidangan Utama'])" :key="idx"
               class="bg-[#f4f1ea] p-5 rounded-[2rem] border border-[#f2cc8f]/30 text-left" v-observe>
               <h4 class="text-sm md:text-base font-medium text-[#3d405b]">{{ item.name || item }}</h4>
             </div>
@@ -337,12 +343,12 @@
       </section>
 
       <!-- GIFT -->
-      <section v-if="isSectionEnabled('gift') && (data.bankAccounts?.length || data.eWalletLink?.length || data.qrisImageUrl || data.designSettings?.qrisImageUrl || data.giftSettings?.qrisImageUrl)" id="gift" class="py-16 md:py-24 px-6 text-center bg-[#f4f1ea]">
+      <section v-if="isSectionEnabled('gift') && (data.bankAccounts?.length || data.eWalletLink?.length || data.qrisImageUrl || data.designSettings?.qrisImageUrl || data.giftSettings?.qrisImageUrl || isPreviewMode)" id="gift" class="py-16 md:py-24 px-6 text-center bg-[#f4f1ea]">
         <h2 class="text-3xl font-playfair italic text-[#3d405b] mb-2" v-observe>Wedding Gift</h2>
         <p class="text-gray-400 mb-12 max-w-md mx-auto text-xs md:text-sm leading-relaxed">Your presence is enough for us, but if you wish to give a gift, you can use:</p>
 
         <div class="flex flex-wrap justify-center gap-8 max-w-5xl mx-auto">
-          <div v-for="(bank, idx) in data.bankAccounts" :key="idx"
+          <div v-for="(bank, idx) in (data.bankAccounts?.length ? data.bankAccounts : (isPreviewMode ? [{ bankName: 'BCA', accountNumber: '1234567890', accountName: data.brideName || 'Mempelai' }] : []))" :key="idx"
             class="bg-white p-8 rounded-[2.5rem] w-full sm:w-[320px] shadow-sm hover:shadow-xl transition-all border border-white" v-observe>
             <div class="h-10 flex items-center justify-center mb-6 text-[#e07a5f] font-bold text-xl tracking-widest uppercase font-playfair">
               {{ bank.bankName }}
@@ -387,6 +393,7 @@ import WatermarkBadge from '@/components/invitation/WatermarkBadge.vue'
 import DressCodeSwatches from '@/components/invitation/DressCodeSwatches.vue'
 import QrisGiftCard from '@/components/invitation/QrisGiftCard.vue'
 import { createGuestMessage } from '@/api/guestMessage'
+import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
 import { useToast } from 'vue-toastification'
 const toast = useToast()
 
@@ -456,10 +463,7 @@ function getEmbedUrlVideo(url) {
   return url
 }
 
-const isSectionEnabled = (key) => {
-  if (data.value.selectedSections === undefined || data.value.selectedSections === null) return true
-  return data.value.selectedSections.includes(key)
-}
+const isSectionEnabled = (key) => checkSectionEnabled(data.value, key)
 
 const activeSection = ref('home')
 

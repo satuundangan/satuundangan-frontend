@@ -225,7 +225,7 @@
 
         <!-- 2. QUOTE SECTION -->
         <section
-          v-if="isSectionEnabled('quote')"
+          v-if="isBuiltInOrEnabled('quote')"
           class="snap-start relative min-h-[100svh] w-full flex flex-col items-center justify-center pt-8 pb-32 md:pt-12 md:pb-24 text-center px-8 bg-[#011a12] border-y border-[#d4af37]/10"
           v-observe
         >
@@ -632,7 +632,7 @@
 
         <!-- 7. GALLERY SECTION -->
         <section
-          v-if="isSectionEnabled('gallery') && galleryImages.length"
+          v-if="isSectionEnabled('gallery') && (galleryImages.length || isPreviewMode)"
           id="gallery"
           class="snap-start relative min-h-[100svh] w-full flex flex-col items-center justify-center pt-8 pb-32 md:pt-12 md:pb-24 px-6 bg-[#022b1d] overflow-hidden"
           v-observe
@@ -927,6 +927,7 @@ import DressCodeSwatches from '@/components/invitation/DressCodeSwatches.vue'
 import QrisGiftCard from '@/components/invitation/QrisGiftCard.vue'
 import GiftRegistryCard from '@/components/invitation/GiftRegistryCard.vue'
 import { createGuestMessage, getGuestMessagesByInvitationId } from '@/api/guestMessage'
+import { isBuiltInOrEnabled as checkBuiltInOrEnabled, isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
 import { useToast } from 'vue-toastification'
 
 const props = defineProps({
@@ -987,7 +988,7 @@ const navItems = computed(() => {
   return items.filter((item) => {
     if (item.id === 'home') return true
     if (item.id === 'story') return isSectionEnabled('love-story') && (data.value.loveStory?.length > 0 || isPreviewMode.value)
-    if (item.id === 'gallery') return isSectionEnabled('gallery') && data.value.galleryImages?.length > 0
+    if (item.id === 'gallery') return isSectionEnabled('gallery') && (data.value.galleryImages?.length > 0 || isPreviewMode.value)
     return isSectionEnabled(item.id)
   })
 })
@@ -1138,8 +1139,10 @@ function formatTime(dateStr) {
     : date.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
 }
 function isSectionEnabled(key) {
-  if (data.value.selectedSections === undefined || data.value.selectedSections === null) return true
-  return data.value.selectedSections.includes(key)
+  return checkSectionEnabled(data.value, key)
+}
+function isBuiltInOrEnabled(key) {
+  return checkBuiltInOrEnabled(data.value, key)
 }
 function formatInstagramUrl(handle) {
   return handle ? `https://instagram.com/${handle.replace('@', '')}` : '#'

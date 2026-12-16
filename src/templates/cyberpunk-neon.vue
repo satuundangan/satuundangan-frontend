@@ -212,7 +212,7 @@
       </section>
 
       <!-- DRESS CODE -->
-      <section v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length)" class="py-16 px-4 bg-[#0a0a12]/80 border-t border-white/5 text-center" v-observe>
+      <section v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length || isPreviewMode)" class="py-16 px-4 bg-[#0a0a12]/80 border-t border-white/5 text-center" v-observe>
         <div class="max-w-md mx-auto space-y-4 p-8 border border-[#00f0ff]/30 bg-[#050508] relative">
           <div class="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-[#00f0ff]"></div>
           <div class="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-[#00f0ff]"></div>
@@ -224,7 +224,7 @@
       </section>
 
       <!-- GALLERY -->
-      <section id="gallery" v-if="isSectionEnabled('gallery') && galleryImages.length" class="py-16 md:py-24 px-4">
+      <section id="gallery" v-if="isSectionEnabled('gallery') && (galleryImages.length || isPreviewMode)" class="py-16 md:py-24 px-4">
         <div class="max-w-7xl mx-auto space-y-16">
           <div class="text-center space-y-4" v-observe>
             <p class="text-[10px] font-mono uppercase tracking-[0.5em] text-[#facc15]">> Logs</p>
@@ -320,6 +320,7 @@
 </template>
 
 <script setup>
+import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap')
@@ -372,22 +373,7 @@ const allNavItems = [
   { id: 'rsvp', label: 'RSVP', icon: 'fa-solid fa-satellite-dish', key: 'rsvp' }
 ]
 
-const isSectionEnabled = (key) => {
-  if (!activeSections.value) return true
-  const aliasMap = {
-    couple: ['couple', 'photoCouple'],
-    event: ['event', 'event-details', 'map'],
-    hero: ['hero', 'cover'],
-    'love-story': ['love-story', 'story'],
-    'dress-code': ['dress-code', 'dressCode'],
-    'extended-family': ['extended-family', 'turut-mengundang'],
-    video: ['video', 'video-prewedding'],
-    'live-streaming': ['live-streaming', 'live-stream']
-  }
-  const aliases = aliasMap[key] || [key]
-  const section = activeSections.value.find(s => aliases.includes(s.key))
-  return section ? (section.is_enabled !== false) : false
-}
+const isSectionEnabled = (key) => checkSectionEnabled(data.value, key)
 
 const navItems = computed(() => {
   if (!activeSections.value) return allNavItems

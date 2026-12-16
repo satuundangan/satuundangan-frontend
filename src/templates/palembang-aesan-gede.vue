@@ -697,7 +697,7 @@
       </section>
 
       <!-- DRESS CODE / TATA BUSANA -->
-      <section v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length)" class="py-16 px-6 bg-[#140205] border-t border-[#d4af37]/25 text-center" v-observe>
+      <section v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length || isPreviewMode)" class="py-16 px-6 bg-[#140205] border-t border-[#d4af37]/25 text-center" v-observe>
         <div class="max-w-md mx-auto space-y-4 p-6 border border-[#d4af37]/35 rounded-2xl bg-[#28050b]/80 shadow-xl">
           <div class="text-[#d4af37]"><i class="fa-solid fa-shirt text-2xl"></i></div>
           <h3 class="text-xl font-serif text-[#fbf8ee]">Tata Busana / Dress Code</h3>
@@ -1021,6 +1021,7 @@
 </template>
 
 <script setup>
+import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap')
@@ -1066,26 +1067,7 @@ const rsvp = ref({
 const guestMessages = ref([])
 
 // Section normalization
-function isSectionEnabled(key) {
-  const sections = data.value.selectedSections
-  if (sections === undefined || sections === null) return true
-  if (!Array.isArray(sections)) return true
-  const aliasMap = {
-    couple: ['couple', 'photoCouple'],
-    event: ['event', 'event-details', 'map'],
-    hero: ['hero', 'cover'],
-    'love-story': ['love-story', 'story'],
-    'dress-code': ['dress-code', 'dressCode'],
-    'extended-family': ['extended-family', 'turut-mengundang'],
-    video: ['video', 'video-prewedding'],
-    'live-streaming': ['live-streaming', 'live-stream'],
-    gift: ['gift', 'amplop', 'kado'],
-    rsvp: ['rsvp', 'guestbook', 'wishes'],
-    gallery: ['gallery', 'galeri', 'photos'],
-  }
-  const aliases = aliasMap[key] || [key]
-  return aliases.some((a) => sections.includes(a))
-}
+const isSectionEnabled = (key) => checkSectionEnabled(data.value, key)
 
 const groomShortName = computed(() => {
   if (data.value.groomShortName) return data.value.groomShortName

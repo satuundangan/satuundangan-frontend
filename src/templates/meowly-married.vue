@@ -293,7 +293,7 @@
           </div>
 
           <!-- Dress Code -->
-          <div v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length)" class="mt-24 text-center space-y-4">
+          <div v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length || isPreviewMode)" class="mt-24 text-center space-y-4">
              <h3 class="text-[10px] uppercase tracking-[0.25em] font-black text-[#2a2221]">*dress* CODE</h3>
              <div v-if="data.dressCode" class="bg-white px-8 py-5 border border-[#e6dfd5] shadow-sm inline-flex items-center gap-3">
                 <i class="fa-solid fa-shirt text-[#8a7e72]"></i>
@@ -305,7 +305,7 @@
       </section>
 
       <!-- GALLERY SECTION -->
-      <section id="gallery" v-if="isSectionEnabled('gallery') && galleryImages.length" class="relative py-36 px-6 bg-[#fcfaf7] z-20">
+      <section id="gallery" v-if="isSectionEnabled('gallery') && (galleryImages.length || isPreviewMode)" class="relative py-36 px-6 bg-[#fcfaf7] z-20">
         <div class="max-w-6xl mx-auto space-y-16 relative z-20">
           <div class="text-center">
             <span class="text-[9px] uppercase tracking-[0.3em] text-[#8a7e72] font-black block">🐾 *our* GALLERY</span>
@@ -428,6 +428,7 @@
 </template>
 
 <script setup>
+import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600;700;900&display=swap')
@@ -639,10 +640,7 @@ function initScrollSpy() {
   })
 }
 
-const isSectionEnabled = (key) => {
-  if (data.value.selectedSections === undefined || data.value.selectedSections === null) return true
-  return data.value.selectedSections.includes(key)
-}
+const isSectionEnabled = (key) => checkSectionEnabled(data.value, key)
 
 function getMusicUrl(choice) {
   if (!choice) return '/audio/wedding-acoustic-morning.mp3'

@@ -1045,6 +1045,7 @@
 </template>
 
 <script setup>
+import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Patrick+Hand&family=Nunito:wght@400;600;700;800&display=swap')
@@ -1061,21 +1062,7 @@ const props = defineProps({
 })
 
 // Section Toggle Checker for Studio Editor
-function isSectionEnabled(key) {
-  if (!props.data?.selectedSections || !Array.isArray(props.data.selectedSections)) {
-    return true
-  }
-  const list = props.data.selectedSections
-  if (key === 'story' || key === 'love-story') return list.includes('love-story') || list.includes('story')
-  if (key === 'couple' || key === 'mempelai') return list.includes('couple') || list.includes('mempelai')
-  if (key === 'event' || key === 'acara') return list.includes('event') || list.includes('acara') || list.includes('map')
-  if (key === 'gift') return list.includes('gift') || list.includes('digital-envelope')
-  if (key === 'wishes' || key === 'guestbook') return list.includes('wishes') || list.includes('guestbook')
-  if (key === 'video') return list.includes('video') || list.includes('video-prewedding')
-  if (key === 'extended-family') return list.includes('extended-family') || list.includes('turut-mengundang')
-  if (key === 'live-streaming') return list.includes('live-streaming') || list.includes('live-stream')
-  return list.includes(key)
-}
+const isSectionEnabled = (key) => checkSectionEnabled(props.data, key)
 
 // Core Fields & Fallbacks
 const guestName = computed(() => props.data?.guestName || 'Tamu Undangan')
