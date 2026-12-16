@@ -525,6 +525,7 @@ const navItems = computed(() => {
   return items.filter(item => {
     if (item.id === 'home') return true
     if (item.id === 'story') return isSectionEnabled('love-story') && (data.value.loveStory?.length > 0 || isPreviewMode.value)
+    if (item.id === 'gallery') return isSectionEnabled('gallery') && (galleryImages.value.length > 0 || isPreviewMode.value)
     return isSectionEnabled(item.key)
   })
 })
