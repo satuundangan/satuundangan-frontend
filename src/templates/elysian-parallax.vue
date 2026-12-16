@@ -220,7 +220,7 @@
           <div class="relative w-56 sm:w-64 md:w-72 aspect-[3/4] mb-8 group" v-observe>
             <!-- Golden Arch Frame SVG Overlay -->
             <img
-              src="/assets/images/elysian/arch-frame-gold.svg"
+              src="/assets/images/elysian/arch-frame-gold.svg?v=2"
               alt=""
               class="absolute -inset-3 w-[calc(100%+24px)] h-[calc(100%+24px)] z-20 pointer-events-none drop-shadow-[0_12px_24px_rgba(0,0,0,0.7)]"
             />
@@ -331,7 +331,7 @@
             <div class="flex flex-col items-center text-center space-y-6" v-observe>
               <div class="relative w-64 h-80 group">
                 <img
-                  src="/assets/images/elysian/arch-frame-gold.svg"
+                  src="/assets/images/elysian/arch-frame-gold.svg?v=2"
                   alt=""
                   class="absolute -inset-2.5 w-[calc(100%+20px)] h-[calc(100%+20px)] z-20 pointer-events-none drop-shadow-lg"
                 />
@@ -372,7 +372,7 @@
             <div class="flex flex-col items-center text-center space-y-6" v-observe>
               <div class="relative w-64 h-80 group">
                 <img
-                  src="/assets/images/elysian/arch-frame-gold.svg"
+                  src="/assets/images/elysian/arch-frame-gold.svg?v=2"
                   alt=""
                   class="absolute -inset-2.5 w-[calc(100%+20px)] h-[calc(100%+20px)] z-20 pointer-events-none drop-shadow-lg"
                 />
