@@ -168,7 +168,7 @@
       </section>
 
       <!-- EXTENDED FAMILY -->
-      <section v-if="isSectionEnabled('extended-family') && data.extendedFamily?.length" class="py-16 md:py-24 px-6 bg-white border-y border-gray-100">
+      <section v-if="isSectionEnabled('extended-family') && (data.extendedFamily?.length || isPreviewMode)" class="py-16 md:py-24 px-6 bg-white border-y border-gray-100">
          <div class="max-w-5xl mx-auto space-y-16" v-observe>
             <div class="text-center space-y-2">
                <h2 class="text-3xl md:text-5xl font-playfair font-black uppercase tracking-tighter">In Association With</h2>
@@ -226,7 +226,7 @@
             </div>
 
             <!-- DRESS CODE -->
-            <div v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length)" class="border-t border-white/10 pt-10 text-center md:text-left space-y-6" v-observe>
+            <div v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length || isPreviewMode)" class="border-t border-white/10 pt-10 text-center md:text-left space-y-6" v-observe>
                <span class="text-[8px] md:text-[10px] uppercase tracking-[0.4em] md:tracking-[0.5em] text-gray-500 font-black">Wardrobe</span>
                <h3 class="text-2xl md:text-4xl font-playfair font-bold uppercase tracking-widest italic text-gray-400">Dress Code</h3>
                <p v-if="data.dressCode" class="text-xs md:text-lg font-bold uppercase tracking-[0.2em]">{{ data.dressCode }}</p>
@@ -234,7 +234,7 @@
             </div>
 
             <!-- LIVE STREAMING -->
-            <div v-if="isSectionEnabled('live-streaming') && data.liveStreamingUrl" class="border-t border-white/10 pt-10 text-center" v-observe>
+            <div v-if="isSectionEnabled('live-streaming') && (data.liveStreamingLink || data.liveStreamingUrl || isPreviewMode)" class="border-t border-white/10 pt-10 text-center" v-observe>
                <p class="text-[8px] md:text-[10px] uppercase tracking-[0.5em] text-gray-500 font-black mb-6">Online Premiere</p>
                <a :href="data.liveStreamingUrl" target="_blank" class="inline-block px-12 py-5 bg-white text-black font-black uppercase tracking-[0.4em] text-xs hover:bg-gray-200 transition-all">
                   Join Virtual Event
@@ -245,7 +245,7 @@
       </section>
 
       <!-- GALLERY -->
-      <section id="gallery" v-if="isSectionEnabled('gallery') && galleryImages.length" class="py-16 md:py-24 px-4 bg-white">
+      <section id="gallery" v-if="isSectionEnabled('gallery') && (galleryImages.length || isPreviewMode)" class="py-16 md:py-24 px-4 bg-white">
         <div class="max-w-7xl mx-auto space-y-12 md:space-y-20">
           <div class="flex items-end justify-between border-b-2 md:border-b-4 border-black pb-6 md:pb-10" v-observe>
             <h2 class="text-3xl md:text-5xl font-playfair font-black uppercase leading-none tracking-tighter shrink-0">Gallery</h2>
@@ -343,6 +343,7 @@
 </template>
 
 <script setup>
+import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;700;900&display=swap')
@@ -422,10 +423,7 @@ function getEmbedUrlVideo(url) {
   return url
 }
 
-const isSectionEnabled = (key) => {
-  if (data.value.selectedSections === undefined || data.value.selectedSections === null) return true
-  return data.value.selectedSections.includes(key)
-}
+const isSectionEnabled = (key) => checkSectionEnabled(data.value, key)
 
 const activeSection = ref('home')
 

@@ -592,7 +592,7 @@
           </div>
 
           <div
-            v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length)"
+            v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length || isPreviewMode)"
             class="mt-12 text-center"
             v-observe
           >
@@ -710,7 +710,7 @@
 
       <!-- GALLERY -->
       <section
-        v-if="isSectionEnabled('gallery') && galleryImages.length"
+        v-if="isSectionEnabled('gallery') && (galleryImages.length || isPreviewMode)"
         id="gallery"
         class="py-16 md:py-24 px-6"
         :style="sectionBg('gallery')"
@@ -816,7 +816,7 @@
 
       <!-- MENU MAKANAN -->
       <section
-        v-if="isSectionEnabled('menu') && data.menu?.items?.length"
+        v-if="isSectionEnabled('menu') && (data.menu?.items?.length || isPreviewMode)"
         class="py-16 md:py-24 px-6 text-center"
         :style="sectionBg('menu')"
       >
@@ -1044,6 +1044,7 @@
 </template>
 
 <script setup>
+import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import MusicControl from '@/components/invitation/MusicControl.vue'
 import GalleryInvitation from '@/components/invitation/GalleryInvitation.vue'
@@ -1314,14 +1315,7 @@ function initScrollSpy() {
 }
 
 // --- Section visibility ---
-function isSectionEnabled(key) {
-  if (data.value.selectedSections === undefined || data.value.selectedSections === null) return true
-  if (!Array.isArray(data.value.selectedSections)) return true
-  return data.value.selectedSections.some((section) => {
-    const sectionKey = typeof section === 'string' ? section : section?.key || section?.section?.key
-    return sectionKey === key
-  })
-}
+const isSectionEnabled = (key) => checkSectionEnabled(data.value, key)
 
 // --- Music ---
 function getMusicUrl(choice) {

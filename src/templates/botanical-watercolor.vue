@@ -273,7 +273,7 @@
           </div>
 
           <!-- DRESS CODE -->
-          <div v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length)" class="pt-8 text-center" v-observe>
+          <div v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length || isPreviewMode)" class="pt-8 text-center" v-observe>
              <h3 class="font-serif text-lg md:text-xl text-[#3e4d3e] mb-4 italic">Dress Code</h3>
              <div class="bg-white p-6 rounded-[2rem] border border-[#dce5db] inline-block px-10 shadow-sm max-w-md w-full">
                 <i class="fa-solid fa-shirt text-[#c5a059] text-xl mb-3 block"></i>
@@ -283,7 +283,7 @@
           </div>
 
           <!-- LIVE STREAMING -->
-          <div v-if="isSectionEnabled('live-streaming') && data.liveStreamingUrl" class="pt-8 text-center" v-observe>
+          <div v-if="isSectionEnabled('live-streaming') && (data.liveStreamingLink || data.liveStreamingUrl || isPreviewMode)" class="pt-8 text-center" v-observe>
              <a :href="data.liveStreamingUrl" target="_blank" class="inline-flex items-center gap-4 px-10 py-4 bg-[#3e4d3e] text-white rounded-full hover:bg-[#657b62] transition-all shadow-xl hover:-translate-y-1">
                 <i class="fa-solid fa-tower-broadcast animate-pulse"></i>
                 <span class="text-xs font-bold uppercase tracking-widest">Saksikan Virtual Wedding</span>
@@ -300,7 +300,7 @@
       </section>
 
       <!-- GALLERY -->
-      <section id="gallery" v-if="isSectionEnabled('gallery') && galleryImages.length" class="py-24 px-4 bg-[#3e4d3e]">
+      <section id="gallery" v-if="isSectionEnabled('gallery') && (galleryImages.length || isPreviewMode)" class="py-24 px-4 bg-[#3e4d3e]">
         <div class="text-center mb-12" v-observe>
           <h2 class="font-script text-3xl md:text-5xl text-[#eef2ee] mb-2">Galeri Momen</h2>
           <div class="w-16 h-px bg-[#a3b6a0] mx-auto"></div>
@@ -367,7 +367,7 @@
       </section>
 
       <!-- VIDEO PREWEDDING -->
-      <section v-if="data.videoPrewedding && isSectionEnabled('video')" class="py-24 px-6 bg-[#fdfbf7]">
+      <section v-if="isSectionEnabled('video') && (data.videoPrewedding || isPreviewMode)" class="py-24 px-6 bg-[#fdfbf7]">
         <div class="max-w-4xl mx-auto text-center">
           <h2 class="font-script text-4xl md:text-5xl text-[#4e604d] mb-10" v-observe>Video Prewedding</h2>
           <div class="relative w-full aspect-video rounded-3xl overflow-hidden shadow-2xl border border-[#dce5db]">
@@ -377,7 +377,7 @@
       </section>
 
       <!-- MENU -->
-      <section v-if="data.menu?.items?.length && isSectionEnabled('menu')" class="py-24 px-6 bg-white">
+      <section v-if="isSectionEnabled('menu') && (data.menu?.items?.length || isPreviewMode)" class="py-24 px-6 bg-white">
         <div class="max-w-3xl mx-auto text-center">
           <h2 class="font-script text-4xl md:text-5xl text-[#4e604d] mb-10" v-observe>{{ data.menu.title || 'Menu Hidangan' }}</h2>
           <div class="grid gap-4 md:grid-cols-2">
@@ -451,6 +451,7 @@
 </template>
 
 <script setup>
+import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap')
@@ -532,10 +533,7 @@ function getEmbedUrlVideo(url) {
   return url
 }
 
-const isSectionEnabled = (key) => {
-  if (data.value.selectedSections === undefined || data.value.selectedSections === null) return true
-  return data.value.selectedSections.includes(key)
-}
+const isSectionEnabled = (key) => checkSectionEnabled(data.value, key)
 
 const activeSection = ref('home')
 

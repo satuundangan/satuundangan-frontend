@@ -1005,6 +1005,7 @@
 </template>
 
 <script setup>
+import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Mr+Dafoe&display=swap')
@@ -1070,32 +1071,7 @@ const brideFirstName = computed(() => {
 })
 
 // Section Visibility Engine (Studio Editor Compatible)
-function isSectionEnabled(key) {
-  const sections = data.value.selectedSections || data.value.sections
-  if (sections === undefined || sections === null) return true
-  if (!Array.isArray(sections)) return true
-
-  if (sections.length > 0 && typeof sections[0] === 'object') {
-    const target = sections.find((s) => s.key === key || s.section?.key === key)
-    if (target) return target.isEnabled !== false
-  }
-
-  const aliasMap = {
-    quote: ['quote', 'pembuka', 'ayat'],
-    couple: ['couple', 'mempelai', 'photoCouple'],
-    event: ['event', 'event-details', 'map', 'acara', 'lokasi'],
-    rundown: ['rundown', 'jadwal', 'acara', 'itinerary'],
-    'love-story': ['love-story', 'story', 'cerita'],
-    gallery: ['gallery', 'galeri', 'foto'],
-    'dress-code': ['dress-code', 'dressCode'],
-    rsvp: ['rsvp', 'konfirmasi'],
-    wishes: ['wishes', 'guestbook', 'doa', 'ucapan'],
-    gift: ['gift', 'digital-envelope', 'tanda-kasih', 'rek', 'hadiah'],
-    'extended-family': ['extended-family', 'turut-mengundang', 'keluarga'],
-  }
-  const aliases = aliasMap[key] || [key]
-  return aliases.some((a) => sections.includes(a))
-}
+const isSectionEnabled = (key) => checkSectionEnabled(data.value, key)
 
 // Bottom Navigation items matching standard SatuUndangan templates
 const allNavItems = [

@@ -10,6 +10,7 @@ import { getTemplateDesignBySlug } from '@/api/templateDesign'
 import GuestTriviaAndSongDock from '@/components/invitation/GuestTriviaAndSongDock.vue'
 import { analytics } from '@/api/analytics'
 import { featuresFor } from '@/config/packageFeatures'
+import { normalizeTemplateData } from '@/utils/templateSections'
 import {
   onMounted,
   onUnmounted,
@@ -175,7 +176,7 @@ onMounted(async () => {
         newData.selectedSections = payload.selectedSections
       }
       
-      invitationData.value = newData
+      invitationData.value = normalizeTemplateData(newData)
       loading.value = false // Ensure we stop loading when data is received
     }
   })
@@ -471,7 +472,7 @@ onMounted(async () => {
     
     // Final check before setting data
     if (!isLiveSyncActive.value) {
-       invitationData.value = data
+       invitationData.value = normalizeTemplateData(data)
        applyInvitationTitle()
     }
   } catch (err) {

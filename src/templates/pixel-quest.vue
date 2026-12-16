@@ -375,7 +375,7 @@
           </div>
           
           <!-- DRESS CODE SECTION -->
-          <div v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length)" class="retro-border p-8 text-center max-w-xl mx-auto bg-slate-900 border-rose-500 space-y-4" v-observe>
+          <div v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length || isPreviewMode)" class="retro-border p-8 text-center max-w-xl mx-auto bg-slate-900 border-rose-500 space-y-4" v-observe>
             <h4 class="font-pixel-title text-sm mb-4 text-rose-500 uppercase tracking-widest">THE DRESS CODE</h4>
             <p v-if="data.dressCode" class="text-2xl text-white font-bold mb-2">"{{ data.dressCode }}"</p>
             <DressCodeSwatches :colors="data.designSettings?.dressCodeColors || data.dressCodeColors" />
@@ -387,7 +387,7 @@
         </section>
 
         <!-- GALLERY SECTION -->
-        <section id="gallery" v-if="isSectionEnabled('gallery') && galleryImages.length" class="space-y-8">
+        <section id="gallery" v-if="isSectionEnabled('gallery') && (galleryImages.length || isPreviewMode)" class="space-y-8">
           <div class="text-center" v-observe>
             <h2 class="font-pixel-title text-lg text-cyan-400 uppercase tracking-widest">OUR MOMENTS</h2>
             <p class="text-gray-400 text-xl mt-2">Koleksi kenangan dalam resolusi terbaik (Captured Memories)</p>
@@ -544,6 +544,7 @@
 </template>
 
 <script setup>
+import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=VT323&display=swap')
@@ -783,10 +784,7 @@ function formatTime(dateStr) {
     : date.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
 }
 
-function isSectionEnabled(key) {
-  if (data.value.selectedSections === undefined || data.value.selectedSections === null) return true
-  return data.value.selectedSections.includes(key)
-}
+const isSectionEnabled = (key) => checkSectionEnabled(data.value, key)
 
 function formatInstagramUrl(handle) {
   return handle ? `https://instagram.com/${handle.replace('@', '')}` : '#'
