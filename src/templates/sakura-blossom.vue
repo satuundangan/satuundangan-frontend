@@ -128,7 +128,7 @@
           </p>
 
           <!-- Countdown -->
-          <div class="flex justify-center gap-4 md:gap-6 mt-16">
+          <div v-if="isBuiltInOrEnabled('countdown')" class="flex justify-center gap-4 md:gap-6 mt-16">
             <div
               v-for="(val, label) in countdown"
               :key="label"
@@ -144,13 +144,13 @@
       </section>
 
       <!-- QUOTE -->
-      <section class="py-16 md:py-24 px-6 bg-white/40" v-observe>
+      <section v-if="isBuiltInOrEnabled('quote') && (data.quoteText || data.quote || isPreviewMode)" class="py-16 md:py-24 px-6 bg-white/40" v-observe>
         <div class="max-w-2xl mx-auto text-center border-l-4 border-[#ffb6c1] pl-8">
           <p class="text-xl md:text-3xl text-[#5e3a45] italic leading-snug font-shippori mb-6">
-            "{{ data.quoteText }}"
+            "{{ data.quoteText || data.quote || 'Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup agar kamu merasa tenteram di sampingnya.' }}"
           </p>
-          <p class="text-xs font-bold text-[#d6336c] tracking-[0.2em] uppercase">
-            — {{ data.quoteSource }}
+          <p v-if="data.quoteSource || isPreviewMode" class="text-xs font-bold text-[#d6336c] tracking-[0.2em] uppercase">
+            — {{ data.quoteSource || 'QS. Ar-Rum: 21' }}
           </p>
         </div>
       </section>
@@ -300,14 +300,14 @@
 
       <!-- EXTENDED FAMILY -->
       <section
-        v-if="isSectionEnabled('extended-family') && data.extendedFamily?.length"
+        v-if="isSectionEnabled('extended-family') && (extendedFamilyList.length || isPreviewMode)"
         class="py-16 md:py-24 px-6 bg-white/40 text-center border-y border-[#ffb6c1]/30"
       >
         <div class="max-w-4xl mx-auto space-y-12" v-observe>
           <h3 class="text-2xl md:text-4xl font-shippori italic text-[#5e3a45]">Keluarga Besar</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             <div
-              v-for="(person, idx) in data.extendedFamily"
+              v-for="(person, idx) in (extendedFamilyList.length ? extendedFamilyList : ['Keluarga Besar Mempelai Pria', 'Keluarga Besar Mempelai Wanita'])"
               :key="idx"
               class="p-6 bg-[#fff8fa] rounded-[2rem] text-sm text-[#5e3a45] font-medium tracking-wide"
             >
@@ -390,26 +390,26 @@
 
           <!-- DRESS CODE -->
           <div
-            v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length)"
+            v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length || isPreviewMode)"
             class="mt-20 text-center space-y-6"
             v-observe
           >
             <h3 class="text-sm uppercase tracking-[0.3em] font-bold text-[#ffb6c1]">Dress Code</h3>
-            <div v-if="data.dressCode" class="p-8 border border-white/10 rounded-[3rem] inline-block px-12">
+            <div v-if="data.dressCode || isPreviewMode" class="p-8 border border-white/10 rounded-[3rem] inline-block px-12">
               <i class="fa-solid fa-shirt text-[#ffb6c1] text-2xl mb-4 block"></i>
-              <p class="text-white text-sm font-medium">{{ data.dressCode }}</p>
+              <p class="text-white text-sm font-medium">{{ data.dressCode || 'Pastel / Sakura Pink & Putih' }}</p>
             </div>
             <DressCodeSwatches :colors="data.designSettings?.dressCodeColors || data.dressCodeColors" />
           </div>
 
           <!-- LIVE STREAMING -->
           <div
-            v-if="isSectionEnabled('live-streaming') && data.liveStreamingUrl"
+            v-if="isSectionEnabled('live-streaming') && (data.liveStreamingLink || data.liveStreamingUrl || isPreviewMode)"
             class="mt-20 text-center"
             v-observe
           >
             <a
-              :href="data.liveStreamingUrl"
+              :href="data.liveStreamingLink || data.liveStreamingUrl || '#'"
               target="_blank"
               class="inline-flex items-center gap-4 px-12 py-5 bg-[#ffb6c1] text-[#4a2530] rounded-full hover:bg-white transition-all shadow-2xl hover:-translate-y-1"
             >
@@ -434,7 +434,7 @@
       <!-- GALLERY -->
       <section
         id="gallery"
-        v-if="isSectionEnabled('gallery') && galleryImages.length"
+        v-if="isSectionEnabled('gallery') && (galleryImages.length || isPreviewMode)"
         class="py-16 md:py-24 px-4 bg-[#fff8fa]"
       >
         <div class="max-w-6xl mx-auto">
@@ -447,7 +447,10 @@
             </h2>
             <SakuraFlower class="w-8 h-8 text-[#ffb6c1]" />
           </div>
-          <GalleryInvitation :items="galleryImages" />
+          <GalleryInvitation v-if="galleryImages.length" :items="galleryImages" />
+          <div v-else class="max-w-md mx-auto bg-white/80 rounded-3xl p-8 text-center border border-dashed border-[#ffb6c1]/60 text-xs text-[#a9788a]">
+            Foto galeri yang Anda unggah di tab Media akan tampil di sini.
+          </div>
         </div>
       </section>
 
@@ -526,7 +529,7 @@
 
       <!-- VIDEO PREWEDDING -->
       <section
-        v-if="data.videoPrewedding && isSectionEnabled('video')"
+        v-if="isSectionEnabled('video') && (data.videoPrewedding || isPreviewMode)"
         class="py-16 md:py-24 px-6 bg-[#fff8fa]"
       >
         <div class="max-w-4xl mx-auto text-center">
@@ -534,6 +537,7 @@
             Video Prewedding
           </h2>
           <div
+            v-if="data.videoPrewedding"
             class="relative w-full aspect-video rounded-3xl overflow-hidden shadow-2xl border border-[#ffb6c1]/30"
           >
             <iframe
@@ -543,21 +547,24 @@
               allowfullscreen
             ></iframe>
           </div>
+          <div v-else class="max-w-md mx-auto bg-white/80 rounded-3xl p-8 text-center border border-dashed border-[#ffb6c1]/60 text-xs text-[#a9788a]">
+            Tempel tautan YouTube Prewedding di tab Media untuk menampilkan pemutar video di sini.
+          </div>
         </div>
       </section>
 
       <!-- MENU -->
       <section
-        v-if="data.menu?.items?.length && isSectionEnabled('menu')"
+        v-if="isSectionEnabled('menu') && (data.menu?.items?.length || isPreviewMode)"
         class="py-16 md:py-24 px-6 bg-white/40"
       >
         <div class="max-w-3xl mx-auto text-center">
           <h2 class="text-3xl font-shippori italic text-[#5e3a45] mb-10" v-observe>
-            {{ data.menu.title || 'Menu Hidangan' }}
+            {{ data.menu?.title || 'Menu Hidangan' }}
           </h2>
           <div class="grid gap-4 md:grid-cols-2">
             <div
-              v-for="(item, idx) in data.menu.items"
+              v-for="(item, idx) in (data.menu?.items?.length ? data.menu.items : ['Hidangan Pembuka', 'Hidangan Utama'])"
               :key="idx"
               class="bg-[#fff8fa] p-6 rounded-[2rem] border border-[#ffb6c1]/30 text-left"
               v-observe
@@ -568,9 +575,28 @@
         </div>
       </section>
 
+      <!-- DENAH LOKASI -->
+      <section
+        v-if="isSectionEnabled('denah') && (data.floorPlanImageUrl || data.denah || isPreviewMode)"
+        class="py-16 md:py-24 px-6 bg-white/50 text-center"
+      >
+        <div class="max-w-3xl mx-auto space-y-8" v-observe>
+          <h2 class="text-3xl font-shippori italic text-[#5e3a45]">Denah Lokasi</h2>
+          <img
+            v-if="data.floorPlanImageUrl || data.denah"
+            :src="data.floorPlanImageUrl || data.denah"
+            alt="Denah Lokasi Acara"
+            class="w-full max-w-2xl mx-auto rounded-3xl shadow-md border border-[#ffb6c1]/30 object-contain"
+          />
+          <div v-else class="max-w-md mx-auto bg-[#fff8fa] rounded-3xl p-8 text-center border border-dashed border-[#ffb6c1]/60 text-xs text-[#a9788a]">
+            Unggah gambar denah lokasi acara di tab Ekstra untuk menampilkannya di sini.
+          </div>
+        </div>
+      </section>
+
       <!-- GIFT -->
       <section
-        v-if="isSectionEnabled('gift') && (data.bankAccounts?.length || data.eWalletLink?.length || data.qrisImageUrl || data.designSettings?.qrisImageUrl || data.giftSettings?.qrisImageUrl)"
+        v-if="isSectionEnabled('gift') && (data.bankAccounts?.length || data.eWalletLink?.length || data.qrisImageUrl || data.designSettings?.qrisImageUrl || data.giftSettings?.qrisImageUrl || isPreviewMode)"
         id="gift"
         class="py-16 md:py-24 px-6 text-center bg-[#fff8fa]"
       >
@@ -584,7 +610,7 @@
 
         <div class="flex flex-wrap justify-center gap-8 max-w-5xl mx-auto">
           <div
-            v-for="(bank, idx) in data.bankAccounts"
+            v-for="(bank, idx) in (data.bankAccounts?.length ? data.bankAccounts : (isPreviewMode ? [{ bankName: 'BCA', accountNumber: '1234567890', accountName: data.brideName || 'Mempelai' }] : []))"
             :key="idx"
             class="bg-white p-10 rounded-[3rem] w-full sm:w-[320px] shadow-sm hover:shadow-xl transition-all border border-[#ffb6c1]/20"
             v-observe
@@ -711,6 +737,19 @@ const allNavItems = [
   { id: 'rsvp', label: 'RSVP', icon: 'fa-solid fa-envelope-open-text', key: 'rsvp' },
 ]
 
+const extendedFamilyList = computed(() => {
+  if (Array.isArray(data.value.extendedFamily) && data.value.extendedFamily.length > 0) {
+    return data.value.extendedFamily
+  }
+  if (typeof data.value.extendedFamilyText === 'string' && data.value.extendedFamilyText.trim()) {
+    return data.value.extendedFamilyText
+      .split(/,|\n/)
+      .map((s) => s.trim())
+      .filter(Boolean)
+  }
+  return []
+})
+
 const navItems = computed(() => {
   return allNavItems.filter((item) => {
     if (item.id === 'home') return true
@@ -718,7 +757,8 @@ const navItems = computed(() => {
       return (
         isSectionEnabled('love-story') && (data.value.loveStory?.length > 0 || isPreviewMode.value)
       )
-    if (item.id === 'gallery') return isSectionEnabled('gallery') && galleryImages.value.length > 0
+    if (item.id === 'gallery')
+      return isSectionEnabled('gallery') && (galleryImages.value.length > 0 || isPreviewMode.value)
     return isSectionEnabled(item.key)
   })
 })
@@ -735,8 +775,46 @@ function getEmbedUrlVideo(url) {
 }
 
 const isSectionEnabled = (key) => {
-  if (data.value.selectedSections === undefined || data.value.selectedSections === null) return true
-  return data.value.selectedSections.includes(key)
+  const sections = data.value.selectedSections || data.value.sections
+  if (sections === undefined || sections === null) return true
+  if (!Array.isArray(sections)) return true
+
+  if (sections.length > 0 && typeof sections[0] === 'object') {
+    const target = sections.find((s) => s.key === key || s.section?.key === key)
+    if (target) return target.isEnabled !== false && target.is_enabled !== false
+  }
+
+  const aliasMap = {
+    hero: ['hero', 'cover'],
+    countdown: ['countdown', 'hitung-mundur'],
+    quote: ['quote', 'pembuka', 'ayat'],
+    couple: ['couple', 'mempelai', 'photoCouple'],
+    event: ['event', 'event-details', 'map', 'acara', 'lokasi'],
+    'love-story': ['love-story', 'story', 'cerita'],
+    gallery: ['gallery', 'galeri', 'foto'],
+    'dress-code': ['dress-code', 'dressCode'],
+    'live-streaming': ['live-streaming', 'live-stream'],
+    video: ['video', 'video-prewedding'],
+    menu: ['menu', 'hidangan'],
+    denah: ['denah', 'floor-plan'],
+    rsvp: ['rsvp', 'konfirmasi'],
+    wishes: ['wishes', 'guestbook', 'doa', 'ucapan'],
+    gift: ['gift', 'digital-envelope', 'tanda-kasih', 'rek', 'hadiah'],
+    'extended-family': ['extended-family', 'turut-mengundang', 'keluarga'],
+  }
+  const aliases = aliasMap[key] || [key]
+  return aliases.some((a) => sections.includes(a))
+}
+
+// Built-in blocks (hero countdown, quote) stay visible if the template doesn't declare them as toggleable checkboxes
+const isBuiltInOrEnabled = (key) => {
+  const sections = data.value.sections
+  if (Array.isArray(sections) && sections.length > 0 && typeof sections[0] === 'object') {
+    const target = sections.find((s) => s.key === key || s.section?.key === key)
+    if (target) return target.isEnabled !== false && target.is_enabled !== false
+    return true
+  }
+  return isSectionEnabled(key)
 }
 
 // Countdown
@@ -745,20 +823,29 @@ let interval = null
 
 const vObserve = {
   mounted: (el) => {
+    const reveal = () => {
+      el.classList.remove('opacity-0', 'scale-95')
+      el.classList.add('opacity-100', 'scale-100')
+    }
+    if (isPreviewMode.value) {
+      reveal()
+      return
+    }
     el.classList.add('opacity-0', 'scale-95', 'transition-all', 'duration-[1.2s]', 'ease-out')
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            el.classList.remove('opacity-0', 'scale-95')
-            el.classList.add('opacity-100', 'scale-100')
+            reveal()
             observer.unobserve(el)
           }
         })
       },
-      { threshold: 0.1 },
+      { root: el.closest('#main-content') || null, threshold: 0.05 },
     )
     observer.observe(el)
+    // Fallback in case section is mounted dynamically inside an already-scrolled view
+    setTimeout(reveal, 900)
   },
 }
 
