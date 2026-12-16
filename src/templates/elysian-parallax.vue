@@ -543,7 +543,7 @@
       <!-- SECTION 5.5: DRESS CODE                                       -->
       <!-- ============================================================ -->
       <section
-        v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length)"
+        v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length || isPreviewMode)"
         class="py-16 px-6 bg-[#161d18] border-t border-[#dfb974]/20 text-center"
         v-observe
       >
@@ -802,6 +802,7 @@
 </template>
 
 <script setup>
+import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap')
@@ -906,30 +907,7 @@ function initParallaxEngine() {
 // ====================================================================
 // SECTION ENABLED CHECKER
 // ====================================================================
-function isSectionEnabled(key) {
-  const sections = data.value.selectedSections
-  if (sections === undefined || sections === null) return true
-  if (!Array.isArray(sections)) return true
-
-  const aliasMap = {
-    couple: ['couple', 'photoCouple'],
-    event: ['event', 'event-details', 'map'],
-    hero: ['hero', 'cover'],
-    'love-story': ['love-story', 'story'],
-    'dress-code': ['dress-code', 'dressCode'],
-    'extended-family': ['extended-family', 'turut-mengundang'],
-    video: ['video', 'video-prewedding'],
-    'live-streaming': ['live-streaming', 'live-stream'],
-    countdown: ['countdown', 'timer'],
-    gallery: ['gallery', 'galleryInvitation', 'photos'],
-    gift: ['gift', 'amplop', 'kado'],
-    rsvp: ['rsvp', 'guestbook', 'wishes', 'doa'],
-    quote: ['quote', 'ayat', 'doa']
-  }
-
-  const aliases = aliasMap[key] || [key]
-  return aliases.some((a) => sections.includes(a))
-}
+const isSectionEnabled = (key) => checkSectionEnabled(data.value, key)
 
 // ====================================================================
 // NAVIGATION ITEMS

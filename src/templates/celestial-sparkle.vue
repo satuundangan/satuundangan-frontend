@@ -179,7 +179,7 @@
       </section>
 
       <!-- EXTENDED FAMILY -->
-      <section v-if="isSectionEnabled('extended-family') && data.extendedFamily?.length" class="py-16 md:py-24 px-6 bg-[#030712] border-y border-white/5">
+      <section v-if="isSectionEnabled('extended-family') && (data.extendedFamily?.length || isPreviewMode)" class="py-16 md:py-24 px-6 bg-[#030712] border-y border-white/5">
          <div class="max-w-4xl mx-auto space-y-12" v-observe>
             <div class="text-center">
                <h3 class="text-2xl md:text-4xl font-cormorant text-white">With Deepest Gratitude</h3>
@@ -243,7 +243,7 @@
           </div>
 
           <!-- DRESS CODE -->
-          <div v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length)" class="mt-14 md:mt-16 text-center space-y-4" v-observe>
+          <div v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length || isPreviewMode)" class="mt-14 md:mt-16 text-center space-y-4" v-observe>
              <h3 class="text-base md:text-xl font-cormorant text-white tracking-[0.2em]">Dress Code</h3>
              <div class="inline-block p-6 border border-[#f3ca40]/20 rounded-3xl bg-white/5 max-w-md w-full">
                 <div class="inline-flex items-center gap-3 mb-2">
@@ -255,7 +255,7 @@
           </div>
 
           <!-- LIVE STREAMING -->
-          <div v-if="isSectionEnabled('live-streaming') && data.liveStreamingUrl" class="mt-14 md:mt-16 text-center" v-observe>
+          <div v-if="isSectionEnabled('live-streaming') && (data.liveStreamingLink || data.liveStreamingUrl || isPreviewMode)" class="mt-14 md:mt-16 text-center" v-observe>
              <a :href="data.liveStreamingUrl" target="_blank" class="inline-flex items-center gap-4 md:gap-6 px-10 py-4 bg-gradient-to-r from-[#f3ca40] to-[#e6b033] text-[#050b1a] font-black rounded-full hover:scale-105 transition-all shadow-[0_0_30px_rgba(243,202,64,0.3)]">
                 <i class="fa-solid fa-video text-lg animate-pulse"></i>
                 <span class="text-xs uppercase tracking-[0.3em]">Watch Celestial Premiere</span>
@@ -272,7 +272,7 @@
       </section>
 
       <!-- GALLERY -->
-      <section id="gallery" v-if="isSectionEnabled('gallery') && galleryImages.length" class="py-16 md:py-24 px-4">
+      <section id="gallery" v-if="isSectionEnabled('gallery') && (galleryImages.length || isPreviewMode)" class="py-16 md:py-24 px-4">
         <div class="max-w-6xl mx-auto">
           <h2 class="text-3xl md:text-4xl font-cormorant font-bold text-center text-white mb-12 md:mb-16" v-observe>Our Memories</h2>
           <GalleryInvitation :items="galleryImages" />
@@ -356,6 +356,7 @@
 </template>
 
 <script setup>
+import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap')
@@ -435,10 +436,7 @@ function getEmbedUrlVideo(url) {
   return url
 }
 
-const isSectionEnabled = (key) => {
-  if (data.value.selectedSections === undefined || data.value.selectedSections === null) return true
-  return data.value.selectedSections.includes(key)
-}
+const isSectionEnabled = (key) => checkSectionEnabled(data.value, key)
 
 const activeSection = ref('home')
 

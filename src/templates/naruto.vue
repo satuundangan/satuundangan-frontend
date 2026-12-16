@@ -333,7 +333,7 @@
 
           <!-- Dress code -->
           <div
-            v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length)"
+            v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length || isPreviewMode)"
             class="scroll-card p-8 text-center max-w-xl mx-auto space-y-3"
             v-observe
           >
@@ -344,7 +344,7 @@
         </section>
 
         <!-- GALLERY -->
-        <section id="gallery" v-if="isSectionEnabled('gallery') && galleryImages.length" class="space-y-8">
+        <section id="gallery" v-if="isSectionEnabled('gallery') && (galleryImages.length || isPreviewMode)" class="space-y-8">
           <div class="text-center" v-observe>
             <h2 class="font-shinobi text-3xl md:text-4xl text-[#e6c58a] drop-shadow-[0_2px_0_#1f2e17]">Galeri Foto</h2>
             <p class="text-[#c9dfc1] text-base mt-2">Momen berharga perjalanan kami</p>
@@ -529,6 +529,7 @@ export default {
 </script>
 
 <script setup>
+import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Bungee&family=Zen+Kaku+Gothic+New:wght@500;700&family=Noto+Serif:wght@400;600&family=Great+Vibes&display=swap')
@@ -896,25 +897,7 @@ function formatTime(dateStr) {
     : date.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
 }
 
-function isSectionEnabled(key) {
-  const sections = data.value.selectedSections
-  if (sections === undefined || sections === null) return true
-  if (!Array.isArray(sections)) return true
-  const aliasMap = {
-    couple: ['couple', 'photoCouple'],
-    event: ['event', 'event-details', 'map'],
-    hero: ['hero', 'cover'],
-    'love-story': ['love-story', 'story'],
-    wishes: ['wishes', 'guestbook'],
-    gift: ['gift', 'digital-envelope'],
-    'dress-code': ['dress-code', 'dressCode'],
-    'extended-family': ['extended-family', 'turut-mengundang'],
-    video: ['video', 'video-prewedding'],
-    'live-streaming': ['live-streaming', 'live-stream']
-  }
-  const aliases = aliasMap[key] || [key]
-  return aliases.some(a => sections.includes(a))
-}
+const isSectionEnabled = (key) => checkSectionEnabled(data.value, key)
 
 function formatInstagramUrl(handle) {
   return handle ? `https://instagram.com/${handle.replace('@', '')}` : '#'

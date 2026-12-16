@@ -159,7 +159,7 @@
       </section>
 
       <!-- EXTENDED FAMILY -->
-      <section v-if="isSectionEnabled('extended-family') && data.extendedFamily?.length" class="py-16 md:py-24 px-6 bg-[#1e3a8a]/5">
+      <section v-if="isSectionEnabled('extended-family') && (data.extendedFamily?.length || isPreviewMode)" class="py-16 md:py-24 px-6 bg-[#1e3a8a]/5">
         <div class="max-w-4xl mx-auto space-y-16" v-observe>
           <div class="text-center">
              <h2 class="text-4xl md:text-5xl font-serif text-[#1e3a8a]">With Love, Our Family</h2>
@@ -219,7 +219,7 @@
           </div>
 
           <!-- DRESS CODE -->
-          <div v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length)" class="mt-20 text-center space-y-6" v-observe>
+          <div v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length || isPreviewMode)" class="mt-20 text-center space-y-6" v-observe>
              <h3 class="text-sm uppercase tracking-[0.3em] font-black text-[#1e3a8a]">Dress Code</h3>
              <div v-if="data.dressCode" class="bg-white px-12 py-8 rounded-full border-2 border-[#ffb703] shadow-lg shadow-[#ffb703]/10 inline-flex items-center gap-4">
                 <i class="fa-solid fa-shirt text-[#ffb703]"></i>
@@ -229,7 +229,7 @@
           </div>
 
           <!-- LIVE STREAMING -->
-          <div v-if="isSectionEnabled('live-streaming') && data.liveStreamingUrl" class="mt-20 text-center" v-observe>
+          <div v-if="isSectionEnabled('live-streaming') && (data.liveStreamingLink || data.liveStreamingUrl || isPreviewMode)" class="mt-20 text-center" v-observe>
              <a :href="data.liveStreamingUrl" target="_blank" class="inline-flex items-center gap-4 px-12 py-5 bg-[#1e3a8a] text-white rounded-full hover:bg-[#ffb703] hover:text-[#1e3a8a] transition-all shadow-xl hover:-translate-y-1 group">
                 <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center group-hover:bg-white/40"><i class="fa-solid fa-video animate-pulse"></i></div>
                 <span class="text-xs font-black uppercase tracking-[0.3em]">Join Celebration Online</span>
@@ -239,7 +239,7 @@
       </section>
 
       <!-- GALLERY -->
-      <section id="gallery" v-if="isSectionEnabled('gallery') && galleryImages.length" class="py-16 md:py-24 px-4">
+      <section id="gallery" v-if="isSectionEnabled('gallery') && (galleryImages.length || isPreviewMode)" class="py-16 md:py-24 px-4">
         <div class="max-w-7xl mx-auto space-y-16">
           <div class="text-center" v-observe>
             <h2 class="text-3xl md:text-5xl font-serif text-[#1e3a8a] mb-4">Captured Moments</h2>
@@ -330,6 +330,7 @@
 </template>
 
 <script setup>
+import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital,wght@0,400;1,400&family=Nunito:wght@300;400;700;900&display=swap')
@@ -410,10 +411,7 @@ function getEmbedUrlVideo(url) {
   return url
 }
 
-const isSectionEnabled = (key) => {
-  if (data.value.selectedSections === undefined || data.value.selectedSections === null) return true
-  return data.value.selectedSections.includes(key)
-}
+const isSectionEnabled = (key) => checkSectionEnabled(data.value, key)
 
 const activeSection = ref('home')
 

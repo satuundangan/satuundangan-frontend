@@ -841,7 +841,7 @@
       <!-- ============================================================ -->
       <section
         id="gallery"
-        v-if="isSectionEnabled('gallery') && galleryImages.length"
+        v-if="isSectionEnabled('gallery') && (galleryImages.length || isPreviewMode)"
         class="py-24 px-4 relative bg-[#09110d] border-y border-[#ffb703]/30"
         v-observe
       >
@@ -1244,6 +1244,7 @@ export default {
 </script>
 
 <script setup>
+import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Shippori+Mincho:wght@500;700;800&family=Space+Mono:wght@400;700&display=swap')
@@ -1372,28 +1373,7 @@ const navItems = computed(() => {
   })
 })
 
-function isSectionEnabled(key) {
-  const sections = data.value.selectedSections
-  if (sections === undefined || sections === null) return true
-  if (!Array.isArray(sections)) return true
-  const aliasMap = {
-    couple: ['couple', 'photoCouple'],
-    event: ['event', 'event-details', 'map'],
-    hero: ['hero', 'cover'],
-    'love-story': ['love-story', 'story'],
-    'dress-code': ['dress-code', 'dressCode'],
-    'extended-family': ['extended-family', 'turut-mengundang'],
-    video: ['video', 'video-prewedding'],
-    'live-streaming': ['live-streaming', 'live-stream'],
-    countdown: ['countdown', 'timer'],
-    gallery: ['gallery', 'galleryInvitation', 'photos'],
-    gift: ['gift', 'amplop', 'kado'],
-    rsvp: ['rsvp', 'guestbook', 'wishes', 'doa'],
-    quote: ['quote', 'ayat', 'doa'],
-  }
-  const aliases = aliasMap[key] || [key]
-  return aliases.some((a) => sections.includes(a))
-}
+const isSectionEnabled = (key) => checkSectionEnabled(data.value, key)
 
 // Helpers
 function formatDate(dateStr) {

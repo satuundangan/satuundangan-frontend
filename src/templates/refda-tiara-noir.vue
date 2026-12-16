@@ -398,6 +398,7 @@
 </template>
 
 <script setup>
+import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap')
@@ -680,22 +681,7 @@ const NAV_DEFS = [
 ]
 const navItems = computed(() => NAV_DEFS.filter((item) => sectionVisibility.value[item.id]))
 
-function isSectionEnabled(key) {
-  const selected = data.value.selectedSections
-  if (!Array.isArray(selected) || selected.length === 0) return true
-  const aliases = {
-    couple: ['couple', 'photoCouple', 'mempelai'],
-    photoCouple: ['photoCouple', 'couple', 'mempelai'],
-    event: ['event', 'event-details', 'acara'],
-    rsvp: ['rsvp'],
-    quote: ['quote'],
-    'love-story': ['love-story', 'loveStory', 'story'],
-    gallery: ['gallery'],
-    gift: ['gift', 'digital-envelope'],
-    video: ['video', 'video-prewedding'],
-  }
-  return (aliases[key] || [key]).some((item) => selected.includes(item))
-}
+const isSectionEnabled = (key) => checkSectionEnabled(data.value, key)
 
 function getMusicUrl(choice) {
   if (!choice || choice === 'default') return null

@@ -186,7 +186,7 @@
       </section>
 
       <!-- EXTENDED FAMILY -->
-      <section v-if="isSectionEnabled('extended-family') && data.extendedFamily?.length" class="py-16 md:py-24 px-6 bg-[#080e20] text-center">
+      <section v-if="isSectionEnabled('extended-family') && (data.extendedFamily?.length || isPreviewMode)" class="py-16 md:py-24 px-6 bg-[#080e20] text-center">
          <div class="max-w-4xl mx-auto space-y-10" v-observe>
             <h3 class="text-xl md:text-3xl font-cinzel text-[#d4af37] uppercase tracking-widest">Turut Mengundang</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-gray-300 font-serif">
@@ -233,7 +233,7 @@
           </div>
 
           <!-- DRESS CODE -->
-          <div v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length)" class="mt-14 md:mt-16 text-center" v-observe>
+          <div v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length || isPreviewMode)" class="mt-14 md:mt-16 text-center" v-observe>
              <h3 class="text-lg md:text-xl font-cinzel text-[#d4af37] mb-4 tracking-widest">Dress Code</h3>
              <div class="inline-block p-6 md:p-8 border border-[#d4af37]/30 bg-white/5 rounded-2xl px-8 md:px-12 max-w-md w-full">
                 <i class="fa-solid fa-shirt text-[#d4af37] text-2xl mb-2 block"></i>
@@ -243,7 +243,7 @@
           </div>
 
           <!-- LIVE STREAMING -->
-          <div v-if="isSectionEnabled('live-streaming') && data.liveStreamingUrl" class="mt-14 md:mt-16 text-center" v-observe>
+          <div v-if="isSectionEnabled('live-streaming') && (data.liveStreamingLink || data.liveStreamingUrl || isPreviewMode)" class="mt-14 md:mt-16 text-center" v-observe>
              <a :href="data.liveStreamingUrl" target="_blank" class="inline-flex items-center gap-4 md:gap-6 px-10 py-4 bg-[#d4af37] text-[#0a1128] font-black rounded-full hover:bg-white hover:scale-105 transition-all shadow-[0_0_30px_rgba(214,177,138,0.3)] group">
                 <i class="fa-solid fa-video text-lg animate-pulse"></i>
                 <span class="text-xs md:text-sm uppercase tracking-[0.3em]">Join Royal Celebration</span>
@@ -253,7 +253,7 @@
       </section>
 
       <!-- GALLERY -->
-      <section id="gallery" v-if="isSectionEnabled('gallery') && galleryImages.length" class="py-16 md:py-24 px-4 bg-[#0a1128]">
+      <section id="gallery" v-if="isSectionEnabled('gallery') && (galleryImages.length || isPreviewMode)" class="py-16 md:py-24 px-4 bg-[#0a1128]">
         <h2 class="text-3xl md:text-4xl font-cinzel text-center text-white mb-12 md:mb-16" v-observe>Galeri Foto</h2>
         <div class="max-w-6xl mx-auto">
           <GalleryInvitation :items="galleryImages" />
@@ -299,7 +299,7 @@
       </section>
 
       <!-- VIDEO PREWEDDING -->
-      <section v-if="data.videoPrewedding && isSectionEnabled('video')" class="py-16 md:py-24 px-6 bg-[#080e20]">
+      <section v-if="isSectionEnabled('video') && (data.videoPrewedding || isPreviewMode)" class="py-16 md:py-24 px-6 bg-[#080e20]">
         <div class="max-w-4xl mx-auto text-center">
           <h2 class="text-3xl md:text-4xl font-cinzel text-white mb-8" v-observe>Video Prewedding</h2>
           <div class="relative w-full aspect-video rounded-3xl overflow-hidden shadow-2xl border border-[#d4af37]/20">
@@ -309,7 +309,7 @@
       </section>
 
       <!-- MENU -->
-      <section v-if="data.menu?.items?.length && isSectionEnabled('menu')" class="py-16 md:py-24 px-6 bg-[#0a1128]">
+      <section v-if="isSectionEnabled('menu') && (data.menu?.items?.length || isPreviewMode)" class="py-16 md:py-24 px-6 bg-[#0a1128]">
         <div class="max-w-3xl mx-auto text-center">
           <h2 class="text-3xl md:text-4xl font-cinzel text-white mb-8" v-observe>{{ data.menu.title || 'Menu Hidangan' }}</h2>
           <div class="grid gap-4 md:grid-cols-2">
@@ -363,6 +363,7 @@
 </template>
 
 <script setup>
+import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap')
@@ -422,22 +423,7 @@ const allNavItems = [
   { id: 'rsvp', label: 'RSVP', icon: 'fa-solid fa-envelope', key: 'rsvp' }
 ]
 
-const isSectionEnabled = (key) => {
-  if (!activeSections.value) return true
-  const aliasMap = {
-    couple: ['couple', 'photoCouple'],
-    event: ['event', 'event-details', 'map'],
-    hero: ['hero', 'cover'],
-    'love-story': ['love-story', 'story'],
-    'dress-code': ['dress-code', 'dressCode'],
-    'extended-family': ['extended-family', 'turut-mengundang'],
-    video: ['video', 'video-prewedding'],
-    'live-streaming': ['live-streaming', 'live-stream']
-  }
-  const aliases = aliasMap[key] || [key]
-  const section = activeSections.value.find(s => aliases.includes(s.key))
-  return section ? (section.is_enabled !== false) : false
-}
+const isSectionEnabled = (key) => checkSectionEnabled(data.value, key)
 
 const navItems = computed(() => {
   if (!activeSections.value) return allNavItems

@@ -270,7 +270,7 @@
           </div>
 
           <!-- Dress code -->
-          <div v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length)" class="parchment-card p-8 text-center max-w-xl mx-auto space-y-3" v-observe>
+          <div v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length || isPreviewMode)" class="parchment-card p-8 text-center max-w-xl mx-auto space-y-3" v-observe>
             <h4 class="font-pirate text-2xl text-[#b5171e] mb-2">Kode Berpakaian</h4>
             <p v-if="data.dressCode" class="text-xl text-[#3a2312] font-semibold mb-3">"{{ data.dressCode }}"</p>
             <DressCodeSwatches :colors="data.designSettings?.dressCodeColors || data.dressCodeColors" />
@@ -282,7 +282,7 @@
         </section>
 
         <!-- GALLERY -->
-        <section id="gallery" v-if="isSectionEnabled('gallery') && galleryImages.length" class="space-y-8">
+        <section id="gallery" v-if="isSectionEnabled('gallery') && (galleryImages.length || isPreviewMode)" class="space-y-8">
           <div class="text-center" v-observe>
             <h2 class="font-pirate text-3xl md:text-4xl text-[#f9c74f] drop-shadow-[0_2px_0_#0b2c48]">Galeri Foto</h2>
             <p class="text-[#a9d6e5] text-base mt-2">Momen berharga perjalanan kami</p>
@@ -425,6 +425,7 @@
 </template>
 
 <script setup>
+import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Pirata+One&family=Special+Elite&family=Cinzel:wght@500;700&display=swap')
@@ -636,25 +637,7 @@ function formatTime(dateStr) {
     : date.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
 }
 
-function isSectionEnabled(key) {
-  const sections = data.value.selectedSections
-  if (sections === undefined || sections === null) return true
-  if (!Array.isArray(sections)) return true
-  const aliasMap = {
-    couple: ['couple', 'photoCouple'],
-    event: ['event', 'event-details', 'map'],
-    hero: ['hero', 'cover'],
-    'love-story': ['love-story', 'story'],
-    wishes: ['wishes', 'guestbook'],
-    gift: ['gift', 'digital-envelope'],
-    'dress-code': ['dress-code', 'dressCode'],
-    'extended-family': ['extended-family', 'turut-mengundang'],
-    video: ['video', 'video-prewedding'],
-    'live-streaming': ['live-streaming', 'live-stream']
-  }
-  const aliases = aliasMap[key] || [key]
-  return aliases.some(a => sections.includes(a))
-}
+const isSectionEnabled = (key) => checkSectionEnabled(data.value, key)
 
 function formatInstagramUrl(handle) {
   return handle ? `https://instagram.com/${handle.replace('@', '')}` : '#'

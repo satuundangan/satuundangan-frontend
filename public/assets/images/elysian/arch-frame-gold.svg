@@ -14,7 +14,7 @@
     </linearGradient>
     <filter id="archGlow" x="-20%" y="-20%" width="140%" height="140%">
       <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.35" />
-    </feDropShadow>
+    </filter>
   </defs>
 
   <g filter="url(#archGlow)">

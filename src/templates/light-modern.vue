@@ -267,7 +267,7 @@
           </div>
 
           <!-- DRESS CODE -->
-          <div v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length)" class="mt-12 text-center" v-observe>
+          <div v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length || isPreviewMode)" class="mt-12 text-center" v-observe>
              <h3 class="text-xl font-serif text-blue-800 mb-4">Dress Code</h3>
              <div class="inline-block p-8 rounded-[2rem] bg-white border border-blue-100 shadow-sm max-w-md w-full">
                 <i class="fa-solid fa-shirt text-blue-600 text-2xl mb-4 block"></i>
@@ -291,7 +291,7 @@
       </section>
 
       <!-- VIDEO PREWEDDING -->
-      <section v-if="isSectionEnabled('video') && data.videoPrewedding" class="py-20 md:py-24 px-6 bg-white" v-observe>
+      <section v-if="isSectionEnabled('video') && (data.videoPrewedding || isPreviewMode)" class="py-20 md:py-24 px-6 bg-white" v-observe>
          <div class="max-w-4xl mx-auto text-center">
             <h2 class="text-3xl md:text-4xl font-alex text-blue-800 mb-8">Video Prewedding</h2>
             <div class="relative w-full aspect-video rounded-3xl overflow-hidden shadow-2xl border border-gray-200">
@@ -301,7 +301,7 @@
       </section>
 
       <!-- GALLERY -->
-      <section id="gallery" v-if="isSectionEnabled('gallery') && galleryImages.length" class="py-20 md:py-24 px-4 bg-white">
+      <section id="gallery" v-if="isSectionEnabled('gallery') && (galleryImages.length || isPreviewMode)" class="py-20 md:py-24 px-4 bg-white">
         <h2 class="text-3xl md:text-4xl font-alex text-center text-blue-800 mb-8 md:mb-12" v-observe>Captured Moments
         </h2>
 
@@ -434,6 +434,7 @@
 </template>
 
 <script setup>
+import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:wght@200;300;400;500;600&display=swap')
@@ -524,28 +525,13 @@ const navItems = computed(() => {
   return items.filter(item => {
     if (item.id === 'home') return true
     if (item.id === 'story') return isSectionEnabled('love-story') && (data.value.loveStory?.length > 0 || isPreviewMode.value)
+    if (item.id === 'gallery') return isSectionEnabled('gallery') && (galleryImages.value.length > 0 || isPreviewMode.value)
     return isSectionEnabled(item.key)
   })
 })
 const activeSection = ref('home')
 
-function isSectionEnabled(key) {
-  const sections = data.value.selectedSections
-  if (sections === undefined || sections === null) return true
-  if (!Array.isArray(sections)) return true
-  const aliasMap = {
-    couple: ['couple', 'photoCouple'],
-    event: ['event', 'event-details', 'map'],
-    hero: ['hero', 'cover'],
-    'love-story': ['love-story', 'story'],
-    'dress-code': ['dress-code', 'dressCode'],
-    'extended-family': ['extended-family', 'turut-mengundang'],
-    video: ['video', 'video-prewedding'],
-    'live-streaming': ['live-streaming', 'live-stream']
-  }
-  const aliases = aliasMap[key] || [key]
-  return aliases.some(a => sections.includes(a))
-}
+const isSectionEnabled = (key) => checkSectionEnabled(data.value, key)
 
 // Countdown Logic
 const countdown = ref({ Hari: '00', Jam: '00', Menit: '00', Detik: '00' })

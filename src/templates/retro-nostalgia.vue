@@ -152,7 +152,7 @@
       </section>
 
       <!-- EXTENDED FAMILY -->
-      <section v-if="isSectionEnabled('extended-family') && data.extendedFamily?.length" class="py-16 md:py-24 px-6 bg-[#2c2c2c] text-[#fdfbf7]">
+      <section v-if="isSectionEnabled('extended-family') && (data.extendedFamily?.length || isPreviewMode)" class="py-16 md:py-24 px-6 bg-[#2c2c2c] text-[#fdfbf7]">
         <div class="max-w-4xl mx-auto space-y-12" v-observe>
           <div class="text-center">
              <h2 class="text-4xl font-serif font-black uppercase">Kami Yang Mengundang</h2>
@@ -209,7 +209,7 @@
           </div>
 
           <!-- DRESS CODE -->
-          <div v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length)" class="mt-20 text-center space-y-6" v-observe>
+          <div v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length || isPreviewMode)" class="mt-20 text-center space-y-6" v-observe>
              <h3 class="text-2xl font-serif font-black uppercase underline decoration-4 decoration-[#2c2c2c] underline-offset-8">Dress Code</h3>
              <div v-if="data.dressCode" class="p-8 bg-white border-4 border-[#2c2c2c] shadow-[8px_8px_0px_0px_rgba(44,44,44,1)] inline-block px-12 text-[#2c2c2c] font-black uppercase tracking-widest text-xs">
                 <i class="fa-solid fa-shirt text-[#e06d53] text-2xl mb-4 block"></i>
@@ -219,7 +219,7 @@
           </div>
 
           <!-- LIVE STREAMING -->
-          <div v-if="isSectionEnabled('live-streaming') && data.liveStreamingUrl" class="mt-20 text-center" v-observe>
+          <div v-if="isSectionEnabled('live-streaming') && (data.liveStreamingLink || data.liveStreamingUrl || isPreviewMode)" class="mt-20 text-center" v-observe>
              <a :href="data.liveStreamingUrl" target="_blank" class="inline-flex items-center gap-6 px-12 py-5 bg-[#2c2c2c] text-white border-4 border-white shadow-[10px_10px_0px_0px_rgba(255,255,255,0.2)] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all">
                 <i class="fa-solid fa-video text-2xl text-[#e06d53]"></i>
                 <span class="text-sm font-black uppercase tracking-[0.3em]">Watch Virtual Wedding</span>
@@ -229,7 +229,7 @@
       </section>
 
       <!-- GALLERY -->
-      <section id="gallery" v-if="isSectionEnabled('gallery') && galleryImages.length" class="py-16 md:py-24 px-4 bg-[url('https://www.transparenttextures.com/patterns/notebook.png')]">
+      <section id="gallery" v-if="isSectionEnabled('gallery') && (galleryImages.length || isPreviewMode)" class="py-16 md:py-24 px-4 bg-[url('https://www.transparenttextures.com/patterns/notebook.png')]">
         <div class="max-w-7xl mx-auto space-y-16">
           <div class="text-center" v-observe>
             <h2 class="text-3xl md:text-5xl font-serif font-black uppercase">Memories</h2>
@@ -286,7 +286,7 @@
       </section>
 
       <!-- VIDEO PREWEDDING -->
-      <section v-if="data.videoPrewedding && isSectionEnabled('video')" class="py-16 md:py-24 px-6 bg-[#fdfbf7]">
+      <section v-if="isSectionEnabled('video') && (data.videoPrewedding || isPreviewMode)" class="py-16 md:py-24 px-6 bg-[#fdfbf7]">
         <div class="max-w-4xl mx-auto text-center">
           <h2 class="text-4xl font-serif font-black uppercase text-[#2c2c2c] mb-10" v-observe>Video Prewedding</h2>
           <div class="relative w-full aspect-video overflow-hidden border-4 border-[#2c2c2c] shadow-[8px_8px_0px_0px_rgba(224,109,83,1)]">
@@ -296,7 +296,7 @@
       </section>
 
       <!-- MENU -->
-      <section v-if="data.menu?.items?.length && isSectionEnabled('menu')" class="py-16 md:py-24 px-6 bg-[#2c2c2c] text-[#fdfbf7]">
+      <section v-if="isSectionEnabled('menu') && (data.menu?.items?.length || isPreviewMode)" class="py-16 md:py-24 px-6 bg-[#2c2c2c] text-[#fdfbf7]">
         <div class="max-w-3xl mx-auto text-center">
           <h2 class="text-4xl font-serif font-black uppercase text-[#fdfbf7] mb-10" v-observe>{{ data.menu.title || 'Menu Hidangan' }}</h2>
           <div class="grid gap-4 md:grid-cols-2">
@@ -342,6 +342,7 @@
 </template>
 
 <script setup>
+import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap')
@@ -414,10 +415,7 @@ function getEmbedUrlVideo(url) {
   return url
 }
 
-const isSectionEnabled = (key) => {
-  if (data.value.selectedSections === undefined || data.value.selectedSections === null) return true
-  return data.value.selectedSections.includes(key)
-}
+const isSectionEnabled = (key) => checkSectionEnabled(data.value, key)
 
 const activeSection = ref('home')
 

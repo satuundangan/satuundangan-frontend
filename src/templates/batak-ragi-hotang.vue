@@ -342,7 +342,7 @@
       </section>
 
       <!-- DRESS CODE / TATA BUSANA -->
-      <section v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length)" class="py-16 px-6 bg-[#170a0d] border-t border-[#c8963e]/20 text-center" v-observe>
+      <section v-if="isSectionEnabled('dress-code') && (data.dressCode || data.designSettings?.dressCodeColors?.length || isPreviewMode)" class="py-16 px-6 bg-[#170a0d] border-t border-[#c8963e]/20 text-center" v-observe>
         <div class="max-w-md mx-auto space-y-4 p-6 border border-[#c8963e]/25 rounded-2xl bg-[#240d12]/60">
           <div class="text-[#c8963e]"><i class="fa-solid fa-shirt text-2xl"></i></div>
           <h3 class="text-xl font-serif text-[#fbf6ea]">Pangkean / Dress Code</h3>
@@ -430,7 +430,7 @@
       </section>
 
       <!-- VIDEO PREWEDDING -->
-      <section v-if="isSectionEnabled('video') && data.videoPrewedding" class="py-24 px-6 bg-[#14080a]" v-observe>
+      <section v-if="isSectionEnabled('video') && (data.videoPrewedding || isPreviewMode)" class="py-24 px-6 bg-[#14080a]" v-observe>
         <div class="max-w-3xl mx-auto space-y-8 text-center">
           <div class="space-y-3">
             <p class="text-xs uppercase tracking-[0.3em] text-[#c8963e] font-sans font-bold">Dokumentasi</p>
@@ -449,7 +449,7 @@
       </section>
 
       <!-- GALERI FOTO -->
-      <section v-if="isSectionEnabled('gallery') && galleryImages.length" id="gallery" class="py-24 md:py-32 px-6 bg-[#1f090e]" v-observe>
+      <section v-if="isSectionEnabled('gallery') && (galleryImages.length || isPreviewMode)" id="gallery" class="py-24 md:py-32 px-6 bg-[#1f090e]" v-observe>
         <div class="max-w-5xl mx-auto space-y-16 text-center">
           <div class="space-y-3">
             <p class="text-xs uppercase tracking-[0.3em] text-[#c8963e] font-sans font-bold">Gombar Ni Pardonganon</p>
@@ -673,6 +673,7 @@
 </template>
 
 <script setup>
+import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap')
@@ -721,23 +722,7 @@ const rsvp = ref({
 
 const guestMessages = ref([])
 
-function isSectionEnabled(key) {
-  const sections = data.value.selectedSections
-  if (sections === undefined || sections === null) return true
-  if (!Array.isArray(sections)) return true
-  const aliasMap = {
-    couple: ['couple', 'photoCouple'],
-    event: ['event', 'event-details', 'map'],
-    hero: ['hero', 'cover'],
-    'love-story': ['love-story', 'story'],
-    'dress-code': ['dress-code', 'dressCode'],
-    'extended-family': ['extended-family', 'turut-mengundang'],
-    video: ['video', 'video-prewedding'],
-    'live-streaming': ['live-streaming', 'live-stream'],
-  }
-  const aliases = aliasMap[key] || [key]
-  return aliases.some((a) => sections.includes(a))
-}
+const isSectionEnabled = (key) => checkSectionEnabled(data.value, key)
 
 const normalizedExtendedFamily = computed(() => {
   const ef = data.value.extendedFamily
