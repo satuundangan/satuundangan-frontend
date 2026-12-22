@@ -927,7 +927,7 @@ const PRICING_TIERS = [
   {
     id: 'eksklusif',
     name: 'Eksklusif',
-    tagline: 'Lebih profesional & personal tanpa watermark.',
+    tagline: 'Untuk cerita yang lebih panjang: muat hingga 35 foto.',
     highlighted: false,
   },
 ]
