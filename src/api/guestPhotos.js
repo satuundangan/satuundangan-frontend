@@ -1,4 +1,5 @@
 import { apiFetch } from './client'
+import { compressImageForUpload } from './file'
 
 /**
  * Public: Ambil info portal snap & galeri foto tamu yang disetujui
@@ -17,9 +18,13 @@ export const getLiveGuestPhotos = (slug) =>
  * @param {string} slug
  * @param {{ file: File, guestName?: string, caption?: string }} payload
  */
-export const uploadGuestPhoto = (slug, { file, guestName, caption }) => {
+export const uploadGuestPhoto = async (slug, { file, guestName, caption }) => {
+  const preparedFile =
+    file instanceof File
+      ? await compressImageForUpload(file).catch(() => file)
+      : file
   const formData = new FormData()
-  formData.append('file', file)
+  formData.append('file', preparedFile, preparedFile?.name || 'guest-photo.webp')
   if (guestName?.trim()) formData.append('guestName', guestName.trim())
   if (caption?.trim()) formData.append('caption', caption.trim())
 
