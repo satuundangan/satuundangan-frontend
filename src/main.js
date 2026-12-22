@@ -37,3 +37,6 @@ router.app = app
 app.use(router)
 
 app.mount('#app')
+
+// Changes the entry bundle's filename, bypassing a poisoned edge cache entry.
+document.documentElement.dataset.build = '2026-12-22.2'

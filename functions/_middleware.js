@@ -119,6 +119,16 @@ export async function onRequest(context) {
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return addSecurityHeaders(await next())
   }
+  // A missing hashed asset falls back to index.html with 200. Under /assets/* that response would
+  // be cached as immutable and break the site, so answer 404 and keep it out of every cache.
+  if (url.pathname.startsWith('/assets/')) {
+    const asset = await next()
+    if ((asset.headers.get('content-type') || '').includes('text/html')) {
+      return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store' } })
+    }
+    return addSecurityHeaders(asset)
+  }
+
   if (shouldSkipSeo(url.pathname)) return addSecurityHeaders(await next())
 
   const response = await next()
