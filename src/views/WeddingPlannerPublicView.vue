@@ -50,7 +50,7 @@
           </div>
           <div class="flex items-center gap-1.5">
             <i class="fa-solid fa-circle-check text-emerald-600"></i>
-            <span>Akses Seumur Hidup</span>
+            <span>Draft Tersimpan Lokal</span>
           </div>
           <div class="flex items-center gap-1.5">
             <i class="fa-solid fa-circle-check text-emerald-600"></i>
@@ -264,7 +264,7 @@
           <div class="p-6 rounded-2xl bg-surface border border-border-subtle space-y-2">
             <h4 class="font-bold text-sm text-ink">Apakah fitur Wedding Planner ini benar-benar gratis?</h4>
             <p class="text-xs text-ink-muted leading-relaxed">
-              Ya, 100% gratis tanpa biaya tersembunyi. Kamu cukup membantu follow Instagram resmi kami dan membagikan informasi SatuUndangan untuk membuka akses penuh selamanya.
+              Ya. Kalkulator anggaran dan checklist bisa langsung dicoba tanpa follow Instagram atau membagikan link. Draft tersimpan di browser ini; masuk atau buat akun jika ingin menyinkronkan data dan memakai fitur vendor serta rundown.
             </p>
           </div>
 
@@ -285,36 +285,36 @@
       </div>
     </section>
 
-    <!-- How to Unlock Section -->
+    <!-- Getting Started Section -->
     <section class="py-20 bg-surface border-t border-border-subtle">
       <div class="max-w-4xl mx-auto px-6 text-center space-y-10">
         <div class="space-y-3">
           <span class="text-cobalt-dark font-bold tracking-widest uppercase text-xs">Akses Instan</span>
           <h2 class="text-3xl sm:text-4xl font-black text-ink tracking-tight">
-            Bagaimana Cara Membuka Akses Gratis?
+            Mulai Rencanakan Pernikahan Tanpa Hambatan
           </h2>
           <p class="text-sm text-ink-muted max-w-lg mx-auto">
-            Hanya butuh 30 detik untuk membuka akses penuh seumur hidup:
+            Coba fitur inti sekarang dan simpan draft di browsermu.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
           <div class="p-6 rounded-2xl bg-white border border-border-subtle shadow-xs space-y-3">
             <div class="w-8 h-8 rounded-xl bg-blue-100 text-cobalt-dark font-black text-sm flex items-center justify-center">1</div>
-            <h4 class="font-bold text-sm text-ink">Follow Instagram</h4>
-            <p class="text-xs text-ink-muted">Ikuti akun resmi kami di <b>@satuundangan_official</b> untuk info tren pernikahan terkini.</p>
+            <h4 class="font-bold text-sm text-ink">Coba kalkulator</h4>
+            <p class="text-xs text-ink-muted">Atur target budget dan catat estimasi biaya pernikahanmu.</p>
           </div>
 
           <div class="p-6 rounded-2xl bg-white border border-border-subtle shadow-xs space-y-3">
             <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-900 font-black text-sm flex items-center justify-center">2</div>
-            <h4 class="font-bold text-sm text-ink">Bagikan ke WhatsApp</h4>
-            <p class="text-xs text-ink-muted">Bantu share link rekomendasi SatuUndangan ke teman atau grup WhatsApp calon pengantin.</p>
+            <h4 class="font-bold text-sm text-ink">Tandai checklist</h4>
+            <p class="text-xs text-ink-muted">Mulai dari persiapan awal hingga konfirmasi rundown hari H.</p>
           </div>
 
           <div class="p-6 rounded-2xl bg-white border border-border-subtle shadow-xs space-y-3">
             <div class="w-8 h-8 rounded-xl bg-purple-100 text-purple-900 font-black text-sm flex items-center justify-center">3</div>
-            <h4 class="font-bold text-sm text-ink">Input Username IG</h4>
-            <p class="text-xs text-ink-muted">Ketik username Instagram kamu dan klik tombol aktifkan. Fitur langsung terbuka permanen!</p>
+            <h4 class="font-bold text-sm text-ink">Simpan ke akun</h4>
+            <p class="text-xs text-ink-muted">Masuk atau buat akun jika ingin menyinkronkan draft dan melanjutkan di perangkat lain.</p>
           </div>
         </div>
 
