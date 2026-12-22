@@ -388,7 +388,7 @@ const handleNavClick = (item) => {
     return
   }
 
-  // Hash links like #features, #templates, #pricing, #testimonials
+  // Hash links like #features, #templates, #pricing
   if (route.path !== '/') {
     router.push('/' + item.href)
   } else {

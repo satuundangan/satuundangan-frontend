@@ -266,7 +266,7 @@
         </a>
         <span class="hidden sm:inline text-[#D1D5DB]" aria-hidden="true">•</span>
         <span class="text-[#8A909A] tabular-nums">
-          Dipercaya 5.000+ pasangan · Aktif 365+1 hari
+          Aktif 365+1 hari
         </span>
       </div>
 

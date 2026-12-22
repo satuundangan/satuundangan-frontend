@@ -468,54 +468,6 @@
       </div>
     </section>
 
-    <!-- Testimonials Section -->
-    <section id="testimonials" class="bg-[#F7F8FA] py-16 sm:py-24 px-5 sm:px-6 border-t border-[#EAECEF]">
-      <div class="max-w-[1200px] mx-auto">
-        <div class="text-center max-w-xl mx-auto mb-12">
-          <p class="text-xs font-medium text-[#2563EB] tracking-tight mb-3">
-            Ulasan Pasangan
-          </p>
-          <h2
-            class="font-display font-medium text-[30px] sm:text-[40px] leading-[1.12] tracking-[-0.03em] text-[#111315]"
-          >
-            Cerita bahagia mereka.
-          </h2>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div
-            v-for="item in testimonials"
-            :key="item.id"
-            class="bg-white rounded-[24px] p-7 border border-[#EAECEF] flex flex-col justify-between"
-          >
-            <div>
-              <div class="flex items-center gap-1 text-[#EA724E] text-xs mb-4">
-                <i v-for="star in 5" :key="star" class="pi pi-star-fill text-[11px]" aria-hidden="true"></i>
-              </div>
-              <p class="text-[#111315] text-sm leading-relaxed">
-                "{{ item.text }}"
-              </p>
-            </div>
-            <div class="flex items-center gap-3.5 border-t border-[#F0F2F5] pt-5 mt-6">
-              <img
-                :src="item.avatar"
-                :alt="item.name"
-                class="w-11 h-11 rounded-full object-cover border border-[#EAECEF]"
-                width="44"
-                height="44"
-                loading="lazy"
-                decoding="async"
-              />
-              <div>
-                <h3 class="text-sm font-semibold text-[#111315]">{{ item.name }}</h3>
-                <p class="text-xs text-[#6B7280]">{{ item.role }}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Editorial Blog & Wedding Guides (Outcrowd Numbered 01 / 02 / 03 Rows) -->
     <EditorialBlogSection :articles="articles" />
 
@@ -1041,33 +993,6 @@ const pricingPlans = computed(() =>
     }
   }),
 )
-
-const testimonials = [
-  {
-    id: 1,
-    name: 'Rani & Aldi Pratama',
-    role: 'Pengantin (Bandung)',
-    text: 'Sangat puas dengan hasilnya! Template adat Sundanya bener-bener mewah dan anggun. Tamu-tamu undangan banyak yang memuji lagunya enak dan desainnya berkelas.',
-    avatar: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=96&h=96&q=70',
-    rating: 5,
-  },
-  {
-    id: 2,
-    name: 'Dimas & Annisa Putri',
-    role: 'Pengantin (Jakarta)',
-    text: 'Fitur pesan WhatsApp siap kirim dan QR Code buku tamunya ngebantu banget! Pas hari H resepsi meja depan lancar tanpa antrean panjang. Recommended!',
-    avatar: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=96&h=96&q=70',
-    rating: 5,
-  },
-  {
-    id: 3,
-    name: 'Vina & Robby Setiawan',
-    role: 'Pengantin (Surabaya)',
-    text: 'Worth every penny! Fitur lengkap, foto galeri prewed tampil jernih, dan servernya super cepat saat dibuka ratusan tamu sekaligus. Support CS-nya juga ramah banget.',
-    avatar: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=96&h=96&q=70',
-    rating: 5,
-  },
-]
 
 async function loadTemplates() {
   loading.value = true

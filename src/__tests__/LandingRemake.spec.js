@@ -87,10 +87,10 @@ describe('Outcrowd Light Architectural Landing Remake', () => {
     expect(emitted[0][0]).toEqual({ coupleHint: 'Damar & Alya' })
   })
 
-  it('MissionShowcaseSection renders live counter and expressive architectural layout', () => {
+  it('MissionShowcaseSection renders expressive architectural layout without unverified counts', () => {
     const wrapper = mount(MissionShowcaseSection)
     expect(wrapper.text()).toContain('Misi kami membantu')
-    expect(wrapper.text()).toContain('5rb+')
+    expect(wrapper.text()).not.toContain('rb+')
     expect(wrapper.text()).toContain('RSVP Terkonfirmasi')
   })
 
@@ -113,10 +113,10 @@ describe('Outcrowd Light Architectural Landing Remake', () => {
     expect(switches[0].attributes('aria-checked')).toBe('false')
   })
 
-  it('MetricsMilestoneSection displays KPIs and SVG radial gauge percentage', () => {
+  it('MetricsMilestoneSection displays KPIs without unverified ratings', () => {
     const wrapper = mount(MetricsMilestoneSection)
-    expect(wrapper.text()).toContain('Merayakan ribuan momen bahagiamu')
-    expect(wrapper.text()).toContain('98%')
+    expect(wrapper.text()).toContain('Merayakan momen bahagiamu')
+    expect(wrapper.text()).not.toMatch(/98%|4\.9|Kepuasan/)
     expect(wrapper.text()).toContain('<5 Menit')
     expect(wrapper.text()).toContain('365+1 Hari')
   })

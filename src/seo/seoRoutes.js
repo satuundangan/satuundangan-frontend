@@ -60,7 +60,7 @@ export const STATIC_ROUTE_SEO = {
   '/tentang-kami': {
     title: 'Tentang Kami - Satu Undangan',
     description:
-      'Kenali lebih dekat Satu Undangan, platform undangan pernikahan digital yang membantu ribuan pasangan menyebarkan kabar bahagia dengan mudah dan elegan.',
+      'Kenali lebih dekat Satu Undangan, platform undangan pernikahan digital yang membantu pasangan menyebarkan kabar bahagia dengan mudah dan elegan.',
     canonicalPath: '/tentang-kami',
     ogType: 'website',
   },

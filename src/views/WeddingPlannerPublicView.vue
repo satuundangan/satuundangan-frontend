@@ -69,7 +69,7 @@
             4 Alat Penting Mempersiapkan Pernikahan Impian
           </h2>
           <p class="text-sm text-ink-muted max-w-xl mx-auto">
-            Disusun berdasarkan pengalaman ribuan pengantin Indonesia agar hari pernikahanmu lancar tanpa panik dan bebas boncos.
+            Disusun agar hari pernikahanmu lancar tanpa panik dan bebas boncos.
           </p>
         </div>
 

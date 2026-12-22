@@ -91,14 +91,7 @@
         <h2
           class="font-display font-medium text-[26px] sm:text-[40px] lg:text-[46px] leading-[1.24] tracking-[-0.03em] text-[#111315]"
         >
-          Misi kami membantu
-          <span
-            ref="counterRef"
-            class="inline-flex items-center px-3 sm:px-4 py-1 rounded-full bg-white border border-[#EAECEF] text-[#2563EB] font-semibold text-[21px] sm:text-[31px] lg:text-[36px] leading-none align-middle tabular-nums shadow-[0_6px_18px_rgba(17,19,21,0.06)] mx-1"
-          >
-            {{ coupleCount }}rb+
-          </span>
-          pasangan merayakan
+          Misi kami membantu pasangan merayakan
           <span
             class="inline-flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-[#EA724E] text-white align-middle shadow-[0_8px_18px_rgba(234,114,78,0.28)] mx-1 -rotate-6"
             aria-hidden="true"
@@ -150,11 +143,7 @@
 </template>
 
 <script setup>
-import { useScrollReveal, useCountUp } from '@/composables/useScrollMotion'
+import { useScrollReveal } from '@/composables/useScrollMotion'
 
 const { elementRef, isVisible } = useScrollReveal({ threshold: 0.15 })
-const { displayValue: coupleCount, triggerRef: counterRef } = useCountUp(5, {
-  start: 1,
-  duration: 950,
-})
 </script>
