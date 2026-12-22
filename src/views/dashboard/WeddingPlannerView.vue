@@ -1508,6 +1508,7 @@ const checklistPhases = [
   'H-30 s/d H-7',
   'Minggu Terakhir & Hari H',
 ]
+const GUEST_DRAFT_STORAGE_KEY = 'guest-wedding-planner-draft-v1'
 
 // Modal states
 const showBudgetModal = ref(false)
@@ -1681,26 +1682,16 @@ onMounted(async () => {
 
 async function loadPlanner() {
   loading.value = true
+  isUnlocked.value = true
   try {
     const res = await getWeddingPlanner()
-    isUnlocked.value = Boolean(res.hasWeddingPlannerAccess)
+    // Account access is included with the planner; no social-share gate is required.
+    isUnlocked.value = true
     instagramHandle.value = res.instagramHandle || ''
     if (res.planner) {
-      planner.budgetTotal = Number(res.planner.budgetTotal) || 70000000
-      planner.weddingDate = res.planner.weddingDate || ''
-      planner.weddingConcept = res.planner.weddingConcept || 'Modern & Minimalis'
-      planner.estimatedGuests = Number(res.planner.estimatedGuests) || 300
-      planner.budgetItems = res.planner.budgetItems || []
-      planner.checklists = res.planner.checklists || []
-      planner.vendors = res.planner.vendors || []
-      planner.rundown = res.planner.rundown || []
-
-      // Sync setupForm
-      setupForm.budgetTotal = planner.budgetTotal
-      setupForm.weddingDate = planner.weddingDate
-      setupForm.weddingConcept = planner.weddingConcept
-      setupForm.estimatedGuests = planner.estimatedGuests
+      applyPlannerData(res.planner)
     }
+    await importGuestDraftIfRequested()
   } catch (err) {
     console.error('Failed to load wedding planner:', err)
   } finally {
@@ -1708,11 +1699,70 @@ async function loadPlanner() {
   }
 }
 
+function applyPlannerData(data) {
+  planner.budgetTotal = Number(data.budgetTotal) || 70000000
+  planner.weddingDate = data.weddingDate || ''
+  planner.weddingConcept = data.weddingConcept || 'Modern & Minimalis'
+  planner.estimatedGuests = Number(data.estimatedGuests) || 300
+  planner.budgetItems = data.budgetItems || []
+  planner.checklists = data.checklists || []
+  planner.vendors = data.vendors || []
+  planner.rundown = data.rundown || []
+
+  setupForm.budgetTotal = planner.budgetTotal
+  setupForm.weddingDate = planner.weddingDate
+  setupForm.weddingConcept = planner.weddingConcept
+  setupForm.estimatedGuests = planner.estimatedGuests
+}
+
+async function importGuestDraftIfRequested() {
+  let guestDraft
+  try {
+    guestDraft = JSON.parse(localStorage.getItem(GUEST_DRAFT_STORAGE_KEY) || 'null')
+  } catch {
+    return
+  }
+
+  if (!guestDraft || !Array.isArray(guestDraft.budgetItems) || !Array.isArray(guestDraft.checklists)) {
+    return
+  }
+
+  const choice = await Swal.fire({
+    title: 'Simpan draft planner ke akun?',
+    text: 'Draft anggaran dan checklist dari browser ini akan menggantikan bagian yang sama di planner akunmu.',
+    icon: 'question',
+    showCancelButton: true,
+    confirmButtonText: 'Simpan draft',
+    cancelButtonText: 'Gunakan data akun',
+    confirmButtonColor: '#1d4ed8',
+  })
+
+  if (!choice.isConfirmed) {
+    localStorage.removeItem(GUEST_DRAFT_STORAGE_KEY)
+    return
+  }
+
+  const imported = {
+    budgetTotal: Number(guestDraft.budgetTotal) || planner.budgetTotal,
+    budgetItems: guestDraft.budgetItems,
+    checklists: guestDraft.checklists,
+    weddingDate: planner.weddingDate,
+    weddingConcept: planner.weddingConcept,
+    estimatedGuests: planner.estimatedGuests,
+    vendors: planner.vendors,
+    rundown: planner.rundown,
+  }
+  await updateWeddingPlanner(imported)
+  applyPlannerData(imported)
+  localStorage.removeItem(GUEST_DRAFT_STORAGE_KEY)
+  toast.success('Draft Wedding Planner berhasil disimpan ke akunmu.')
+}
+
 // Share to WhatsApp
 function shareToWhatsApp() {
   hasClickedShare.value = true
   const text = encodeURIComponent(
-    'Halo! Rekomendasi buat kamu yang lagi siapin nikahan: coba pakai platform SatuUndangan.id. Ada fitur Wedding Planner, Kalkulator Budget & Checklist H-180 gratis seumur hidup! Cek di: https://satuundangan.id/wedding-planner'
+    'Halo! Rekomendasi buat kamu yang lagi siapin nikahan: coba pakai platform SatuUndangan.id. Ada fitur Wedding Planner, Kalkulator Budget & Checklist H-180 yang bisa dicoba gratis. Cek di: https://www.satuundangan.id/wedding-planner'
   )
   window.open(`https://wa.me/?text=${text}`, '_blank')
 }
@@ -1749,7 +1799,7 @@ async function submitUnlock() {
       setupForm.estimatedGuests = planner.estimatedGuests
     }
 
-    toast.success('Akses Wedding Planner kamu sudah aktif selamanya')
+    toast.success('Akses Wedding Planner berhasil dibuka.')
     // Open onboarding modal immediately so user can customize their budget & date
     openSetupModal.value = true
   } catch (err) {
@@ -1785,6 +1835,7 @@ async function handleSavePlanner() {
       vendors: planner.vendors,
       rundown: planner.rundown,
     })
+    localStorage.removeItem(GUEST_DRAFT_STORAGE_KEY)
     toast.success('Data Wedding Planner berhasil disimpan!')
   } catch (err) {
     toast.error(err.message || 'Gagal menyimpan planner')

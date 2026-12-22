@@ -184,8 +184,8 @@ const router = createRouter({
     {
       path: '/planner',
       name: 'WeddingPlanner',
-      component: () => import('@/views/dashboard/WeddingPlannerView.vue'),
-      meta: { title: 'Wedding Planner', requiresAuth: true, requiresApproval: true },
+      component: () => import('@/views/WeddingPlannerEntryView.vue'),
+      meta: { title: 'Wedding Planner' },
     },
     {
       path: '/wedding-planner',

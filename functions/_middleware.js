@@ -58,8 +58,70 @@ async function fetchArticle(url, slug) {
   }
 }
 
-function rewrite(response, seo) {
+const CRAWLER_CONTENT = {
+  '/': `
+    <main>
+      <header>
+        <p>Undangan Pernikahan Digital &amp; Wedding Hub</p>
+        <h1>Rayakan hari bahagiamu dengan undangan berkelas.</h1>
+        <p>Buat undangan digital, coba dan edit gratis, lalu bayar saat siap membagikannya kepada tamu.</p>
+        <p><a href="/templates">Jelajahi katalog desain</a> · <a href="/wedding-planner">Coba Wedding Planner gratis</a></p>
+      </header>
+      <section>
+        <h2>Semua alat untuk hari bahagia dalam kendalimu</h2>
+        <p>Kelola undangan, RSVP, daftar tamu, amplop digital, dan persiapan acara dalam satu platform.</p>
+      </section>
+      <section>
+        <h2>Pilih desain undangan pernikahan</h2>
+        <p>Temukan tema adat Nusantara, minimalis, romantis, dan modern untuk acaramu.</p>
+        <a href="/templates">Lihat katalog template</a>
+      </section>
+      <section>
+        <h2>Rencanakan pernikahan dengan lebih rapi</h2>
+        <p>Gunakan kalkulator anggaran dan checklist persiapan untuk mencatat kebutuhan pernikahan.</p>
+        <a href="/wedding-planner">Buka Wedding Planner</a>
+      </section>
+    </main>`,
+  '/templates': `
+    <main>
+      <header>
+        <h1>Katalog Template Undangan Digital</h1>
+        <p>Jelajahi desain undangan pernikahan digital, dari tema adat Nusantara hingga gaya modern dan minimalis.</p>
+      </header>
+      <section>
+        <h2>Temukan desain yang sesuai dengan acaramu</h2>
+        <p>Pilih tema berdasarkan gaya, warna, dan suasana pernikahan. Setiap desain dapat dicoba sebelum kamu memutuskan untuk membagikan undangan.</p>
+        <ul><li>Adat dan budaya</li><li>Elegan dan mewah</li><li>Romantis dan dreamy</li><li>Anime dan pop culture</li><li>Minimalis dan modern</li></ul>
+      </section>
+      <p><a href="/create">Coba dan edit undangan</a> · <a href="/wedding-planner">Buka Wedding Planner gratis</a></p>
+    </main>`,
+  '/wedding-planner': `
+    <main>
+      <header>
+        <h1>Wedding Planner dan Kalkulator Budget Pernikahan</h1>
+        <p>Atur target anggaran, catat estimasi biaya, dan tandai checklist persiapan pernikahan tanpa perlu follow atau membagikan link.</p>
+        <p>Draft awal tersimpan di browser ini. Masuk atau buat akun untuk menyinkronkan data dan memakai fitur vendor serta rundown.</p>
+        <a href="/planner">Coba kalkulator dan checklist gratis</a>
+      </header>
+      <section>
+        <h2>Kalkulator anggaran pernikahan</h2>
+        <p>Catat estimasi biaya venue, katering, busana, dokumentasi, dan kebutuhan lainnya. Bandingkan totalnya dengan target budget.</p>
+      </section>
+      <section>
+        <h2>Checklist persiapan pernikahan</h2>
+        <p>Pantau langkah persiapan dari penentuan konsep dan tanggal sampai konfirmasi acara menjelang hari H.</p>
+      </section>
+    </main>`,
+}
+
+function rewrite(response, seo, pathname) {
+  const crawlerContent = CRAWLER_CONTENT[pathname]
   return new HTMLRewriter()
+    .on('#app', {
+      element: (el) => {
+        if (crawlerContent) el.setInnerContent(crawlerContent, { html: true })
+      },
+    })
     .on('title', {
       element: (el) => el.setInnerContent(seo.title),
     })
@@ -119,6 +181,12 @@ export async function onRequest(context) {
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return addSecurityHeaders(await next())
   }
+  if (url.hostname === 'satuundangan.id') {
+    url.protocol = 'https:'
+    url.hostname = 'www.satuundangan.id'
+    return addSecurityHeaders(Response.redirect(url.toString(), 301))
+  }
+
   // A missing hashed asset falls back to index.html with 200. Under /assets/* that response would
   // be cached as immutable and break the site, so answer 404 and keep it out of every cache.
   if (url.pathname.startsWith('/assets/')) {
@@ -127,6 +195,7 @@ export async function onRequest(context) {
       return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store' } })
     }
     return addSecurityHeaders(asset)
+  }
   }
 
   if (shouldSkipSeo(url.pathname)) return addSecurityHeaders(await next())
@@ -161,5 +230,6 @@ export async function onRequest(context) {
 
   if (!seo) return addSecurityHeaders(response)
 
-  return addSecurityHeaders(rewrite(response, seo))
+  const seoPath = url.pathname.replace(/\/+$/, '') || '/'
+  return addSecurityHeaders(rewrite(response, seo, seoPath))
 }
