@@ -1,5 +1,5 @@
 <template>
-  <div
+  <div v-invitation-motion="'demon-slayer'"
     class="relative min-h-screen bg-[#0a0f0d] overflow-x-hidden font-sans text-[#f4f7f5] selection:bg-[#c93b2b]/30 selection:text-[#ffb703] demon-slayer-theme"
   >
     <!-- ============================================================== -->
@@ -1245,6 +1245,7 @@ export default {
 
 <script setup>
 import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
+import { vInvitationMotion, vSectionMotion as vObserve } from '@/utils/invitationMotion'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Shippori+Mincho:wght@500;700;800&family=Space+Mono:wght@400;700&display=swap')
@@ -1721,24 +1722,7 @@ async function loadWishes() {
 }
 
 // Custom Intersection Observer Directive
-const vObserve = {
-  mounted: (el) => {
-    el.classList.add('opacity-0', 'translate-y-8', 'transition-all', 'duration-700')
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            el.classList.remove('opacity-0', 'translate-y-8')
-            el.classList.add('opacity-100', 'translate-y-0')
-            observer.unobserve(el)
-          }
-        })
-      },
-      { threshold: 0.1 },
-    )
-    observer.observe(el)
-  },
-}
+
 
 onMounted(() => {
   updateCountdown()

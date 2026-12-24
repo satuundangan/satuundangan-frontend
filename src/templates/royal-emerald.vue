@@ -1,5 +1,5 @@
 <template>
-  <div
+  <div v-invitation-motion="'royal-emerald'"
     class="relative h-screen bg-[#022b1d] overflow-hidden font-sans font-montserrat text-[#e0e0e0] selection:bg-[#d4af37] selection:text-[#022b1d]"
   >
     <!-- Ultra-Smooth Gold Particle Canvas -->
@@ -916,6 +916,8 @@
 </template>
 
 <script setup>
+import { vInvitationMotion, vSectionMotion as vObserve } from '@/utils/invitationMotion'
+
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:wght@300;400;700;900&family=Playfair+Display:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,700;1,400&display=swap')
@@ -993,24 +995,7 @@ const navItems = computed(() => {
   })
 })
 
-const vObserve = {
-  mounted: (el) => {
-    el.classList.add('opacity-0', 'scale-95', 'transition-all', 'duration-[1500ms]', 'ease-out')
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            el.classList.remove('opacity-0', 'scale-95')
-            el.classList.add('opacity-100', 'scale-100')
-            observer.unobserve(el)
-          }
-        })
-      },
-      { threshold: 0.1 },
-    )
-    observer.observe(el)
-  },
-}
+
 
 function initParticleEngine() {
   const canvas = particleCanvas.value

@@ -1,5 +1,5 @@
 <template>
-  <div class="relative min-h-screen bg-[#fcfbf7] overflow-hidden font-serif no-scrollbar text-[#1a1614] selection:bg-[#bfa15f]/25 selection:text-[#1a1614]">
+  <div v-invitation-motion="'old-money-monogram'" class="relative min-h-screen bg-[#fcfbf7] overflow-hidden font-serif no-scrollbar text-[#1a1614] selection:bg-[#bfa15f]/25 selection:text-[#1a1614]">
 
     <!-- Classical Parchment Texture & Subtle Paper Grain -->
     <div
@@ -979,6 +979,7 @@
 
 <script setup>
 import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
+import { vInvitationMotion, vSectionMotion as vObserve } from '@/utils/invitationMotion'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap')
@@ -1001,14 +1002,7 @@ const props = defineProps({
 const toast = useToast()
 const data = ref(props.data || {})
 
-watch(
-  () => props.data,
-  (newVal) => {
-    data.value = { ...newVal }
-    initData()
-  },
-  { deep: true, immediate: true }
-)
+
 
 const isPreviewMode = computed(() => data.value.id === 'live-preview' || data.value.id === 0)
 const showWelcome = ref(true)
@@ -1370,24 +1364,16 @@ function initData() {
 }
 
 // Fade in observer directive
-const vObserve = {
-  mounted: (el) => {
-    el.classList.add('opacity-0', 'translate-y-8', 'transition-all', 'duration-700', 'ease-out')
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            el.classList.remove('opacity-0', 'translate-y-8')
-            el.classList.add('opacity-100', 'translate-y-0')
-            observer.unobserve(el)
-          }
-        })
-      },
-      { threshold: 0.1 }
-    )
-    observer.observe(el)
-  }
-}
+
+
+watch(
+  () => props.data,
+  (newVal) => {
+    data.value = { ...newVal }
+    initData()
+  },
+  { deep: true, immediate: true }
+)
 
 onMounted(() => {
   initData()

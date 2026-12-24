@@ -1,5 +1,5 @@
 <template>
-  <div class="relative min-h-screen bg-[#140205] overflow-hidden font-serif no-scrollbar text-[#fbf8ee] selection:bg-[#d4af37]/30 selection:text-[#f3e5ab]">
+  <div v-invitation-motion="'palembang-aesan-gede'" class="relative min-h-screen bg-[#140205] overflow-hidden font-serif no-scrollbar text-[#fbf8ee] selection:bg-[#d4af37]/30 selection:text-[#f3e5ab]">
 
     <!-- Background Texture & Songket Lepus Benang Emas Grid Overlay -->
     <div class="fixed inset-0 pointer-events-none z-0 opacity-25 mix-blend-overlay bg-[url('https://www.transparenttextures.com/patterns/black-paper.png')]"></div>
@@ -1022,6 +1022,7 @@
 
 <script setup>
 import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
+import { vInvitationMotion, vSectionMotion as vObserve } from '@/utils/invitationMotion'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap')
@@ -1347,24 +1348,7 @@ async function loadWishes() {
 }
 
 // Observe directive for smooth fade-in
-const vObserve = {
-  mounted: (el) => {
-    el.classList.add('opacity-0', 'translate-y-8', 'transition-all', 'duration-700')
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            el.classList.remove('opacity-0', 'translate-y-8')
-            el.classList.add('opacity-100', 'translate-y-0')
-            observer.unobserve(el)
-          }
-        })
-      },
-      { threshold: 0.1 },
-    )
-    observer.observe(el)
-  },
-}
+
 
 onMounted(() => {
   updateCountdown()

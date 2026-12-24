@@ -1,5 +1,5 @@
 <template>
-  <div
+  <div v-invitation-motion="'moroccan-marrakech-gold'"
     class="relative min-h-screen bg-[#0d1b2a] overflow-x-hidden font-sans text-[#fdfaf6] selection:bg-[#d4af37]/30 selection:text-[#f7e7b4]"
   >
     <!-- ========================================== -->
@@ -1238,6 +1238,7 @@
 
 <script setup>
 import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
+import { vInvitationMotion, vSectionMotion as vObserve } from '@/utils/invitationMotion'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Marcellus&family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap')
@@ -1591,24 +1592,7 @@ async function submitRsvp() {
 }
 
 // Local IntersectionObserver directive
-const vObserve = {
-  mounted(el) {
-    el.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-8')
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.remove('opacity-0', 'translate-y-8')
-            entry.target.classList.add('opacity-100', 'translate-y-0')
-            observer.unobserve(entry.target)
-          }
-        })
-      },
-      { threshold: 0.1 },
-    )
-    observer.observe(el)
-  },
-}
+
 
 onMounted(() => {
   updateCountdown()

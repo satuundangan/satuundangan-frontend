@@ -1,5 +1,5 @@
 <template>
-  <div class="relative min-h-screen bg-[#fdfbf7] overflow-hidden font-mont no-scrollbar text-[#3e4d3e] selection:bg-[#dce5db] selection:text-[#344033]">
+  <div v-invitation-motion="'botanical-watercolor'" class="relative min-h-screen bg-[#fdfbf7] overflow-hidden font-mont no-scrollbar text-[#3e4d3e] selection:bg-[#dce5db] selection:text-[#344033]">
 
     <!-- Rice Paper Texture Overlay -->
     <div class="fixed inset-0 pointer-events-none z-0 opacity-30 mix-blend-multiply bg-[url('https://www.transparenttextures.com/patterns/rice-paper-2.png')]"></div>
@@ -379,9 +379,9 @@
       <!-- MENU -->
       <section v-if="isSectionEnabled('menu') && (data.menu?.items?.length || isPreviewMode)" class="py-24 px-6 bg-white">
         <div class="max-w-3xl mx-auto text-center">
-          <h2 class="font-script text-4xl md:text-5xl text-[#4e604d] mb-10" v-observe>{{ data.menu.title || 'Menu Hidangan' }}</h2>
+          <h2 class="font-script text-4xl md:text-5xl text-[#4e604d] mb-10" v-observe>{{ data.menu?.title || 'Menu Hidangan' }}</h2>
           <div class="grid gap-4 md:grid-cols-2">
-            <div v-for="(item, idx) in data.menu.items" :key="idx"
+            <div v-for="(item, idx) in (data.menu?.items || [])" :key="idx"
               class="bg-[#fdfbf7] p-6 rounded-2xl border border-[#dce5db] hover:border-[#657b62]/40 transition-colors text-left" v-observe>
               <h4 class="font-serif text-base font-semibold text-[#3e4d3e]">{{ item.name || item }}</h4>
             </div>
@@ -452,6 +452,7 @@
 
 <script setup>
 import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
+import { vInvitationMotion, vSectionMotion as vObserve } from '@/utils/invitationMotion'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap')
@@ -541,21 +542,7 @@ const activeSection = ref('home')
 const countdown = ref({ Hari: '00', Jam: '00', Menit: '00', Detik: '00' })
 let interval = null
 
-const vObserve = {
-  mounted: (el) => {
-    el.classList.add('opacity-0', 'translate-y-8', 'transition-all', 'duration-1000')
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          el.classList.remove('opacity-0', 'translate-y-8')
-          el.classList.add('opacity-100', 'translate-y-0')
-          observer.unobserve(el)
-        }
-      })
-    }, { threshold: 0.1 })
-    observer.observe(el)
-  }
-}
+
 
 function getPetalStyle(_n) {
   const left = Math.random() * 100

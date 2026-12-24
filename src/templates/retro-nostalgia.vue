@@ -1,5 +1,5 @@
 <template>
-  <div class="relative min-h-screen bg-[#fdfbf7] overflow-hidden font-sans text-[#2c2c2c] selection:bg-[#e06d53] selection:text-white">
+  <div v-invitation-motion="'retro-nostalgia'" class="relative min-h-screen bg-[#fdfbf7] overflow-hidden font-sans text-[#2c2c2c] selection:bg-[#e06d53] selection:text-white">
     <!-- Film Grain Overlay -->
     <div class="fixed inset-0 opacity-[0.08] pointer-events-none mix-blend-overlay z-[100]" style="background-image: url('https://www.transparenttextures.com/patterns/stardust.png');"></div>
 
@@ -298,9 +298,9 @@
       <!-- MENU -->
       <section v-if="isSectionEnabled('menu') && (data.menu?.items?.length || isPreviewMode)" class="py-16 md:py-24 px-6 bg-[#2c2c2c] text-[#fdfbf7]">
         <div class="max-w-3xl mx-auto text-center">
-          <h2 class="text-4xl font-serif font-black uppercase text-[#fdfbf7] mb-10" v-observe>{{ data.menu.title || 'Menu Hidangan' }}</h2>
+          <h2 class="text-4xl font-serif font-black uppercase text-[#fdfbf7] mb-10" v-observe>{{ data.menu?.title || 'Menu Hidangan' }}</h2>
           <div class="grid gap-4 md:grid-cols-2">
-            <div v-for="(item, idx) in data.menu.items" :key="idx"
+            <div v-for="(item, idx) in (data.menu?.items || [])" :key="idx"
               class="p-6 border-4 border-[#fdfbf7] transform hover:-translate-y-1 transition-transform text-left" v-observe>
               <h4 class="text-base font-bold text-[#fdfbf7]">{{ item.name || item }}</h4>
             </div>
@@ -343,6 +343,7 @@
 
 <script setup>
 import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
+import { vInvitationMotion, vSectionMotion as vObserve } from '@/utils/invitationMotion'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap')
@@ -419,21 +420,7 @@ const isSectionEnabled = (key) => checkSectionEnabled(data.value, key)
 
 const activeSection = ref('home')
 
-const vObserve = {
-  mounted: (el) => {
-    el.classList.add('opacity-0', 'scale-95', 'transition-all', 'duration-700', 'ease-out')
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          el.classList.remove('opacity-0', 'scale-95')
-          el.classList.add('opacity-100', 'scale-100')
-          observer.unobserve(el)
-        }
-      })
-    }, { threshold: 0.15 })
-    observer.observe(el)
-  }
-}
+
 
 function openInvitation() {
   showWelcome.value = false

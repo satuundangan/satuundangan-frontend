@@ -1,5 +1,5 @@
 <template>
-  <div class="relative min-h-screen bg-[#f4f1ea] overflow-hidden font-sans no-scrollbar text-[#5d4037] selection:bg-[#e07a5f]/30">
+  <div v-invitation-motion="'minimalist-terra'" class="relative min-h-screen bg-[#f4f1ea] overflow-hidden font-sans no-scrollbar text-[#5d4037] selection:bg-[#e07a5f]/30">
     
     <!-- Organic Background Shapes -->
     <div class="fixed top-[-10%] -right-[10%] w-[500px] h-[500px] z-0 opacity-20 pointer-events-none text-[#e07a5f]">
@@ -383,6 +383,8 @@
 </template>
 
 <script setup>
+import { vInvitationMotion, vSectionMotion as vObserve } from '@/utils/invitationMotion'
+
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600;700&display=swap')
@@ -471,29 +473,6 @@ const activeSection = ref('home')
 const countdown = ref({ Days: '00', Hrs: '00', Min: '00', Sec: '00' })
 let interval = null
 
-const vObserve = {
-  mounted: (el) => {
-    const reveal = () => {
-      el.classList.remove('opacity-0', 'scale-95')
-      el.classList.add('opacity-100', 'scale-100')
-    }
-    if (isPreviewMode.value) {
-      reveal()
-      return
-    }
-    el.classList.add('opacity-0', 'scale-95', 'transition-all', 'duration-[1.2s]', 'ease-out')
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          reveal()
-          observer.unobserve(el)
-        }
-      })
-    }, { threshold: 0.05 })
-    observer.observe(el)
-    setTimeout(reveal, 900)
-  }
-}
 
 function openInvitation() {
   showWelcome.value = false

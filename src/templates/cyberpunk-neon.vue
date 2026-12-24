@@ -1,5 +1,5 @@
 <template>
-  <div class="relative min-h-screen bg-[#0a0a12] overflow-hidden font-sans text-[#e2e8f0] selection:bg-[#00f0ff] selection:text-black">
+  <div v-invitation-motion="'cyberpunk-neon'" class="relative min-h-screen bg-[#0a0a12] overflow-hidden font-sans text-[#e2e8f0] selection:bg-[#00f0ff] selection:text-black">
     <!-- Grid Overlay -->
     <div class="fixed inset-0 pointer-events-none z-0" style="background-image: linear-gradient(#1e293b 1px, transparent 1px), linear-gradient(90deg, #1e293b 1px, transparent 1px); background-size: 30px 30px; opacity: 0.2;"></div>
 
@@ -321,6 +321,7 @@
 
 <script setup>
 import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
+import { vInvitationMotion, vSectionMotion as vObserve } from '@/utils/invitationMotion'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap')
@@ -382,21 +383,7 @@ const navItems = computed(() => {
 
 const activeSection = ref('home')
 
-const vObserve = {
-  mounted: (el) => {
-    el.classList.add('opacity-0', 'translate-y-8', 'transition-all', 'duration-700', 'ease-out')
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          el.classList.remove('opacity-0', 'translate-y-8')
-          el.classList.add('opacity-100', 'translate-y-0')
-          observer.unobserve(el)
-        }
-      })
-    }, { threshold: 0.15 })
-    observer.observe(el)
-  }
-}
+
 
 function openInvitation() {
   showWelcome.value = false

@@ -1,5 +1,5 @@
 <template>
-  <div class="relative min-h-screen bg-[#fcfaf7] overflow-hidden font-sans text-[#2a2221] selection:bg-[#e6dfd5] selection:text-[#2a2221]">
+  <div v-invitation-motion="'meowly-married'" class="relative min-h-screen bg-[#fcfaf7] overflow-hidden font-sans text-[#2a2221] selection:bg-[#e6dfd5] selection:text-[#2a2221]">
     
     <!-- Background Music -->
     <MusicControl v-if="data.musicChoice" :src="getMusicUrl(data.musicChoice)" :audioStart="data.audioStart" :audioEnd="data.audioEnd" primaryColor="#2a2221" accentColor="#8a7e72" class="z-[55]" />
@@ -138,7 +138,7 @@
         <div class="max-w-6xl mx-auto z-20 relative">
           <div class="text-center mb-28">
             <span class="text-[9px] uppercase tracking-[0.3em] text-[#8a7e72] font-black block">🐾 *meet the* couple</span>
-            <h2 class="text-5xl md:text-6xl font-serif text-[#2a2221] font-light uppercase tracking-[0.05em] mt-2">Mempelai Pernikahan</h2>
+            <h2 v-section-motion class="text-5xl md:text-6xl font-serif text-[#2a2221] font-light uppercase tracking-[0.05em] mt-2">Mempelai Pernikahan</h2>
             <div class="h-[1px] w-20 bg-[#2a2221] mx-auto mt-6"></div>
           </div>
           
@@ -196,7 +196,7 @@
         <div class="max-w-6xl mx-auto space-y-20 relative">
           <div class="text-center mb-16">
             <span class="text-[9px] uppercase tracking-[0.3em] text-[#8a7e72] font-black block">🐾 *our* journey</span>
-            <h2 class="text-5xl font-serif text-[#2a2221] font-light uppercase tracking-[0.05em] mt-2">Kisah Cinta Kami</h2>
+            <h2 v-section-motion class="text-5xl font-serif text-[#2a2221] font-light uppercase tracking-[0.05em] mt-2">Kisah Cinta Kami</h2>
             <div class="h-[1px] w-20 bg-[#2a2221] mx-auto mt-6"></div>
           </div>
 
@@ -234,7 +234,7 @@
         <div class="max-w-5xl mx-auto relative z-20">
           <div class="text-center mb-24">
             <span class="text-[9px] uppercase tracking-[0.3em] text-[#8a7e72] font-black block">🐾 *join the* CELEBRATION</span>
-            <h2 class="text-5xl font-serif text-[#2a2221] font-light uppercase tracking-[0.05em] mt-2">Waktu &amp; Lokasi Acara</h2>
+            <h2 v-section-motion class="text-5xl font-serif text-[#2a2221] font-light uppercase tracking-[0.05em] mt-2">Waktu &amp; Lokasi Acara</h2>
             <div class="h-[1px] w-20 bg-[#2a2221] mx-auto mt-6"></div>
           </div>
           
@@ -309,7 +309,7 @@
         <div class="max-w-6xl mx-auto space-y-16 relative z-20">
           <div class="text-center">
             <span class="text-[9px] uppercase tracking-[0.3em] text-[#8a7e72] font-black block">🐾 *our* GALLERY</span>
-            <h2 class="text-5xl font-serif text-[#2a2221] font-light uppercase tracking-[0.05em] mt-2">Galeri Foto</h2>
+            <h2 v-section-motion class="text-5xl font-serif text-[#2a2221] font-light uppercase tracking-[0.05em] mt-2">Galeri Foto</h2>
             <div class="h-[1px] w-20 bg-[#2a2221] mx-auto mt-6"></div>
           </div>
           <!-- Spacious layout grid for gallery -->
@@ -325,7 +325,7 @@
         <div class="max-w-5xl mx-auto space-y-16 relative z-20">
           <div class="text-center mb-20">
             <span class="text-[9px] uppercase tracking-[0.3em] text-[#8a7e72] font-black block">🐾 *digital* GIFTING</span>
-            <h2 class="text-5xl font-serif text-[#2a2221] font-light uppercase tracking-[0.05em] mt-2">Kado Digital</h2>
+            <h2 v-section-motion class="text-5xl font-serif text-[#2a2221] font-light uppercase tracking-[0.05em] mt-2">Kado Digital</h2>
             <div class="h-[1px] w-20 bg-[#2a2221] mx-auto mt-6"></div>
           </div>
           
@@ -367,7 +367,7 @@
         <div class="max-w-3xl mx-auto relative z-20">
           <div class="text-center mb-16">
             <span class="text-[9px] uppercase tracking-[0.3em] text-[#8a7e72] font-black block">🐾 *rsvp* REGISTRY</span>
-            <h2 class="text-5xl font-serif text-[#2a2221] font-light uppercase tracking-[0.05em] mt-2">Konfirmasi Kehadiran</h2>
+            <h2 v-section-motion class="text-5xl font-serif text-[#2a2221] font-light uppercase tracking-[0.05em] mt-2">Konfirmasi Kehadiran</h2>
             <div class="h-[1px] w-20 bg-[#2a2221] mx-auto mt-6"></div>
           </div>
 
@@ -417,7 +417,7 @@
           <!-- Scenic Footer -->
           <footer class="mt-28 py-12 text-center space-y-4 border-t border-[#e6dfd5]">
             <span class="text-[9px] uppercase tracking-[0.3em] text-[#8a7e72] font-black block">🐾 VERO STUDIO INSPIRED</span>
-            <h2 class="font-serif text-3xl font-light uppercase tracking-[0.05em] text-[#2a2221]">{{ data.groomName }} &amp; {{ data.brideName }}</h2>
+            <h2 v-section-motion class="font-serif text-3xl font-light uppercase tracking-[0.05em] text-[#2a2221]">{{ data.groomName }} &amp; {{ data.brideName }}</h2>
             <WatermarkBadge variant="light" />
           </footer>
         </div>
@@ -429,6 +429,7 @@
 
 <script setup>
 import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
+import { vInvitationMotion, vSectionMotion } from '@/utils/invitationMotion'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600;700;900&display=swap')

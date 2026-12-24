@@ -1,5 +1,5 @@
 <template>
-  <div class="rt-reference" :class="{ 'is-open': isOpen, 'motion-ready': motionReady }">
+  <div v-invitation-motion="'robby-tsabita-reference'" class="rt-reference" :class="{ 'is-open': isOpen, 'motion-ready': motionReady }">
     <Transition name="cover">
       <section v-if="!isOpen" class="rt-cover" aria-label="Sampul undangan">
         <div class="rt-cover-scene" aria-hidden="true">
@@ -66,7 +66,7 @@
         </section>
 
         <section id="couple" class="paper-section couple-section">
-          <header class="section-heading"><span>With joyful hearts</span><h2>The Couple</h2><i>❧</i></header>
+          <header class="section-heading"><span>With joyful hearts</span><h2 v-section-motion>The Couple</h2><i>❧</i></header>
           <div class="couple-columns">
             <article class="person-card"><div class="portrait-placeholder"><img src="/assets/images/robby-tsabita-reference/couple-portrait.webp" alt="Ilustrasi mempelai pria" class="portrait-groom-art" /><b>✿</b></div><small>The Groom</small><h3>{{ groomFullName }}</h3><p>Putra dari</p><strong>{{ parents.groom }}</strong></article>
             <div class="and-mark">&amp;</div>
@@ -75,7 +75,7 @@
         </section>
 
         <section id="events" class="event-section">
-          <header class="section-heading"><span>Join our celebration</span><h2>Wedding Events</h2><i>✿</i></header>
+          <header class="section-heading"><span>Join our celebration</span><h2 v-section-motion>Wedding Events</h2><i>✿</i></header>
           <div class="event-list">
             <article v-for="(event, idx) in events" :key="idx" class="event-panel"><span class="event-index">0{{ idx + 1 }}</span><p class="eyebrow">{{ event.label }}</p><h3>{{ event.title }}</h3><p class="event-date">{{ event.date }}</p><p>{{ event.time }}</p><p class="event-place">{{ event.location }}</p><a v-if="event.mapUrl" :href="event.mapUrl" target="_blank" rel="noreferrer">Open Map ↗</a></article>
           </div>
@@ -83,24 +83,26 @@
           <button class="outline-button" @click="saveDate">Save The Date</button>
         </section>
 
-        <section id="dress-code" class="paper-section dress-section"><header class="section-heading"><span>For our dearest guests</span><h2>Dress Code</h2><i>❧</i></header><p>We would be delighted to see you in these soft, garden-inspired shades.</p><div class="palette"><span v-for="shade in palette" :key="shade" :style="{ background: shade }"></span></div><small>Dusty rose · sage · warm ivory · soft blue</small></section>
+        <section id="dress-code" class="paper-section dress-section"><header class="section-heading"><span>For our dearest guests</span><h2 v-section-motion>Dress Code</h2><i>❧</i></header><p>We would be delighted to see you in these soft, garden-inspired shades.</p><div class="palette"><span v-for="shade in palette" :key="shade" :style="{ background: shade }"></span></div><small>Dusty rose · sage · warm ivory · soft blue</small></section>
 
         <section id="verse" class="verse-section"><span>﷽</span><blockquote>{{ verseText }}</blockquote><p>— {{ verseSource }}</p></section>
 
-        <section id="rsvp" class="paper-section rsvp-section"><header class="section-heading"><span>Kindly reply</span><h2>RSVP &amp; Wishes</h2><i>✿</i></header>
+        <section id="rsvp" class="paper-section rsvp-section"><header class="section-heading"><span>Kindly reply</span><h2 v-section-motion>RSVP &amp; Wishes</h2><i>✿</i></header>
           <form class="rsvp-form" @submit.prevent="submitWish"><label>Your Name<input v-model="wish.name" required maxlength="100" placeholder="Nama Anda" /></label><label>Your Wishes<textarea v-model="wish.message" required maxlength="500" rows="3" placeholder="Tulis ucapan dan doa"></textarea></label><div class="rsvp-row"><label>Will you attend?<select v-model="wish.attendance"><option value="yes">Joyfully accepts</option><option value="no">Regretfully declines</option></select></label><label>Guests<select v-model.number="wish.guests"><option v-for="n in 5" :key="n" :value="n">{{ n }}</option></select></label></div><button class="open-button" type="submit">Send Wishes</button><p v-if="wishSent" class="form-feedback">Terima kasih atas doa dan konfirmasinya.</p></form>
           <div class="wishes"><article v-for="(item, idx) in wishes" :key="idx"><b>{{ item.name }}</b><span>{{ item.message }}</span><small>{{ item.attendance === 'yes' ? 'Will attend' : 'Sends their wishes' }}</small></article></div>
         </section>
 
-        <section id="gallery" class="paper-section gallery-section"><header class="section-heading"><span>Our memories</span><h2>Moments in Time</h2><i>❧</i></header><div class="gallery-grid"><figure v-for="(item, idx) in gallerySlots" :key="idx" class="gallery-placeholder" :class="`gallery-${idx + 1}`"><img :src="item.src" :alt="item.alt" loading="lazy" /><figcaption>{{ item.caption }}</figcaption></figure></div></section>
+        <section id="gallery" class="paper-section gallery-section"><header class="section-heading"><span>Our memories</span><h2 v-section-motion>Moments in Time</h2><i>❧</i></header><div class="gallery-grid"><figure v-for="(item, idx) in gallerySlots" :key="idx" class="gallery-placeholder" :class="`gallery-${idx + 1}`"><img :src="item.src" :alt="item.alt" loading="lazy" /><figcaption>{{ item.caption }}</figcaption></figure></div></section>
 
-        <section class="closing-section"><div class="closing-wreath">R <i>&amp;</i> T</div><p>Thank you for being part of our story.</p><h2>Two hearts,<br /><em>one love.</em></h2><p>{{ coupleNames.groom }} &amp; {{ coupleNames.bride }}</p><small>Made with love · Envelope</small></section>
+        <section class="closing-section"><div class="closing-wreath">R <i>&amp;</i> T</div><p>Thank you for being part of our story.</p><h2 v-section-motion>Two hearts,<br /><em>one love.</em></h2><p>{{ coupleNames.groom }} &amp; {{ coupleNames.bride }}</p><small>Made with love · Envelope</small></section>
       </main>
     </div>
   </div>
 </template>
 
 <script setup>
+import { vInvitationMotion, vSectionMotion } from '@/utils/invitationMotion'
+
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 
 const props = defineProps({ data: { type: Object, default: () => ({}) } })

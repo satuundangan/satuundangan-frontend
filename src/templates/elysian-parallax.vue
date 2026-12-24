@@ -1,5 +1,5 @@
 <template>
-  <div
+  <div v-invitation-motion="'elysian-parallax'"
     class="elysian-parallax-theme relative min-h-screen bg-[#121713] text-[#e8ded1] overflow-x-hidden selection:bg-[#c99e52] selection:text-[#121713]"
   >
     <!-- Background Texture Noise Overlay -->
@@ -803,6 +803,7 @@
 
 <script setup>
 import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
+import { vInvitationMotion, vSectionMotion as vObserve } from '@/utils/invitationMotion'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap')
@@ -959,24 +960,7 @@ function initScrollSpy() {
 // ====================================================================
 // OBSERVE DIRECTIVE (Smooth scroll reveal)
 // ====================================================================
-const vObserve = {
-  mounted: (el) => {
-    el.classList.add('opacity-0', 'translate-y-8', 'transition-all', 'duration-1000', 'ease-out')
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            el.classList.remove('opacity-0', 'translate-y-8')
-            el.classList.add('opacity-100', 'translate-y-0')
-            observer.unobserve(el)
-          }
-        })
-      },
-      { threshold: 0.12 }
-    )
-    observer.observe(el)
-  }
-}
+
 
 // ====================================================================
 // WELCOME GATE CONTROLLER

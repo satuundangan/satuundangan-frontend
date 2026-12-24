@@ -1,5 +1,5 @@
 <template>
-  <div
+  <div v-invitation-motion="'sakura-blossom'"
     class="relative min-h-screen bg-[#fff8fa] overflow-hidden font-sans no-scrollbar text-[#5e3a45] selection:bg-[#d6336c]/30"
   >
     <!-- Falling Sakura Petals (ambient, persistent) -->
@@ -657,6 +657,8 @@
 </template>
 
 <script setup>
+import { vInvitationMotion, vSectionMotion as vObserve } from '@/utils/invitationMotion'
+
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Shippori+Mincho:ital,wght@0,400;0,600;1,400&family=Quicksand:wght@300;400;500;600;700&display=swap')
@@ -821,33 +823,6 @@ const isBuiltInOrEnabled = (key) => {
 const countdown = ref({ Hari: '00', Jam: '00', Menit: '00', Detik: '00' })
 let interval = null
 
-const vObserve = {
-  mounted: (el) => {
-    const reveal = () => {
-      el.classList.remove('opacity-0', 'scale-95')
-      el.classList.add('opacity-100', 'scale-100')
-    }
-    if (isPreviewMode.value) {
-      reveal()
-      return
-    }
-    el.classList.add('opacity-0', 'scale-95', 'transition-all', 'duration-[1.2s]', 'ease-out')
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            reveal()
-            observer.unobserve(el)
-          }
-        })
-      },
-      { root: el.closest('#main-content') || null, threshold: 0.05 },
-    )
-    observer.observe(el)
-    // Fallback in case section is mounted dynamically inside an already-scrolled view
-    setTimeout(reveal, 900)
-  },
-}
 
 function initParticleEngine() {
   const canvas = particleCanvas.value

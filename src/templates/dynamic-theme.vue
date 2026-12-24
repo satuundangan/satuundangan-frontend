@@ -1,5 +1,5 @@
 <template>
-  <div
+  <div v-invitation-motion="'dynamic-theme'"
     ref="scrollRoot"
     class="relative min-h-screen overflow-hidden"
     :class="rootTransitionClass"
@@ -825,11 +825,11 @@
           :style="{ fontFamily: 'var(--dt-font-heading)', color: 'var(--dt-color-primary)' }"
           v-observe
         >
-          {{ data.menu.title || 'Menu Hidangan' }}
+          {{ data.menu?.title || 'Menu Hidangan' }}
         </h2>
         <div class="max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4" v-observe>
           <div
-            v-for="(item, idx) in data.menu.items"
+            v-for="(item, idx) in (data.menu?.items || [])"
             :key="'food' + idx"
             class="py-4 px-6 rounded-[var(--dt-radius)] border text-sm font-medium"
             :style="{
@@ -1045,6 +1045,8 @@
 
 <script setup>
 import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
+import { vInvitationMotion } from '@/utils/invitationMotion'
+import { gsap } from 'gsap'
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import MusicControl from '@/components/invitation/MusicControl.vue'
 import GalleryInvitation from '@/components/invitation/GalleryInvitation.vue'
@@ -1392,50 +1394,52 @@ watch(
   () => startCountdown(),
 )
 
-// --- Scroll-reveal directive ---
+// Keep the theme builder's direction, speed and delay settings in GSAP.
 let revealIndex = 0
 const revealDirections = ['up', 'left', 'right', 'fade']
 
-function nextRevealIndex() {
-  const index = revealIndex
-  revealIndex += 1
-  return index
-}
-
-function syncRevealClasses(el) {
-  const index = Number(el.dataset.dtRevealIndex)
-  const direction = revealDirections[Number.isFinite(index) ? index % revealDirections.length : 0]
-  for (const name of revealDirections) el.classList.remove(`dt-observe-${name}`)
-  el.classList.add(
-    `dt-observe-${theme.value.transitions.reveal === 'reference' ? direction : 'up'}`,
-  )
-  el.style.setProperty('--dt-reveal-delay', `${theme.value.transitions.stagger}s`)
-}
-
 const vObserve = {
   mounted(el) {
-    el.dataset.dtRevealIndex = String(nextRevealIndex())
-    el.classList.add('dt-observe')
-    syncRevealClasses(el)
-    if (typeof IntersectionObserver === 'undefined') {
-      el.classList.add('dt-observe-visible')
-      return
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            el.classList.add('dt-observe-visible')
-            observer.unobserve(el)
-          }
+    const index = revealIndex++
+    el.dataset.sectionMotion = ''
+    const direction = theme.value.transitions.reveal === 'reference'
+      ? revealDirections[index % revealDirections.length] : 'up'
+    el.dataset.dtRevealDirection = direction
+    if (typeof window.matchMedia !== 'function') return
+    const media = gsap.matchMedia()
+    media.add('(prefers-reduced-motion: no-preference)', (context) => {
+      if (typeof IntersectionObserver === 'undefined') return
+      const offsets = {
+        up: { y: 30 },
+        left: { x: -100 },
+        right: { x: 100 },
+        fade: { scale: 0.8 },
+      }
+      const speed = { slow: 1.5, normal: 1, fast: 0.7 }
+      gsap.set(el, { opacity: 0, ...offsets[direction], transition: 'none' })
+      const observer = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return
+        observer.disconnect()
+        context.add(() => {
+          gsap.to(el, {
+            opacity: 1, x: 0, y: 0, scale: 1,
+            duration: speed[theme.value.transitions.speed] || 1,
+            delay: theme.value.transitions.stagger || 0,
+            ease: 'power2.out',
+            onComplete: () => context.revert(),
+          })
         })
-      },
-      { root: scrollRoot.value || null, threshold: 0.1 },
-    )
-    observer.observe(el)
+      }, { root: scrollRoot.value || null, threshold: 0.05 })
+      observer.observe(el)
+      return () => observer.disconnect()
+    })
+    el._stopDynamicMotion = () => media.revert()
   },
-  updated(el) {
-    syncRevealClasses(el)
+  beforeUnmount(el) {
+    el._stopDynamicMotion?.()
+    delete el._stopDynamicMotion
+    delete el.dataset.sectionMotion
+    delete el.dataset.dtRevealDirection
   },
 }
 
@@ -1759,46 +1763,12 @@ onUnmounted(() => {
   transform: translate3d(0, 120px, 0) scale(0.5);
 }
 
-.dt-observe {
-  opacity: 0;
-  transition-property: opacity, transform;
-  transition-duration: var(--dt-reveal-duration, 0.8s);
-  transition-delay: var(--dt-reveal-delay, 0s);
-  transition-timing-function: ease;
-}
-
-.dt-observe-up {
-  transform: translateY(30px);
-}
-
-.dt-observe-left {
-  transform: translateX(-100px);
-}
-
-.dt-observe-right {
-  transform: translateX(100px);
-}
-
-.dt-observe-fade {
-  transform: scale(0.8);
-}
-
-.dt-observe-visible {
-  opacity: 1;
-  transform: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .dt-gate-panel,
-  .dt-observe,
   .dt-scroll-snap-enabled {
     scroll-behavior: auto;
     transition: none !important;
   }
 
-  .dt-observe {
-    opacity: 1;
-    transform: none;
-  }
 }
 </style>

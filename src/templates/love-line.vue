@@ -1,5 +1,5 @@
 <template>
-  <div class="love-line-template relative min-h-screen bg-[#F5F2EC] text-[#1B1B1B] font-montserrat overflow-x-hidden selection:bg-[#1B1B1B] selection:text-[#F5F2EC]">
+  <div v-invitation-motion="'love-line'" class="love-line-template relative min-h-screen bg-[#F5F2EC] text-[#1B1B1B] font-montserrat overflow-x-hidden selection:bg-[#1B1B1B] selection:text-[#F5F2EC]">
 
     <!-- Global SVG Duotone & Line Art Filters matching our-wedding.link -->
     <svg width="0" height="0" class="absolute pointer-events-none opacity-0 select-none" aria-hidden="true">
@@ -260,7 +260,7 @@
             dua orang, satu cerita
           </p>
 
-          <h2 class="font-dafoe text-5xl md:text-6xl text-[#1B1B1B] leading-none mt-2 -rotate-[4deg]">
+          <h2 v-section-motion class="font-dafoe text-5xl md:text-6xl text-[#1B1B1B] leading-none mt-2 -rotate-[4deg]">
             Mempelai
           </h2>
 
@@ -380,10 +380,10 @@
           </p>
 
           <div class="mt-2 -rotate-[4deg] space-y-0">
-            <h2 class="font-dafoe text-5xl md:text-6xl text-[#1B1B1B] leading-none">
+            <h2 v-section-motion class="font-dafoe text-5xl md:text-6xl text-[#1B1B1B] leading-none">
               Tanggal
             </h2>
-            <h2 class="font-dafoe text-4xl md:text-5xl text-[#1B1B1B] leading-none -mt-1">
+            <h2 v-section-motion class="font-dafoe text-4xl md:text-5xl text-[#1B1B1B] leading-none -mt-1">
               &amp; Tempat
             </h2>
           </div>
@@ -491,7 +491,7 @@
           </p>
 
           <div class="relative mt-2 inline-block">
-            <h2 class="font-dafoe text-5xl md:text-6xl text-[#1B1B1B] leading-none -rotate-[4deg]">
+            <h2 v-section-motion class="font-dafoe text-5xl md:text-6xl text-[#1B1B1B] leading-none -rotate-[4deg]">
               Jadwal
             </h2>
             <div class="absolute -top-1 -right-6 w-5 h-5 pointer-events-none opacity-80">
@@ -533,7 +533,7 @@
           </p>
 
           <div class="relative mt-2 inline-block">
-            <h2 class="font-dafoe text-5xl md:text-6xl text-[#1B1B1B] leading-none -rotate-[4deg]">
+            <h2 v-section-motion class="font-dafoe text-5xl md:text-6xl text-[#1B1B1B] leading-none -rotate-[4deg]">
               Cerita
             </h2>
             <div class="absolute -top-1 -right-6 w-5 h-5 pointer-events-none opacity-80">
@@ -615,7 +615,7 @@
           </p>
 
           <div class="relative mt-2 inline-block">
-            <h2 class="font-dafoe text-5xl md:text-6xl text-[#1B1B1B] leading-none -rotate-[4deg]">
+            <h2 v-section-motion class="font-dafoe text-5xl md:text-6xl text-[#1B1B1B] leading-none -rotate-[4deg]">
               Galeri
             </h2>
             <div class="absolute -top-1 -right-6 w-5 h-5 pointer-events-none opacity-80">
@@ -660,10 +660,10 @@
           </p>
 
           <div class="mt-4 -rotate-[5deg]">
-            <h2 class="font-dafoe text-5xl md:text-6xl text-[#1B1B1B] leading-none">
+            <h2 v-section-motion class="font-dafoe text-5xl md:text-6xl text-[#1B1B1B] leading-none">
               Dress
             </h2>
-            <h2 class="font-dafoe text-5xl md:text-6xl text-[#1B1B1B] leading-none -mt-2">
+            <h2 v-section-motion class="font-dafoe text-5xl md:text-6xl text-[#1B1B1B] leading-none -mt-2">
               Code
             </h2>
           </div>
@@ -708,7 +708,7 @@
             keluarga besar
           </p>
           <div class="relative mt-2 inline-block">
-            <h2 class="font-dafoe text-5xl md:text-6xl text-[#1B1B1B] leading-none -rotate-[3deg]">
+            <h2 v-section-motion class="font-dafoe text-5xl md:text-6xl text-[#1B1B1B] leading-none -rotate-[3deg]">
               Turut Mengundang
             </h2>
             <div class="absolute -top-1 -right-6 w-5 h-5 pointer-events-none opacity-80">
@@ -748,7 +748,7 @@
             />
           </div>
 
-          <h2 class="font-dafoe text-5xl md:text-6xl text-[#1B1B1B] leading-none -rotate-[4deg]">
+          <h2 v-section-motion class="font-dafoe text-5xl md:text-6xl text-[#1B1B1B] leading-none -rotate-[4deg]">
             Konfirmasi
           </h2>
           <p class="font-montserrat text-xs md:text-sm text-[#1B1B1B]/80 leading-relaxed max-w-xs mt-2">
@@ -830,7 +830,7 @@
       >
         <div class="w-full max-w-xl mx-auto flex flex-col items-center">
           <div class="relative inline-block">
-            <h2 class="font-dafoe text-5xl md:text-6xl text-[#1B1B1B] leading-none -rotate-[4deg]">
+            <h2 v-section-motion class="font-dafoe text-5xl md:text-6xl text-[#1B1B1B] leading-none -rotate-[4deg]">
               Doa &amp; Ucapan
             </h2>
             <div class="absolute -top-1 -right-6 w-5 h-5 pointer-events-none opacity-80">
@@ -877,7 +877,7 @@
         class="w-full py-16 md:py-24 px-6 text-center flex flex-col items-center relative border-t border-[#1B1B1B]/10"
       >
         <div class="w-full max-w-xl mx-auto flex flex-col items-center">
-          <h2 class="font-dafoe text-5xl md:text-6xl text-[#1B1B1B] leading-none -rotate-[4deg]">
+          <h2 v-section-motion class="font-dafoe text-5xl md:text-6xl text-[#1B1B1B] leading-none -rotate-[4deg]">
             Tanda Kasih
           </h2>
           <p class="font-montserrat text-xs md:text-sm text-[#1B1B1B]/80 leading-relaxed max-w-md mt-2">
@@ -1006,6 +1006,7 @@
 
 <script setup>
 import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
+import { vInvitationMotion, vSectionMotion } from '@/utils/invitationMotion'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Mr+Dafoe&display=swap')

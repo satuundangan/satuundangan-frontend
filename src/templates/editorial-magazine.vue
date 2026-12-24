@@ -1,5 +1,5 @@
 <template>
-  <div class="relative min-h-screen bg-white overflow-hidden font-sans no-scrollbar text-[#1a1a1a] selection:bg-black selection:text-white">
+  <div v-invitation-motion="'editorial-magazine'" class="relative min-h-screen bg-white overflow-hidden font-sans no-scrollbar text-[#1a1a1a] selection:bg-black selection:text-white">
     
     <!-- Editorial Lines -->
     <div class="fixed top-0 left-10 w-px h-full bg-gray-100 z-0 hidden md:block"></div>
@@ -344,6 +344,7 @@
 
 <script setup>
 import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
+import { vInvitationMotion, vSectionMotion as vObserve } from '@/utils/invitationMotion'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;700;900&display=swap')
@@ -431,21 +432,7 @@ const activeSection = ref('home')
 const countdown = ref({ DD: '00', HR: '00', MN: '00', SC: '00' })
 let interval = null
 
-const vObserve = {
-  mounted: (el) => {
-    el.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-[1s]', 'ease-out')
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          el.classList.remove('opacity-0', 'translate-y-10')
-          el.classList.add('opacity-100', 'translate-y-0')
-          observer.unobserve(el)
-        }
-      })
-    }, { threshold: 0.1 })
-    observer.observe(el)
-  }
-}
+
 
 function openInvitation() {
   showWelcome.value = false

@@ -1,5 +1,5 @@
 <template>
-  <div class="relative min-h-screen bg-[#0a0a0a] overflow-hidden font-sans text-[#e5e5e5] selection:bg-white selection:text-black">
+  <div v-invitation-motion="'modern-noir'" class="relative min-h-screen bg-[#0a0a0a] overflow-hidden font-sans text-[#e5e5e5] selection:bg-white selection:text-black">
     <!-- Noise Overlay -->
     <div class="fixed inset-0 opacity-[0.05] pointer-events-none mix-blend-screen z-[100]" style="background-image: url('https://www.transparenttextures.com/patterns/black-paper.png');"></div>
 
@@ -329,6 +329,7 @@
 
 <script setup>
 import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
+import { vInvitationMotion, vSectionMotion as vObserve } from '@/utils/invitationMotion'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@300;400;700;900&display=swap')
@@ -413,21 +414,7 @@ const isSectionEnabled = (key) => checkSectionEnabled(data.value, key)
 
 const activeSection = ref('home')
 
-const vObserve = {
-  mounted: (el) => {
-    el.classList.add('opacity-0', 'translate-y-12', 'transition-all', 'duration-1000', 'ease-out')
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          el.classList.remove('opacity-0', 'translate-y-12')
-          el.classList.add('opacity-100', 'translate-y-0')
-          observer.unobserve(el)
-        }
-      })
-    }, { threshold: 0.15 })
-    observer.observe(el)
-  }
-}
+
 
 function openInvitation() {
   showWelcome.value = false
