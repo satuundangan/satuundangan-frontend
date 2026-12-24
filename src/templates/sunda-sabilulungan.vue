@@ -1,5 +1,5 @@
 <template>
-  <div class="relative min-h-screen bg-[#0d1f17] overflow-hidden font-serif no-scrollbar text-[#f0f7f3] selection:bg-[#cba358]/30 selection:text-[#f3e5ab]">
+  <div v-invitation-motion="'sunda-sabilulungan'" class="relative min-h-screen bg-[#0d1f17] overflow-hidden font-serif no-scrollbar text-[#f0f7f3] selection:bg-[#cba358]/30 selection:text-[#f3e5ab]">
 
     <!-- Parahyangan Rice Paper & Fog Texture Overlay -->
     <div class="fixed inset-0 pointer-events-none z-0 opacity-20 mix-blend-overlay bg-[url('https://www.transparenttextures.com/patterns/rice-paper-2.png')]"></div>
@@ -68,13 +68,13 @@
           <div class="absolute inset-1.5 border border-[#cba358]/15 rounded-[22px]"></div>
         </div>
 
-        <div class="relative z-10 space-y-6 md:space-y-8 animate-fade-in-up max-w-lg mx-auto py-8">
+        <div ref="welcomeContent" class="relative z-10 space-y-6 md:space-y-8 max-w-lg mx-auto py-8">
           <!-- Siger Sunda Mahkota Emblem -->
-          <div class="flex justify-center">
-            <img :src="sigerImg" alt="Mahkota Siger Sunda" class="w-24 h-auto md:w-32 filter drop-shadow-[0_4px_16px_rgba(203,163,88,0.4)] animate-pulse" />
+          <div data-welcome-ornament class="flex justify-center">
+            <img :src="sigerImg" alt="Mahkota Siger Sunda" class="w-24 h-auto md:w-32 filter drop-shadow-[0_4px_16px_rgba(203,163,88,0.4)]" />
           </div>
 
-          <div class="space-y-2">
+          <div data-welcome-item class="space-y-2">
             <p class="font-sans text-[10px] md:text-xs tracking-[0.4em] uppercase text-[#cba358] font-bold">
               Uleman Walimatul 'Ursy
             </p>
@@ -86,7 +86,7 @@
           </div>
 
           <!-- Guest Badge Card -->
-          <div class="my-6 p-5 md:p-6 border border-[#cba358]/30 bg-[#163829]/70 backdrop-blur-md rounded-2xl max-w-xs mx-auto shadow-xl space-y-2">
+          <div data-welcome-item class="my-6 p-5 md:p-6 border border-[#cba358]/30 bg-[#163829]/70 backdrop-blur-md rounded-2xl max-w-xs mx-auto shadow-xl space-y-2">
             <p class="text-[10px] font-sans uppercase tracking-[0.25em] text-[#cba358]/90 font-medium">
               Kahatur Rerencangan / Kulawarga
             </p>
@@ -100,7 +100,8 @@
 
           <button
             @click="openInvitation"
-            class="inline-flex items-center justify-center gap-3 px-8 py-3.5 bg-gradient-to-r from-[#b38b46] via-[#d6b168] to-[#b38b46] hover:brightness-110 text-[#0d1f17] font-bold rounded-full transition-all shadow-[0_4px_25px_rgba(203,163,88,0.4)] text-xs uppercase tracking-[0.2em]"
+            data-welcome-item
+            class="inline-flex items-center justify-center gap-3 px-8 py-3.5 bg-gradient-to-r from-[#b38b46] via-[#d6b168] to-[#b38b46] hover:brightness-110 text-[#0d1f17] font-bold rounded-full transition-colors shadow-[0_4px_25px_rgba(203,163,88,0.4)] text-xs uppercase tracking-[0.2em]"
           >
             <i class="fa-solid fa-envelope-open text-xs"></i>
             <span>Buka Uleman</span>
@@ -670,10 +671,15 @@
 
 <script setup>
 import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
+import { vInvitationMotion } from '@/utils/invitationMotion'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap')
-import { ref, onMounted, onUnmounted, watch, computed } from 'vue'
+import { ref, onMounted, onUnmounted, watch, computed, nextTick } from 'vue'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+gsap.registerPlugin(ScrollTrigger)
 import MusicControl from '@/components/invitation/MusicControl.vue'
 import GalleryInvitation from '@/components/invitation/GalleryInvitation.vue'
 import WatermarkBadge from '@/components/invitation/WatermarkBadge.vue'
@@ -705,6 +711,13 @@ watch(
 
 const isPreviewMode = computed(() => data.value.id === 'live-preview' || data.value.id === 0)
 const showWelcome = ref(true)
+const welcomeContent = ref(null)
+let welcomeTimeline
+let scrollContext
+
+function prefersReducedMotion() {
+  return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
+}
 const activeSection = ref('home')
 const submittingRsvp = ref(false)
 
@@ -853,12 +866,27 @@ function copyToClipboard(text) {
   })
 }
 
-function openInvitation() {
+async function openInvitation() {
+  welcomeTimeline?.kill()
   showWelcome.value = false
-  setTimeout(() => {
-    const el = document.getElementById('main-content')
-    if (el) el.classList.remove('opacity-0')
-  }, 100)
+  await nextTick()
+  const root = document.getElementById('main-content')
+  if (!root) return
+  root.classList.remove('opacity-0')
+  scrollContext = gsap.context(() => {
+    for (const item of navItems.value) {
+      const section = root.querySelector(`#${item.id}`)
+      if (!section) continue
+      ScrollTrigger.create({
+        trigger: section,
+        scroller: root,
+        start: 'top 45%',
+        end: 'bottom 45%',
+        onEnter: () => { activeSection.value = item.id },
+        onEnterBack: () => { activeSection.value = item.id },
+      })
+    }
+  }, root)
 }
 
 function scrollToSection(id) {
@@ -896,30 +924,47 @@ async function submitRsvp() {
 
 const vObserve = {
   mounted: (el) => {
-    el.classList.add('opacity-0', 'translate-y-8', 'transition-all', 'duration-700')
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            el.classList.remove('opacity-0', 'translate-y-8')
-            el.classList.add('opacity-100', 'translate-y-0')
-            observer.unobserve(el)
-          }
-        })
-      },
-      { threshold: 0.1 },
-    )
+    if (prefersReducedMotion() || typeof IntersectionObserver === 'undefined') return
+    // Observe the untransformed element, then animate it once it enters the viewport.
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return
+      observer.disconnect()
+      el._revealTween = gsap.fromTo(
+        el,
+        { autoAlpha: 0, y: 26 },
+        { autoAlpha: 1, y: 0, duration: 0.85, ease: 'power2.out', clearProps: 'opacity,visibility,transform' },
+      )
+    }, { root: el.closest('#main-content'), threshold: 0.1 })
+    el._revealObserver = observer
     observer.observe(el)
+  },
+  beforeUnmount: (el) => {
+    el._revealObserver?.disconnect()
+    el._revealTween?.kill()
   },
 }
 
 onMounted(() => {
   updateCountdown()
   timerInterval = setInterval(updateCountdown, 1000)
+  if (welcomeContent.value && !prefersReducedMotion()) {
+    welcomeTimeline = gsap.timeline()
+      .fromTo(welcomeContent.value.querySelector('[data-welcome-ornament]'),
+        { autoAlpha: 0, scale: 0.85, y: 12 },
+        { autoAlpha: 1, scale: 1, y: 0, duration: 0.9, ease: 'power2.out' },
+      )
+      .fromTo(welcomeContent.value.querySelectorAll('[data-welcome-item]'),
+        { autoAlpha: 0, y: 18 },
+        { autoAlpha: 1, y: 0, duration: 0.65, stagger: 0.16, ease: 'power2.out' },
+        '-=0.5',
+      )
+  }
 })
 
 onUnmounted(() => {
   if (timerInterval) clearInterval(timerInterval)
+  welcomeTimeline?.kill()
+  scrollContext?.revert()
 })
 </script>
 

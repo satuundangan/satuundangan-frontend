@@ -1,5 +1,5 @@
 <template>
-  <div class="doodle-sage-theme min-h-screen w-full bg-[#faf7f2] text-[#333d31] font-sans selection:bg-[#e87a90]/30 selection:text-[#333d31] paper-pattern relative overflow-x-hidden">
+  <div v-invitation-motion="'doodle-sage-love'" class="doodle-sage-theme min-h-screen w-full bg-[#faf7f2] text-[#333d31] font-sans selection:bg-[#e87a90]/30 selection:text-[#333d31] paper-pattern relative overflow-x-hidden">
 
     <!-- ======================================================== -->
     <!-- WELCOME SCREEN / COVER INTERAKTIF (FULLSCREEN OVERLAY)   -->
@@ -144,6 +144,8 @@
         v-for="item in navItems"
         :key="item.id"
         @click="scrollToSection(item.id)"
+        :class="{ 'nav-active': activeSection === item.id }"
+        :aria-current="activeSection === item.id ? 'true' : undefined"
         class="nav-bottom-item group"
       >
         <i :class="item.icon" class="text-sm sm:text-base transition-colors group-hover:text-[#5b7a58]" aria-hidden="true"></i>
@@ -258,7 +260,7 @@
             <span class="font-gaegu text-2xl font-bold text-[#5b7a58]">The Happy Couple</span>
             <i class="fa-solid fa-heart text-[#e87a90] text-xs" aria-hidden="true"></i>
           </div>
-          <h2 class="font-gaegu text-4xl sm:text-5xl font-bold text-[#333d31] mt-3">
+          <h2 v-section-motion class="font-gaegu text-4xl sm:text-5xl font-bold text-[#333d31] mt-3">
             Mempelai yang Berbahagia
           </h2>
           <p class="font-hand text-sm sm:text-base text-stone-500 max-w-md mx-auto mt-1">
@@ -385,7 +387,7 @@
               <i class="fa-regular fa-calendar" aria-hidden="true"></i>
               <span>Mark Your Calendar</span>
             </span>
-            <h2 class="font-gaegu text-4xl sm:text-5xl font-bold text-[#5b7a58]">
+            <h2 v-section-motion class="font-gaegu text-4xl sm:text-5xl font-bold text-[#5b7a58]">
               {{ calendarMonthYear }}
             </h2>
           </div>
@@ -490,7 +492,7 @@
             <i class="fa-regular fa-envelope text-[#e87a90] text-sm" aria-hidden="true"></i>
             <span class="font-gaegu text-2xl font-bold text-[#c74c65]">Waktu & Lokasi</span>
           </div>
-          <h2 class="font-gaegu text-4xl sm:text-5xl font-bold text-[#333d31] mt-3">
+          <h2 v-section-motion class="font-gaegu text-4xl sm:text-5xl font-bold text-[#333d31] mt-3">
             Rangkaian Acara Bahagia
           </h2>
         </div>
@@ -623,7 +625,7 @@
             <i class="fa-solid fa-film text-[#c74c65] text-sm" aria-hidden="true"></i>
             <span class="font-gaegu text-2xl font-bold text-[#c74c65]">Video Prewedding</span>
           </div>
-          <h2 class="font-gaegu text-4xl sm:text-5xl font-bold text-[#333d31] mt-3">
+          <h2 v-section-motion class="font-gaegu text-4xl sm:text-5xl font-bold text-[#333d31] mt-3">
             Cinematic Love Story
           </h2>
         </div>
@@ -649,7 +651,7 @@
             <i class="fa-solid fa-book-open text-[#745f28] text-xs" aria-hidden="true"></i>
             <span class="font-gaegu text-2xl font-bold text-[#745f28]">Kisah Perjalanan</span>
           </div>
-          <h2 class="font-gaegu text-4xl sm:text-5xl font-bold text-[#333d31] mt-3">
+          <h2 v-section-motion class="font-gaegu text-4xl sm:text-5xl font-bold text-[#333d31] mt-3">
             Our Love Story
           </h2>
         </div>
@@ -694,7 +696,7 @@
             <i class="fa-solid fa-camera text-[#5b7a58] text-sm" aria-hidden="true"></i>
             <span class="font-gaegu text-2xl font-bold text-[#5b7a58]">Galeri Kenangan</span>
           </div>
-          <h2 class="font-gaegu text-4xl sm:text-5xl font-bold text-[#333d31] mt-3">
+          <h2 v-section-motion class="font-gaegu text-4xl sm:text-5xl font-bold text-[#333d31] mt-3">
             Momen Bahagia Kami
           </h2>
           <p class="font-hand text-sm sm:text-base text-stone-500 max-w-md mx-auto mt-1">
@@ -759,7 +761,7 @@
             <i class="fa-solid fa-gift text-[#c74c65] text-sm" aria-hidden="true"></i>
             <span class="font-gaegu text-2xl font-bold text-[#c74c65]">Tanda Kasih</span>
           </div>
-          <h2 class="font-gaegu text-4xl sm:text-5xl font-bold text-[#333d31] mt-3">
+          <h2 v-section-motion class="font-gaegu text-4xl sm:text-5xl font-bold text-[#333d31] mt-3">
             Wedding Gift & Amplop Digital
           </h2>
           <p class="font-hand text-sm sm:text-base text-stone-500 max-w-md mx-auto mt-1">
@@ -847,7 +849,7 @@
             <i class="fa-regular fa-envelope-open text-[#5b7a58] text-sm" aria-hidden="true"></i>
             <span class="font-gaegu text-2xl font-bold text-[#5b7a58]">Konfirmasi & Doa Restu</span>
           </div>
-          <h2 class="font-gaegu text-4xl sm:text-5xl font-bold text-[#333d31] mt-3">
+          <h2 v-section-motion class="font-gaegu text-4xl sm:text-5xl font-bold text-[#333d31] mt-3">
             Buku Tamu & RSVP
           </h2>
         </div>
@@ -1046,6 +1048,8 @@
 
 <script setup>
 import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
+import { vInvitationMotion, vSectionMotion } from '@/utils/invitationMotion'
+import { useInvitationSectionSpy } from '@/utils/useInvitationSectionSpy'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Patrick+Hand&family=Nunito:wght@400;600;700;800&display=swap')
@@ -1301,6 +1305,7 @@ function getMusicUrl(choice) {
 
 // Welcome Screen & State
 const showWelcome = ref(true)
+const activeSection = ref('hero')
 const selectedPhoto = ref(null)
 const toastMessage = ref('')
 
@@ -1345,6 +1350,8 @@ const navItems = computed(() => {
   }
   return items
 })
+
+useInvitationSectionSpy(navItems, activeSection, () => !showWelcome.value)
 
 // Google Calendar URL Generator
 const calendarUrl = computed(() => {
@@ -1484,6 +1491,11 @@ onUnmounted(() => {
   border-radius: 9999px;
   cursor: pointer;
   transition: all 0.2s ease;
+}
+
+.nav-bottom-item.nav-active {
+  background-color: rgba(91, 122, 88, 0.16);
+  color: #5b7a58;
 }
 
 .nav-bottom-item:hover {

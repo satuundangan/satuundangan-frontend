@@ -1,5 +1,5 @@
 <template>
-  <div class="relative min-h-screen bg-[#0a1128] overflow-hidden font-serif no-scrollbar text-[#e5e7eb] selection:bg-[#d4af37]/30">
+  <div v-invitation-motion="'royal-gold'" class="relative min-h-screen bg-[#0a1128] overflow-hidden font-serif no-scrollbar text-[#e5e7eb] selection:bg-[#d4af37]/30">
     
     <!-- Pattern Overlay (Batik/Heritage Vibe) -->
     <div class="fixed inset-0 pointer-events-none z-0 opacity-10 mix-blend-overlay bg-[url('https://www.transparenttextures.com/patterns/black-paper.png')]"></div>
@@ -311,9 +311,9 @@
       <!-- MENU -->
       <section v-if="isSectionEnabled('menu') && (data.menu?.items?.length || isPreviewMode)" class="py-16 md:py-24 px-6 bg-[#0a1128]">
         <div class="max-w-3xl mx-auto text-center">
-          <h2 class="text-3xl md:text-4xl font-cinzel text-white mb-8" v-observe>{{ data.menu.title || 'Menu Hidangan' }}</h2>
+          <h2 class="text-3xl md:text-4xl font-cinzel text-white mb-8" v-observe>{{ data.menu?.title || 'Menu Hidangan' }}</h2>
           <div class="grid gap-4 md:grid-cols-2">
-            <div v-for="(item, idx) in data.menu.items" :key="idx"
+            <div v-for="(item, idx) in (data.menu?.items || [])" :key="idx"
               class="bg-[#080e20] p-5 rounded-2xl border border-[#d4af37]/20 hover:border-[#d4af37]/50 transition-colors text-left" v-observe>
               <h4 class="text-sm md:text-base font-cinzel text-white">{{ item.name || item }}</h4>
             </div>
@@ -364,6 +364,7 @@
 
 <script setup>
 import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
+import { vInvitationMotion, vSectionMotion as vObserve } from '@/utils/invitationMotion'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap')
@@ -449,21 +450,7 @@ const activeSection = ref('home')
 const countdown = ref({ Hari: '00', Jam: '00', Menit: '00', Detik: '00' })
 let interval = null
 
-const vObserve = {
-  mounted: (el) => {
-    el.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-[1.5s]')
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          el.classList.remove('opacity-0', 'translate-y-10')
-          el.classList.add('opacity-100', 'translate-y-0')
-          observer.unobserve(el)
-        }
-      })
-    }, { threshold: 0.1 })
-    observer.observe(el)
-  }
-}
+
 
 function openInvitation() {
   showWelcome.value = false

@@ -1,5 +1,5 @@
 <template>
-  <div class="relative min-h-screen bg-white overflow-hidden font-sans no-scrollbar font-montserrat text-gray-800">
+  <div v-invitation-motion="'light-modern'" class="relative min-h-screen bg-white overflow-hidden font-sans no-scrollbar font-montserrat text-gray-800">
 
     <!-- Music Control -->
     <MusicControl v-if="data.musicChoice" :src="getMusicUrl(data.musicChoice)" :audioStart="data.audioStart" :audioEnd="data.audioEnd" primaryColor="#ffffff" accentColor="#1e3a8a" />
@@ -435,6 +435,7 @@
 
 <script setup>
 import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
+import { vInvitationMotion, vSectionMotion as vObserve } from '@/utils/invitationMotion'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:wght@200;300;400;500;600&display=swap')
@@ -538,21 +539,7 @@ const countdown = ref({ Hari: '00', Jam: '00', Menit: '00', Detik: '00' })
 let interval = null
 
 // --- Custom Directive for Scroll Animation ---
-const vObserve = {
-  mounted: (el) => {
-    el.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-1000')
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          el.classList.remove('opacity-0', 'translate-y-10')
-          el.classList.add('opacity-100', 'translate-y-0')
-          observer.unobserve(el)
-        }
-      })
-    }, { threshold: 0.1 })
-    observer.observe(el)
-  }
-}
+
 
 // --- Methods ---
 function openInvitation() {

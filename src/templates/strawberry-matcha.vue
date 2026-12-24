@@ -1,5 +1,5 @@
 <template>
-  <div class="relative min-h-screen bg-[#FFF9FA] overflow-hidden font-sans no-scrollbar text-[#2D3E32] selection:bg-[#F8BAC5]/50 selection:text-[#9B2C42]">
+  <div v-invitation-motion="'strawberry-matcha'" class="relative min-h-screen bg-[#FFF9FA] overflow-hidden font-sans no-scrollbar text-[#2D3E32] selection:bg-[#F8BAC5]/50 selection:text-[#9B2C42]">
 
     <!-- Frosted Texture & Organic Ambient Glow -->
     <div class="fixed inset-0 pointer-events-none z-0 opacity-20 mix-blend-multiply bg-[url('https://www.transparenttextures.com/patterns/clean-gray-paper.png')]"></div>
@@ -607,6 +607,7 @@
 
 <script setup>
 import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
+import { vInvitationMotion, vSectionMotion as vObserve } from '@/utils/invitationMotion'
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import MusicControl from '@/components/invitation/MusicControl.vue'
 import GalleryInvitation from '@/components/invitation/GalleryInvitation.vue'
@@ -699,21 +700,7 @@ const getInitials = computed(() => {
 const countdown = ref({ Hari: '00', Jam: '00', Menit: '00', Detik: '00' })
 let interval = null
 
-const vObserve = {
-  mounted: (el) => {
-    el.classList.add('opacity-0', 'translate-y-6', 'transition-all', 'duration-1000')
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          el.classList.remove('opacity-0', 'translate-y-6')
-          el.classList.add('opacity-100', 'translate-y-0')
-          observer.unobserve(el)
-        }
-      })
-    }, { threshold: 0.1 })
-    observer.observe(el)
-  }
-}
+
 
 const isSectionEnabled = (key) => checkSectionEnabled(data.value, key)
 

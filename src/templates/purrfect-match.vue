@@ -1,5 +1,5 @@
 <template>
-  <div
+  <div v-invitation-motion="'purrfect-match'"
     class="purrfect-match-theme relative min-h-screen bg-[#FFFDF9] text-[#2B2D42] overflow-x-hidden selection:bg-[#FFCCD5] selection:text-[#2B2D42]"
   >
     <!-- ============================================================== -->
@@ -589,7 +589,7 @@
           <span class="text-[10px] font-black uppercase tracking-[0.3em] text-[#E07A5F] px-3 py-1 rounded-full bg-[#FFF3EA] border border-[#F4A261]/30">
             🐾 The Pawrents
           </span>
-          <h2 class="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-[#2B2D42]">
+          <h2 v-section-motion class="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-[#2B2D42]">
             Mempelai Bahagia
           </h2>
           <p class="text-xs sm:text-sm text-[#4A4E69] max-w-md mx-auto">
@@ -721,7 +721,7 @@
             <span class="text-[10px] font-black uppercase tracking-[0.3em] text-[#E07A5F]">
               🐾 Menghitung Hari Bahagia
             </span>
-            <h2 class="text-3xl sm:text-4xl font-serif font-bold text-[#2B2D42]">
+            <h2 v-section-motion class="text-3xl sm:text-4xl font-serif font-bold text-[#2B2D42]">
               Countdown to Our Purrfect Day
             </h2>
             <p class="text-xs text-[#4A4E69]">Setiap detik mendekatkan dua hati yang saling mencintai</p>
@@ -772,7 +772,7 @@
           <span class="text-[10px] font-black uppercase tracking-[0.3em] text-[#E07A5F] px-3 py-1 rounded-full bg-[#FFF3EA] border border-[#F4A261]/30">
             🐾 Waktu &amp; Tempat
           </span>
-          <h2 class="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-[#2B2D42]">
+          <h2 v-section-motion class="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-[#2B2D42]">
             Rangkaian Acara
           </h2>
           <p class="text-xs sm:text-sm text-[#4A4E69] max-w-md mx-auto">
@@ -932,7 +932,7 @@
           <span class="text-[10px] font-black uppercase tracking-[0.3em] text-[#E07A5F] px-3 py-1 rounded-full bg-[#FFF3EA] border border-[#F4A261]/30">
             🐾 Cat Cafe to Wedding Aisle
           </span>
-          <h2 class="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-[#2B2D42]">
+          <h2 v-section-motion class="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-[#2B2D42]">
             Kisah Cinta Kami
           </h2>
           <p class="text-xs sm:text-sm text-[#4A4E69] max-w-md mx-auto">
@@ -983,7 +983,7 @@
           <span class="text-[10px] font-black uppercase tracking-[0.3em] text-[#E07A5F] px-3 py-1 rounded-full bg-[#FFF3EA] border border-[#F4A261]/30">
             🐾 Panduan Tamu Undangan
           </span>
-          <h2 class="text-3xl sm:text-4xl font-serif font-bold text-[#2B2D42]">
+          <h2 v-section-motion class="text-3xl sm:text-4xl font-serif font-bold text-[#2B2D42]">
             Dress Code &amp; Etiket
           </h2>
           <p class="text-xs sm:text-sm text-[#4A4E69] max-w-md mx-auto">
@@ -1061,7 +1061,7 @@
           <span class="text-[10px] font-black uppercase tracking-[0.3em] text-[#E07A5F] px-3 py-1 rounded-full bg-[#FFF3EA] border border-[#F4A261]/30">
             🐾 Momen Manis
           </span>
-          <h2 class="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-[#2B2D42]">
+          <h2 v-section-motion class="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-[#2B2D42]">
             Galeri Kenangan
           </h2>
           <p class="text-xs sm:text-sm text-[#4A4E69] max-w-md mx-auto">
@@ -1086,7 +1086,7 @@
           <span class="text-[10px] font-black uppercase tracking-[0.3em] text-[#E07A5F] px-3 py-1 rounded-full bg-[#FFF3EA] border border-[#F4A261]/30">
             🐾 Sinema Kasih
           </span>
-          <h2 class="text-3xl sm:text-4xl font-serif font-bold text-[#2B2D42]">
+          <h2 v-section-motion class="text-3xl sm:text-4xl font-serif font-bold text-[#2B2D42]">
             Video Prewedding
           </h2>
           <p class="text-xs sm:text-sm text-[#4A4E69]">Saksikan rekaman kisah hangat kami dalam tayangan berikut</p>
@@ -1151,7 +1151,7 @@
           <span class="text-[10px] font-black uppercase tracking-[0.3em] text-[#E07A5F] px-3 py-1 rounded-full bg-[#FFF3EA] border border-[#F4A261]/30">
             🐾 Tanda Kasih
           </span>
-          <h2 class="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-[#2B2D42]">
+          <h2 v-section-motion class="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-[#2B2D42]">
             Kado &amp; Amplop Digital
           </h2>
           <p class="text-xs sm:text-sm text-[#4A4E69] max-w-md mx-auto">
@@ -1235,7 +1235,7 @@
           <span class="text-[10px] font-black uppercase tracking-[0.3em] text-[#E07A5F] px-3 py-1 rounded-full bg-[#FFF3EA] border border-[#F4A261]/30">
             🐾 Konfirmasi Kehadiran
           </span>
-          <h2 class="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-[#2B2D42]">
+          <h2 v-section-motion class="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-[#2B2D42]">
             RSVP &amp; Doa Restu
           </h2>
           <p class="text-xs sm:text-sm text-[#4A4E69] max-w-md mx-auto">
@@ -1413,6 +1413,8 @@
 
 <script setup>
 import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
+import { vInvitationMotion, vSectionMotion } from '@/utils/invitationMotion'
+import { useInvitationSectionSpy } from '@/utils/useInvitationSectionSpy'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap')
@@ -1490,6 +1492,7 @@ const navItems = computed(() => {
 })
 
 const activeSection = ref('home')
+useInvitationSectionSpy(navItems, activeSection, () => isOpened.value)
 
 function scrollToSection(id) {
   activeSection.value = id

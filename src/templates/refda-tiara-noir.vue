@@ -1,5 +1,5 @@
 <template>
-  <main class="noir-invitation" :style="themeStyle">
+  <main v-invitation-motion="'refda-tiara-noir'" class="noir-invitation" :style="themeStyle">
     <MusicControl
       ref="musicControl"
       :src="musicSrc"
@@ -144,7 +144,7 @@
             </div>
           </div>
           <p class="eyebrow">Mempelai Pria</p>
-          <h2 class="person-name">{{ data.groomName || 'Muhammad Refda' }}</h2>
+          <h2 v-section-motion class="person-name">{{ data.groomName || 'Muhammad Refda' }}</h2>
           <p v-if="data.groomOrder" class="person-order">Putra ke-{{ data.groomOrder }} dari:</p>
           <p v-if="groomParents" class="person-parents">{{ groomParents }}</p>
         </div>
@@ -161,7 +161,7 @@
             </div>
           </div>
           <p class="eyebrow">Mempelai Wanita</p>
-          <h2 class="person-name">{{ data.brideName || 'Uk Tiara Ayu' }}</h2>
+          <h2 v-section-motion class="person-name">{{ data.brideName || 'Uk Tiara Ayu' }}</h2>
           <p v-if="data.brideOrder" class="person-order">Putri ke-{{ data.brideOrder }} dari:</p>
           <p v-if="brideParents" class="person-parents">{{ brideParents }}</p>
         </div>
@@ -170,7 +170,7 @@
       <section v-if="sectionVisibility.story" id="story" data-nav="story" class="snap-section story-section">
         <div class="section-inner">
           <p class="eyebrow">CERITA</p>
-          <h2 class="section-title">Cerita Kami</h2>
+          <h2 v-section-motion class="section-title">Cerita Kami</h2>
           <div class="story-scroll">
             <article v-for="(story, index) in data.loveStory" :key="`${story.title}-${index}`" class="story-card">
               <span class="story-index">{{ String(index + 1).padStart(2, '0') }}</span>
@@ -185,7 +185,7 @@
       <section v-if="sectionVisibility.event" id="event" data-nav="event" class="snap-section event-section">
         <div class="section-inner">
           <p class="eyebrow">ACARA</p>
-          <h2 class="section-title">Hari istimewa kami</h2>
+          <h2 v-section-motion class="section-title">Hari istimewa kami</h2>
           <div class="event-grid" :class="{ 'is-multi': events.length > 1 }">
             <article v-for="item in events" :key="item.label" class="event-card">
               <p class="eyebrow">{{ item.label }}</p>
@@ -218,7 +218,7 @@
       <section v-if="sectionVisibility.rundown" id="rundown" data-nav="rundown" class="snap-section rundown-section">
         <div class="section-inner">
           <p class="eyebrow">RUNDOWN</p>
-          <h2 class="section-title">Susunan acara</h2>
+          <h2 v-section-motion class="section-title">Susunan acara</h2>
           <div class="panel-card">
             <ol class="rundown-list">
               <li v-for="(item, index) in rundownItems" :key="`${item.time}-${index}`">
@@ -243,7 +243,7 @@
       <section v-if="sectionVisibility.video" id="video" data-nav="video" class="snap-section video-section">
         <div class="section-inner">
           <p class="eyebrow">VIDEO / KENANGAN</p>
-          <h2 class="section-title">Sepotong cerita kami</h2>
+          <h2 v-section-motion class="section-title">Sepotong cerita kami</h2>
           <p class="video-copy">Setelah 3 tahun menjalin asmara, kami memutuskan untuk menua bersama.</p>
           <div class="video-frame" :class="{ 'is-youtube': !!youtubeEmbedUrl, 'is-landscape': directVideoUrl === PREWEDDING_VIDEO }">
             <iframe
@@ -274,7 +274,7 @@
       <section v-if="sectionVisibility.gallery" id="gallery" data-nav="gallery" class="snap-section gallery-section">
         <div class="section-inner">
           <p class="eyebrow">POTRET</p>
-          <h2 class="section-title">Sebuah jeda, untuk dikenang</h2>
+          <h2 v-section-motion class="section-title">Sebuah jeda, untuk dikenang</h2>
           <div class="gallery-card">
             <GalleryInvitation :items="galleryItems" />
           </div>
@@ -284,7 +284,7 @@
       <section v-if="sectionVisibility.gift" id="gift" data-nav="gift" class="snap-section gift-section">
         <div class="section-inner">
           <p class="eyebrow">TANDA KASIH</p>
-          <h2 class="section-title">Doa Anda adalah hadiah terbaik</h2>
+          <h2 v-section-motion class="section-title">Doa Anda adalah hadiah terbaik</h2>
           <article v-for="(account, index) in data.bankAccounts || []" :key="`${account.accountNumber}-${index}`" class="gift-card">
             <p class="eyebrow">{{ account.bankName }}</p>
             <strong class="gift-number">{{ account.accountNumber }}</strong>
@@ -306,7 +306,7 @@
       <section v-if="sectionVisibility.rsvp" id="rsvp" data-nav="rsvp" class="snap-section rsvp-section">
         <div class="section-inner">
           <p class="eyebrow">KONFIRMASI</p>
-          <h2 class="section-title">Kehadiran Anda Sangat Berarti</h2>
+          <h2 v-section-motion class="section-title">Kehadiran Anda Sangat Berarti</h2>
           <p class="rsvp-intro">Mohon konfirmasikan kehadiran Anda melalui formulir berikut.</p>
 
           <form class="rsvp-form panel-card" @submit.prevent="submitRSVP">
@@ -399,6 +399,7 @@
 
 <script setup>
 import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
+import { vInvitationMotion, vSectionMotion } from '@/utils/invitationMotion'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap')

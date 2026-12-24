@@ -1,5 +1,5 @@
 <template>
-  <div class="relative min-h-screen bg-black overflow-hidden font-sans no-scrollbar font-montserrat text-[#f0f0f0]">
+  <div v-invitation-motion="'dark-elegant'" class="relative min-h-screen bg-black overflow-hidden font-sans no-scrollbar font-montserrat text-[#f0f0f0]">
 
     <!-- Music Control -->
     <MusicControl v-if="data.musicChoice" :src="getMusicUrl(data.musicChoice)" :audioStart="data.audioStart" :audioEnd="data.audioEnd" primaryColor="#1a1a1a" accentColor="#d6b18a" />
@@ -393,9 +393,9 @@
       <!-- MENU MAKANAN -->
       <section v-if="isSectionEnabled('menu') && (data.menu?.items?.length || isPreviewMode)" class="py-20 md:py-24 px-6 bg-black">
         <div class="max-w-3xl mx-auto text-center">
-          <h2 class="text-3xl md:text-4xl font-alex text-[#d6b18a] mb-12">{{ data.menu.title || 'Menu Hidangan' }}</h2>
+          <h2 class="text-3xl md:text-4xl font-alex text-[#d6b18a] mb-12">{{ data.menu?.title || 'Menu Hidangan' }}</h2>
           <div class="grid gap-6 md:grid-cols-2">
-            <div v-for="(item, idx) in data.menu.items" :key="idx"
+            <div v-for="(item, idx) in (data.menu?.items || [])" :key="idx"
               class="bg-[#1a1a1a] p-6 rounded-2xl border border-[#333] hover:border-[#d6b18a]/50 transition-colors">
               <h4 class="text-xl font-serif text-white">{{ typeof item === 'string' ? item : item.name }}</h4>
               <p v-if="item?.description" class="text-gray-400 text-sm mt-2">{{ item.description }}</p>
@@ -482,6 +482,7 @@
 
 <script setup>
 import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
+import { vInvitationMotion, vSectionMotion as vObserve } from '@/utils/invitationMotion'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:wght@200;300;400;500;600&display=swap')
@@ -583,21 +584,7 @@ const countdown = ref({ Hari: '00', Jam: '00', Menit: '00', Detik: '00' })
 let interval = null
 
 // --- Custom Directive for Scroll Animation ---
-const vObserve = {
-  mounted: (el) => {
-    el.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-1000')
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          el.classList.remove('opacity-0', 'translate-y-10')
-          el.classList.add('opacity-100', 'translate-y-0')
-          observer.unobserve(el)
-        }
-      })
-    }, { threshold: 0.1 })
-    observer.observe(el)
-  }
-}
+
 
 // --- Methods ---
 function openInvitation() {

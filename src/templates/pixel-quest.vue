@@ -1,5 +1,5 @@
 <template>
-  <div class="relative h-screen bg-[#0b0b14] overflow-hidden font-vt323 text-gray-100 selection:bg-rose-500 selection:text-white">
+  <div v-invitation-motion="'pixel-quest'" class="relative h-screen bg-[#0b0b14] overflow-hidden font-vt323 text-gray-100 selection:bg-rose-500 selection:text-white">
     <!-- BACKGROUND CANVAS FOR FLOATING HEART PIXELS -->
     <canvas ref="pixelCanvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-0 opacity-50"></canvas>
 
@@ -545,6 +545,7 @@
 
 <script setup>
 import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
+import { vInvitationMotion, vSectionMotion as vObserve } from '@/utils/invitationMotion'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=VT323&display=swap')
@@ -624,24 +625,7 @@ const navItems = computed(() => {
   })
 })
 
-const vObserve = {
-  mounted: (el) => {
-    el.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-[800ms]', 'ease-out')
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            el.classList.remove('opacity-0', 'translate-y-10')
-            el.classList.add('opacity-100', 'translate-y-0')
-            observer.unobserve(el)
-          }
-        })
-      },
-      { threshold: 0.1 },
-    )
-    observer.observe(el)
-  },
-}
+
 
 // Particle Heart Logic
 class HeartParticle {

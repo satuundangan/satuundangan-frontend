@@ -1,5 +1,5 @@
 <template>
-  <div class="relative min-h-screen bg-[#f0f8ff] overflow-hidden font-sans text-[#1e3a8a] selection:bg-[#ffb703] selection:text-white">
+  <div v-invitation-motion="'azure-shores'" class="relative min-h-screen bg-[#f0f8ff] overflow-hidden font-sans text-[#1e3a8a] selection:bg-[#ffb703] selection:text-white">
     <!-- Wavy Pattern Overlay -->
     <div class="fixed inset-0 opacity-10 pointer-events-none z-0" style="background-image: radial-gradient(circle at center, #1e3a8a 1px, transparent 1px); background-size: 20px 20px;"></div>
 
@@ -331,6 +331,7 @@
 
 <script setup>
 import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
+import { vInvitationMotion, vSectionMotion as vObserve } from '@/utils/invitationMotion'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital,wght@0,400;1,400&family=Nunito:wght@300;400;700;900&display=swap')
@@ -415,21 +416,7 @@ const isSectionEnabled = (key) => checkSectionEnabled(data.value, key)
 
 const activeSection = ref('home')
 
-const vObserve = {
-  mounted: (el) => {
-    el.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-1000', 'ease-out')
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          el.classList.remove('opacity-0', 'translate-y-10')
-          el.classList.add('opacity-100', 'translate-y-0')
-          observer.unobserve(el)
-        }
-      })
-    }, { threshold: 0.15 })
-    observer.observe(el)
-  }
-}
+
 
 function openInvitation() {
   showWelcome.value = false

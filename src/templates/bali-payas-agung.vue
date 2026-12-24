@@ -1,5 +1,5 @@
 <template>
-  <div class="relative min-h-screen bg-[#180e0a] overflow-hidden font-serif no-scrollbar text-[#fffdfa] selection:bg-[#dfb15b]/30 selection:text-[#f7e5aa]">
+  <div v-invitation-motion="'bali-payas-agung'" class="relative min-h-screen bg-[#180e0a] overflow-hidden font-serif no-scrollbar text-[#fffdfa] selection:bg-[#dfb15b]/30 selection:text-[#f7e5aa]">
 
     <!-- Balinese Poleng Checkered Subtle Texture (Rwa Bhineda Weave) -->
     <div
@@ -793,6 +793,7 @@
 
 <script setup>
 import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
+import { vInvitationMotion, vSectionMotion as vObserve } from '@/utils/invitationMotion'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap')
@@ -1019,24 +1020,7 @@ async function submitRsvp() {
 }
 
 // Observe directive
-const vObserve = {
-  mounted: (el) => {
-    el.classList.add('opacity-0', 'translate-y-8', 'transition-all', 'duration-700')
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            el.classList.remove('opacity-0', 'translate-y-8')
-            el.classList.add('opacity-100', 'translate-y-0')
-            observer.unobserve(el)
-          }
-        })
-      },
-      { threshold: 0.1 },
-    )
-    observer.observe(el)
-  },
-}
+
 
 onMounted(() => {
   updateCountdown()

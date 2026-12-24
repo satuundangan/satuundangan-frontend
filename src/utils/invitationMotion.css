@@ -1,0 +1,11 @@
+@media (prefers-reduced-motion: reduce) {
+  [data-invitation-motion],
+  [data-invitation-motion] *,
+  [data-invitation-motion] *::before,
+  [data-invitation-motion] *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

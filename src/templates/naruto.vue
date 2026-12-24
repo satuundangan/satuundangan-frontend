@@ -1,5 +1,5 @@
 <template>
-  <div
+  <div v-invitation-motion="'naruto'"
     class="relative h-screen overflow-hidden font-konoha text-[#2a1c0d] selection:bg-[#ff7800] selection:text-[#2a1c0d] konoha-sky"
   >
     <!-- Leaves + clouds + sunbeam canvas -->
@@ -530,6 +530,7 @@ export default {
 
 <script setup>
 import { isSectionEnabled as checkSectionEnabled } from '@/utils/templateSections'
+import { vInvitationMotion, vSectionMotion as vObserve } from '@/utils/invitationMotion'
 import { loadGoogleFont } from '@/utils/fontLoader'
 
 loadGoogleFont('https://fonts.googleapis.com/css2?family=Bungee&family=Zen+Kaku+Gothic+New:wght@500;700&family=Noto+Serif:wght@400;600&family=Great+Vibes&display=swap')
@@ -606,24 +607,7 @@ const navItems = computed(() => {
   })
 })
 
-const vObserve = {
-  mounted: (el) => {
-    el.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-[800ms]', 'ease-out')
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            el.classList.remove('opacity-0', 'translate-y-10')
-            el.classList.add('opacity-100', 'translate-y-0')
-            observer.unobserve(el)
-          }
-        })
-      },
-      { threshold: 0.1 },
-    )
-    observer.observe(el)
-  },
-}
+
 
 // --- Canvas FX engine: falling leaves + drifting cloud layers + sunbeam glow ---
 const leafImg = new Image()

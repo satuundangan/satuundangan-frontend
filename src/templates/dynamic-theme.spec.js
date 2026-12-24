@@ -271,7 +271,7 @@ describe('dynamic-theme.vue dynamic backgrounds and ornaments', () => {
     })
 
     expect(wrapper.find('.dt-gate-reference').exists()).toBe(true)
-    expect(wrapper.find('.dt-observe-left').exists()).toBe(true)
+    expect(wrapper.find('[data-dt-reveal-direction="left"]').exists()).toBe(true)
 
     await wrapper.get('.dt-gate-panel button').trigger('click')
 

@@ -1,0 +1,601 @@
+{
+  "normal": [
+    {
+      "key": "azure-shores",
+      "passed": true,
+      "sections": 8,
+      "animationCount": 7
+    },
+    {
+      "key": "bali-payas-agung",
+      "passed": true,
+      "sections": 8,
+      "animationCount": 5
+    },
+    {
+      "key": "batak-ragi-hotang",
+      "passed": true,
+      "sections": 10,
+      "animationCount": 5
+    },
+    {
+      "key": "betawi-palang-pintu",
+      "passed": true,
+      "sections": 10,
+      "animationCount": 5
+    },
+    {
+      "key": "botanical-watercolor",
+      "passed": true,
+      "sections": 8,
+      "animationCount": 7
+    },
+    {
+      "key": "bugis-saoraja",
+      "passed": true,
+      "sections": 10,
+      "animationCount": 5
+    },
+    {
+      "key": "celestial-sparkle",
+      "passed": true,
+      "sections": 8,
+      "animationCount": 9
+    },
+    {
+      "key": "cyberpunk-neon",
+      "passed": true,
+      "sections": 9,
+      "animationCount": 7
+    },
+    {
+      "key": "dark-elegant",
+      "passed": true,
+      "sections": 9,
+      "animationCount": 6
+    },
+    {
+      "key": "dayak-ngaju-benang-bintik",
+      "passed": true,
+      "sections": 10,
+      "animationCount": 5
+    },
+    {
+      "key": "demon-slayer",
+      "passed": true,
+      "sections": 10,
+      "animationCount": 8
+    },
+    {
+      "key": "doodle-sage-love",
+      "passed": true,
+      "sections": 9,
+      "animationCount": 8
+    },
+    {
+      "key": "dynamic-theme",
+      "passed": true,
+      "sections": 6,
+      "animationCount": 13
+    },
+    {
+      "key": "editorial-magazine",
+      "passed": true,
+      "sections": 8,
+      "animationCount": 9
+    },
+    {
+      "key": "elysian-parallax",
+      "passed": true,
+      "sections": 10,
+      "animationCount": 10
+    },
+    {
+      "key": "jawa-truntum",
+      "passed": true,
+      "sections": 10,
+      "animationCount": 5
+    },
+    {
+      "key": "kimi-no-na-wa",
+      "passed": true,
+      "sections": 9,
+      "animationCount": 5
+    },
+    {
+      "key": "light-modern",
+      "passed": true,
+      "sections": 8,
+      "animationCount": 6
+    },
+    {
+      "key": "love-line",
+      "passed": true,
+      "sections": 12,
+      "animationCount": 6
+    },
+    {
+      "key": "meowly-married",
+      "passed": true,
+      "sections": 8,
+      "animationCount": 6
+    },
+    {
+      "key": "minang-suntiang-emas",
+      "passed": true,
+      "sections": 10,
+      "animationCount": 6
+    },
+    {
+      "key": "minimalist-terra",
+      "passed": true,
+      "sections": 8,
+      "animationCount": 8
+    },
+    {
+      "key": "modern-noir",
+      "passed": true,
+      "sections": 8,
+      "animationCount": 8
+    },
+    {
+      "key": "moroccan-marrakech-gold",
+      "passed": true,
+      "sections": 8,
+      "animationCount": 5
+    },
+    {
+      "key": "naruto",
+      "passed": true,
+      "sections": 9,
+      "animationCount": 11
+    },
+    {
+      "key": "old-money-monogram",
+      "passed": true,
+      "sections": 9,
+      "animationCount": 8
+    },
+    {
+      "key": "one-piece",
+      "passed": true,
+      "sections": 9,
+      "animationCount": 12
+    },
+    {
+      "key": "palembang-aesan-gede",
+      "passed": true,
+      "sections": 9,
+      "animationCount": 5
+    },
+    {
+      "key": "pixel-quest",
+      "passed": true,
+      "sections": 9,
+      "animationCount": 10
+    },
+    {
+      "key": "purrfect-match",
+      "passed": true,
+      "sections": 12,
+      "animationCount": 5
+    },
+    {
+      "key": "refda-tiara-noir",
+      "passed": true,
+      "sections": 9,
+      "animationCount": 4
+    },
+    {
+      "key": "retro-nostalgia",
+      "passed": true,
+      "sections": 8,
+      "animationCount": 9
+    },
+    {
+      "key": "robby-tsabita-reference",
+      "passed": true,
+      "sections": 9,
+      "animationCount": 4
+    },
+    {
+      "key": "royal-emerald",
+      "passed": true,
+      "sections": 9,
+      "animationCount": 5
+    },
+    {
+      "key": "royal-gold",
+      "passed": true,
+      "sections": 8,
+      "animationCount": 10
+    },
+    {
+      "key": "sakura-blossom",
+      "passed": true,
+      "sections": 8,
+      "animationCount": 8
+    },
+    {
+      "key": "strawberry-matcha",
+      "passed": true,
+      "sections": 10,
+      "animationCount": 5
+    },
+    {
+      "key": "sunda-sabilulungan",
+      "passed": true,
+      "sections": 10,
+      "animationCount": 6
+    }
+  ],
+  "reduced": [
+    {
+      "key": "azure-shores",
+      "passed": true
+    },
+    {
+      "key": "bali-payas-agung",
+      "passed": true
+    },
+    {
+      "key": "batak-ragi-hotang",
+      "passed": true
+    },
+    {
+      "key": "betawi-palang-pintu",
+      "passed": true
+    },
+    {
+      "key": "botanical-watercolor",
+      "passed": true
+    },
+    {
+      "key": "bugis-saoraja",
+      "passed": true
+    },
+    {
+      "key": "celestial-sparkle",
+      "passed": true
+    },
+    {
+      "key": "cyberpunk-neon",
+      "passed": true
+    },
+    {
+      "key": "dark-elegant",
+      "passed": true
+    },
+    {
+      "key": "dayak-ngaju-benang-bintik",
+      "passed": true
+    },
+    {
+      "key": "demon-slayer",
+      "passed": true
+    },
+    {
+      "key": "doodle-sage-love",
+      "passed": true
+    },
+    {
+      "key": "dynamic-theme",
+      "passed": true
+    },
+    {
+      "key": "editorial-magazine",
+      "passed": true
+    },
+    {
+      "key": "elysian-parallax",
+      "passed": true
+    },
+    {
+      "key": "jawa-truntum",
+      "passed": true
+    },
+    {
+      "key": "kimi-no-na-wa",
+      "passed": true
+    },
+    {
+      "key": "light-modern",
+      "passed": true
+    },
+    {
+      "key": "love-line",
+      "passed": true
+    },
+    {
+      "key": "meowly-married",
+      "passed": true
+    },
+    {
+      "key": "minang-suntiang-emas",
+      "passed": true
+    },
+    {
+      "key": "minimalist-terra",
+      "passed": true
+    },
+    {
+      "key": "modern-noir",
+      "passed": true
+    },
+    {
+      "key": "moroccan-marrakech-gold",
+      "passed": true
+    },
+    {
+      "key": "naruto",
+      "passed": true
+    },
+    {
+      "key": "old-money-monogram",
+      "passed": true
+    },
+    {
+      "key": "one-piece",
+      "passed": true
+    },
+    {
+      "key": "palembang-aesan-gede",
+      "passed": true
+    },
+    {
+      "key": "pixel-quest",
+      "passed": true
+    },
+    {
+      "key": "purrfect-match",
+      "passed": true
+    },
+    {
+      "key": "refda-tiara-noir",
+      "passed": true
+    },
+    {
+      "key": "retro-nostalgia",
+      "passed": true
+    },
+    {
+      "key": "robby-tsabita-reference",
+      "passed": true
+    },
+    {
+      "key": "royal-emerald",
+      "passed": true
+    },
+    {
+      "key": "royal-gold",
+      "passed": true
+    },
+    {
+      "key": "sakura-blossom",
+      "passed": true
+    },
+    {
+      "key": "strawberry-matcha",
+      "passed": true
+    },
+    {
+      "key": "sunda-sabilulungan",
+      "passed": true
+    }
+  ],
+  "integration": [
+    {
+      "key": "azure-shores",
+      "passed": true
+    },
+    {
+      "key": "bali-payas-agung",
+      "passed": true
+    },
+    {
+      "key": "batak-ragi-hotang",
+      "passed": true
+    },
+    {
+      "key": "betawi-palang-pintu",
+      "passed": true
+    },
+    {
+      "key": "botanical-watercolor",
+      "passed": true
+    },
+    {
+      "key": "bugis-saoraja",
+      "passed": true
+    },
+    {
+      "key": "celestial-sparkle",
+      "passed": true
+    },
+    {
+      "key": "cyberpunk-neon",
+      "passed": true
+    },
+    {
+      "key": "dark-elegant",
+      "passed": true
+    },
+    {
+      "key": "dayak-ngaju-benang-bintik",
+      "passed": true
+    },
+    {
+      "key": "demon-slayer",
+      "passed": true
+    },
+    {
+      "key": "doodle-sage-love",
+      "passed": true
+    },
+    {
+      "key": "dynamic-theme",
+      "passed": true
+    },
+    {
+      "key": "editorial-magazine",
+      "passed": true
+    },
+    {
+      "key": "elysian-parallax",
+      "passed": true
+    },
+    {
+      "key": "jawa-truntum",
+      "passed": true
+    },
+    {
+      "key": "kimi-no-na-wa",
+      "passed": true
+    },
+    {
+      "key": "light-modern",
+      "passed": true
+    },
+    {
+      "key": "love-line",
+      "passed": true
+    },
+    {
+      "key": "meowly-married",
+      "passed": true
+    },
+    {
+      "key": "minang-suntiang-emas",
+      "passed": true
+    },
+    {
+      "key": "minimalist-terra",
+      "passed": true
+    },
+    {
+      "key": "modern-noir",
+      "passed": true
+    },
+    {
+      "key": "moroccan-marrakech-gold",
+      "passed": true
+    },
+    {
+      "key": "naruto",
+      "passed": true
+    },
+    {
+      "key": "old-money-monogram",
+      "passed": true
+    },
+    {
+      "key": "one-piece",
+      "passed": true
+    },
+    {
+      "key": "palembang-aesan-gede",
+      "passed": true
+    },
+    {
+      "key": "pixel-quest",
+      "passed": true
+    },
+    {
+      "key": "purrfect-match",
+      "passed": true
+    },
+    {
+      "key": "refda-tiara-noir",
+      "passed": true
+    },
+    {
+      "key": "retro-nostalgia",
+      "passed": true
+    },
+    {
+      "key": "robby-tsabita-reference",
+      "passed": true
+    },
+    {
+      "key": "royal-emerald",
+      "passed": true
+    },
+    {
+      "key": "royal-gold",
+      "passed": true
+    },
+    {
+      "key": "sakura-blossom",
+      "passed": true
+    },
+    {
+      "key": "strawberry-matcha",
+      "passed": true
+    },
+    {
+      "key": "sunda-sabilulungan",
+      "passed": true
+    }
+  ],
+  "benchmark": {
+    "environment": "Chromium headless, 390x844, CPU 4x throttle, local assets",
+    "results": [
+      {
+        "key": "jawa-truntum",
+        "frames": 149,
+        "p95FrameMs": 17,
+        "longTasks": 0,
+        "longestTaskMs": 0
+      },
+      {
+        "key": "royal-gold",
+        "frames": 150,
+        "p95FrameMs": 17,
+        "longTasks": 0,
+        "longestTaskMs": 0
+      },
+      {
+        "key": "sakura-blossom",
+        "frames": 148,
+        "p95FrameMs": 17,
+        "longTasks": 0,
+        "longestTaskMs": 0
+      },
+      {
+        "key": "light-modern",
+        "frames": 149,
+        "p95FrameMs": 17,
+        "longTasks": 0,
+        "longestTaskMs": 0
+      },
+      {
+        "key": "editorial-magazine",
+        "frames": 151,
+        "p95FrameMs": 17,
+        "longTasks": 0,
+        "longestTaskMs": 0
+      },
+      {
+        "key": "doodle-sage-love",
+        "frames": 151,
+        "p95FrameMs": 17,
+        "longTasks": 0,
+        "longestTaskMs": 0
+      },
+      {
+        "key": "elysian-parallax",
+        "frames": 149,
+        "p95FrameMs": 17,
+        "longTasks": 0,
+        "longestTaskMs": 0
+      },
+      {
+        "key": "pixel-quest",
+        "frames": 151,
+        "p95FrameMs": 17,
+        "longTasks": 0,
+        "longestTaskMs": 0
+      }
+    ]
+  }
+}
