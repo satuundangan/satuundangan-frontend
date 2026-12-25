@@ -56,7 +56,9 @@ describe('seoRoutes', () => {
     })
 
     it('resolves /wedding-planner canonical', () => {
-      expect(resolveStaticSeo('/wedding-planner').canonical).toBe('https://www.satuundangan.id/wedding-planner')
+      expect(resolveStaticSeo('/wedding-planner').canonical).toBe(
+        'https://www.satuundangan.id/wedding-planner',
+      )
     })
 
     it('resolves /syarat-ketentuan to the /terms canonical', () => {
@@ -89,6 +91,24 @@ describe('seoRoutes', () => {
         expect(seo.canonical).toBe(seo.url)
         expect(seo.canonical.startsWith(CANONICAL_ORIGIN)).toBe(true)
       }
+    })
+  })
+
+  describe('love calculator (SAT-152)', () => {
+    it.each([
+      '/tools/love-calculator',
+      '/tools/love-calculator/',
+      '/kalkulator-cinta',
+      '/kalkulator-weton',
+      '/tools/kalkulator-cinta',
+      '/tools/kalkulator-weton',
+    ])('canonicals %s to /tools/love-calculator', (path) => {
+      const seo = resolveStaticSeo(path)
+
+      expect(seo.canonical).toBe('https://www.satuundangan.id/tools/love-calculator')
+      expect(seo.url).toBe(seo.canonical)
+      expect(seo.title).toContain('Weton Jodoh')
+      expect(seo.description).toContain('weton jodoh')
     })
   })
 

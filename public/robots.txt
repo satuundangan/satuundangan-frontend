@@ -36,4 +36,4 @@ User-agent: Applebot-Extended
 Allow: /
 
 # Sitemap
-Sitemap: https://satuundangan.id/sitemap.xml
+Sitemap: https://www.satuundangan.id/sitemap.xml

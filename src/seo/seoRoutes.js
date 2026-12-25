@@ -18,10 +18,24 @@ export const CANONICAL_ORIGIN = 'https://www.satuundangan.id'
 // the old card.
 export const DEFAULT_OG_IMAGE = 'https://www.satuundangan.id/og-image-v1.jpg'
 
+// The love calculator's router aliases all canonical to the one `/tools/love-calculator` URL.
+const LOVE_CALCULATOR_SEO = {
+  title: 'Kalkulator Weton Jodoh & Kecocokan Cinta - Satu Undangan',
+  description:
+    'Cek kecocokan weton jodoh menurut primbon Jawa: hitung neptu kamu dan pasangan, lalu lihat juga kecocokan nama dan zodiak. Gratis, langsung dari browser.',
+  canonicalPath: '/tools/love-calculator',
+  ogType: 'website',
+}
+
 // Static, non-blog public routes. `canonicalPath` is the route the SPA actually renders for that
 // key — the two `redirect` entries (`/syarat-ketentuan`, `/kebijakan-privasi`) canonical to their
 // redirect target so Google stops treating them as duplicates of the homepage.
 export const STATIC_ROUTE_SEO = {
+  '/tools/love-calculator': LOVE_CALCULATOR_SEO,
+  '/kalkulator-cinta': LOVE_CALCULATOR_SEO,
+  '/kalkulator-weton': LOVE_CALCULATOR_SEO,
+  '/tools/kalkulator-cinta': LOVE_CALCULATOR_SEO,
+  '/tools/kalkulator-weton': LOVE_CALCULATOR_SEO,
   '/': {
     title: 'Satu Undangan - Buat Undangan Digital Pernikahan',
     description:
@@ -113,7 +127,7 @@ export function shouldSkipSeo(pathname) {
   return lastSegment.includes('.')
 }
 
-/** Resolve SEO for one of the nine known static routes, or `null` for anything else. */
+/** Resolve SEO for one of the known static routes, or `null` for anything else. */
 export function resolveStaticSeo(pathname) {
   const key = normalizePath(pathname)
   const entry = STATIC_ROUTE_SEO[key]
