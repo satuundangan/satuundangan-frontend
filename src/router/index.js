@@ -195,10 +195,17 @@ const router = createRouter({
     },
     {
       path: '/tools/love-calculator',
-      alias: ['/kalkulator-cinta', '/kalkulator-weton', '/tools/kalkulator-cinta', '/tools/kalkulator-weton'],
+      alias: ['/kalkulator-cinta', '/tools/kalkulator-cinta'],
       name: 'LoveCalculator',
       component: () => import('@/views/tools/LoveCalculatorView.vue'),
-      meta: { title: 'Kalkulator Kecocokan Cinta & Weton Jodoh Jawa Modern' },
+      meta: { title: 'Kalkulator Kecocokan Cinta, Nama & Zodiak' },
+    },
+    {
+      path: '/tools/kalkulator-weton',
+      alias: ['/kalkulator-weton'],
+      name: 'WetonCalculator',
+      component: () => import('@/views/tools/WetonCalculatorView.vue'),
+      meta: { title: 'Kalkulator Weton Jodoh Primbon Jawa Online Gratis' },
     },
     {
       path: '/templates',

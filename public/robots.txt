@@ -1,24 +1,66 @@
-# robots.txt for SatuUndangan (https://satuundangan.id)
+# robots.txt for SatuUndangan (https://www.satuundangan.id)
 User-agent: *
 Allow: /
+Disallow: /dashboard
+Disallow: /guests
+Disallow: /guestbook
+Disallow: /settings
+Disallow: /invitations
+Disallow: /admin
+Disallow: /checkout
+Disallow: /payment
+Disallow: /preview
+Disallow: /login
+Disallow: /auth/
+Disallow: /reset-password
+Disallow: /legal-consent
+Disallow: /planner
+Disallow: /live-screen/
+Disallow: /snap/
+Disallow: /wo-rundown/
+Disallow: /pantau-anak-krakatau
+Disallow: /smoke-studio
+Disallow: /*?login=true
 
 # OpenAI / ChatGPT Search Crawlers
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /dashboard
+Disallow: /guests
+Disallow: /guestbook
+Disallow: /settings
+Disallow: /admin
+Disallow: /checkout
+Disallow: /payment
 
 User-agent: ChatGPT-User
 Allow: /
 
 User-agent: GPTBot
 Allow: /
+Disallow: /dashboard
+Disallow: /guests
+Disallow: /guestbook
+Disallow: /settings
+Disallow: /admin
 
 # Perplexity AI Search Crawler
 User-agent: PerplexityBot
 Allow: /
+Disallow: /dashboard
+Disallow: /guests
+Disallow: /guestbook
+Disallow: /settings
+Disallow: /admin
 
 # Anthropic / Claude AI Crawler
 User-agent: ClaudeBot
 Allow: /
+Disallow: /dashboard
+Disallow: /guests
+Disallow: /guestbook
+Disallow: /settings
+Disallow: /admin
 
 User-agent: anthropic-ai
 Allow: /
@@ -26,14 +68,29 @@ Allow: /
 # Google AI & Extended Crawler
 User-agent: Google-Extended
 Allow: /
+Disallow: /dashboard
+Disallow: /guests
+Disallow: /guestbook
+Disallow: /settings
+Disallow: /admin
 
 # ByteDance / TikTok AI Crawler
 User-agent: Bytespider
 Allow: /
+Disallow: /dashboard
+Disallow: /guests
+Disallow: /guestbook
+Disallow: /settings
+Disallow: /admin
 
 # Apple Intelligence Crawler
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /dashboard
+Disallow: /guests
+Disallow: /guestbook
+Disallow: /settings
+Disallow: /admin
 
 # Sitemap
 Sitemap: https://www.satuundangan.id/sitemap.xml

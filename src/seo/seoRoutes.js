@@ -1,6 +1,6 @@
 // Pure SEO route-resolution helpers.
 //
-// No Vue, no DOM, no Workers-runtime dependency — this module is imported both by the Vitest
+// No Vue, no DOM, no Workers-runtime dependency: this module is imported both by the Vitest
 // suite (as plain ESM) and by `functions/_middleware.js` / `functions/sitemap.xml.js` (bundled by
 // the Cloudflare Pages Functions esbuild step via a relative import out of `functions/`). Nothing
 // in the Vue app imports this module, so it never ships in the client bundle.
@@ -9,33 +9,35 @@ import { resolveThemeSeo } from '../utils/themeSeoData.js'
 
 export const CANONICAL_ORIGIN = 'https://www.satuundangan.id'
 
-// Referenced as the default og:image everywhere in this module. The asset itself does not exist
-// yet under satuundangan-frontend/public/ — see the SEO plan follow-up note. Keeping the same
-// value `index.html` already shipped rather than inventing a new one here.
 // Version-suffixed on purpose: social scrapers cache a preview against its URL for a long
 // time, and the CDN caches the path itself. Regenerating the card means bumping this filename
 // (and scripts/generate-og-image.js's OG_IMAGE_FILE) so crawlers refetch instead of serving
 // the old card.
 export const DEFAULT_OG_IMAGE = 'https://www.satuundangan.id/og-image-v1.jpg'
 
-// The love calculator's router aliases all canonical to the one `/tools/love-calculator` URL.
 const LOVE_CALCULATOR_SEO = {
-  title: 'Kalkulator Weton Jodoh & Kecocokan Cinta - Satu Undangan',
+  title: 'Kalkulator Kecocokan Cinta, Nama & Zodiak - Satu Undangan',
   description:
-    'Cek kecocokan weton jodoh menurut primbon Jawa: hitung neptu kamu dan pasangan, lalu lihat juga kecocokan nama dan zodiak. Gratis, langsung dari browser.',
+    'Cek kecocokan nama, zodiak, dan weton jodoh pasanganmu secara gratis di browser. Dapatkan rekomendasi desain undangan pernikahan sesuai karakter kalian.',
   canonicalPath: '/tools/love-calculator',
   ogType: 'website',
 }
 
-// Static, non-blog public routes. `canonicalPath` is the route the SPA actually renders for that
-// key — the two `redirect` entries (`/syarat-ketentuan`, `/kebijakan-privasi`) canonical to their
-// redirect target so Google stops treating them as duplicates of the homepage.
+const WETON_CALCULATOR_SEO = {
+  title: 'Kalkulator Weton Jodoh Primbon Jawa Online Gratis - Satu Undangan',
+  description:
+    'Hitung kecocokan weton jodoh berdasarkan tanggal lahir dan neptu Hari + Pasaran menurut Primbon Jawa (Pegat hingga Pesthi), lengkap dengan tabel neptu, contoh hitungan, dan FAQ.',
+  canonicalPath: '/tools/kalkulator-weton',
+  ogType: 'website',
+}
+
+// Static, non-blog public routes.
 export const STATIC_ROUTE_SEO = {
   '/tools/love-calculator': LOVE_CALCULATOR_SEO,
   '/kalkulator-cinta': LOVE_CALCULATOR_SEO,
-  '/kalkulator-weton': LOVE_CALCULATOR_SEO,
   '/tools/kalkulator-cinta': LOVE_CALCULATOR_SEO,
-  '/tools/kalkulator-weton': LOVE_CALCULATOR_SEO,
+  '/tools/kalkulator-weton': WETON_CALCULATOR_SEO,
+  '/kalkulator-weton': WETON_CALCULATOR_SEO,
   '/': {
     title: 'Satu Undangan - Buat Undangan Digital Pernikahan',
     description:
@@ -108,6 +110,71 @@ export const STATIC_ROUTE_SEO = {
   },
 }
 
+// Private / utility routes that must never be indexed by search engines (SAT-160).
+export const PRIVATE_NOINDEX_PREFIXES = [
+  '/dashboard',
+  '/guests',
+  '/guestbook',
+  '/settings',
+  '/invitations',
+  '/admin',
+  '/checkout',
+  '/payment',
+  '/preview',
+  '/login',
+  '/auth',
+  '/reset-password',
+  '/legal-consent',
+  '/planner',
+  '/live-screen',
+  '/snap',
+  '/wo-rundown',
+  '/pantau-anak-krakatau',
+  '/smoke-studio',
+  '/affiliate',
+  '/reseller',
+]
+
+// Metadata catalog for /demo/:slug pages (SAT-163).
+export const DEMO_TEMPLATE_SEO = {
+  'azure-shores': { name: 'Azure Shores', style: 'pantai modern dan elegan' },
+  'bali-payas-agung': { name: 'Bali Payas Agung', style: 'adat Bali klasik berornamen emas' },
+  'batak-ragi-hotang': { name: 'Batak Ragi Hotang', style: 'adat Batak bermotif ulos' },
+  'betawi-palang-pintu': { name: 'Betawi Palang Pintu', style: 'adat Betawi tradisional' },
+  'botanical-watercolor': { name: 'Botanical Watercolor', style: 'floral cat air romantis' },
+  'bugis-saoraja': { name: 'Bugis Saoraja', style: 'adat Bugis Makassar bernuansa kerajaan' },
+  'celestial-sparkle': { name: 'Celestial Sparkle', style: 'langit malam berbintang romantis' },
+  'cyberpunk-neon': { name: 'Cyberpunk Neon', style: 'futuristik neon pop culture' },
+  'dark-elegant': { name: 'Dark Elegant', style: 'elegan gelap mewah dan klasik' },
+  'dayak-ngaju-benang-bintik': { name: 'Dayak Ngaju Benang Bintik', style: 'adat Dayak Kalimantan khas' },
+  'doodle-sage-love': { name: 'Doodle Sage Love', style: 'ilustrasi doodle ceria warna sage' },
+  'demon-slayer': { name: 'Demon Slayer', style: 'tema anime festival malam' },
+  'editorial-magazine': { name: 'Editorial Magazine', style: 'majalah modern minimalis' },
+  'elysian-parallax': { name: 'Elysian Parallax', style: 'sinematik modern dengan animasi halus' },
+  'islami-emas': { name: 'Islami Emas', style: 'walimatul ursy Islami bernuansa emas' },
+  'jawa-truntum': { name: 'Jawa Truntum', style: 'adat Jawa keraton bermotif batik Truntum' },
+  'kimi-no-na-wa': { name: 'Kimi no Na wa', style: 'tema anime langit senja romantis' },
+  'light-modern': { name: 'Light Modern', style: 'minimalis bersih bernuansa terang' },
+  'love-line': { name: 'Love Line', style: 'minimalis ilustrasi garis seni' },
+  'meowly-married': { name: 'Meowly Married', style: 'ilustrasi kucing manis dan playful' },
+  'minang-suntiang-emas': { name: 'Minang Suntiang Emas', style: 'adat Minangkabau merah marun dan emas' },
+  'minimalist-terra': { name: 'Minimalist Terra', style: 'rustic minimalis warna terracotta' },
+  'modern-noir': { name: 'Modern Noir', style: 'editorial monokrom hitam putih' },
+  'moroccan-marrakech-gold': { name: 'Moroccan Marrakech Gold', style: 'Islami arsitektur Maroko emas' },
+  naruto: { name: 'Naruto', style: 'tema anime ninja dan petualangan' },
+  'old-money-monogram': { name: 'Old Money Monogram', style: 'quiet luxury klasik bermonogram' },
+  'one-piece': { name: 'One Piece', style: 'tema anime pelayaran petualangan' },
+  'palembang-aesan-gede': { name: 'Palembang Aesan Gede', style: 'adat Palembang songket emas' },
+  'pixel-quest': { name: 'Pixel Quest', style: 'game retro pixel art 8-bit' },
+  'purrfect-match': { name: 'Purrfect Match', style: 'tema kucing romantis ceria' },
+  'retro-nostalgia': { name: 'Retro Nostalgia', style: 'vintage retro hangat' },
+  'royal-emerald': { name: 'Royal Emerald', style: 'mewah hijau zamrud dan aksen emas' },
+  'royal-gold': { name: 'Royal Gold', style: 'mewah klasik bernuansa emas' },
+  'sakura-blossom': { name: 'Sakura Blossom', style: 'bunga sakura Jepang romantis' },
+  'strawberry-matcha': { name: 'Strawberry Matcha', style: 'pastel modern lembut dan ceria' },
+  'sunda-sabilulungan': { name: 'Sunda Sabilulungan', style: 'adat Sunda Parahyangan bernuansa hijau sage' },
+}
+
 const HTML_TAG_RE = /<[^>]*>/g
 const MAX_DESCRIPTION_LENGTH = 200
 
@@ -125,6 +192,19 @@ export function shouldSkipSeo(pathname) {
   const segments = pathname.split('/')
   const lastSegment = segments[segments.length - 1]
   return lastSegment.includes('.')
+}
+
+/** True when the URL is a private app page or login-redirect query that must be noindex (SAT-160). */
+export function shouldNoIndex(pathname, searchParams = null) {
+  if (searchParams) {
+    if (searchParams.get('login') === 'true' || searchParams.has('redirect')) {
+      return true
+    }
+  }
+  const key = normalizePath(pathname).toLowerCase()
+  return PRIVATE_NOINDEX_PREFIXES.some(
+    (prefix) => key === prefix || key.startsWith(`${prefix}/`),
+  )
 }
 
 /** Resolve SEO for one of the known static routes, or `null` for anything else. */
@@ -160,6 +240,46 @@ export function themeSlugFrom(pathname) {
   return match ? match[1] : null
 }
 
+/** Extract the slug from `/demo/<one-segment>`; `null` for anything else (SAT-163). */
+export function demoSlugFrom(pathname) {
+  const key = normalizePath(pathname)
+  const match = key.match(/^\/demo\/([^/]+)$/)
+  return match ? match[1].toLowerCase() : null
+}
+
+function formatSlugLabel(slug) {
+  return String(slug || '')
+    .split('-')
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(' ')
+}
+
+/** Resolve SEO metadata for `/demo/:slug` pages so crawlers receive unique title, description, and canonical. */
+export function resolveDemoSeo(pathname) {
+  const slug = demoSlugFrom(pathname)
+  if (!slug) return null
+
+  const entry = DEMO_TEMPLATE_SEO[slug]
+  const name = entry ? entry.name : formatSlugLabel(slug)
+  const styleDesc = entry ? entry.style : 'modern dan responsif'
+  const canonical = `${CANONICAL_ORIGIN}/demo/${encodeURIComponent(slug)}`
+  const ogImage = entry
+    ? `${CANONICAL_ORIGIN}/assets/templates/${slug}.webp`
+    : DEFAULT_OG_IMAGE
+
+  return {
+    title: `Demo Undangan Digital ${name} - Satu Undangan`,
+    description: truncateDescription(
+      `Lihat pratinjau langsung template undangan pernikahan digital ${name} bergaya ${styleDesc}. Lengkap dengan RSVP, amplop digital, peta lokasi, dan coba edit gratis di Satu Undangan.`,
+    ),
+    canonical,
+    ogImage,
+    ogType: 'website',
+    url: canonical,
+  }
+}
+
 /** Same host -> backend-origin mapping already proven in functions/api/[[path]].js. */
 export function backendOriginFor(hostname) {
   return hostname === 'dev.satuundangan.id'
@@ -167,7 +287,7 @@ export function backendOriginFor(hostname) {
     : 'https://api.satuundangan.id'
 }
 
-/** Escape `& < > " '` — used only for the canonical `<link>` appended as raw HTML. */
+/** Escape `& < > " '` used for raw HTML attributes injected in middleware. */
 export function escapeHtml(value) {
   return String(value)
     .replace(/&/g, '&amp;')
@@ -187,7 +307,7 @@ function truncateDescription(text, maxLength = MAX_DESCRIPTION_LENGTH) {
   const trimmed = String(text).trim()
   if (trimmed.length <= maxLength) return trimmed
 
-  const limit = maxLength - 1 // leave room for the trailing ellipsis character
+  const limit = maxLength - 1
   const sliced = trimmed.slice(0, limit)
   const lastSpace = sliced.lastIndexOf(' ')
   const base = lastSpace > 0 ? sliced.slice(0, lastSpace) : sliced
