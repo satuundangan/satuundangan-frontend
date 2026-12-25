@@ -3,6 +3,9 @@
     <transition name="fade">
       <div
         v-if="show"
+        role="dialog"
+        aria-modal="true"
+        :aria-label="mobileTitle"
         class="fixed inset-0 z-[8888] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 h-screen w-screen"
       >
         <div
@@ -13,7 +16,7 @@
             type="button"
             @click="$emit('close')"
             aria-label="Tutup jendela masuk"
-            class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-[#F7F8FA] hover:bg-[#EAECEF] border border-[#EAECEF] text-[#111315] flex items-center justify-center transition-colors cursor-pointer"
+            class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-[#F7F8FA] hover:bg-[#EAECEF] border border-[#EAECEF] text-[#111315] flex items-center justify-center transition-colors cursor-pointer"
           >
             <i class="pi pi-times text-xs" aria-hidden="true"></i>
           </button>
@@ -39,9 +42,11 @@
               <h2 class="font-display text-3xl font-bold leading-tight mb-4">
                 {{ heroTitle }}
               </h2>
-              <p class="text-white/80 text-sm leading-relaxed">
-                Buat undangan pernikahan digital impianmu dengan fitur premium dan desain eksklusif
-                hanya di SatuUndangan.
+              <p class="text-white/90 text-sm leading-relaxed">
+                {{
+                  contextNotice ||
+                  'Buat undangan pernikahan digital impianmu dengan desain siap pakai, coba gratis dulu, dan bayar hanya saat siap dibagikan.'
+                }}
               </p>
             </div>
 
@@ -49,18 +54,29 @@
           </div>
 
           <!-- Right Side: Form -->
-          <div class="flex-1 p-8 md:p-12 flex flex-col justify-center overflow-y-auto">
+          <div class="flex-1 p-6 sm:p-8 md:p-12 flex flex-col justify-center overflow-y-auto">
             <div class="max-w-sm mx-auto w-full">
               <h2 class="text-2xl font-bold text-ink mb-1 md:hidden">
                 {{ mobileTitle }}
               </h2>
-              <p class="text-muted text-sm mb-8 md:hidden">{{ mobileSubtitle }}</p>
+              <p class="text-muted text-sm mb-5 md:hidden">{{ mobileSubtitle }}</p>
+
+              <!-- Contextual Draft Reassurance Banner (SAT-118) -->
+              <div
+                v-if="contextNotice"
+                data-testid="auth-context-notice"
+                class="mb-5 rounded-xl border border-blue-200 bg-blue-50/80 px-3.5 py-2.5 text-xs text-slate-800 leading-relaxed flex items-start gap-2"
+              >
+                <i class="pi pi-shield text-cobalt mt-0.5 shrink-0" aria-hidden="true"></i>
+                <span>{{ contextNotice }}</span>
+              </div>
 
               <!-- Google Login -->
               <button
                 v-if="authMode !== 'forgot'"
+                type="button"
                 @click="handleGoogleLogin"
-                class="w-full bg-white border border-border-subtle rounded-xl py-2.5 flex items-center justify-center gap-3 hover:bg-surface transition-colors font-bold text-ink-muted text-sm mb-6 group"
+                class="w-full min-h-[44px] bg-white border border-border-subtle rounded-xl py-2.5 flex items-center justify-center gap-3 hover:bg-surface transition-colors font-bold text-ink-muted text-sm mb-6 group cursor-pointer"
               >
                 <img
                   src="https://www.svgrepo.com/show/475656/google-color.svg"
@@ -265,8 +281,37 @@ const props = defineProps({
     type: String,
     default: 'login',
   },
+  contextNotice: {
+    type: String,
+    default: '',
+  },
 })
 const emit = defineEmits(['close', 'update:authMode'])
+
+const handleEscapeKey = (event) => {
+  if (event.key === 'Escape' && props.show) {
+    emit('close')
+  }
+}
+
+watch(
+  () => props.show,
+  (isVisible) => {
+    if (typeof window === 'undefined') return
+    if (isVisible) {
+      window.addEventListener('keydown', handleEscapeKey)
+    } else {
+      window.removeEventListener('keydown', handleEscapeKey)
+    }
+  },
+  { immediate: true },
+)
+
+onUnmounted(() => {
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('keydown', handleEscapeKey)
+  }
+})
 
 const email = ref('')
 const password = ref('')
@@ -304,6 +349,8 @@ const mobileTitle = computed(() => {
 const mobileSubtitle = computed(() => {
   if (props.authMode === 'forgot')
     return 'Masukkan email akun untuk menerima instruksi reset password.'
+  if (props.authMode === 'register')
+    return 'Buat akun gratis untuk menyimpan draf undanganmu.'
   return 'Silakan masuk untuk melanjutkan.'
 })
 

@@ -1023,10 +1023,8 @@
           </p>
         </div>
 
-        <div class="mt-12 pt-6 border-t border-stone-200/60 w-full max-w-md text-center">
-          <p class="font-hand text-xs text-stone-400">
-            Created with love by <a href="/" class="underline hover:text-[#5b7a58]">satuundangan.id</a>
-          </p>
+        <div class="mt-10 w-full max-w-md text-center">
+          <WatermarkBadge variant="light" />
         </div>
       </footer>
 
@@ -1057,6 +1055,7 @@ import { ref, computed, onMounted, onUnmounted } from 'vue'
 import MusicControl from '@/components/invitation/MusicControl.vue'
 import DressCodeSwatches from '@/components/invitation/DressCodeSwatches.vue'
 import QrisGiftCard from '@/components/invitation/QrisGiftCard.vue'
+import WatermarkBadge from '@/components/invitation/WatermarkBadge.vue'
 
 const props = defineProps({
   data: {
