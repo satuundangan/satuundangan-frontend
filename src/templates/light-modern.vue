@@ -510,7 +510,7 @@ const mockStories = [
 const showWelcome = ref(true)
 const galleryImages = ref([])
 const rsvp = ref({ name: '', attendance: 'hadir', totalGuests: 1, message: '' })
-const backgroundUrl = ref('https://images.unsplash.com/photo-1511285560982-1351cdeb9821?q=80&w=1920&auto=format&fit=crop')
+const backgroundUrl = ref('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1920&auto=format&fit=crop')
 
 // Navigation
 const navItems = computed(() => {
