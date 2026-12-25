@@ -3,113 +3,181 @@
     <Navbar @create-invitation="handleHeroCreate()" />
 
     <main>
-      <!-- Hero Showcase Section -->
-      <HeroSection @create-invitation="handleHeroCreate" />
+      <!-- Hero Showcase Section (5-Card Real Invitation Fan-Out Stage) -->
+      <HeroSection
+        @create-invitation="handleHeroCreate"
+        @couple-change="heroCouplePreview = $event"
+      />
 
-      <!-- Mission Showcase Section (Expressive Typography + Inline Counters + Perimeter UI) -->
-      <MissionShowcaseSection />
+      <!-- Pinned Scroll-Driven "Buka Undangan" Phone Experience (#features anchor) -->
+      <PinnedShowcaseSection :couple-name="heroCouplePreview" />
 
-      <!-- Asymmetric 3-Column Bento Grid Feature Showcase (#features anchor) -->
-      <ApproachBentoSection />
-
-      <!-- Metrics & Satisfaction Milestone Transition -->
+      <!-- Metrics & Platform Reliability Band -->
       <MetricsMilestoneSection />
 
       <!-- Template Catalog Section (#templates) -->
       <section
         id="templates"
         ref="catalogSectionRef"
-        class="bg-[#F7F8FA] py-16 sm:py-24 px-5 sm:px-6 border-t border-[#EAECEF] scroll-mt-20"
+        class="bg-[#F7F8FA] py-16 sm:py-24 border-t border-[#EAECEF] scroll-mt-20 overflow-x-clip"
       >
-        <div class="max-w-[1200px] mx-auto">
+        <div class="max-w-[1200px] mx-auto px-5 sm:px-6">
           <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
             <div data-catalog-head>
-              <p class="text-xs font-medium text-[#2563EB] tracking-tight mb-3">
-                Katalog Template Pilihan
-              </p>
               <h2
-                class="font-display font-medium text-[30px] sm:text-[42px] leading-[1.12] tracking-[-0.03em] text-[#111315]"
+                class="font-display font-medium text-[30px] sm:text-[42px] leading-[1.1] tracking-[-0.03em] text-[#111315]"
               >
-                Pilih desain yang paling sesuai acaramu.
+                Pilih desain yang sesuai dengan acaramu.
               </h2>
+              <p class="mt-3 text-sm sm:text-base text-[#6B7280] max-w-xl">
+                Semua desain bisa dicoba dan diisi datanya gratis sebelum kamu memutuskan publikasi.
+              </p>
             </div>
 
             <!-- Search Input -->
             <div data-catalog-head class="w-full lg:w-80">
-            <div class="relative flex items-center">
-              <i
-                class="pi pi-search absolute left-4 text-[#8A909A] text-xs pointer-events-none"
-                aria-hidden="true"
-              ></i>
-              <input
-                v-model="searchQuery"
-                type="text"
-                placeholder="Cari tema, adat, warna, minimalis..."
-                aria-label="Cari desain undangan"
-                class="w-full pl-10 pr-9 py-3 rounded-full bg-white border border-[#EAECEF] focus:border-[#2563EB] focus:ring-4 focus:ring-[#2563EB]/10 text-xs sm:text-sm text-[#111315] placeholder:text-[#8A909A] outline-none transition-all"
-              />
-              <button
-                v-if="searchQuery"
-                type="button"
-                @click="searchQuery = ''"
-                class="absolute right-3 w-6 h-6 rounded-full bg-[#F7F8FA] hover:bg-[#EAECEF] text-[#6B7280] flex items-center justify-center text-[11px] transition cursor-pointer"
-                title="Hapus pencarian"
-                aria-label="Hapus pencarian"
-              >
-                <i class="pi pi-times" aria-hidden="true"></i>
-              </button>
+              <div class="relative flex items-center">
+                <i
+                  class="pi pi-search absolute left-3.5 text-[#6B7280] text-xs pointer-events-none"
+                  aria-hidden="true"
+                ></i>
+                <input
+                  v-model="searchQuery"
+                  type="text"
+                  placeholder="Cari tema, adat, warna, minimalis..."
+                  aria-label="Cari desain undangan"
+                  class="w-full pl-9 pr-9 py-2.5 rounded-xl bg-white border border-[#EAECEF] focus:border-[#2563EB] focus:ring-4 focus:ring-[#2563EB]/10 text-xs sm:text-sm text-[#111315] placeholder:text-[#6B7280] outline-none transition-all"
+                />
+                <button
+                  v-if="searchQuery"
+                  type="button"
+                  @click="searchQuery = ''"
+                  class="absolute right-2.5 w-6 h-6 rounded-lg bg-[#F7F8FA] hover:bg-[#EAECEF] text-[#6B7280] flex items-center justify-center text-[11px] transition cursor-pointer"
+                  title="Hapus pencarian"
+                  aria-label="Hapus pencarian"
+                >
+                  <i class="pi pi-times" aria-hidden="true"></i>
+                </button>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Filter Pills -->
-        <div class="space-y-3 mb-10">
-          <!-- Gaya -->
-          <div class="flex items-center gap-2 overflow-x-auto md:overflow-visible md:flex-wrap snap-x snap-mandatory no-scrollbar pb-1">
-            <span class="text-xs font-medium text-[#6B7280] shrink-0 mr-1 hidden sm:inline">
-              Gaya:
-            </span>
+        <!-- Dual-Track Scroll-Scrubbed Template Showcase Rail -->
+        <div
+          v-if="!loading && !fetchError && showcaseRailTop.length > 0"
+          ref="showcaseRailRef"
+          class="mb-12 sm:mb-14 space-y-4 overflow-hidden py-1"
+          aria-label="Sorotan koleksi tema undangan"
+        >
+          <!-- Track 1: glides left on scroll -->
+          <div ref="railTopRef" class="flex gap-4 w-max px-5 sm:px-6 will-change-transform">
             <button
-              v-for="cat in styleCategories"
-              :key="cat.id"
+              v-for="item in showcaseRailTop"
+              :key="`rail-top-${item.id}`"
               type="button"
-              @click="selectedCategory = cat.id"
-              :class="[
-                'shrink-0 snap-start whitespace-nowrap px-4 py-2 rounded-full text-xs font-medium transition-all duration-200 border cursor-pointer',
-                selectedCategory === cat.id
-                  ? 'bg-[#111315] text-white border-[#111315]'
-                  : cat.count === 0
-                    ? 'bg-white/60 text-[#9CA3AF] border-dashed border-[#E5E7EB]'
-                    : 'bg-white text-[#6B7280] border-[#EAECEF] hover:border-[#111315] hover:text-[#111315]',
-              ]"
+              @click="openTemplate(item.id)"
+              class="group w-[190px] sm:w-[230px] shrink-0 text-left bg-white border border-[#EAECEF] hover:border-[#111315] rounded-2xl p-2 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2563EB]"
             >
-              {{ cat.label }}
+              <div class="aspect-[16/10] rounded-xl overflow-hidden bg-[#F7F8FA]">
+                <img
+                  :src="resolveImageUrl(item.thumbnailUrl || item.previewUrl, item)"
+                  :alt="item.name"
+                  width="230"
+                  height="144"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-2 px-1">
+                <span class="text-xs font-medium text-[#111315] truncate">{{ item.name }}</span>
+                <span class="text-[10px] text-[#6B7280] capitalize shrink-0">{{ item.category || 'Modern' }}</span>
+              </div>
             </button>
           </div>
 
-          <!-- Paket -->
-          <div class="flex items-center gap-2 overflow-x-auto md:overflow-visible md:flex-wrap snap-x snap-mandatory no-scrollbar pb-1">
-            <span class="text-xs font-medium text-[#6B7280] shrink-0 mr-1 hidden sm:inline">
-              Paket:
-            </span>
+          <!-- Track 2: glides right on scroll -->
+          <div
+            v-if="showcaseRailBottom.length > 0"
+            ref="railBottomRef"
+            class="flex gap-4 w-max px-5 sm:px-6 will-change-transform"
+          >
             <button
-              v-for="pkg in packageCategories"
-              :key="pkg.id"
+              v-for="item in showcaseRailBottom"
+              :key="`rail-bot-${item.id}`"
               type="button"
-              @click="selectedTier = pkg.id"
-              :class="[
-                'shrink-0 snap-start whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 border cursor-pointer',
-                selectedTier === pkg.id
-                  ? 'bg-[#2563EB] text-white border-[#2563EB]'
-                  : pkg.count === 0
-                    ? 'bg-white/60 text-[#9CA3AF] border-dashed border-[#E5E7EB]'
-                    : 'bg-white text-[#6B7280] border-[#EAECEF] hover:border-[#111315] hover:text-[#111315]',
-              ]"
+              @click="openTemplate(item.id)"
+              class="group w-[190px] sm:w-[230px] shrink-0 text-left bg-white border border-[#EAECEF] hover:border-[#111315] rounded-2xl p-2 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2563EB]"
             >
-              {{ pkg.label }}
+              <div class="aspect-[16/10] rounded-xl overflow-hidden bg-[#F7F8FA]">
+                <img
+                  :src="resolveImageUrl(item.thumbnailUrl || item.previewUrl, item)"
+                  :alt="item.name"
+                  width="230"
+                  height="144"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-2 px-1">
+                <span class="text-xs font-medium text-[#111315] truncate">{{ item.name }}</span>
+                <span class="text-[10px] text-[#6B7280] capitalize shrink-0">{{ item.category || 'Modern' }}</span>
+              </div>
             </button>
           </div>
         </div>
+
+        <div class="max-w-[1200px] mx-auto px-5 sm:px-6">
+          <!-- Filter Controls -->
+          <div class="space-y-3 mb-10">
+            <!-- Gaya -->
+            <div class="flex items-center gap-2 overflow-x-auto md:overflow-visible md:flex-wrap snap-x snap-mandatory no-scrollbar pb-1">
+              <span class="text-xs font-medium text-[#6B7280] shrink-0 mr-1 hidden sm:inline">
+                Gaya:
+              </span>
+              <button
+                v-for="cat in styleCategories"
+                :key="cat.id"
+                type="button"
+                @click="selectedCategory = cat.id"
+                :class="[
+                  'shrink-0 snap-start whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-medium transition-all duration-200 border cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2563EB]',
+                  selectedCategory === cat.id
+                    ? 'bg-[#111315] text-white border-[#111315]'
+                    : cat.count === 0
+                      ? 'bg-white/60 text-[#6B7280] border-dashed border-[#D1D5DB]'
+                      : 'bg-white text-[#6B7280] border-[#EAECEF] hover:border-[#111315] hover:text-[#111315]',
+                ]"
+              >
+                {{ cat.label }}
+              </button>
+            </div>
+
+            <!-- Paket -->
+            <div class="flex items-center gap-2 overflow-x-auto md:overflow-visible md:flex-wrap snap-x snap-mandatory no-scrollbar pb-1">
+              <span class="text-xs font-medium text-[#6B7280] shrink-0 mr-1 hidden sm:inline">
+                Paket:
+              </span>
+              <button
+                v-for="pkg in packageCategories"
+                :key="pkg.id"
+                type="button"
+                @click="selectedTier = pkg.id"
+                :class="[
+                  'shrink-0 snap-start whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all duration-200 border cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2563EB]',
+                  selectedTier === pkg.id
+                    ? 'bg-[#2563EB] text-white border-[#2563EB]'
+                    : pkg.count === 0
+                      ? 'bg-white/60 text-[#6B7280] border-dashed border-[#D1D5DB]'
+                      : 'bg-white text-[#6B7280] border-[#EAECEF] hover:border-[#111315] hover:text-[#111315]',
+                ]"
+              >
+                {{ pkg.label }}
+              </button>
+            </div>
+          </div>
 
         <!-- Loading State -->
         <div v-if="loading" class="flex flex-col items-center justify-center py-16 gap-3">
@@ -183,96 +251,57 @@
           </div>
         </div>
 
-        <!-- Templates Grid (6 curated cards for calm homepage pacing) -->
+        <!-- Templates Grid (6 curated cards: clean full-bleed editorial framing, no fake browser chrome) -->
         <div
           v-else
           ref="catalogGridRef"
           class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"
         >
-          <div
+          <article
             v-for="item in filteredTemplates.slice(0, 6)"
             :key="item.id"
             data-catalog-card
-            class="bg-white rounded-[24px] overflow-hidden border border-[#EAECEF] hover:border-[#D3D8E0] hover:-translate-y-1 transition-all duration-300 group flex flex-col shadow-[0_6px_20px_rgba(17,19,21,0.03)] hover:shadow-[0_18px_40px_-14px_rgba(17,19,21,0.1)]"
+            class="bg-white rounded-2xl overflow-hidden border border-[#EAECEF] hover:border-[#111315] transition-colors duration-200 group flex flex-col"
           >
-            <!-- Clean Architectural Screen Frame -->
-            <div
-              class="relative overflow-hidden aspect-[16/11] bg-[#F5F7FA] p-3.5 sm:p-4 flex flex-col justify-center border-b border-[#EAECEF] cursor-pointer"
-              @click="openTemplate(item.id)"
-            >
-              <div
-                class="relative w-full h-full rounded-xl overflow-hidden bg-white border border-[#EAECEF] flex flex-col shadow-xs"
+            <!-- Clean Full-Bleed Preview Trigger (Native Button for a11y) -->
+            <div class="relative overflow-hidden aspect-[4/3] bg-[#F5F7FA] border-b border-[#EAECEF]">
+              <button
+                type="button"
+                @click="openTemplate(item.id)"
+                :aria-label="`Pilih template ${item.name}`"
+                class="block w-full h-full cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2563EB] focus-visible:outline-offset-[-2px]"
               >
-                <div
-                  class="h-6 w-full bg-[#F7F8FA] border-b border-[#EAECEF] px-3 flex items-center justify-between shrink-0"
-                >
-                  <div class="flex items-center gap-1.5">
-                    <span class="w-2 h-2 rounded-full bg-[#D1D5DB]"></span>
-                    <span class="w-2 h-2 rounded-full bg-[#D1D5DB]"></span>
-                    <span class="w-2 h-2 rounded-full bg-[#D1D5DB]"></span>
-                  </div>
-                  <span class="text-[10px] text-[#8A909A] font-mono truncate max-w-[130px]">
-                    satuundangan.id/demo/{{ item.slug }}
-                  </span>
-                  <span class="text-[10px] text-emerald-600 font-medium flex items-center gap-1">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Live
-                  </span>
-                </div>
-
-                <div class="relative w-full flex-1 overflow-hidden bg-white">
-                  <img
-                    :src="resolveImageUrl(item.thumbnailUrl || item.previewUrl, item)"
-                    :alt="item.name"
-                    class="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-                    width="360"
-                    height="240"
-                    loading="lazy"
-                    decoding="async"
-                    @error="
-                      (e) => {
-                        e.target.onerror = null
-                        e.target.src =
-                          'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII='
-                      }
-                    "
-                  />
-
-                  <!-- Hover Overlay -->
-                  <div
-                    class="absolute inset-0 bg-[#111315]/45 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center gap-2 z-20"
-                  >
-                    <button
-                      type="button"
-                      @click.stop="openTemplate(item.id)"
-                      class="bg-[#111315] hover:bg-[#2563EB] text-white px-4 py-2 rounded-full font-medium text-xs transition-colors cursor-pointer"
-                    >
-                      Pilih Tema
-                    </button>
-                    <a
-                      :href="'/demo/' + item.slug"
-                      target="_blank"
-                      @click.stop
-                      class="bg-white hover:bg-[#F7F8FA] text-[#111315] px-4 py-2 rounded-full font-medium text-xs transition-colors"
-                    >
-                      Demo
-                    </a>
-                  </div>
-                </div>
-              </div>
+                <img
+                  :src="resolveImageUrl(item.thumbnailUrl || item.previewUrl, item)"
+                  :alt="item.name"
+                  class="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                  width="360"
+                  height="270"
+                  loading="lazy"
+                  decoding="async"
+                  @error="
+                    (e) => {
+                      e.target.onerror = null
+                      e.target.src =
+                        'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII='
+                    }
+                  "
+                />
+              </button>
             </div>
 
             <!-- Card Metadata -->
-            <div class="p-6 flex flex-col flex-1">
-              <div class="flex justify-between items-start gap-2 mb-2">
+            <div class="p-5 sm:p-6 flex flex-col flex-1">
+              <div class="flex justify-between items-start gap-2 mb-1.5">
                 <h3
                   class="font-display font-medium text-lg text-[#111315] group-hover:text-[#2563EB] transition-colors truncate"
                 >
                   {{ item.name }}
                 </h3>
                 <span
-                  class="text-[11px] font-medium text-[#2563EB] bg-[#EFF6FF] border border-[#BFDBFE]/60 px-2.5 py-0.5 rounded-full shrink-0"
+                  class="text-[11px] font-medium text-[#6B7280] capitalize shrink-0"
                 >
-                  Coba Gratis
+                  {{ item.category || 'Modern' }}
                 </span>
               </div>
 
@@ -280,7 +309,7 @@
                 {{ item.description }}
               </p>
 
-              <div class="flex items-center justify-between text-xs text-[#6B7280] mb-5 pt-3 border-t border-[#F0F2F5]">
+              <div class="flex items-center justify-between text-xs text-[#6B7280] mb-4 pt-3 border-t border-[#F0F2F5]">
                 <span>{{ item.sections?.length || 0 }} Bagian Lengkap</span>
                 <div class="flex gap-1.5">
                   <span
@@ -296,30 +325,29 @@
                 <button
                   type="button"
                   @click="openTemplate(item.id)"
-                  class="flex-[2] bg-[#111315] hover:bg-[#2563EB] text-white py-2.5 px-4 rounded-full text-xs sm:text-[13px] font-medium transition-colors cursor-pointer"
+                  class="flex-[2] bg-[#111315] hover:bg-[#2563EB] text-white py-2.5 px-4 rounded-xl text-xs sm:text-[13px] font-medium transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2563EB] focus-visible:outline-offset-2"
                 >
                   Gunakan Template
                 </button>
                 <a
                   :href="'/demo/' + item.slug"
                   target="_blank"
-                  class="flex-1 bg-white border border-[#EAECEF] hover:border-[#111315] text-[#111315] py-2.5 px-3 rounded-full text-xs sm:text-[13px] font-medium transition-colors text-center"
+                  class="flex-1 bg-white border border-[#EAECEF] hover:border-[#111315] text-[#111315] py-2.5 px-3 rounded-xl text-xs sm:text-[13px] font-medium transition-colors text-center focus-visible:outline-2 focus-visible:outline-[#2563EB] focus-visible:outline-offset-2"
                 >
                   Demo
                 </a>
               </div>
             </div>
-          </div>
+          </article>
         </div>
 
         <div class="text-center mt-10 sm:mt-12">
           <button
             type="button"
             @click="showModal = true"
-            class="inline-flex items-center gap-2 px-7 py-3 rounded-full font-medium text-sm bg-white border border-[#EAECEF] hover:border-[#111315] text-[#111315] transition-colors cursor-pointer"
+            class="inline-flex items-center gap-2 px-7 py-3 rounded-xl font-medium text-sm bg-white border border-[#EAECEF] hover:border-[#111315] text-[#111315] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2563EB] focus-visible:outline-offset-2"
           >
-            <span>Lihat Semua {{ templates.length || 35 }} Template</span>
-            <i class="pi pi-arrow-right text-xs" aria-hidden="true"></i>
+            <span>Lihat Semua {{ templates.length || 36 }} Template</span>
           </button>
         </div>
 
@@ -342,19 +370,16 @@
       </div>
     </section>
 
-    <!-- Transparent Pricing Section (#pricing) -->
+    <!-- Transparent Pricing Section (#pricing: honest real prices, editorial dark anchor for Premium) -->
     <section
       id="pricing"
       ref="pricingSectionRef"
       class="bg-white py-16 sm:py-24 px-5 sm:px-6 border-t border-[#EAECEF] scroll-mt-20"
     >
       <div class="max-w-[1200px] mx-auto">
-        <div data-pricing-head class="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
-          <p class="text-xs font-medium text-[#2563EB] tracking-tight mb-3">
-            Paket &amp; Harga Transparan
-          </p>
+        <div data-pricing-head class="max-w-2xl mb-12 sm:mb-14">
           <h2
-            class="font-display font-medium text-[30px] sm:text-[42px] leading-[1.12] tracking-[-0.03em] text-[#111315] mb-3"
+            class="font-display font-medium text-[30px] sm:text-[42px] leading-[1.1] tracking-[-0.03em] text-[#111315] mb-3"
           >
             Sekali bayar, aktif setahun penuh.
           </h2>
@@ -364,7 +389,7 @@
           </p>
         </div>
 
-        <!-- 3 Pricing Tier Cards -->
+        <!-- 3 Real Pricing Tiers -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch max-w-xl mx-auto lg:max-w-none">
           <div
             v-for="plan in pricingPlans"
@@ -372,43 +397,53 @@
             data-pricing-card
             :data-pricing-highlighted="plan.highlighted ? 'true' : undefined"
             :class="[
-              'rounded-[28px] p-7 sm:p-8 flex flex-col transition-all duration-200 relative',
+              'rounded-2xl p-7 sm:p-8 flex flex-col transition-colors duration-200 relative',
               plan.highlighted
-                ? 'bg-white border-2 border-[#2563EB] shadow-[0_24px_50px_-20px_rgba(37,99,235,0.2)]'
-                : 'bg-[#F7F8FA] border border-[#EAECEF] hover:border-[#D3D8E0]',
+                ? 'bg-[#111315] text-white border border-[#111315] shadow-[0_24px_54px_-24px_rgba(17,19,21,0.35)]'
+                : 'bg-[#F7F8FA] text-[#111315] border border-[#EAECEF] hover:border-[#111315]',
               selectedPlan === plan.id && !plan.highlighted ? 'ring-2 ring-[#111315]' : '',
             ]"
           >
-            <div
-              v-if="plan.highlighted"
-              class="absolute -top-3.5 left-7 bg-[#2563EB] text-white text-[11px] font-semibold px-3.5 py-1 rounded-full"
-            >
-              Paling Populer
-            </div>
-
             <div class="mb-6">
               <div class="flex items-center justify-between gap-2 mb-1.5">
-                <h3 class="font-display font-medium text-xl text-[#111315]">{{ plan.name }}</h3>
-                <span
-                  class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-orange-50 text-[#EA724E] tabular-nums"
+                <h3
+                  class="font-display font-medium text-xl"
+                  :class="plan.highlighted ? 'text-white' : 'text-[#111315]'"
                 >
-                  Hemat {{ plan.discount }}
+                  {{ plan.name }}
+                </h3>
+                <span
+                  v-if="plan.highlighted"
+                  class="text-[11px] font-medium text-[#93C5FD]"
+                >
+                  Rekomendasi
                 </span>
               </div>
-              <p class="text-xs sm:text-[13px] text-[#6B7280]">{{ plan.tagline }}</p>
+              <p
+                class="text-xs sm:text-[13px]"
+                :class="plan.highlighted ? 'text-white/75' : 'text-[#6B7280]'"
+              >
+                {{ plan.tagline }}
+              </p>
             </div>
 
-            <div class="mb-6 pb-6 border-b border-[#EAECEF]">
-              <p class="text-xs text-[#8A909A] line-through tabular-nums">
-                {{ plan.originalPrice }}
-              </p>
-              <div class="flex items-baseline gap-1.5 mt-1">
+            <div
+              class="mb-6 pb-6 border-b"
+              :class="plan.highlighted ? 'border-white/15' : 'border-[#EAECEF]'"
+            >
+              <div class="flex items-baseline gap-1.5">
                 <span
-                  class="font-display font-semibold text-3xl sm:text-4xl text-[#111315] tracking-[-0.03em] tabular-nums"
+                  class="font-display font-semibold text-3xl sm:text-4xl tracking-[-0.03em] tabular-nums"
+                  :class="plan.highlighted ? 'text-white' : 'text-[#111315]'"
                 >
                   {{ plan.price }}
                 </span>
-                <span class="text-xs text-[#6B7280]">/ 365+1 hari</span>
+                <span
+                  class="text-xs"
+                  :class="plan.highlighted ? 'text-white/70' : 'text-[#6B7280]'"
+                >
+                  / 365+1 hari
+                </span>
               </div>
             </div>
 
@@ -421,15 +456,36 @@
                 <i
                   :class="[
                     'pi mt-0.5 shrink-0 text-xs',
-                    feat.included ? 'pi-check text-[#2563EB]' : 'pi-minus text-[#C0C5CE]',
+                    feat.included
+                      ? plan.highlighted
+                        ? 'pi-check text-[#60A5FA]'
+                        : 'pi-check text-[#2563EB]'
+                      : plan.highlighted
+                        ? 'pi-minus text-white/35'
+                        : 'pi-minus text-[#9CA3AF]',
                   ]"
                   aria-hidden="true"
                 ></i>
-                <div :class="feat.included ? 'text-[#111315]' : 'text-[#8A909A] line-through'">
+                <div
+                  :class="
+                    feat.included
+                      ? plan.highlighted
+                        ? 'text-white/95'
+                        : 'text-[#111315]'
+                      : plan.highlighted
+                        ? 'text-white/50 line-through'
+                        : 'text-[#6B7280] line-through'
+                  "
+                >
                   <span>{{ feat.label }}</span>
                   <span
                     v-if="!feat.included && feat.unavailableNote"
-                    class="ml-1.5 text-[10px] font-medium text-[#6B7280] bg-white border border-[#EAECEF] px-1.5 py-0.5 rounded not-italic no-underline inline-block align-middle"
+                    class="ml-1.5 text-[10px] font-medium px-1.5 py-0.5 rounded not-italic no-underline inline-block align-middle border"
+                    :class="
+                      plan.highlighted
+                        ? 'text-white/80 bg-white/10 border-white/15'
+                        : 'text-[#6B7280] bg-white border-[#EAECEF]'
+                    "
                   >
                     {{ feat.unavailableNote }}
                   </span>
@@ -441,16 +497,19 @@
               type="button"
               @click.stop="choosePlan(plan.id)"
               :class="[
-                'w-full py-3 rounded-full font-medium text-sm transition-colors cursor-pointer',
+                'w-full py-3 rounded-xl font-medium text-sm transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2',
                 plan.highlighted
-                  ? 'bg-[#2563EB] hover:bg-[#1D4ED8] text-white'
-                  : 'bg-[#111315] hover:bg-[#2563EB] text-white',
+                  ? 'bg-[#2563EB] hover:bg-[#1D4ED8] text-white focus-visible:outline-white'
+                  : 'bg-[#111315] hover:bg-[#2563EB] text-white focus-visible:outline-[#2563EB]',
               ]"
             >
               Mulai Buat Undangan
             </button>
-            <p class="text-[11px] text-center text-[#6B7280] mt-3">
-              Coba edit gratis • Bayar saat siap sebar
+            <p
+              class="text-[11px] text-center mt-3"
+              :class="plan.highlighted ? 'text-white/70' : 'text-[#6B7280]'"
+            >
+              Coba edit gratis · Bayar saat siap sebar
             </p>
           </div>
         </div>
@@ -553,24 +612,26 @@
                 Kategori Gaya
               </p>
               <ul class="space-y-1">
-                <li
-                  v-for="cat in modalStyleCategories"
-                  :key="cat.id"
-                  @click="selectedCategory = cat.id"
-                  :class="[
-                    'cursor-pointer px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-medium transition-all flex justify-between items-center',
-                    selectedCategory === cat.id
-                      ? 'bg-white text-[#111315] border border-[#EAECEF] font-semibold shadow-2xs'
-                      : cat.count === 0
-                        ? 'text-[#9CA3AF]'
-                        : 'text-[#6B7280] hover:bg-white/60 hover:text-[#111315]',
-                  ]"
-                >
-                  <span>{{ cat.label }}</span>
-                  <span
-                    v-if="selectedCategory === cat.id"
-                    class="w-1.5 h-1.5 rounded-full bg-[#2563EB]"
-                  ></span>
+                <li v-for="cat in modalStyleCategories" :key="cat.id">
+                  <button
+                    type="button"
+                    @click="selectedCategory = cat.id"
+                    :class="[
+                      'w-full text-left cursor-pointer px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-medium transition-all flex justify-between items-center focus-visible:outline-2 focus-visible:outline-[#2563EB]',
+                      selectedCategory === cat.id
+                        ? 'bg-white text-[#111315] border border-[#EAECEF] font-semibold shadow-2xs'
+                        : cat.count === 0
+                          ? 'text-[#6B7280]/70'
+                          : 'text-[#6B7280] hover:bg-white/60 hover:text-[#111315]',
+                    ]"
+                  >
+                    <span>{{ cat.label }}</span>
+                    <span
+                      v-if="selectedCategory === cat.id"
+                      class="w-1.5 h-1.5 rounded-full bg-[#2563EB]"
+                      aria-hidden="true"
+                    ></span>
+                  </button>
                 </li>
               </ul>
             </div>
@@ -580,24 +641,26 @@
                 Paket
               </p>
               <ul class="space-y-1">
-                <li
-                  v-for="pkg in modalPackageCategories"
-                  :key="pkg.id"
-                  @click="selectedTier = pkg.id"
-                  :class="[
-                    'cursor-pointer px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-medium transition-all flex justify-between items-center',
-                    selectedTier === pkg.id
-                      ? 'bg-white text-[#111315] border border-[#EAECEF] font-semibold shadow-2xs'
-                      : pkg.count === 0
-                        ? 'text-[#9CA3AF]'
-                        : 'text-[#6B7280] hover:bg-white/60 hover:text-[#111315]',
-                  ]"
-                >
-                  <span>{{ pkg.label }}</span>
-                  <span
-                    v-if="selectedTier === pkg.id"
-                    class="w-1.5 h-1.5 rounded-full bg-[#2563EB]"
-                  ></span>
+                <li v-for="pkg in modalPackageCategories" :key="pkg.id">
+                  <button
+                    type="button"
+                    @click="selectedTier = pkg.id"
+                    :class="[
+                      'w-full text-left cursor-pointer px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-medium transition-all flex justify-between items-center focus-visible:outline-2 focus-visible:outline-[#2563EB]',
+                      selectedTier === pkg.id
+                        ? 'bg-white text-[#111315] border border-[#EAECEF] font-semibold shadow-2xs'
+                        : pkg.count === 0
+                          ? 'text-[#6B7280]/70'
+                          : 'text-[#6B7280] hover:bg-white/60 hover:text-[#111315]',
+                    ]"
+                  >
+                    <span>{{ pkg.label }}</span>
+                    <span
+                      v-if="selectedTier === pkg.id"
+                      class="w-1.5 h-1.5 rounded-full bg-[#2563EB]"
+                      aria-hidden="true"
+                    ></span>
+                  </button>
                 </li>
               </ul>
             </div>
@@ -872,8 +935,7 @@ import { useRouter, useRoute } from 'vue-router'
 import Navbar from '@/components/layout/NavbarSection.vue'
 import Footer from '@/components/layout/FooterSection.vue'
 import HeroSection from '@/components/layout/HeroSection.vue'
-import MissionShowcaseSection from '@/components/landing/MissionShowcaseSection.vue'
-import ApproachBentoSection from '@/components/landing/ApproachBentoSection.vue'
+import PinnedShowcaseSection from '@/components/landing/PinnedShowcaseSection.vue'
 import MetricsMilestoneSection from '@/components/landing/MetricsMilestoneSection.vue'
 import EditorialBlogSection from '@/components/landing/EditorialBlogSection.vue'
 import FaqSection from '@/components/landing/FaqSection.vue'
@@ -893,11 +955,13 @@ import {
 } from '@/utils/templateFilters'
 import { resolveTemplateThumbnail } from '@/utils/templateRegistry'
 import {
+  gsap,
   ensureScrollTrigger,
   createLandingMotion,
   revealOnScroll,
   batchRevealCards,
   animateFilteredItems,
+  prefersReducedMotion,
   modalEnter,
   modalLeave,
 } from '@/utils/landingMotion'
@@ -907,11 +971,16 @@ const route = useRoute()
 const homeRootRef = ref(null)
 const catalogSectionRef = ref(null)
 const catalogGridRef = ref(null)
+const showcaseRailRef = ref(null)
+const railTopRef = ref(null)
+const railBottomRef = ref(null)
 const pricingSectionRef = ref(null)
 const customCtaSectionRef = ref(null)
+const heroCouplePreview = ref('')
 const showModal = ref(false)
 const selectedPlan = ref('premium')
 let cleanupHomeMotion = null
+let railTweens = []
 let hasInitializedCatalog = false
 
 function handleHeroCreate(payload = null) {
@@ -944,20 +1013,6 @@ const articles = ref([])
 const loading = ref(true)
 const fetchError = ref(false)
 
-function parseRupiah(val) {
-  if (typeof val === 'number') return val
-  if (!val) return 0
-  const digits = String(val).replace(/[^0-9]/g, '')
-  return Number(digits) || 0
-}
-
-function calculateDiscount(original, current) {
-  const orig = parseRupiah(original)
-  const curr = parseRupiah(current)
-  if (!orig || !curr || curr >= orig) return null
-  return Math.round(((orig - curr) / orig) * 100) + '%'
-}
-
 const PRICING_TIERS = [
   {
     id: 'basic',
@@ -985,18 +1040,6 @@ const tierPrices = ref({
   eksklusif: 'Rp 99.000',
 })
 
-const tierOriginalPrices = {
-  basic: 129000,
-  premium: 199000,
-  eksklusif: 299000,
-}
-
-const tierDiscounts = {
-  basic: '62%',
-  premium: '60%',
-  eksklusif: '67%',
-}
-
 function formatRupiah(value) {
   return 'Rp ' + Number(value || 0).toLocaleString('id-ID')
 }
@@ -1005,15 +1048,10 @@ const pricingPlans = computed(() =>
   PRICING_TIERS.map((tier) => {
     const f = featuresFor(tier.id)
     const currentPriceStr = tierPrices.value[tier.id]
-    const origPriceNum = tierOriginalPrices[tier.id]
-    const origPriceFormatted = formatRupiah(origPriceNum)
-    const dynamicDiscount = calculateDiscount(origPriceNum, currentPriceStr) || tierDiscounts[tier.id]
 
     return {
       ...tier,
       price: currentPriceStr,
-      originalPrice: origPriceFormatted,
-      discount: dynamicDiscount,
       features: [
         { label: 'Masa aktif undangan 365+1 hari (1 tahun)', included: true },
         { label: 'Bebas pilih semua desain', included: true },
@@ -1040,6 +1078,9 @@ const pricingPlans = computed(() =>
     }
   }),
 )
+
+const showcaseRailTop = computed(() => templates.value.slice(0, 7))
+const showcaseRailBottom = computed(() => templates.value.slice(7, 14))
 
 async function loadTemplates() {
   loading.value = true
@@ -1167,9 +1208,52 @@ let catalogBatchTriggers = []
 function bindCatalogCards() {
   catalogBatchTriggers.forEach((st) => st?.kill?.())
   catalogBatchTriggers = []
+  railTweens.forEach((tw) => tw?.kill?.())
+  railTweens = []
+
   const cards = catalogGridRef.value?.querySelectorAll('[data-catalog-card]')
   if (cards?.length) {
     catalogBatchTriggers = batchRevealCards(cards, { start: 'top 96%', y: 34, stagger: 0.065 })
+  }
+
+  // Dual-track scroll-scrubbed opposing horizontal rails
+  if (!prefersReducedMotion() && showcaseRailRef.value && ensureScrollTrigger()) {
+    if (railTopRef.value) {
+      railTweens.push(
+        gsap.fromTo(
+          railTopRef.value,
+          { xPercent: 0 },
+          {
+            xPercent: -14,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: showcaseRailRef.value,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.85,
+            },
+          },
+        ),
+      )
+    }
+    if (railBottomRef.value) {
+      railTweens.push(
+        gsap.fromTo(
+          railBottomRef.value,
+          { xPercent: -14 },
+          {
+            xPercent: 0,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: showcaseRailRef.value,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.85,
+            },
+          },
+        ),
+      )
+    }
   }
 }
 
@@ -1178,6 +1262,8 @@ onUnmounted(() => {
   window.removeEventListener('keydown', handleEscapeModal)
   catalogBatchTriggers.forEach((st) => st?.kill?.())
   catalogBatchTriggers = []
+  railTweens.forEach((tw) => tw?.kill?.())
+  railTweens = []
   cleanupHomeMotion?.()
   cleanupHomeMotion = null
 })

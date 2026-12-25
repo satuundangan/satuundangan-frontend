@@ -3,9 +3,6 @@
     <div class="max-w-[1200px] mx-auto">
       <!-- Outcrowd Two-Tone Kinetic Display Headline -->
       <div class="max-w-[920px]">
-        <p data-milestone-head class="text-xs font-medium text-[#2563EB] tracking-tight mb-4">
-          Hasil &amp; Keandalan Platform
-        </p>
         <h2
           ref="headlineRef"
           class="font-display font-medium text-[30px] sm:text-[46px] lg:text-[54px] leading-[1.1] tracking-[-0.03em] text-[#111315]"
@@ -19,10 +16,10 @@
         </h2>
       </div>
 
-      <!-- 2-Column Architectural Metrics Strip -->
+      <!-- 2-Column Editorial Metrics Rule (flat, zero nested box clutter) -->
       <div
         ref="metricsStripRef"
-        class="mt-12 sm:mt-14 bg-[#F7F8FA] border border-[#EAECEF] rounded-[28px] p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-center"
+        class="mt-12 sm:mt-14 pt-8 border-t border-[#EAECEF] grid grid-cols-1 md:grid-cols-2 gap-8 items-start"
       >
         <!-- Metric 1: Speed to Publish -->
         <div data-milestone-metric class="md:border-r md:border-[#EAECEF] md:pr-6">
@@ -61,7 +58,7 @@ const headlineRef = ref(null)
 const metricsStripRef = ref(null)
 
 const leadWords = ['Merayakan', 'momen', 'bahagiamu']
-const accentWords = ['secara', 'cepat,', 'rapi,', 'dan', 'bermakna.']
+const accentWords = ['tanpa', 'repot', 'cetak', 'dan', 'rekap', 'manual.']
 
 const speedMinutes = ref(5)
 const activeDays = ref(365)

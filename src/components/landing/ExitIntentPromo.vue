@@ -1,82 +1,67 @@
 <template>
-  <Transition name="fade-bounce">
+  <Transition name="fade-promo">
     <div
       v-if="isVisible && promoData"
-      class="fixed inset-0 z-[100] flex items-center justify-center sm:items-center items-end sm:p-4 p-0 sm:bg-black/40 bg-black/60 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="exit-promo-title"
+      class="fixed inset-0 z-[100] flex items-end sm:items-center justify-center sm:p-4 p-0 bg-[#111315]/55 backdrop-blur-xs"
       @click.self="close"
     >
       <div
-        class="bg-[#FDFBF7] w-full sm:w-[480px] sm:rounded-2xl rounded-t-3xl shadow-2xl overflow-hidden flex flex-col sm:max-h-[90vh] max-h-[85vh] transition-transform duration-300 transform border sm:border-[#E5E0D8] border-b-0 border-[#E5E0D8]"
-        :class="isVisible ? 'translate-y-0' : 'translate-y-full sm:translate-y-8 sm:scale-95'"
+        class="bg-white w-full sm:w-[460px] sm:rounded-2xl rounded-t-3xl shadow-2xl overflow-hidden flex flex-col sm:max-h-[90vh] max-h-[85vh] border border-[#EAECEF]"
       >
         <!-- Top bar with close button -->
-        <div class="flex justify-end p-3 sm:p-4 absolute top-0 right-0 z-10 w-full bg-[#FDFBF7]/90">
-          <div class="w-12 h-1.5 bg-gray-300 rounded-full mx-auto sm:hidden mb-2 mt-1 absolute left-1/2 -translate-x-1/2"></div>
+        <div class="flex items-center justify-between px-6 pt-5 pb-2">
+          <span class="text-xs font-medium text-[#2563EB]">Kode Promo Aktif</span>
           <button
+            type="button"
             @click="close"
-            class="text-gray-400 hover:text-gray-800 transition-colors p-2 rounded-lg hover:bg-gray-100"
-            aria-label="Tutup"
+            class="w-9 h-9 rounded-xl border border-[#EAECEF] text-[#6B7280] hover:text-[#111315] hover:border-[#111315] transition-colors flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2563EB]"
+            aria-label="Tutup promo"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-            </svg>
+            <i class="pi pi-times text-xs" aria-hidden="true"></i>
           </button>
         </div>
 
         <!-- Content -->
-        <div class="p-6 sm:p-8 pt-10 sm:pt-12 text-center overflow-y-auto custom-scrollbar">
-          <div class="mb-4 inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#F4F0E6] text-[#A67C52] border border-[#E5E0D8]">
-             <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-          </div>
-          
-          <h3 class="font-serif text-2xl sm:text-3xl text-gray-900 mb-2 font-medium tracking-tight">Tunggu Sebentar!</h3>
-          <p class="text-gray-600 mb-6 text-sm sm:text-base leading-relaxed max-w-[90%] mx-auto">
-            {{ promoData.text || 'Khusus untuk Anda yang mendaftar hari ini, dapatkan potongan harga spesial.' }}
+        <div class="p-6 pt-2 text-left overflow-y-auto custom-scrollbar">
+          <h3
+            id="exit-promo-title"
+            class="font-display text-2xl text-[#111315] font-medium tracking-[-0.025em] mb-2"
+          >
+            Simpan kode potongan sebelum keluar
+          </h3>
+          <p class="text-[#6B7280] mb-6 text-sm leading-relaxed">
+            {{ promoData.text || 'Gunakan kode berikut saat checkout undangan digital SatuUndangan.' }}
           </p>
 
           <!-- Promo Code Box -->
-          <div class="bg-white border border-dashed border-[#A67C52] rounded-xl p-4 sm:p-5 mb-6 relative overflow-hidden group">
-            <div class="absolute inset-0 bg-[#A67C52] opacity-[0.03] group-hover:opacity-[0.05] transition-opacity"></div>
-            <div class="text-xs text-gray-500 uppercase tracking-wider mb-1 font-medium">Gunakan Kode Promo</div>
-            <div class="text-2xl sm:text-3xl font-bold text-[#A67C52] tracking-widest font-mono">{{ promoData.code }}</div>
-            <div class="mt-2 text-sm font-medium text-gray-700 bg-[#F4F0E6] inline-block px-3 py-1 rounded-full border border-[#E5E0D8]">
-              Diskon {{ formatDiscount(promoData) }}
-            </div>
-          </div>
-
-          <!-- Countdown -->
-          <div class="flex justify-center items-center gap-3 mb-8">
-            <div class="flex flex-col items-center">
-              <div class="bg-gray-900 text-white w-10 h-10 sm:w-12 sm:h-12 rounded-lg flex items-center justify-center text-lg sm:text-xl font-bold font-mono shadow-inner">
-                {{ String(timeLeft.minutes).padStart(2, '0') }}
-              </div>
-              <span class="text-[10px] text-gray-500 mt-1 uppercase tracking-wider">Menit</span>
-            </div>
-            <div class="text-gray-400 font-bold text-xl sm:text-2xl -mt-5">:</div>
-            <div class="flex flex-col items-center">
-              <div class="bg-gray-900 text-white w-10 h-10 sm:w-12 sm:h-12 rounded-lg flex items-center justify-center text-lg sm:text-xl font-bold font-mono shadow-inner">
-                {{ String(timeLeft.seconds).padStart(2, '0') }}
-              </div>
-              <span class="text-[10px] text-gray-500 mt-1 uppercase tracking-wider">Detik</span>
-            </div>
+          <div class="bg-[#F7F8FA] border border-dashed border-[#D3D8E0] rounded-2xl p-5 mb-6 text-center">
+            <p class="text-xs text-[#6B7280] font-medium mb-1">Kode Promo</p>
+            <p class="text-2xl font-display font-semibold text-[#111315] tracking-wider font-mono">
+              {{ promoData.code }}
+            </p>
+            <p class="mt-2 text-xs font-semibold text-[#2563EB]">
+              Potongan {{ formatDiscount(promoData) }}
+            </p>
           </div>
 
           <!-- Actions -->
-          <div class="flex flex-col gap-3">
-            <button 
+          <div class="flex flex-col gap-2.5">
+            <button
+              type="button"
               @click="claimPromo"
-              class="w-full bg-[#1A1A1A] hover:bg-[#A67C52] text-white py-3.5 sm:py-4 rounded-xl font-medium transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5 active:translate-y-0 text-sm sm:text-base flex items-center justify-center gap-2"
+              class="w-full bg-[#111315] hover:bg-[#2563EB] text-white py-3.5 rounded-xl font-medium transition-colors text-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2563EB] focus-visible:outline-offset-2"
             >
-              <span>Amankan Promo Sekarang</span>
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
+              Simpan Kode &amp; Lanjut Daftar
             </button>
-            <button 
+            <button
+              type="button"
               @click="close"
-              class="w-full text-gray-400 hover:text-gray-600 py-2 text-xs sm:text-sm transition-colors"
+              class="w-full text-[#6B7280] hover:text-[#111315] py-2 text-xs font-medium transition-colors cursor-pointer"
             >
-              Tidak, terima kasih. Saya bayar harga normal.
+              Tutup
             </button>
           </div>
         </div>
@@ -86,150 +71,139 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue';
-import { useRouter } from 'vue-router';
-import axios from 'axios';
+import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { useRouter } from 'vue-router'
+import axios from 'axios'
 
-const isVisible = ref(false);
-const promoData = ref(null);
-const hasTriggered = ref(false);
-const router = useRouter();
-
-const timeLeft = ref({ minutes: 14, seconds: 59 });
-let timerInterval = null;
+const isVisible = ref(false)
+const promoData = ref(null)
+const hasTriggered = ref(false)
+const router = useRouter()
 
 const formatDiscount = (promo) => {
-  if (!promo) return '';
+  if (!promo) return ''
   if (promo.discount_type === 'percentage') {
-    return `${promo.discount_value}%`;
+    return `${promo.discount_value}%`
   }
-  return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(promo.discount_value);
-};
+  return new Intl.NumberFormat('id-ID', {
+    style: 'currency',
+    currency: 'IDR',
+    maximumFractionDigits: 0,
+  }).format(promo.discount_value)
+}
 
 const claimPromo = () => {
   if (promoData.value) {
-    localStorage.setItem('savedPromoCode', promoData.value.code);
+    localStorage.setItem('savedPromoCode', promoData.value.code)
   }
-  close();
-  router.push('/register');
-};
+  close()
+  router.push('/register')
+}
 
 const close = () => {
-  isVisible.value = false;
-  if (timerInterval) clearInterval(timerInterval);
-};
+  isVisible.value = false
+}
 
-const startTimer = () => {
-  if (timerInterval) clearInterval(timerInterval);
-  timerInterval = setInterval(() => {
-    if (timeLeft.value.seconds > 0) {
-      timeLeft.value.seconds--;
-    } else if (timeLeft.value.minutes > 0) {
-      timeLeft.value.minutes--;
-      timeLeft.value.seconds = 59;
-    } else {
-      clearInterval(timerInterval);
-    }
-  }, 1000);
-};
+const handleKeydown = (e) => {
+  if (e.key === 'Escape' && isVisible.value) {
+    close()
+  }
+}
 
 const triggerExitIntent = () => {
-  if (hasTriggered.value || !promoData.value) return;
-  hasTriggered.value = true;
-  isVisible.value = true;
-  startTimer();
-};
+  if (hasTriggered.value || !promoData.value) return
+  hasTriggered.value = true
+  isVisible.value = true
+}
 
 const handleMouseLeave = (e) => {
   if (e.clientY < 20) {
-    triggerExitIntent();
+    triggerExitIntent()
   }
-};
+}
 
-let lastScrollY = 0;
-let lastScrollTime = 0;
-let inactivityTimer = null;
+let lastScrollY = 0
+let lastScrollTime = 0
+let inactivityTimer = null
 
 const handleScroll = () => {
-  if (hasTriggered.value) return;
-  
-  const currentScrollY = window.scrollY;
-  const currentTime = Date.now();
-  
+  if (hasTriggered.value) return
+
+  const currentScrollY = window.scrollY
+  const currentTime = Date.now()
+
   if (window.innerWidth <= 768) {
-    const timeDiff = currentTime - lastScrollTime;
-    const scrollDiff = lastScrollY - currentScrollY;
-    
+    const timeDiff = currentTime - lastScrollTime
+    const scrollDiff = lastScrollY - currentScrollY
+
     if (scrollDiff > 50 && timeDiff < 100 && currentScrollY < 300) {
-       triggerExitIntent();
+      triggerExitIntent()
     }
   }
-  
-  lastScrollY = currentScrollY;
-  lastScrollTime = currentTime;
-  
-  resetInactivityTimer();
-};
+
+  lastScrollY = currentScrollY
+  lastScrollTime = currentTime
+
+  resetInactivityTimer()
+}
 
 const resetInactivityTimer = () => {
-  if (inactivityTimer) clearTimeout(inactivityTimer);
+  if (inactivityTimer) clearTimeout(inactivityTimer)
   if (window.innerWidth <= 768 && window.scrollY > 200) {
     inactivityTimer = setTimeout(() => {
-      triggerExitIntent();
-    }, 15000);
+      triggerExitIntent()
+    }, 15000)
   }
-};
+}
 
 const fetchActivePromo = async () => {
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
-    const response = await axios.get(`${apiUrl}/promo/active-intent`);
+    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000'
+    const response = await axios.get(`${apiUrl}/promo/active-intent`)
     if (response.data?.success && response.data.data) {
-      promoData.value = response.data.data;
-      
-      document.addEventListener('mouseleave', handleMouseLeave);
-      document.addEventListener('scroll', handleScroll, { passive: true });
-      resetInactivityTimer();
+      promoData.value = response.data.data
+
+      document.addEventListener('mouseleave', handleMouseLeave)
+      document.addEventListener('scroll', handleScroll, { passive: true })
+      resetInactivityTimer()
     }
   } catch (error) {
-    console.error('Failed to fetch exit intent promo:', error);
+    console.error('Failed to fetch exit intent promo:', error)
   }
-};
+}
 
 let initTimer = null
 
 onMounted(() => {
-  initTimer = setTimeout(fetchActivePromo, 2000);
-});
+  window.addEventListener('keydown', handleKeydown)
+  initTimer = setTimeout(fetchActivePromo, 2000)
+})
 
 onBeforeUnmount(() => {
-  document.removeEventListener('mouseleave', handleMouseLeave);
-  document.removeEventListener('scroll', handleScroll);
-  if (initTimer) clearTimeout(initTimer);
-  if (inactivityTimer) clearTimeout(inactivityTimer);
-  if (timerInterval) clearInterval(timerInterval);
-});
+  window.removeEventListener('keydown', handleKeydown)
+  document.removeEventListener('mouseleave', handleMouseLeave)
+  document.removeEventListener('scroll', handleScroll)
+  if (initTimer) clearTimeout(initTimer)
+  if (inactivityTimer) clearTimeout(inactivityTimer)
+})
 </script>
 
 <style scoped>
-.fade-bounce-enter-active {
-  transition: opacity 0.4s ease;
+.fade-promo-enter-active {
+  transition: opacity 0.28s ease;
 }
-.fade-bounce-leave-active {
-  transition: opacity 0.3s ease;
+.fade-promo-leave-active {
+  transition: opacity 0.22s ease;
 }
-.fade-bounce-enter-from,
-.fade-bounce-leave-to {
+.fade-promo-enter-from,
+.fade-promo-leave-to {
   opacity: 0;
 }
 .custom-scrollbar::-webkit-scrollbar {
   width: 6px;
 }
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: transparent;
-}
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background-color: #E5E0D8;
+  background-color: #d3d8e0;
   border-radius: 10px;
 }
 </style>
