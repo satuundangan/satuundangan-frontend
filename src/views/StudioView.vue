@@ -81,7 +81,7 @@
             <!-- Cross Device Info Popover (ADM-094 + SAT-118) -->
             <div
               v-if="showCrossDeviceInfo"
-              class="absolute right-0 top-full mt-2 w-72 p-3.5 bg-white border border-slate-200 rounded-2xl shadow-xl z-50 text-left text-xs space-y-2.5 animate-scale-up"
+              class="fixed sm:absolute right-3 sm:right-0 top-14 sm:top-full sm:mt-2 w-[calc(100vw-1.5rem)] max-w-72 p-3.5 bg-white border border-slate-200 rounded-2xl shadow-xl z-50 text-left text-xs space-y-2.5 animate-scale-up"
             >
               <div class="flex items-center justify-between pb-1.5 border-b border-border-subtle">
                 <span class="font-extrabold text-slate-800 text-[11px] flex items-center gap-1.5">
