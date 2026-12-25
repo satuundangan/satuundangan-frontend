@@ -45,17 +45,21 @@
   <div v-else class="min-h-screen bg-white font-sans text-ink antialiased">
     <Navbar />
 
-    <header class="pt-32 pb-10 md:pt-36 md:pb-12 border-b border-border-subtle bg-surface">
+    <header
+      ref="guestHeaderRef"
+      class="pt-32 pb-10 md:pt-36 md:pb-12 border-b border-border-subtle bg-surface"
+    >
       <div class="max-w-7xl mx-auto px-5 sm:px-6">
-        <p class="text-xs font-semibold uppercase tracking-widest text-cobalt mb-3">
+        <p data-tpl-head class="text-xs font-semibold uppercase tracking-widest text-cobalt mb-3">
           Katalog Desain
         </p>
         <h1
+          data-tpl-head
           class="font-display text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-ink leading-[1.1]"
         >
           Pilih desain undangan impianmu
         </h1>
-        <p class="mt-4 max-w-2xl text-sm sm:text-base text-ink-muted leading-relaxed">
+        <p data-tpl-head class="mt-4 max-w-2xl text-sm sm:text-base text-ink-muted leading-relaxed">
           Jelajahi tema undangan digital pernikahan, dari adat Nusantara hingga modern minimalis.
           Pilih satu, lalu isi detailnya dalam hitungan menit.
         </p>
@@ -82,7 +86,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from "vue"
+import { ref, computed, onMounted, onBeforeUnmount } from "vue"
 import { useRouter } from "vue-router"
 import Sidebar from "@/components/dashboard/SidebarDashboard.vue"
 import Topbar from "@/components/dashboard/TopbarDashboard.vue"
@@ -97,11 +101,14 @@ import { useAuthStore } from '@/stores/auth'
 import Navbar from '@/components/layout/NavbarSection.vue'
 import Footer from '@/components/layout/FooterSection.vue'
 import TemplateCatalog from '@/components/templates/TemplateCatalog.vue'
+import { createLandingMotion } from '@/utils/landingMotion'
 
 const router = useRouter()
 const authStore = useAuthStore()
 const isLoggedIn = computed(() => !!(authStore.token || authStore.user))
 const { isSidebarOpen, toggleSidebar, closeSidebar } = useDashboardSidebar()
+const guestHeaderRef = ref(null)
+let cleanupHeaderMotion = null
 const templates = ref([])
 const categories = ref([{ id: 'all', name: 'Semua' }])
 const selectedCategory = ref('all')
@@ -118,6 +125,20 @@ const styleFilters = computed(() =>
 )
 
 onMounted(async () => {
+  if (guestHeaderRef.value) {
+    cleanupHeaderMotion = createLandingMotion(guestHeaderRef.value, ({ gsap: g, root }) => {
+      const q = g.utils.selector(root)
+      g.from(q('[data-tpl-head]'), {
+        y: 22,
+        opacity: 0,
+        duration: 0.72,
+        stagger: 0.09,
+        ease: 'power3.out',
+        clearProps: 'opacity,transform',
+      })
+    })
+  }
+
   try {
     const [tplData, catData] = await Promise.all([
       getTemplateDesigns(),
@@ -172,6 +193,11 @@ function goToCreate(item) {
   localStorage.removeItem('finalPayload')
   router.push('/create')
 }
+
+onBeforeUnmount(() => {
+  cleanupHeaderMotion?.()
+  cleanupHeaderMotion = null
+})
 </script>
 
 <style scoped>

@@ -1,7 +1,7 @@
 <template>
-  <section class="bg-[#F7F8FA] py-16 sm:py-24 px-5 sm:px-6 border-t border-[#EAECEF]">
+  <section ref="sectionRef" class="bg-[#F7F8FA] py-16 sm:py-24 px-5 sm:px-6 border-t border-[#EAECEF]">
     <div class="max-w-4xl mx-auto">
-      <div class="text-center mb-12 sm:mb-14">
+      <div data-faq-head class="text-center mb-12 sm:mb-14">
         <p class="text-xs font-medium text-[#2563EB] tracking-tight mb-3">
           Bantuan &amp; Informasi
         </p>
@@ -16,10 +16,11 @@
         </p>
       </div>
 
-      <div class="space-y-3">
+      <div ref="faqListRef" class="space-y-3">
         <div
           v-for="(faq, index) in visibleFaqs"
-          :key="index"
+          :key="faq.question"
+          data-faq-item
           class="bg-white rounded-2xl overflow-hidden border transition-all duration-200"
           :class="
             isOpen(index)
@@ -29,8 +30,10 @@
         >
           <button
             type="button"
+            :aria-expanded="isOpen(index)"
+            :aria-controls="`faq-panel-${index}`"
             @click="toggle(index)"
-            class="w-full px-6 sm:px-7 py-5 text-left flex justify-between items-center gap-4 focus:outline-none bg-white hover:bg-[#F7F8FA]/50 transition-colors cursor-pointer group"
+            class="w-full px-6 sm:px-7 py-5 text-left flex justify-between items-center gap-4 bg-white hover:bg-[#F7F8FA]/50 transition-colors cursor-pointer group focus-visible:outline-2 focus-visible:outline-[#2563EB] focus-visible:outline-offset-[-2px]"
           >
             <span
               class="font-display font-medium text-base sm:text-[17px] leading-snug transition-colors"
@@ -50,18 +53,24 @@
             </span>
           </button>
 
-          <div v-show="isOpen(index)" class="px-6 sm:px-7 pb-6 pt-0 text-[#6B7280] leading-relaxed bg-white">
-            <div class="w-full h-px bg-[#EAECEF] mb-4"></div>
-            <div v-html="faq.answer" class="text-sm sm:text-[15px] leading-relaxed"></div>
-          </div>
+          <Transition :css="false" @enter="accordionEnter" @leave="accordionLeave">
+            <div
+              v-show="isOpen(index)"
+              :id="`faq-panel-${index}`"
+              class="px-6 sm:px-7 pb-6 pt-0 text-[#6B7280] leading-relaxed bg-white"
+            >
+              <div class="w-full h-px bg-[#EAECEF] mb-4"></div>
+              <div v-html="faq.answer" class="text-sm sm:text-[15px] leading-relaxed"></div>
+            </div>
+          </Transition>
         </div>
       </div>
 
       <div v-if="faqs.length > 6" class="text-center mt-8">
         <button
           type="button"
-          @click="showAllFaqs = !showAllFaqs"
-          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-[#EAECEF] hover:border-[#111315] text-xs sm:text-sm font-medium text-[#111315] transition-colors cursor-pointer"
+          @click="toggleShowAll"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-[#EAECEF] hover:border-[#111315] text-xs sm:text-sm font-medium text-[#111315] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2563EB] focus-visible:outline-offset-2"
         >
           <span>{{ showAllFaqs ? 'Tampilkan Lebih Sedikit' : `Lihat ${faqs.length - 6} Pertanyaan Lainnya` }}</span>
           <i :class="['pi text-[11px]', showAllFaqs ? 'pi-chevron-up' : 'pi-chevron-down']" aria-hidden="true"></i>
@@ -72,17 +81,64 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, nextTick, onMounted, onBeforeUnmount } from 'vue'
+import {
+  createLandingMotion,
+  revealOnScroll,
+  animateFilteredItems,
+  accordionEnter,
+  accordionLeave,
+} from '@/utils/landingMotion'
 
+const sectionRef = ref(null)
+const faqListRef = ref(null)
 const openIndex = ref(null)
 const showAllFaqs = ref(false)
 const visibleFaqs = computed(() => (showAllFaqs.value ? faqs : faqs.slice(0, 6)))
+let cleanupMotion = null
 
 const toggle = (index) => {
   openIndex.value = openIndex.value === index ? null : index
 }
 
 const isOpen = (index) => openIndex.value === index
+
+async function toggleShowAll() {
+  const expanding = !showAllFaqs.value
+  showAllFaqs.value = expanding
+  if (!expanding) return
+  await nextTick()
+  const items = faqListRef.value?.querySelectorAll('[data-faq-item]')
+  if (items && items.length > 6) {
+    animateFilteredItems([...items].slice(6), { y: 18, duration: 0.42, stagger: 0.05 })
+  }
+}
+
+onMounted(() => {
+  cleanupMotion = createLandingMotion(sectionRef.value, ({ gsap: g, root }) => {
+    const q = g.utils.selector(root)
+
+    revealOnScroll(q('[data-faq-head]'), {
+      trigger: root,
+      start: 'top 92%',
+      y: 24,
+      duration: 0.72,
+    })
+
+    revealOnScroll(q('[data-faq-item]'), {
+      trigger: faqListRef.value || root,
+      start: 'top 94%',
+      y: 22,
+      stagger: 0.06,
+      duration: 0.62,
+    })
+  })
+})
+
+onBeforeUnmount(() => {
+  cleanupMotion?.()
+  cleanupMotion = null
+})
 
 const faqs = [
   {
