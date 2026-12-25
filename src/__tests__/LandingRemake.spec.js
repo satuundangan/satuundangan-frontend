@@ -89,9 +89,10 @@ describe('Outcrowd Light Architectural Landing Remake', () => {
 
   it('MissionShowcaseSection renders expressive architectural layout without unverified counts', () => {
     const wrapper = mount(MissionShowcaseSection)
-    expect(wrapper.text()).toContain('Misi kami membantu')
+    expect(wrapper.text()).toContain('Misi kami membantu pasangan merayakan')
     expect(wrapper.text()).not.toContain('rb+')
     expect(wrapper.text()).toContain('RSVP Terkonfirmasi')
+    expect(wrapper.text()).not.toContain('5rb+')
   })
 
   it('ApproachBentoSection handles interactive chart, card deck swap, QR check-in, and module switches', async () => {
@@ -119,6 +120,7 @@ describe('Outcrowd Light Architectural Landing Remake', () => {
     expect(wrapper.text()).not.toMatch(/98%|4\.9|Kepuasan/)
     expect(wrapper.text()).toContain('<5 Menit')
     expect(wrapper.text()).toContain('365+1 Hari')
+    expect(wrapper.text()).not.toContain('98%')
   })
 
   it('EditorialBlogSection renders indexed 01 articles row with link', () => {

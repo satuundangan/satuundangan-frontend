@@ -2,12 +2,13 @@
   <section
     v-if="articles.length > 0"
     id="blog"
+    ref="sectionRef"
     class="bg-white py-16 sm:py-24 px-5 sm:px-6 border-t border-[#EAECEF]"
   >
     <div class="max-w-[1200px] mx-auto">
       <!-- Header -->
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12">
-        <div>
+        <div data-blog-head>
           <p class="text-xs font-medium text-[#2563EB] tracking-tight mb-3">
             Inspirasi &amp; Panduan
           </p>
@@ -19,8 +20,9 @@
         </div>
 
         <router-link
+          data-blog-head
           to="/blog"
-          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#EAECEF] bg-white hover:border-[#111315] text-xs sm:text-[13px] font-medium text-[#111315] transition-colors shrink-0 self-start sm:self-auto"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#EAECEF] bg-white hover:border-[#111315] text-xs sm:text-[13px] font-medium text-[#111315] transition-colors shrink-0 self-start sm:self-auto focus-visible:outline-2 focus-visible:outline-[#2563EB] focus-visible:outline-offset-2"
         >
           <span>Lihat semua artikel</span>
           <i class="pi pi-arrow-right text-[11px]" aria-hidden="true"></i>
@@ -33,7 +35,8 @@
           v-for="(post, index) in articles"
           :key="post.id || index"
           :to="'/blog/' + post.slug"
-          class="group py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-6 items-center hover:bg-[#F7F8FA]/70 transition-colors px-2 sm:px-4 -mx-2 sm:-mx-4 rounded-2xl"
+          data-blog-row
+          class="group py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-6 items-center hover:bg-[#F7F8FA]/70 transition-colors px-2 sm:px-4 -mx-2 sm:-mx-4 rounded-2xl focus-visible:outline-2 focus-visible:outline-[#2563EB]"
         >
           <!-- Index + Thumbnail -->
           <div class="md:col-span-4 flex items-center gap-4 sm:gap-5">
@@ -93,12 +96,59 @@
 </template>
 
 <script setup>
+import { ref, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { getArticleCover } from '@/utils/blogUtils'
+import { createLandingMotion, revealOnScroll } from '@/utils/landingMotion'
 
-defineProps({
+const props = defineProps({
   articles: {
     type: Array,
     default: () => [],
   },
+})
+
+const sectionRef = ref(null)
+let cleanupMotion = null
+
+function bindMotion() {
+  cleanupMotion?.()
+  cleanupMotion = null
+  if (!sectionRef.value || !props.articles.length) return
+
+  cleanupMotion = createLandingMotion(sectionRef.value, ({ gsap: g, root }) => {
+    const q = g.utils.selector(root)
+
+    revealOnScroll(q('[data-blog-head]'), {
+      trigger: root,
+      start: 'top 92%',
+      y: 24,
+      stagger: 0.1,
+      duration: 0.7,
+    })
+
+    revealOnScroll(q('[data-blog-row]'), {
+      trigger: q('[data-blog-row]')[0] || root,
+      start: 'top 94%',
+      x: -26,
+      y: 12,
+      stagger: 0.11,
+      duration: 0.72,
+    })
+  })
+}
+
+onMounted(bindMotion)
+
+watch(
+  () => props.articles.length,
+  async () => {
+    await nextTick()
+    bindMotion()
+  },
+)
+
+onBeforeUnmount(() => {
+  cleanupMotion?.()
+  cleanupMotion = null
 })
 </script>

@@ -1,9 +1,13 @@
 <template>
-  <section id="features" class="bg-white py-16 sm:py-24 px-5 sm:px-6 border-t border-[#EAECEF] scroll-mt-20">
-    <div ref="elementRef" class="max-w-[1200px] mx-auto">
+  <section
+    id="features"
+    ref="sectionRef"
+    class="bg-white py-16 sm:py-24 px-5 sm:px-6 border-t border-[#EAECEF] scroll-mt-20"
+  >
+    <div class="max-w-[1200px] mx-auto">
       <!-- Architectural Header -->
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-14">
-        <div class="max-w-2xl">
+        <div data-bento-head class="max-w-2xl">
           <p class="text-xs font-medium text-[#2563EB] tracking-tight mb-3">
             Pendekatan &amp; Fitur Inti
           </p>
@@ -13,7 +17,7 @@
             Semua alat untuk hari bahagia dalam kendali penuhmu.
           </h2>
         </div>
-        <p class="text-sm sm:text-[15px] text-[#6B7280] max-w-sm leading-relaxed">
+        <p data-bento-head class="text-sm sm:text-[15px] text-[#6B7280] max-w-sm leading-relaxed">
           Dibangun dengan antarmuka bersih agar tamu nyaman membuka undangan dan calon pengantin
           bebas cemas menyiapkan acara.
         </p>
@@ -23,6 +27,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5">
         <!-- Card 1 (Span 5): Live RSVP Spline Chart Widget -->
         <div
+          data-bento-card
           class="lg:col-span-5 bg-[#F7F8FA] border border-[#EAECEF] hover:border-[#D3D8E0] rounded-[28px] p-6 sm:p-7 flex flex-col justify-between transition-colors duration-200"
         >
           <div>
@@ -30,7 +35,10 @@
               <div class="min-w-0">
                 <p class="text-xs font-medium text-[#6B7280]">Konfirmasi RSVP</p>
                 <div class="flex items-baseline gap-2 mt-0.5 flex-wrap">
-                  <span class="font-display text-xl sm:text-2xl font-semibold text-[#111315] tabular-nums whitespace-nowrap">
+                  <span
+                    ref="chartCountRef"
+                    class="font-display text-xl sm:text-2xl font-semibold text-[#111315] tabular-nums whitespace-nowrap inline-block"
+                  >
                     {{ chartPeriod === 'week' ? '342 Tamu' : '486 Tamu' }}
                   </span>
                   <span class="text-[11px] sm:text-xs font-medium text-emerald-600 tabular-nums whitespace-nowrap">
@@ -41,9 +49,9 @@
               <div class="inline-flex bg-white border border-[#EAECEF] rounded-full p-0.5 text-[11px] shrink-0">
                 <button
                   type="button"
-                  @click="chartPeriod = 'week'"
+                  @click="setChartPeriod('week')"
                   :class="[
-                    'px-2.5 py-1 rounded-full font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer',
+                    'px-2.5 py-1 rounded-full font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2563EB]',
                     chartPeriod === 'week' ? 'bg-[#111315] text-white' : 'text-[#6B7280] hover:text-[#111315]',
                   ]"
                 >
@@ -51,9 +59,9 @@
                 </button>
                 <button
                   type="button"
-                  @click="chartPeriod = 'day'"
+                  @click="setChartPeriod('day')"
                   :class="[
-                    'px-2.5 py-1 rounded-full font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer',
+                    'px-2.5 py-1 rounded-full font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2563EB]',
                     chartPeriod === 'day' ? 'bg-[#111315] text-white' : 'text-[#6B7280] hover:text-[#111315]',
                   ]"
                 >
@@ -73,6 +81,7 @@
                 </defs>
                 <path :d="chartAreaPath" fill="url(#bentoChartFill)" class="transition-all duration-500" />
                 <path
+                  ref="chartPathRef"
                   :d="chartLinePath"
                   fill="none"
                   stroke="#2563EB"
@@ -81,6 +90,7 @@
                   class="transition-all duration-500"
                 />
                 <circle
+                  ref="chartDotRef"
                   :cx="chartPeriod === 'week' ? 245 : 275"
                   :cy="chartPeriod === 'week' ? 24 : 16"
                   r="4.5"
@@ -109,8 +119,9 @@
           </div>
         </div>
 
-        <!-- Card 2 (Span 4): Stacked Dual Card Swap (Adat ⇄ Modern) -->
+        <!-- Card 2 (Span 4): Stacked Dual Card Swap (Adat <-> Modern) -->
         <div
+          data-bento-card
           class="lg:col-span-4 bg-[#F7F8FA] border border-[#EAECEF] hover:border-[#D3D8E0] rounded-[28px] p-6 sm:p-7 flex flex-col justify-between transition-colors duration-200 group"
         >
           <div>
@@ -118,8 +129,8 @@
               <span class="text-xs font-medium text-[#6B7280]">Gaya Desain</span>
               <button
                 type="button"
-                @click="activeDeck = activeDeck === 'modern' ? 'adat' : 'modern'"
-                class="text-[11px] font-medium text-[#2563EB] hover:underline cursor-pointer inline-flex items-center gap-1"
+                @click="toggleDeck"
+                class="text-[11px] font-medium text-[#2563EB] hover:underline cursor-pointer inline-flex items-center gap-1 focus-visible:outline-2 focus-visible:outline-[#2563EB] rounded-sm"
               >
                 <span>Tukar Gaya</span>
                 <i class="pi pi-refresh text-[10px]" aria-hidden="true"></i>
@@ -128,11 +139,17 @@
 
             <!-- Interactive Overlapping Card Deck -->
             <div
-              class="relative h-36 cursor-pointer select-none"
-              @click="activeDeck = activeDeck === 'modern' ? 'adat' : 'modern'"
+              role="button"
+              tabindex="0"
+              aria-label="Tukar pratinjau gaya desain Adat dan Modern"
+              class="relative h-36 cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-[#2563EB] rounded-2xl"
+              @click="toggleDeck"
+              @keydown.enter.prevent="toggleDeck"
+              @keydown.space.prevent="toggleDeck"
             >
               <!-- Adat Card -->
               <div
+                ref="adatCardRef"
                 :class="[
                   'absolute inset-x-3 top-2 rounded-2xl p-4 border transition-all duration-500',
                   activeDeck === 'adat'
@@ -159,6 +176,7 @@
 
               <!-- Modern Card -->
               <div
+                ref="modernCardRef"
                 :class="[
                   'absolute inset-x-3 top-2 rounded-2xl p-4 border transition-all duration-500',
                   activeDeck === 'modern'
@@ -192,6 +210,7 @@
 
         <!-- Card 3 (Span 3): QR Check-in PIN & Verified Toast -->
         <div
+          data-bento-card
           class="lg:col-span-3 bg-[#F7F8FA] border border-[#EAECEF] hover:border-[#D3D8E0] rounded-[28px] p-6 sm:p-7 flex flex-col justify-between transition-colors duration-200"
         >
           <div>
@@ -200,23 +219,25 @@
               <button
                 type="button"
                 @click="cycleGuestCheckin"
-                class="text-[11px] font-medium text-[#2563EB] hover:underline cursor-pointer"
+                class="text-[11px] font-medium text-[#2563EB] hover:underline cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2563EB] rounded-sm"
               >
                 Simulasi
               </button>
             </div>
 
             <div class="bg-white border border-[#EAECEF] rounded-2xl p-4 space-y-3">
-              <div class="grid grid-cols-4 gap-1.5">
+              <div ref="pinGridRef" class="grid grid-cols-4 gap-1.5">
                 <span
                   v-for="(digit, idx) in activeGuest.code"
                   :key="idx"
+                  data-pin-digit
                   class="h-10 rounded-xl bg-[#F7F8FA] border border-[#EAECEF] flex items-center justify-center font-display font-semibold text-base text-[#111315] tabular-nums"
                 >
                   {{ digit }}
                 </span>
               </div>
               <div
+                ref="checkinToastRef"
                 class="bg-emerald-50 border border-emerald-200/80 rounded-xl px-3 py-2 flex items-center gap-2 transition-all"
               >
                 <i class="pi pi-check-circle text-emerald-600 text-xs shrink-0" aria-hidden="true"></i>
@@ -240,6 +261,7 @@
 
         <!-- Card 4 (Span 4): Digital Envelope QRIS & Personalized Links -->
         <div
+          data-bento-card
           class="lg:col-span-4 bg-[#F7F8FA] border border-[#EAECEF] hover:border-[#D3D8E0] rounded-[28px] p-6 sm:p-7 flex flex-col justify-between transition-colors duration-200"
         >
           <div class="space-y-2.5">
@@ -283,6 +305,7 @@
 
         <!-- Card 5 (Span 5): Interactive Instant Module Control Panel -->
         <div
+          data-bento-card
           class="lg:col-span-5 bg-[#F7F8FA] border border-[#EAECEF] hover:border-[#D3D8E0] rounded-[28px] p-6 sm:p-7 flex flex-col justify-between transition-colors duration-200"
         >
           <div class="bg-white border border-[#EAECEF] rounded-2xl p-4 space-y-2.5">
@@ -299,14 +322,15 @@
               <button
                 type="button"
                 role="switch"
+                :aria-label="mod.label"
                 :aria-checked="mod.enabled"
-                @click="mod.enabled = !mod.enabled"
+                @click="toggleModule(mod, $event)"
                 :class="[
-                  'w-9 h-5 rounded-full transition-colors p-0.5 flex items-center cursor-pointer',
+                  'w-9 h-5 rounded-full transition-colors p-0.5 flex items-center cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2563EB] focus-visible:outline-offset-2',
                   mod.enabled ? 'bg-[#2563EB] justify-end' : 'bg-[#D1D5DB] justify-start',
                 ]"
               >
-                <span class="w-4 h-4 rounded-full bg-white shadow-xs"></span>
+                <span class="w-4 h-4 rounded-full bg-white shadow-xs pointer-events-none"></span>
               </button>
             </div>
           </div>
@@ -324,6 +348,7 @@
 
         <!-- Card 6 (Span 3): Royal Cobalt Sculptural Anchor Card -->
         <div
+          data-bento-card
           class="lg:col-span-3 bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] text-white rounded-[28px] p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden min-h-[250px]"
         >
           <div class="relative z-10 flex items-center justify-between">
@@ -334,7 +359,7 @@
           </div>
 
           <div class="my-4 flex justify-center relative z-10">
-            <div class="w-28 h-28 animate-arch-spin">
+            <div ref="sculptKnotRef" class="w-28 h-28 will-change-transform">
               <Sculpture3D variant="bento-knot" tone="cobalt" />
             </div>
           </div>
@@ -354,11 +379,25 @@
 </template>
 
 <script setup>
-import { ref, reactive, computed } from 'vue'
-import { useScrollReveal } from '@/composables/useScrollMotion'
+import { ref, reactive, computed, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import Sculpture3D from '@/components/landing/Sculpture3D.vue'
+import {
+  gsap,
+  createLandingMotion,
+  revealOnScroll,
+  prefersReducedMotion,
+} from '@/utils/landingMotion'
 
-const { elementRef } = useScrollReveal({ threshold: 0.1 })
+const sectionRef = ref(null)
+const chartPathRef = ref(null)
+const chartDotRef = ref(null)
+const chartCountRef = ref(null)
+const adatCardRef = ref(null)
+const modernCardRef = ref(null)
+const pinGridRef = ref(null)
+const checkinToastRef = ref(null)
+const sculptKnotRef = ref(null)
+let cleanupMotion = null
 
 const chartPeriod = ref('week')
 
@@ -370,7 +409,63 @@ const chartLinePath = computed(() =>
 
 const chartAreaPath = computed(() => `${chartLinePath.value} L 320 96 L 0 96 Z`)
 
+function animateChartDraw(duration = 0.95) {
+  if (prefersReducedMotion()) return
+  const path = chartPathRef.value
+  if (path && typeof path.getTotalLength === 'function') {
+    const length = path.getTotalLength()
+    if (length > 0) {
+      gsap.fromTo(
+        path,
+        { strokeDasharray: length, strokeDashoffset: length },
+        {
+          strokeDashoffset: 0,
+          duration,
+          ease: 'power2.out',
+          overwrite: 'auto',
+          clearProps: 'strokeDasharray,strokeDashoffset',
+        },
+      )
+    }
+  }
+  if (chartDotRef.value) {
+    gsap.fromTo(
+      chartDotRef.value,
+      { scale: 0.4, transformOrigin: 'center center' },
+      { scale: 1, duration: 0.45, delay: duration * 0.45, ease: 'back.out(2.2)', clearProps: 'transform' },
+    )
+  }
+}
+
+async function setChartPeriod(period) {
+  chartPeriod.value = period
+  if (prefersReducedMotion()) return
+  await nextTick()
+  animateChartDraw(0.58)
+  if (chartCountRef.value) {
+    gsap.fromTo(
+      chartCountRef.value,
+      { y: 6, opacity: 0.6 },
+      { y: 0, opacity: 1, duration: 0.34, ease: 'power2.out', clearProps: 'transform,opacity' },
+    )
+  }
+}
+
 const activeDeck = ref('modern')
+
+async function toggleDeck() {
+  activeDeck.value = activeDeck.value === 'modern' ? 'adat' : 'modern'
+  if (prefersReducedMotion()) return
+  await nextTick()
+  const activeEl = activeDeck.value === 'adat' ? adatCardRef.value : modernCardRef.value
+  if (activeEl) {
+    gsap.fromTo(
+      activeEl,
+      { y: 12, scale: 0.96, rotate: activeDeck.value === 'adat' ? -2 : 2 },
+      { y: 0, scale: 1, rotate: 0, duration: 0.46, ease: 'back.out(1.6)', clearProps: 'transform' },
+    )
+  }
+}
 
 const sampleGuests = [
   { code: ['0', '7', '2', '4'], name: 'Budi Santoso & Istri', table: 'Meja VIP 04 · Hadir (2 Org)' },
@@ -380,8 +475,33 @@ const sampleGuests = [
 const guestIndex = ref(0)
 const activeGuest = computed(() => sampleGuests[guestIndex.value])
 
-function cycleGuestCheckin() {
+async function cycleGuestCheckin() {
   guestIndex.value = (guestIndex.value + 1) % sampleGuests.length
+  if (prefersReducedMotion()) return
+  await nextTick()
+  const digits = pinGridRef.value?.querySelectorAll('[data-pin-digit]')
+  if (digits?.length) {
+    gsap.fromTo(
+      digits,
+      { y: -8, scale: 0.88, opacity: 0.5 },
+      {
+        y: 0,
+        scale: 1,
+        opacity: 1,
+        duration: 0.34,
+        stagger: 0.045,
+        ease: 'back.out(2)',
+        clearProps: 'transform,opacity',
+      },
+    )
+  }
+  if (checkinToastRef.value) {
+    gsap.fromTo(
+      checkinToastRef.value,
+      { x: 10, opacity: 0.45 },
+      { x: 0, opacity: 1, duration: 0.34, ease: 'power2.out', clearProps: 'transform,opacity' },
+    )
+  }
 }
 
 const studioToggles = reactive([
@@ -389,26 +509,65 @@ const studioToggles = reactive([
   { key: 'music', label: 'Upload Musik MP3 Sendiri', enabled: true },
   { key: 'gift', label: 'Amplop Digital & Kado', enabled: true },
 ])
+
+function toggleModule(mod, event) {
+  mod.enabled = !mod.enabled
+  if (prefersReducedMotion()) return
+  const btn = event?.currentTarget
+  if (btn) {
+    gsap.fromTo(
+      btn,
+      { scale: 0.92 },
+      { scale: 1, duration: 0.28, ease: 'back.out(2.2)', clearProps: 'transform' },
+    )
+  }
+}
+
+onMounted(() => {
+  cleanupMotion = createLandingMotion(sectionRef.value, ({ gsap: g, root }) => {
+    const q = g.utils.selector(root)
+
+    revealOnScroll(q('[data-bento-head]'), {
+      trigger: root,
+      start: 'top 92%',
+      y: 26,
+      stagger: 0.1,
+      duration: 0.72,
+    })
+
+    revealOnScroll(q('[data-bento-card]'), {
+      trigger: q('[data-bento-card]')[0] || root,
+      start: 'top 94%',
+      y: 40,
+      scale: 0.965,
+      stagger: 0.08,
+      duration: 0.78,
+      onEnterExtra: () => animateChartDraw(1.05),
+    })
+
+    // Replace endless spin loop with scroll-scrubbed sculptural knot rotation
+    if (sculptKnotRef.value) {
+      g.fromTo(
+        sculptKnotRef.value,
+        { rotate: -26, y: 12 },
+        {
+          rotate: 26,
+          y: -14,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sculptKnotRef.value,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.85,
+          },
+        },
+      )
+    }
+  })
+})
+
+onBeforeUnmount(() => {
+  cleanupMotion?.()
+  cleanupMotion = null
+})
 </script>
-
-<style scoped>
-@keyframes archSlowSpin {
-  0%,
-  100% {
-    transform: rotate(-6deg) translateY(0px);
-  }
-  50% {
-    transform: rotate(8deg) translateY(-6px);
-  }
-}
-
-.animate-arch-spin {
-  animation: archSlowSpin 9s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-arch-spin {
-    animation: none !important;
-  }
-}
-</style>
