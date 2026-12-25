@@ -365,4 +365,48 @@ export function modalLeave(el, done) {
   tl.to(el, { opacity: 0, duration: 0.22, ease: 'power2.in' }, 0.04)
 }
 
+/**
+ * Dramatic editorial curtain reveal (clip-path + subtle scale/lift) for showcase imagery.
+ * Leaves initial prerendered DOM fully visible and clears inline styles on completion.
+ */
+export function curtainReveal(targets, options = {}) {
+  if (prefersReducedMotion()) return null
+  const nodes = gsap.utils.toArray(targets).filter(Boolean)
+  if (!nodes.length) return null
+
+  const {
+    trigger = nodes[0],
+    start = 'top 95%',
+    duration = 0.85,
+    stagger = 0.09,
+    ease = 'power4.out',
+  } = options
+
+  const st = ensureScrollTrigger()
+  if (!st) return null
+
+  return st.create({
+    trigger,
+    start,
+    once: true,
+    onEnter: () => {
+      gsap.fromTo(
+        nodes,
+        { clipPath: 'inset(14% 0% 0% 0% round 16px)', y: 26, scale: 0.97, opacity: 0.25 },
+        {
+          clipPath: 'inset(0% 0% 0% 0% round 16px)',
+          y: 0,
+          scale: 1,
+          opacity: 1,
+          duration,
+          stagger,
+          ease,
+          overwrite: 'auto',
+          clearProps: 'clipPath,transform,opacity',
+        },
+      )
+    },
+  })
+}
+
 export { gsap, ScrollTrigger }
