@@ -1,25 +1,31 @@
 <template>
   <div class="flex flex-col h-screen bg-surface font-sans overflow-hidden">
     <!-- Studio Header (Full Width) -->
-    <header class="bg-white border-b border-border-subtle px-3 sm:px-5 xl:px-8 py-3 flex items-center justify-between gap-2 sm:gap-3 shadow-sm shrink-0 z-40">
+    <header class="bg-white border-b border-border-subtle px-3 sm:px-5 xl:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-3 shadow-sm shrink-0 z-40">
       <div class="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
-        <button @click="confirmExit" class="flex items-center gap-2 text-slate-400 hover:text-ink transition-all font-bold text-xs uppercase tracking-widest shrink-0">
-          <div class="w-8 h-8 rounded-full border border-border-subtle bg-white flex items-center justify-center hover:border-cobalt hover:text-cobalt transition-all shadow-sm">
-            <i class="fa-solid fa-chevron-left text-[10px]"></i>
+        <button
+          type="button"
+          @click="confirmExit"
+          aria-label="Keluar dari Studio Editor"
+          class="flex items-center gap-2 text-slate-500 hover:text-ink transition-all font-bold text-xs uppercase tracking-widest shrink-0 cursor-pointer"
+        >
+          <div class="w-9 h-9 sm:w-8 sm:h-8 rounded-full border border-border-subtle bg-white flex items-center justify-center hover:border-cobalt hover:text-cobalt transition-all shadow-sm">
+            <i class="fa-solid fa-chevron-left text-[10px]" aria-hidden="true"></i>
           </div>
           <span class="hidden sm:inline">Keluar</span>
         </button>
-        
+
         <div class="h-5 w-[1px] bg-slate-200 hidden xl:block shrink-0"></div>
-        
+
         <div class="hidden xl:flex shrink-0">
           <BrandLogo variant="light" size="sm" />
         </div>
 
         <div class="flex-1 min-w-0">
-          <h1 class="text-sm md:text-base font-display font-bold text-ink flex items-center gap-2 min-w-0">
-            <span class="truncate">Studio Editor</span>
-            <span class="text-[9px] bg-blue-50 text-cobalt border border-blue-200/70 px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider shrink-0 max-w-[130px] sm:max-w-[200px] truncate">
+          <h1 class="text-xs sm:text-sm md:text-base font-display font-bold text-ink flex items-center gap-2 min-w-0">
+            <span class="hidden sm:inline shrink-0">Studio Editor</span>
+            <span class="sm:hidden truncate">{{ selectedTemplate.name || 'Studio' }}</span>
+            <span class="hidden sm:inline-block text-[9px] bg-blue-50 text-cobalt border border-blue-200/70 px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider shrink-0 max-w-[160px] md:max-w-[200px] truncate">
               {{ selectedTemplate.name || 'Tema' }}
             </span>
           </h1>
@@ -34,7 +40,7 @@
           class="hidden md:inline-flex xl:hidden items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface hover:bg-slate-200 border border-border-subtle text-ink text-xs font-bold transition-all cursor-pointer shrink-0"
           aria-label="Buka Pratinjau Undangan"
         >
-          <i class="fa-solid fa-eye text-cobalt text-xs"></i>
+          <i class="fa-solid fa-eye text-cobalt text-xs" aria-hidden="true"></i>
           <span>Pratinjau</span>
         </button>
 
@@ -42,32 +48,34 @@
         <button
           type="button"
           @click="startStudioTour({ force: true })"
-          class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-cobalt/10 hover:bg-cobalt-dark text-cobalt hover:text-white text-[11px] font-bold transition-all cursor-pointer shrink-0"
+          aria-label="Mulai Tur Panduan Studio"
+          class="flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:h-auto sm:px-3 sm:py-1.5 rounded-full bg-cobalt/10 hover:bg-cobalt-dark text-cobalt hover:text-white text-[11px] font-bold transition-all cursor-pointer shrink-0"
           title="Mulai Tur Panduan Studio"
         >
-          <i class="fa-solid fa-circle-question text-xs"></i>
+          <i class="fa-solid fa-circle-question text-xs" aria-hidden="true"></i>
           <span class="hidden sm:inline">Panduan</span>
         </button>
 
         <!-- Free Design Reassurance Pill (2xl+ only to keep header uncluttered) -->
         <div class="hidden 2xl:flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-[10px] font-bold shrink-0">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span>Gratis Desain &amp; Pratinjau • Bayar Hanya Saat Sebar</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          <span>Gratis Desain &amp; Pratinjau · Bayar Hanya Saat Sebar</span>
         </div>
 
         <!-- Draft status indicator with timestamp & cross-device popover (ADM-094) -->
-        <div data-tour="studio-save-action" class="flex items-center gap-2 shrink-0">
+        <div data-tour="studio-save-action" class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <div class="relative">
             <button
               type="button"
               @click="showCrossDeviceInfo = !showCrossDeviceInfo"
-              class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-[10px] font-bold transition-colors cursor-pointer"
+              aria-label="Info Penyimpanan Draf"
+              class="flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:h-auto sm:px-3 sm:py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-[10px] font-bold transition-colors cursor-pointer"
               title="Klik untuk info penyimpanan draf"
             >
-              <i class="fa-solid fa-cloud-arrow-up text-cobalt text-[11px]"></i>
+              <i class="fa-solid fa-cloud-arrow-up text-cobalt text-[11px]" aria-hidden="true"></i>
               <span class="hidden xl:inline">{{ lastSavedFormatted ? `Draf Tersimpan (${lastSavedFormatted})` : 'Draf Tersimpan' }}</span>
               <span class="hidden sm:inline xl:hidden">Draf</span>
-              <i class="fa-solid fa-circle-info text-[9px] text-slate-400 hidden sm:inline"></i>
+              <i class="fa-solid fa-circle-info text-[9px] text-slate-400 hidden sm:inline" aria-hidden="true"></i>
             </button>
 
             <!-- Cross Device Info Popover -->
@@ -1498,6 +1506,7 @@ import BrandLogo from '@/components/landing/BrandLogo.vue'
 import { analytics } from '@/api/analytics'
 import { uploadFileApi } from '@/api/file'
 import { getInvitationById, createInvitation, updateInvitation, checkSubdomainAvailability } from '@/api/invitation'
+import { getTemplateDesignBySlug } from '@/api/templateDesign'
 import { getSections, fetchPublicAudio } from '@/api/master'
 import { featuresFor } from '@/config/packageFeatures'
 import QuoteSection from './create-form/components/QuoteSection.vue'
@@ -2337,8 +2346,25 @@ onBeforeRouteLeave((to, from, next) => {
 onMounted(async () => {
   window.addEventListener('beforeunload', handleBeforeUnload)
 
-  const template = localStorage.getItem('selectedTemplate')
-  
+  let template = localStorage.getItem('selectedTemplate')
+
+  // Support direct deep-links such as /create?template=jawa-truntum from calculator & landing CTAs
+  const queryTemplateSlug = String(route.query.template || '').trim().toLowerCase()
+  if (!route.params.id && queryTemplateSlug) {
+    try {
+      const currentParsed = template ? JSON.parse(template) : null
+      if (!currentParsed || String(currentParsed.slug || '').toLowerCase() !== queryTemplateSlug) {
+        const fetched = await getTemplateDesignBySlug(queryTemplateSlug)
+        if (fetched && (fetched.id || fetched.slug)) {
+          template = JSON.stringify(fetched)
+          localStorage.setItem('selectedTemplate', template)
+        }
+      }
+    } catch {
+      // Fall through to existing localStorage template or /templates picker
+    }
+  }
+
   if (!template && !route.params.id) {
     router.push('/templates')
     return

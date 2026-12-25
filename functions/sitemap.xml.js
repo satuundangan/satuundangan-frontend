@@ -26,6 +26,11 @@ const FALLBACK_SITEMAP = `<?xml version="1.0" encoding="UTF-8"?>
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.satuundangan.id/tools/kalkulator-weton</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://www.satuundangan.id/wedding-planner</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -127,6 +132,23 @@ const RESPONSE_HEADERS = {
   'cache-control': 'public, max-age=3600',
 }
 
+const REQUIRED_STATIC_URLS = [
+  { loc: 'https://www.satuundangan.id/tools/love-calculator', changefreq: 'weekly', priority: '0.9' },
+  { loc: 'https://www.satuundangan.id/tools/kalkulator-weton', changefreq: 'weekly', priority: '0.9' },
+]
+
+function ensureRequiredUrls(xml) {
+  const missing = REQUIRED_STATIC_URLS.filter((entry) => !xml.includes(`<loc>${entry.loc}</loc>`))
+  if (!missing.length || !xml.includes('</urlset>')) return xml
+  const blocks = missing
+    .map(
+      (entry) =>
+        `  <url>\n    <loc>${entry.loc}</loc>\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>\n  </url>`,
+    )
+    .join('\n')
+  return xml.replace('</urlset>', `${blocks}\n</urlset>`)
+}
+
 export async function onRequest(context) {
   const url = new URL(context.request.url)
   const origin = backendOriginFor(url.hostname)
@@ -137,7 +159,8 @@ export async function onRequest(context) {
       signal: AbortSignal.timeout(5000),
     })
     if (res.ok) {
-      return new Response(res.body, { status: 200, headers: RESPONSE_HEADERS })
+      const xml = ensureRequiredUrls(await res.text())
+      return new Response(xml, { status: 200, headers: RESPONSE_HEADERS })
     }
   } catch {
     // fall through to the static fallback below

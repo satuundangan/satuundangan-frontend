@@ -1,21 +1,23 @@
-// Root Cloudflare Pages middleware — wraps EVERY request, including `functions/api/*` and every
+// Root Cloudflare Pages middleware: wraps EVERY request, including `functions/api/*` and every
 // static asset served from `dist/`. The short-circuits below (non-GET/HEAD, `shouldSkipSeo`,
-// non-200 responses, non-HTML content-type, unresolved SEO) are load-bearing: regressing any of
-// them either breaks the `/api/*` proxy or corrupts a non-HTML response.
+// non-200 responses, non-HTML content-type) are load-bearing: regressing any of them either
+// breaks the `/api/*` proxy or corrupts a non-HTML response.
 //
-// `/:slug` public invitation pages are deliberately NOT matched — `resolveStaticSeo` and
-// `blogSlugFrom` both return falsy for them, so step 8 below returns the untransformed response.
-//
-// This middleware supersedes the prerender step for SEO purposes; the `postbuild` guard that
-// skips prerendering under `CF_PAGES`/`CI` stays untouched on purpose.
+// For `/` on production builds, `dist/index.html` carries `<div id="app" data-prerendered="true">`.
+// For every other path (including `/:slug` public invitations, `/dashboard`, `/demo/:slug`), the
+// middleware strips any prerendered homepage markup from `#app` (or replaces it with route-specific
+// `CRAWLER_CONTENT`) so non-home pages never flash the landing page before Vue hydrates.
 import {
   CANONICAL_ORIGIN,
   backendOriginFor,
   blogSlugFrom,
+  demoSlugFrom,
   escapeHtml,
+  resolveDemoSeo,
   resolveStaticSeo,
   resolveThemeSeo,
   seoFromArticle,
+  shouldNoIndex,
   shouldSkipSeo,
   themeSlugFrom,
 } from '../src/seo/seoRoutes.js'
@@ -29,10 +31,15 @@ const SECURITY_HEADERS = {
     'camera=(self), microphone=(), geolocation=(), payment=(self "https://app.midtrans.com" "https://app.sandbox.midtrans.com")',
 }
 
-function addSecurityHeaders(response) {
+function addSecurityHeaders(response, extraHeaders = null) {
   const headers = new Headers(response.headers)
   for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
     headers.set(name, value)
+  }
+  if (extraHeaders) {
+    for (const [name, value] of Object.entries(extraHeaders)) {
+      headers.set(name, value)
+    }
   }
 
   return new Response(response.body, {
@@ -72,9 +79,19 @@ async function fetchArticle(url, slug) {
   return { article: null, missing: false }
 }
 
+function clearPrerenderedAppElement(el) {
+  if (typeof el.removeAttribute === 'function') {
+    el.removeAttribute('data-prerendered')
+  }
+  el.setInnerContent('', { html: true })
+}
+
 // Still the SPA shell, so the app renders its own "Artikel Tidak Ditemukan" screen.
 function missingArticle(response) {
   return new HTMLRewriter()
+    .on('#app', {
+      element: (el) => clearPrerenderedAppElement(el),
+    })
     .on('title', {
       element: (el) => el.setInnerContent('Artikel Tidak Ditemukan - Satu Undangan'),
     })
@@ -82,6 +99,26 @@ function missingArticle(response) {
       element: (el) => el.append('<meta name="robots" content="noindex">', { html: true }),
     })
     .transform(new Response(response.body, { status: 404, headers: response.headers }))
+}
+
+function noIndexPage(response) {
+  return new HTMLRewriter()
+    .on('#app', {
+      element: (el) => clearPrerenderedAppElement(el),
+    })
+    .on('head', {
+      element: (el) =>
+        el.append('<meta name="robots" content="noindex, nofollow">', { html: true }),
+    })
+    .transform(response)
+}
+
+function stripPrerenderedApp(response) {
+  return new HTMLRewriter()
+    .on('#app', {
+      element: (el) => clearPrerenderedAppElement(el),
+    })
+    .transform(response)
 }
 
 const CRAWLER_CONTENT = {
@@ -138,6 +175,26 @@ const CRAWLER_CONTENT = {
         <p>Pantau langkah persiapan dari penentuan konsep dan tanggal sampai konfirmasi acara menjelang hari H.</p>
       </section>
     </main>`,
+  '/tools/kalkulator-weton': `
+    <main>
+      <header>
+        <h1>Kalkulator Weton Jodoh Primbon Jawa Online Gratis</h1>
+        <p>Hitung kecocokan weton jodoh berdasarkan tanggal lahir dan neptu Hari (Saptawara) serta Pasaran (Pancawara) menurut Primbon Jawa, lengkap dengan contoh hitungan dan panduan 8 kategori hasil.</p>
+      </header>
+      <section>
+        <h2>Cara Menghitung Neptu Weton Jodoh (Dibagi 8)</h2>
+        <p>Jumlahkan neptu hari dan pasaran kedua calon pengantin, lalu ambil sisa pembagian 8 untuk membaca kategori Primbon: Pegat (1), Ratu (2), Jodoh (3), Topo (4), Tinari (5), Padu (6), Sujanan (7), dan Pesthi (8).</p>
+      </section>
+      <p><a href="/tema/undangan-digital-adat-jawa">Lihat template undangan adat Jawa</a> · <a href="/tools/love-calculator">Cek kecocokan nama dan zodiak</a></p>
+    </main>`,
+  '/tools/love-calculator': `
+    <main>
+      <header>
+        <h1>Kalkulator Kecocokan Cinta, Nama &amp; Zodiak</h1>
+        <p>Hitung kecocokan nama, zodiak, dan weton jodoh pasangan secara gratis langsung dari browser.</p>
+      </header>
+      <p><a href="/tools/kalkulator-weton">Buka Kalkulator Weton Jodoh Primbon Jawa</a> · <a href="/templates">Jelajahi desain undangan</a></p>
+    </main>`,
 }
 
 function rewrite(response, seo, pathname) {
@@ -145,7 +202,22 @@ function rewrite(response, seo, pathname) {
   return new HTMLRewriter()
     .on('#app', {
       element: (el) => {
-        if (crawlerContent) el.setInnerContent(crawlerContent, { html: true })
+        const isPrerendered =
+          typeof el.getAttribute === 'function' && el.getAttribute('data-prerendered') === 'true'
+        if (pathname === '/') {
+          if (!isPrerendered && crawlerContent) {
+            el.setInnerContent(crawlerContent, { html: true })
+          }
+          return
+        }
+        if (typeof el.removeAttribute === 'function') {
+          el.removeAttribute('data-prerendered')
+        }
+        if (crawlerContent) {
+          el.setInnerContent(crawlerContent, { html: true })
+        } else {
+          el.setInnerContent('', { html: true })
+        }
       },
     })
     .on('title', {
@@ -232,8 +304,16 @@ export async function onRequest(context) {
     return addSecurityHeaders(response)
   }
 
+  // Private app routes & ?login=true / ?redirect=... URLs must be noindex (SAT-160).
+  if (shouldNoIndex(url.pathname, url.searchParams)) {
+    return addSecurityHeaders(noIndexPage(response), {
+      'X-Robots-Tag': 'noindex, nofollow',
+    })
+  }
+
   const slug = blogSlugFrom(url.pathname)
   const themeSlug = themeSlugFrom(url.pathname)
+  const demoSlug = demoSlugFrom(url.pathname)
   let seo
   if (slug) {
     const { article, missing } = await fetchArticle(url, slug)
@@ -250,12 +330,18 @@ export async function onRequest(context) {
     }
   } else if (themeSlug) {
     seo = resolveThemeSeo(url.pathname)
+  } else if (demoSlug) {
+    seo = resolveDemoSeo(url.pathname)
   } else {
     seo = resolveStaticSeo(url.pathname)
   }
 
-  if (!seo) return addSecurityHeaders(response)
-
   const seoPath = url.pathname.replace(/\/+$/, '') || '/'
+  if (!seo) {
+    // Public guest invitations (/:slug) or unknown routes: clear any prerendered homepage HTML
+    // so they never flash the landing page before Vue mounts (SAT-148).
+    return addSecurityHeaders(seoPath === '/' ? response : stripPrerenderedApp(response))
+  }
+
   return addSecurityHeaders(rewrite(response, seo, seoPath))
 }
