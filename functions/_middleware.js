@@ -42,20 +42,46 @@ function addSecurityHeaders(response) {
   })
 }
 
+function decodeSlug(slug) {
+  try {
+    return decodeURIComponent(slug)
+  } catch {
+    return slug
+  }
+}
+
+// `missing` is true only when the article lookup itself answers "not found". Timeouts, 5xx and any
+// other 404 (unrouted path, edge error page) leave it false, so an outage can't 404 a live article.
 async function fetchArticle(url, slug) {
   try {
     const res = await fetch(
-      `${backendOriginFor(url.hostname)}/articles/${encodeURIComponent(slug)}`,
+      `${backendOriginFor(url.hostname)}/articles/${encodeURIComponent(decodeSlug(slug))}`,
       {
         headers: { accept: 'application/json' },
         signal: AbortSignal.timeout(2500),
       },
     )
-    if (!res.ok) return null
-    return await res.json()
+    if (res.ok) return { article: await res.json(), missing: false }
+    if (res.status === 404) {
+      const { message } = await res.json()
+      return { article: null, missing: String(message).startsWith('Article ') }
+    }
   } catch {
-    return null
+    // fall through: unknown, not missing
   }
+  return { article: null, missing: false }
+}
+
+// Still the SPA shell, so the app renders its own "Artikel Tidak Ditemukan" screen.
+function missingArticle(response) {
+  return new HTMLRewriter()
+    .on('title', {
+      element: (el) => el.setInnerContent('Artikel Tidak Ditemukan - Satu Undangan'),
+    })
+    .on('head', {
+      element: (el) => el.append('<meta name="robots" content="noindex">', { html: true }),
+    })
+    .transform(new Response(response.body, { status: 404, headers: response.headers }))
 }
 
 const CRAWLER_CONTENT = {
@@ -210,7 +236,8 @@ export async function onRequest(context) {
   const themeSlug = themeSlugFrom(url.pathname)
   let seo
   if (slug) {
-    const article = await fetchArticle(url, slug)
+    const { article, missing } = await fetchArticle(url, slug)
+    if (missing) return addSecurityHeaders(missingArticle(response))
     if (article) {
       seo = seoFromArticle(article, url.pathname)
     } else {

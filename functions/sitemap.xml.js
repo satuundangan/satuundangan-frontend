@@ -21,6 +21,11 @@ const FALLBACK_SITEMAP = `<?xml version="1.0" encoding="UTF-8"?>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.satuundangan.id/tools/love-calculator</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://www.satuundangan.id/wedding-planner</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -82,6 +87,26 @@ const FALLBACK_SITEMAP = `<?xml version="1.0" encoding="UTF-8"?>
   </url>
   <url>
     <loc>https://www.satuundangan.id/tema/undangan-digital-quiet-luxury</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.satuundangan.id/tema/undangan-digital-adat-bugis</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.satuundangan.id/tema/undangan-digital-adat-dayak</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.satuundangan.id/tema/undangan-digital-anime-wibu</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.satuundangan.id/tema/undangan-digital-rustic-floral</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
