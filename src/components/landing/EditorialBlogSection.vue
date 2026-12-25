@@ -9,23 +9,19 @@
       <!-- Header -->
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12">
         <div data-blog-head>
-          <p class="text-xs font-medium text-[#2563EB] tracking-tight mb-3">
-            Inspirasi &amp; Panduan
-          </p>
           <h2
             class="font-display font-medium text-[30px] sm:text-[42px] leading-[1.12] tracking-[-0.03em] text-[#111315]"
           >
-            Catatan &amp; wawasan pernikahan.
+            Catatan &amp; panduan pernikahan.
           </h2>
         </div>
 
         <router-link
           data-blog-head
           to="/blog"
-          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#EAECEF] bg-white hover:border-[#111315] text-xs sm:text-[13px] font-medium text-[#111315] transition-colors shrink-0 self-start sm:self-auto focus-visible:outline-2 focus-visible:outline-[#2563EB] focus-visible:outline-offset-2"
+          class="inline-flex items-center px-5 py-2.5 rounded-xl border border-[#EAECEF] bg-white hover:border-[#111315] text-xs sm:text-[13px] font-medium text-[#111315] transition-colors shrink-0 self-start sm:self-auto focus-visible:outline-2 focus-visible:outline-[#2563EB] focus-visible:outline-offset-2"
         >
-          <span>Lihat semua artikel</span>
-          <i class="pi pi-arrow-right text-[11px]" aria-hidden="true"></i>
+          Lihat semua artikel
         </router-link>
       </div>
 
@@ -46,7 +42,8 @@
               0{{ index + 1 }}
             </span>
             <div
-              class="w-32 sm:w-40 aspect-[16/10] rounded-2xl overflow-hidden bg-[#F7F8FA] border border-[#EAECEF] shrink-0"
+              data-blog-curtain
+              class="w-32 sm:w-40 aspect-[16/10] rounded-xl overflow-hidden bg-[#F7F8FA] border border-[#EAECEF] shrink-0"
             >
               <img
                 :src="getArticleCover(post)"
@@ -98,7 +95,7 @@
 <script setup>
 import { ref, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { getArticleCover } from '@/utils/blogUtils'
-import { createLandingMotion, revealOnScroll } from '@/utils/landingMotion'
+import { createLandingMotion, revealOnScroll, curtainReveal } from '@/utils/landingMotion'
 
 const props = defineProps({
   articles: {
@@ -129,10 +126,16 @@ function bindMotion() {
     revealOnScroll(q('[data-blog-row]'), {
       trigger: q('[data-blog-row]')[0] || root,
       start: 'top 94%',
-      x: -26,
+      x: -22,
       y: 12,
-      stagger: 0.11,
-      duration: 0.72,
+      stagger: 0.1,
+      duration: 0.7,
+    })
+
+    curtainReveal(q('[data-blog-curtain]'), {
+      trigger: q('[data-blog-row]')[0] || root,
+      start: 'top 94%',
+      stagger: 0.1,
     })
   })
 }

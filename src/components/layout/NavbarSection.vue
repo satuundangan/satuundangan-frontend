@@ -185,17 +185,18 @@
 
         <template v-else>
           <button
+            type="button"
             @click="show = true"
-            class="px-4 py-2 rounded-full border border-[#EAECEF] bg-white hover:border-[#111315] text-[13px] font-medium text-[#111315] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            class="px-4 py-2 rounded-xl border border-[#EAECEF] bg-white hover:border-[#111315] text-[13px] font-medium text-[#111315] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2563EB]"
           >
             Masuk
           </button>
           <button
+            type="button"
             @click="$emit('create-invitation')"
-            class="bg-[#111315] hover:bg-[#2563EB] text-white text-[13px] px-5 py-2 rounded-full transition-colors duration-200 inline-flex items-center gap-2 font-medium whitespace-nowrap shrink-0 cursor-pointer"
+            class="bg-[#111315] hover:bg-[#2563EB] text-white text-[13px] px-5 py-2 rounded-xl transition-colors duration-200 font-medium whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2563EB] focus-visible:outline-offset-2"
           >
-            <span>Buat Undangan</span>
-            <i class="pi pi-arrow-right text-[11px]" aria-hidden="true"></i>
+            Buat Undangan
           </button>
         </template>
       </div>

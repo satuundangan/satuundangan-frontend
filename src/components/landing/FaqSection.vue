@@ -1,18 +1,14 @@
 <template>
   <section ref="sectionRef" class="bg-[#F7F8FA] py-16 sm:py-24 px-5 sm:px-6 border-t border-[#EAECEF]">
     <div class="max-w-4xl mx-auto">
-      <div data-faq-head class="text-center mb-12 sm:mb-14">
-        <p class="text-xs font-medium text-[#2563EB] tracking-tight mb-3">
-          Bantuan &amp; Informasi
-        </p>
+      <div data-faq-head class="mb-10 sm:mb-12">
         <h2
-          class="font-display font-medium text-[30px] sm:text-[42px] leading-[1.12] tracking-[-0.03em] text-[#111315] mb-3"
+          class="font-display font-medium text-[30px] sm:text-[42px] leading-[1.1] tracking-[-0.03em] text-[#111315] mb-3"
         >
-          Pertanyaan yang sering diajukan.
+          Pertanyaan yang sering ditanyakan.
         </h2>
-        <p class="text-[#6B7280] text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
-          Jawaban transparan seputar pembuatan undangan digital, masa aktif, hingga metode
-          pembayaran.
+        <p class="text-[#6B7280] text-sm sm:text-base max-w-xl leading-relaxed">
+          Detail seputar pembuatan undangan digital, masa aktif, hingga metode pembayaran.
         </p>
       </div>
 

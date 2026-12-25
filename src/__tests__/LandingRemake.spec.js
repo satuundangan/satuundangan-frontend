@@ -2,8 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import HeroSection from '@/components/layout/HeroSection.vue'
-import MissionShowcaseSection from '@/components/landing/MissionShowcaseSection.vue'
-import ApproachBentoSection from '@/components/landing/ApproachBentoSection.vue'
+import PinnedShowcaseSection from '@/components/landing/PinnedShowcaseSection.vue'
 import MetricsMilestoneSection from '@/components/landing/MetricsMilestoneSection.vue'
 import EditorialBlogSection from '@/components/landing/EditorialBlogSection.vue'
 import HomeView from '@/views/HomeView.vue'
@@ -87,31 +86,23 @@ describe('Outcrowd Light Architectural Landing Remake', () => {
     expect(emitted[0][0]).toEqual({ coupleHint: 'Damar & Alya' })
   })
 
-  it('MissionShowcaseSection renders expressive architectural layout without unverified counts', () => {
-    const wrapper = mount(MissionShowcaseSection)
-    expect(wrapper.text()).toContain('Misi kami membantu pasangan merayakan')
-    expect(wrapper.text()).not.toContain('rb+')
-    expect(wrapper.text()).toContain('RSVP Terkonfirmasi')
-    expect(wrapper.text()).not.toContain('5rb+')
-  })
+  it('PinnedShowcaseSection renders 3 interactive chapters without fabricated metrics or fake names', async () => {
+    const wrapper = mount(PinnedShowcaseSection, {
+      props: { coupleName: 'Damar & Alya' },
+    })
+    expect(wrapper.text()).toContain('Satu tautan, rapi dari sampul sampai hari H.')
+    expect(wrapper.text()).toContain('Damar & Alya')
+    expect(wrapper.text()).not.toContain('342 Tamu')
+    expect(wrapper.text()).not.toContain('+28%')
+    expect(wrapper.text()).not.toContain('Budi Santoso')
 
-  it('ApproachBentoSection handles interactive chart, card deck swap, QR check-in, and module switches', async () => {
-    const wrapper = mount(ApproachBentoSection)
-    expect(wrapper.text()).toContain('342 Tamu')
+    const berhalanganBtn = wrapper.findAll('button').find((b) => b.text().trim() === 'Berhalangan')
+    await berhalanganBtn.trigger('click')
+    expect(wrapper.text()).toContain('Ucapan doa tetap terkirim')
 
-    const dayBtn = wrapper.findAll('button').find((b) => b.text().trim() === 'Total')
-    await dayBtn.trigger('click')
-    expect(wrapper.text()).toContain('486 Tamu')
-
-    const simBtn = wrapper.findAll('button').find((b) => b.text().trim() === 'Simulasi')
-    await simBtn.trigger('click')
-    expect(wrapper.text()).toContain('Sarah & Rizky')
-
-    const switches = wrapper.findAll('button[role="switch"]')
-    expect(switches.length).toBe(3)
-    expect(switches[0].attributes('aria-checked')).toBe('true')
-    await switches[0].trigger('click')
-    expect(switches[0].attributes('aria-checked')).toBe('false')
+    const scanBtn = wrapper.findAll('button').find((b) => b.text().trim() === 'Simulasi Pindai QR')
+    await scanBtn.trigger('click')
+    expect(wrapper.text()).toContain('Tamu Contoh 02')
   })
 
   it('MetricsMilestoneSection displays KPIs without unverified ratings', () => {
