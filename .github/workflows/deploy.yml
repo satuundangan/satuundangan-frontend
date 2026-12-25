@@ -33,6 +33,12 @@ jobs:
         env:
           NODE_ENV: production
 
+      - name: Prerender landing page (production)
+        if: github.ref == 'refs/heads/master'
+        run: npm run prerender
+        env:
+          NODE_ENV: production
+
       - name: Build (development)
         if: github.ref == 'refs/heads/development'
         run: npx vite build --mode development

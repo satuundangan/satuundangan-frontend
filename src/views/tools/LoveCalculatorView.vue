@@ -351,34 +351,49 @@
           </div>
 
           <!-- Share & Copy Actions -->
-          <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <div class="pt-2 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              :disabled="isGeneratingCard"
+              @click="shareNameCard"
+              class="w-full sm:w-auto min-h-[44px] px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <i class="fa-solid fa-image text-sm" aria-hidden="true"></i>
+              <span>{{ isGeneratingCard ? 'Menyiapkan Kartu...' : cardShareStatus.name || 'Bagikan Kartu Gambar (IG Story / WA)' }}</span>
+            </button>
+
             <button
               type="button"
               @click="shareNameResultWA"
-              class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition-all shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2 cursor-pointer"
+              class="w-full sm:w-auto min-h-[44px] px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
-              <i class="fa-brands fa-whatsapp text-lg"></i>
+              <i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i>
               <span>Bagikan Hasil ke WhatsApp</span>
             </button>
 
             <button
               type="button"
               @click="copyNameResult"
-              class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white hover:bg-stone-50 border border-stone-200 text-slate-700 font-bold text-xs sm:text-sm transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer"
+              class="w-full sm:w-auto min-h-[44px] px-6 py-3 rounded-xl bg-white hover:bg-stone-50 border border-stone-200 text-slate-700 font-bold text-xs sm:text-sm transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer"
             >
-              <i :class="copiedName ? 'fa-solid fa-check text-emerald-600' : 'fa-regular fa-copy text-slate-500'"></i>
+              <i :class="copiedName ? 'fa-solid fa-check text-emerald-600' : 'fa-regular fa-copy text-slate-500'" aria-hidden="true"></i>
               <span>{{ copiedName ? 'Tersalin ke Clipboard!' : 'Salin Teks Hasil Cinta' }}</span>
             </button>
 
             <button
               type="button"
               @click="resetNameForm"
-              class="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-slate-600 font-medium text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+              class="w-full sm:w-auto min-h-[44px] px-5 py-3 rounded-xl bg-stone-100 hover:bg-stone-200 text-slate-700 font-medium text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer"
             >
-              <i class="fa-solid fa-rotate-left text-xs"></i>
+              <i class="fa-solid fa-rotate-left text-xs" aria-hidden="true"></i>
               <span>Coba Nama Lain</span>
             </button>
           </div>
+
+          <CalculatorResultCta
+            calculator-type="name"
+            :couple-label="`${nameResult.displayName1} & ${nameResult.displayName2}`"
+          />
         </div>
       </section>
 
@@ -675,34 +690,57 @@
           </div>
 
           <!-- Share & Actions -->
-          <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <div class="pt-2 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              :disabled="isGeneratingCard"
+              @click="shareWetonCard"
+              class="w-full sm:w-auto min-h-[44px] px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <i class="fa-solid fa-image text-sm" aria-hidden="true"></i>
+              <span>{{ isGeneratingCard ? 'Menyiapkan Kartu...' : cardShareStatus.weton || 'Bagikan Kartu Gambar (IG Story / WA)' }}</span>
+            </button>
+
             <button
               type="button"
               @click="shareWetonResultWA"
-              class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition-all shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2 cursor-pointer"
+              class="w-full sm:w-auto min-h-[44px] px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
-              <i class="fa-brands fa-whatsapp text-lg"></i>
+              <i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i>
               <span>Bagikan Hasil Weton ke WhatsApp</span>
             </button>
 
             <button
               type="button"
               @click="copyWetonResult"
-              class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white hover:bg-stone-50 border border-stone-200 text-slate-700 font-bold text-xs sm:text-sm transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer"
+              class="w-full sm:w-auto min-h-[44px] px-6 py-3 rounded-xl bg-white hover:bg-stone-50 border border-stone-200 text-slate-700 font-bold text-xs sm:text-sm transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer"
             >
-              <i :class="copiedWeton ? 'fa-solid fa-check text-emerald-600' : 'fa-regular fa-copy text-slate-500'"></i>
+              <i :class="copiedWeton ? 'fa-solid fa-check text-emerald-600' : 'fa-regular fa-copy text-slate-500'" aria-hidden="true"></i>
               <span>{{ copiedWeton ? 'Tersalin ke Clipboard!' : 'Salin Teks Hasil Weton' }}</span>
             </button>
 
             <button
               type="button"
               @click="resetWetonForm"
-              class="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-slate-600 font-medium text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+              class="w-full sm:w-auto min-h-[44px] px-5 py-3 rounded-xl bg-stone-100 hover:bg-stone-200 text-slate-700 font-medium text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer"
             >
-              <i class="fa-solid fa-rotate-left text-xs"></i>
+              <i class="fa-solid fa-rotate-left text-xs" aria-hidden="true"></i>
               <span>Cek Tanggal Lain</span>
             </button>
           </div>
+
+          <CalculatorResultCta
+            calculator-type="weton"
+            :couple-label="`${wetonResult.groomName} & ${wetonResult.brideName}`"
+            :result-context="wetonResult.category.name"
+          />
+
+          <p class="text-center text-xs text-slate-600">
+            Ingin membaca contoh hitungan neptu dan FAQ khusus Primbon?
+            <router-link to="/tools/kalkulator-weton" class="font-bold text-blue-700 hover:underline">
+              Buka halaman khusus Kalkulator Weton Jodoh
+            </router-link>
+          </p>
         </div>
       </section>
 
@@ -992,34 +1030,49 @@
           </div>
 
           <!-- Share & Copy Actions -->
-          <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <div class="pt-2 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              :disabled="isGeneratingCard"
+              @click="shareZodiacCard"
+              class="w-full sm:w-auto min-h-[44px] px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <i class="fa-solid fa-image text-sm" aria-hidden="true"></i>
+              <span>{{ isGeneratingCard ? 'Menyiapkan Kartu...' : cardShareStatus.zodiac || 'Bagikan Kartu Gambar (IG Story / WA)' }}</span>
+            </button>
+
             <button
               type="button"
               @click="shareZodiacResultWA"
-              class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition-all shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2 cursor-pointer"
+              class="w-full sm:w-auto min-h-[44px] px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
-              <i class="fa-brands fa-whatsapp text-lg"></i>
+              <i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i>
               <span>Bagikan Hasil Zodiak ke WhatsApp</span>
             </button>
 
             <button
               type="button"
               @click="copyZodiacResult"
-              class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white hover:bg-stone-50 border border-stone-200 text-slate-700 font-bold text-xs sm:text-sm transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer"
+              class="w-full sm:w-auto min-h-[44px] px-6 py-3 rounded-xl bg-white hover:bg-stone-50 border border-stone-200 text-slate-700 font-bold text-xs sm:text-sm transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer"
             >
-              <i :class="copiedZodiac ? 'fa-solid fa-check text-emerald-600' : 'fa-regular fa-copy text-slate-500'"></i>
+              <i :class="copiedZodiac ? 'fa-solid fa-check text-emerald-600' : 'fa-regular fa-copy text-slate-500'" aria-hidden="true"></i>
               <span>{{ copiedZodiac ? 'Tersalin ke Clipboard!' : 'Salin Teks Hasil Zodiak' }}</span>
             </button>
 
             <button
               type="button"
               @click="resetZodiacForm"
-              class="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-slate-600 font-medium text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+              class="w-full sm:w-auto min-h-[44px] px-5 py-3 rounded-xl bg-stone-100 hover:bg-stone-200 text-slate-700 font-medium text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer"
             >
-              <i class="fa-solid fa-rotate-left text-xs"></i>
+              <i class="fa-solid fa-rotate-left text-xs" aria-hidden="true"></i>
               <span>Cek Zodiak Lain</span>
             </button>
           </div>
+
+          <CalculatorResultCta
+            calculator-type="zodiac"
+            :couple-label="`${zodiacResult.name1} & ${zodiacResult.name2}`"
+          />
         </div>
       </section>
 
@@ -1273,16 +1326,27 @@
 import { ref, reactive, computed, watch, nextTick } from 'vue'
 import Navbar from '@/components/layout/NavbarSection.vue'
 import Footer from '@/components/layout/FooterSection.vue'
+import CalculatorResultCta from '@/components/tools/CalculatorResultCta.vue'
+import { analytics } from '@/api/analytics'
 import {
   calculateLoveScore as computeLoveResult,
+  calculateWetonFromDate,
+  PRIMBON_CATEGORIES,
   ZODIAC_SIGNS,
   getZodiacFromDate,
   getZodiacById,
   calculateZodiacPair,
 } from '@/utils/loveCalculator.js'
+import {
+  buildCalculatorShareUrl,
+  generateCalculatorShareCard,
+  shareOrDownloadCalculatorCard,
+} from '@/utils/calculatorCardGenerator'
 
 // --- Tabs State ---
 const activeTab = ref('name') // 'name' | 'weton' | 'zodiac'
+const isGeneratingCard = ref(false)
+const cardShareStatus = reactive({ name: '', weton: '', zodiac: '' })
 
 // --- Tab 1: Chemistry Nama Cinta State ---
 const nameForm = reactive({
@@ -1322,6 +1386,12 @@ function calculateLoveScore() {
     isNameCalculating.value = false
     nameResult.value = calculated
 
+    analytics.trackAction('Calculator - Calculated', {
+      source: 'love_calculator',
+      calculator_type: 'name',
+      score_bucket: `${Math.floor(calculated.score / 10) * 10}s`,
+    })
+
     // Scroll smoothly to result
     nextTick(() => {
       const el = document.getElementById('name-result-section')
@@ -1351,8 +1421,48 @@ function animateCounter(target) {
   requestAnimationFrame(step)
 }
 
+async function shareNameCard() {
+  if (!nameResult.value || isGeneratingCard.value) return
+  isGeneratingCard.value = true
+  cardShareStatus.name = ''
+  try {
+    const r = nameResult.value
+    const shareUrl = buildCalculatorShareUrl({ type: 'name', channel: 'image_card' })
+    const card = await generateCalculatorShareCard({
+      type: 'name',
+      coupleLabel: `${r.displayName1} & ${r.displayName2}`,
+      scoreText: `${r.score}%`,
+      headline: r.title,
+      subLabel: `Bahasa Cinta: ${r.loveLanguage}`,
+      quote: r.tagline,
+      details: [
+        { label: 'Komunikasi', value: `${r.subScores.comm}%` },
+        { label: 'Kekompakan', value: `${r.subScores.teamwork}%` },
+      ],
+    })
+    const outcome = await shareOrDownloadCalculatorCard({
+      ...card,
+      title: `Skor Kecocokan ${r.displayName1} & ${r.displayName2}`,
+      text: `Skor Chemistry Cinta kami ${r.score}% (${r.title}). Cek kecocokan pasanganmu di SatuUndangan:`,
+      url: shareUrl,
+    })
+    cardShareStatus.name = outcome === 'shared' ? 'Kartu Dibagikan' : 'Kartu PNG Diunduh'
+    analytics.trackAction('Calculator - Shared', {
+      source: 'love_calculator',
+      calculator_type: 'name',
+      share_channel: 'image_card',
+    })
+    setTimeout(() => {
+      cardShareStatus.name = ''
+    }, 3000)
+  } finally {
+    isGeneratingCard.value = false
+  }
+}
+
 function shareNameResultWA() {
   if (!nameResult.value) return
+  const shareUrl = buildCalculatorShareUrl({ type: 'name', channel: 'whatsapp' })
   const text = `Hai! Kami baru cek kecocokan cinta di SatuUndangan:
 ${nameResult.value.displayName1} & ${nameResult.value.displayName2}
 Skor Chemistry: ${nameResult.value.score}% (${nameResult.value.title})
@@ -1360,19 +1470,25 @@ Skor Chemistry: ${nameResult.value.score}% (${nameResult.value.title})
 
 Di SatuUndangan bisa bikin & coba desain undangan pernikahan gratis dulu (bayar hanya saat sebar link).
 
-Cek kecocokanmu dan pasanganmu di: https://satuundangan.id/tools/love-calculator`
+Cek kecocokanmu dan pasanganmu di: ${shareUrl}`
+  analytics.trackAction('Calculator - Shared', {
+    source: 'love_calculator',
+    calculator_type: 'name',
+    share_channel: 'whatsapp',
+  })
   window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank')
 }
 
 function copyNameResult() {
   if (!nameResult.value) return
+  const shareUrl = buildCalculatorShareUrl({ type: 'name', channel: 'copy' })
   const text = `Skor Chemistry Cinta: ${nameResult.value.displayName1} & ${nameResult.value.displayName2}
 Persentase: ${nameResult.value.score}%
 Predikat: ${nameResult.value.title}
 Catatan: "${nameResult.value.tagline}"
 
 Info: Bisa bikin & coba desain undangan digital berdua gratis dulu tanpa biaya di awal:
-https://satuundangan.id/tools/love-calculator`
+${shareUrl}`
 
   if (navigator.clipboard) {
     navigator.clipboard.writeText(text).then(() => {
@@ -1380,6 +1496,11 @@ https://satuundangan.id/tools/love-calculator`
       setTimeout(() => (copiedName.value = false), 2500)
     })
   }
+  analytics.trackAction('Calculator - Shared', {
+    source: 'love_calculator',
+    calculator_type: 'name',
+    share_channel: 'copy',
+  })
 }
 
 function resetNameForm() {
@@ -1399,182 +1520,6 @@ const wetonForm = reactive({
 const isWetonCalculating = ref(false)
 const wetonResult = ref(null)
 const copiedWeton = ref(false)
-
-const DINO_DATA = [
-  { name: 'Minggu', neptu: 5 },
-  { name: 'Senin', neptu: 4 },
-  { name: 'Selasa', neptu: 3 },
-  { name: 'Rabu', neptu: 7 },
-  { name: 'Kamis', neptu: 8 },
-  { name: 'Jumat', neptu: 6 },
-  { name: 'Sabtu', neptu: 9 }
-]
-
-const PASARAN_DATA = [
-  { name: 'Legi', neptu: 5, meaning: 'Luwes, manis budi, ramah dan bijaksana.' },
-  { name: 'Pahing', neptu: 9, meaning: 'Berani, bersemangat, mandiri, dan berwibawa.' },
-  { name: 'Pon', neptu: 7, meaning: 'Teguh pendirian, berjiwa pemimpin, dan setia.' },
-  { name: 'Wage', neptu: 4, meaning: 'Tenang, teliti, hemat, dan tekun bekerja.' },
-  { name: 'Kliwon', neptu: 8, meaning: 'Penuh welas asih, pengayom, dan pemaaf.' }
-]
-
-// 8 Primbon Categories (Sisa 1 s/d 8)
-const PRIMBON_CATEGORIES = {
-  1: {
-    name: 'Pegat',
-    remainder: 1,
-    title: 'Pegat (Ujian Kedewasaan & Komunikasi)',
-    score: 80,
-    pillClass: 'bg-rose-100 text-rose-800',
-    bgClass: 'bg-rose-50/50 border-rose-200/80',
-    accentColor: 'text-rose-600',
-    icon: 'fa-solid fa-heart-crack',
-    traditionalMeaning:
-      'Secara harfiah dalam primbon klasik, Pegat menandakan potensi gesekan ego, masalah perbedaan pendapat, atau ujian ekonomi yang menuntut kesabaran ekstra.',
-    modernWisdom:
-      'Dalam filosofi modern SatuUndangan, Pegat bukanlah penghalang jodoh, melainkan pengingat luhur agar kalian berdua melatih komunikasi terbuka tanpa gengsi serta menyusun anggaran keuangan keluarga yang rapi sejak awal. Pasangan yang saling merendahkan ego terbukti menjadi rumah tangga paling tangguh.',
-    keyTakeaway: 'Keterbukaan emosi, saling memaafkan, dan manajemen finansial bersama.'
-  },
-  2: {
-    name: 'Ratu',
-    remainder: 2,
-    title: 'Ratu (Jodoh Sakral & Dihormati)',
-    score: 98,
-    pillClass: 'bg-amber-100 text-amber-900',
-    bgClass: 'bg-amber-50/50 border-amber-200/80',
-    accentColor: 'text-amber-600',
-    icon: 'fa-solid fa-crown',
-    traditionalMeaning:
-      'Pasangan ini diibaratkan raja dan ratu; sangat disegani, dihormati oleh keluarga besar serta lingkungan masyarakat, dan dipandang berwibawa.',
-    modernWisdom:
-      'Kalian adalah pasangan panutan yang memancarkan aura positif. Tetaplah rendah hati, ramah, dan jadikan pernikahan kalian sebagai ladang kebaikan yang mengayomi sesama keluarga.',
-    keyTakeaway: 'Menjaga nama baik keluarga dan terus saling memuliakan pasangan.'
-  },
-  3: {
-    name: 'Jodoh',
-    remainder: 3,
-    title: 'Jodoh (Saling Melengkapi & Rukun Sejati)',
-    score: 99,
-    pillClass: 'bg-emerald-100 text-emerald-900',
-    bgClass: 'bg-emerald-50/50 border-emerald-200/80',
-    accentColor: 'text-emerald-600',
-    icon: 'fa-solid fa-rings-wedding',
-    traditionalMeaning:
-      'Pertemuan dua jiwa yang memang digariskan saling melengkapi. Kekurangan yang satu ditutup oleh kelebihan pasangannya secara harmonis.',
-    modernWisdom:
-      'Kalian memiliki kecocokan alami lahir dan batin. Rawatlah keindahan cinta ini dengan apresiasi harian, quality time, dan terus bersyukur atas kehadiran satu sama lain.',
-    keyTakeaway: 'Saling menerima ketidaksempurnaan dan merayakan cinta setiap hari.'
-  },
-  4: {
-    name: 'Topo',
-    remainder: 4,
-    title: 'Topo (Kerja Keras Membawa Kejayaan)',
-    score: 86,
-    pillClass: 'bg-blue-100 text-blue-900',
-    bgClass: 'bg-blue-50/50 border-blue-200/80',
-    accentColor: 'text-blue-600',
-    icon: 'fa-solid fa-mountain',
-    traditionalMeaning:
-      'Menghadapi proses perjuangan atau adaptasi di awal pernikahan, namun perlahan tapi pasti berbuah kemapanan, kemuliaan, dan kebahagiaan sejati.',
-    modernWisdom:
-      'Jadikan masa-masa adaptasi di awal pernikahan sebagai pembentuk ikatan batin yang tak tergoyahkan. Kalian adalah rekan tim sejati; setiap ikhtiar bersama akan membuahkan hasil manis.',
-    keyTakeaway: 'Kekompakan tim, saling mendukung karir, dan pantang menyerah.'
-  },
-  5: {
-    name: 'Tinari',
-    remainder: 5,
-    title: 'Tinari (Limpahan Rezeki & Keberuntungan)',
-    score: 96,
-    pillClass: 'bg-amber-100 text-amber-900',
-    bgClass: 'bg-amber-50/50 border-amber-200/80',
-    accentColor: 'text-amber-600',
-    icon: 'fa-solid fa-coins',
-    traditionalMeaning:
-      'Mendapat kemudahan dalam mencari sandang pangan dan rezeki, sering memperoleh keberuntungan tak terduga dalam membina rumah tangga.',
-    modernWisdom:
-      'Pernikahan kalian membawa pintu rezeki yang lapang. Imbangi kemudahan ini dengan gemar berbagi, bersedekah, dan saling menjaga rasa syukur agar berkah senantiasa berlipat ganda.',
-    keyTakeaway: 'Bersyukur, gemar berbagi, dan pengelolaan harta yang bijaksana.'
-  },
-  6: {
-    name: 'Padu',
-    remainder: 6,
-    title: 'Padu (Dinamis & Penuh Bumbu Cinta)',
-    score: 82,
-    pillClass: 'bg-orange-100 text-orange-900',
-    bgClass: 'bg-orange-50/50 border-orange-200/80',
-    accentColor: 'text-orange-600',
-    icon: 'fa-solid fa-bolt',
-    traditionalMeaning:
-      'Sering diwarnai perdebatan kecil seputar hal sepele, namun tidak sampai merusak ikatan cinta dan biasanya cepat baikan kembali.',
-    modernWisdom:
-      'Perbedaan selera atau gaya bicara justru menjadi bumbu yang menghidupkan suasana. Terapkan prinsip emas: jangan tidur sebelum berbaikan dan selesaikan perbedaan dengan pelukan hangat.',
-    keyTakeaway: 'Jangan membesar-besarkan hal kecil dan selalu utamakan pelukan damai.'
-  },
-  7: {
-    name: 'Sujanan',
-    remainder: 7,
-    title: 'Sujanan (Ujian Kesetiaan & Komitmen)',
-    score: 81,
-    pillClass: 'bg-purple-100 text-purple-900',
-    bgClass: 'bg-purple-50/50 border-purple-200/80',
-    accentColor: 'text-purple-600',
-    icon: 'fa-solid fa-eye',
-    traditionalMeaning:
-      'Mengisyaratkan pentingnya menjaga batas pergaulan dan waspada terhadap potensi rasa cemburu atau pihak ketiga yang menguji kesetiaan.',
-    modernWisdom:
-      'Jadikan ini sebagai motivasi untuk membangun transparansi total tanpa rahasia. Buat batasan yang sehat dengan dunia luar dan selalu prioritaskan perasaan pasangan di atas segalanya.',
-    keyTakeaway: 'Transparansi penuh, saling menjaga rasa percaya, dan apresiasi kesetiaan.'
-  },
-  8: {
-    name: 'Pesthi',
-    remainder: 8,
-    title: 'Pesthi (Ayem Tentrem Hingga Akhir Hayat)',
-    score: 99,
-    pillClass: 'bg-emerald-100 text-emerald-900',
-    bgClass: 'bg-emerald-50/50 border-emerald-200/80',
-    accentColor: 'text-emerald-600',
-    icon: 'fa-solid fa-dove',
-    traditionalMeaning:
-      'Simbol ketenteraman sejati. Rumah tangga rukun, damai, dan adem ayem hingga hari tua tanpa goncangan besar.',
-    modernWisdom:
-      'Ketenangan batin adalah anugerah terbesar dalam berumah tangga. Jaga keharmonisan ini dengan saling menemani, menghormati, dan merawat cinta hingga akhir hayat.',
-    keyTakeaway: 'Kedamaian hati, saling menghormati, dan kelembutan tutur kata.'
-  }
-}
-
-function calculateWetonFromDate(dateStr) {
-  if (!dateStr) return null
-  const [year, month, day] = dateStr.split('-').map(Number)
-  const targetDate = new Date(Date.UTC(year, month - 1, day, 12, 0, 0))
-
-  // Anchor: 1 Januari 2024 (Senin Pahing)
-  const anchorDate = new Date(Date.UTC(2024, 0, 1, 12, 0, 0))
-  const diffDays = Math.round((targetDate.getTime() - anchorDate.getTime()) / (1000 * 60 * 60 * 24))
-
-  // Day of week: 0 = Minggu, 1 = Senin, ...
-  const dayIndex = targetDate.getUTCDay()
-  const dino = DINO_DATA[dayIndex]
-
-  // Pasaran: 1 Jan 2024 was Pahing (index 1 of [Legi, Pahing, Pon, Wage, Kliwon])
-  const pasaranIndex = (((diffDays % 5) + 5) % 5 + 1) % 5
-  const pasaran = PASARAN_DATA[pasaranIndex]
-
-  const totalNeptu = dino.neptu + pasaran.neptu
-
-  const dateFormatted = new Intl.DateTimeFormat('id-ID', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric'
-  }).format(new Date(year, month - 1, day))
-
-  return {
-    dino,
-    pasaran,
-    wetonName: `${dino.name} ${pasaran.name}`,
-    neptu: totalNeptu,
-    dateFormatted
-  }
-}
 
 function fillWetonSample(gName, gDob, bName, bDob) {
   wetonForm.groomName = gName
@@ -1611,6 +1556,13 @@ function calculateWeton() {
       category
     }
 
+    analytics.trackAction('Calculator - Calculated', {
+      source: 'love_calculator',
+      calculator_type: 'weton',
+      weton_category: category.name,
+      score_bucket: `${Math.floor(category.score / 10) * 10}s`,
+    })
+
     nextTick(() => {
       const el = document.getElementById('weton-result-section')
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
@@ -1618,9 +1570,50 @@ function calculateWeton() {
   }, 500)
 }
 
+async function shareWetonCard() {
+  if (!wetonResult.value || isGeneratingCard.value) return
+  isGeneratingCard.value = true
+  cardShareStatus.weton = ''
+  try {
+    const r = wetonResult.value
+    const shareUrl = buildCalculatorShareUrl({ type: 'weton', channel: 'image_card' })
+    const card = await generateCalculatorShareCard({
+      type: 'weton',
+      coupleLabel: `${r.groomName} & ${r.brideName}`,
+      scoreText: `${r.category.name.toUpperCase()} · ${r.category.score}%`,
+      headline: r.category.title,
+      subLabel: `Total Neptu ${r.totalNeptu} (Dibagi 8 sisa ${r.category.remainder})`,
+      quote: r.category.modernWisdom,
+      details: [
+        { label: r.groomName, value: `${r.groom.wetonName} (${r.groom.neptu})` },
+        { label: r.brideName, value: `${r.bride.wetonName} (${r.bride.neptu})` },
+      ],
+    })
+    const outcome = await shareOrDownloadCalculatorCard({
+      ...card,
+      title: `Hasil Weton Jodoh ${r.groomName} & ${r.brideName}`,
+      text: `Hasil Weton Jodoh kami: ${r.category.name} (Total Neptu ${r.totalNeptu}). Cek weton pasanganmu di SatuUndangan:`,
+      url: shareUrl,
+    })
+    cardShareStatus.weton = outcome === 'shared' ? 'Kartu Dibagikan' : 'Kartu PNG Diunduh'
+    analytics.trackAction('Calculator - Shared', {
+      source: 'love_calculator',
+      calculator_type: 'weton',
+      share_channel: 'image_card',
+      weton_category: r.category.name,
+    })
+    setTimeout(() => {
+      cardShareStatus.weton = ''
+    }, 3000)
+  } finally {
+    isGeneratingCard.value = false
+  }
+}
+
 function shareWetonResultWA() {
   if (!wetonResult.value) return
   const r = wetonResult.value
+  const shareUrl = buildCalculatorShareUrl({ type: 'weton', channel: 'whatsapp' })
   const text = `Hasil Hitungan Weton Jodoh Primbon Jawa di SatuUndangan:
 - ${r.groomName}: ${r.groom.wetonName} (Neptu ${r.groom.neptu})
 - ${r.brideName}: ${r.bride.wetonName} (Neptu ${r.bride.neptu})
@@ -1631,13 +1624,20 @@ Makna & Nasihat:
 
 Di SatuUndangan bisa bikin & coba desain undangan pernikahan gratis dulu (bayar hanya saat sebar link).
 
-Cek weton pernikahanmu di: https://satuundangan.id/tools/love-calculator`
+Cek weton pernikahanmu di: ${shareUrl}`
+  analytics.trackAction('Calculator - Shared', {
+    source: 'love_calculator',
+    calculator_type: 'weton',
+    share_channel: 'whatsapp',
+    weton_category: r.category.name,
+  })
   window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank')
 }
 
 function copyWetonResult() {
   if (!wetonResult.value) return
   const r = wetonResult.value
+  const shareUrl = buildCalculatorShareUrl({ type: 'weton', channel: 'copy' })
   const text = `Hitungan Neptu & Weton Jodoh Jawa
 Pria: ${r.groomName} (${r.groom.wetonName}, Neptu ${r.groom.neptu})
 Wanita: ${r.brideName} (${r.bride.wetonName}, Neptu ${r.bride.neptu})
@@ -1646,7 +1646,7 @@ Kategori: ${r.category.title}
 Nasihat Bijak: "${r.category.modernWisdom}"
 
 Info: Bisa bikin & coba desain undangan digital berdua gratis dulu tanpa biaya di awal:
-https://satuundangan.id/tools/love-calculator`
+${shareUrl}`
 
   if (navigator.clipboard) {
     navigator.clipboard.writeText(text).then(() => {
@@ -1654,6 +1654,12 @@ https://satuundangan.id/tools/love-calculator`
       setTimeout(() => (copiedWeton.value = false), 2500)
     })
   }
+  analytics.trackAction('Calculator - Shared', {
+    source: 'love_calculator',
+    calculator_type: 'weton',
+    share_channel: 'copy',
+    weton_category: r.category.name,
+  })
 }
 
 function resetWetonForm() {
@@ -1722,6 +1728,13 @@ function calculateZodiac() {
         zodiacForm.name1,
         zodiacForm.name2
       )
+      if (zodiacResult.value) {
+        analytics.trackAction('Calculator - Calculated', {
+          source: 'love_calculator',
+          calculator_type: 'zodiac',
+          score_bucket: `${Math.floor(zodiacResult.value.score / 10) * 10}s`,
+        })
+      }
     } finally {
       isZodiacCalculating.value = false
       nextTick(() => {
@@ -1732,9 +1745,49 @@ function calculateZodiac() {
   }, 450)
 }
 
+async function shareZodiacCard() {
+  if (!zodiacResult.value || isGeneratingCard.value) return
+  isGeneratingCard.value = true
+  cardShareStatus.zodiac = ''
+  try {
+    const r = zodiacResult.value
+    const shareUrl = buildCalculatorShareUrl({ type: 'zodiac', channel: 'image_card' })
+    const card = await generateCalculatorShareCard({
+      type: 'zodiac',
+      coupleLabel: `${r.name1} & ${r.name2}`,
+      scoreText: `${r.score}%`,
+      headline: r.elementTitle,
+      subLabel: `${r.zodiac1.name} (${r.zodiac1.element}) + ${r.zodiac2.name} (${r.zodiac2.element})`,
+      quote: r.marriageAdvice,
+      details: [
+        { label: r.name1, value: `${r.zodiac1.name} · ${r.zodiac1.element}` },
+        { label: r.name2, value: `${r.zodiac2.name} · ${r.zodiac2.element}` },
+      ],
+    })
+    const outcome = await shareOrDownloadCalculatorCard({
+      ...card,
+      title: `Kompatibilitas Zodiak ${r.name1} & ${r.name2}`,
+      text: `Skor Zodiak kami ${r.score}% (${r.elementTitle}). Cek kecocokan zodiak pasanganmu di SatuUndangan:`,
+      url: shareUrl,
+    })
+    cardShareStatus.zodiac = outcome === 'shared' ? 'Kartu Dibagikan' : 'Kartu PNG Diunduh'
+    analytics.trackAction('Calculator - Shared', {
+      source: 'love_calculator',
+      calculator_type: 'zodiac',
+      share_channel: 'image_card',
+    })
+    setTimeout(() => {
+      cardShareStatus.zodiac = ''
+    }, 3000)
+  } finally {
+    isGeneratingCard.value = false
+  }
+}
+
 function shareZodiacResultWA() {
   if (!zodiacResult.value) return
   const r = zodiacResult.value
+  const shareUrl = buildCalculatorShareUrl({ type: 'zodiac', channel: 'whatsapp' })
   const text = `Ramalan Kompatibilitas Zodiak Cinta:
 ${r.name1} (${r.zodiac1.name} · Elemen ${r.zodiac1.element}) & ${r.name2} (${r.zodiac2.name} · Elemen ${r.zodiac2.element})
 Skor Kecocokan Bintang: ${r.score}% (${r.elementTitle})
@@ -1747,13 +1800,19 @@ Nasihat Menuju Pelaminan:
 
 Di SatuUndangan bisa coba desain undangan digital gratis dulu berdua (bayar hanya saat sebar link).
 
-Cek kecocokan zodiak & weton kalian di: https://satuundangan.id/tools/love-calculator`
+Cek kecocokan zodiak & weton kalian di: ${shareUrl}`
+  analytics.trackAction('Calculator - Shared', {
+    source: 'love_calculator',
+    calculator_type: 'zodiac',
+    share_channel: 'whatsapp',
+  })
   window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank')
 }
 
 function copyZodiacResult() {
   if (!zodiacResult.value) return
   const r = zodiacResult.value
+  const shareUrl = buildCalculatorShareUrl({ type: 'zodiac', channel: 'copy' })
   const text = `Hasil Kompatibilitas Zodiak Cinta
 Pasangan: ${r.name1} (${r.zodiac1.name}) & ${r.name2} (${r.zodiac2.name})
 Skor Kecocokan: ${r.score}% (${r.elementTitle})
@@ -1761,7 +1820,7 @@ Dinamika Hubungan: "${r.elementDynamic}"
 Nasihat Pelaminan: "${r.marriageAdvice}"
 
 Info: Bisa coba & bikin draf undangan pernikahan gratis sepuasnya di:
-https://satuundangan.id/tools/love-calculator`
+${shareUrl}`
 
   if (navigator.clipboard) {
     navigator.clipboard.writeText(text).then(() => {
@@ -1769,6 +1828,11 @@ https://satuundangan.id/tools/love-calculator`
       setTimeout(() => (copiedZodiac.value = false), 2500)
     })
   }
+  analytics.trackAction('Calculator - Shared', {
+    source: 'love_calculator',
+    calculator_type: 'zodiac',
+    share_channel: 'copy',
+  })
 }
 
 function resetZodiacForm() {

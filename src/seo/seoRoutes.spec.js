@@ -4,9 +4,12 @@ import {
   DEFAULT_OG_IMAGE,
   STATIC_ROUTE_SEO,
   shouldSkipSeo,
+  shouldNoIndex,
   normalizePath,
   resolveStaticSeo,
   blogSlugFrom,
+  demoSlugFrom,
+  resolveDemoSeo,
   backendOriginFor,
   seoFromArticle,
   escapeHtml,
@@ -94,21 +97,73 @@ describe('seoRoutes', () => {
     })
   })
 
-  describe('love calculator (SAT-152)', () => {
+  describe('love & weton calculators (SAT-152, SAT-156)', () => {
     it.each([
       '/tools/love-calculator',
       '/tools/love-calculator/',
       '/kalkulator-cinta',
-      '/kalkulator-weton',
       '/tools/kalkulator-cinta',
-      '/tools/kalkulator-weton',
     ])('canonicals %s to /tools/love-calculator', (path) => {
       const seo = resolveStaticSeo(path)
 
       expect(seo.canonical).toBe('https://www.satuundangan.id/tools/love-calculator')
       expect(seo.url).toBe(seo.canonical)
-      expect(seo.title).toContain('Weton Jodoh')
-      expect(seo.description).toContain('weton jodoh')
+      expect(seo.title).toContain('Kecocokan Cinta')
+    })
+
+    it.each(['/tools/kalkulator-weton', '/tools/kalkulator-weton/', '/kalkulator-weton'])(
+      'canonicals %s to dedicated /tools/kalkulator-weton (SAT-156)',
+      (path) => {
+        const seo = resolveStaticSeo(path)
+
+        expect(seo.canonical).toBe('https://www.satuundangan.id/tools/kalkulator-weton')
+        expect(seo.url).toBe(seo.canonical)
+        expect(seo.title).toContain('Weton Jodoh')
+        expect(seo.description).toContain('neptu')
+      },
+    )
+  })
+
+  describe('private noindex detection (SAT-160)', () => {
+    it('flags private routes and login-redirect URLs as noindex', () => {
+      expect(shouldNoIndex('/guests')).toBe(true)
+      expect(shouldNoIndex('/settings')).toBe(true)
+      expect(shouldNoIndex('/guestbook')).toBe(true)
+      expect(shouldNoIndex('/dashboard')).toBe(true)
+      expect(shouldNoIndex('/admin/payments')).toBe(true)
+      expect(shouldNoIndex('/', new URLSearchParams('login=true&redirect=%2Fdashboard'))).toBe(true)
+      expect(shouldNoIndex('/templates', new URLSearchParams('redirect=%2Fcreate'))).toBe(true)
+    })
+
+    it('keeps public pages indexable', () => {
+      expect(shouldNoIndex('/')).toBe(false)
+      expect(shouldNoIndex('/templates')).toBe(false)
+      expect(shouldNoIndex('/tools/kalkulator-weton')).toBe(false)
+      expect(shouldNoIndex('/demo/jawa-truntum')).toBe(false)
+      expect(shouldNoIndex('/romeo-juliet')).toBe(false)
+    })
+  })
+
+  describe('demo template metadata (SAT-163)', () => {
+    it('extracts slug and resolves unique title, description, ogImage, and canonical for /demo/:slug', () => {
+      expect(demoSlugFrom('/demo/jawa-truntum')).toBe('jawa-truntum')
+      expect(demoSlugFrom('/demo/naruto/')).toBe('naruto')
+      expect(demoSlugFrom('/demo')).toBeNull()
+
+      const jawa = resolveDemoSeo('/demo/jawa-truntum')
+      expect(jawa.title).toBe('Demo Undangan Digital Jawa Truntum - Satu Undangan')
+      expect(jawa.canonical).toBe('https://www.satuundangan.id/demo/jawa-truntum')
+      expect(jawa.ogImage).toBe('https://www.satuundangan.id/assets/templates/jawa-truntum.webp')
+      expect(jawa.description).toContain('Jawa Truntum')
+
+      const naruto = resolveDemoSeo('/demo/naruto')
+      expect(naruto.title).toBe('Demo Undangan Digital Naruto - Satu Undangan')
+      expect(naruto.canonical).toBe('https://www.satuundangan.id/demo/naruto')
+
+      const custom = resolveDemoSeo('/demo/tema-custom-baru')
+      expect(custom.title).toBe('Demo Undangan Digital Tema Custom Baru - Satu Undangan')
+      expect(custom.canonical).toBe('https://www.satuundangan.id/demo/tema-custom-baru')
+      expect(custom.ogImage).toBe(DEFAULT_OG_IMAGE)
     })
   })
 
