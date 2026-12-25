@@ -61,6 +61,7 @@ const isPreviewMode = ref(false)
 const isOwnerPreview = ref(false)
 const isInsideFrame = ref(false)
 const isDemoMode = ref(false)
+const demoBarDismissed = ref(false)
 const guestData = ref(null)
 const showTicketModal = ref(false)
 const ticketQrDataUrl = ref('')
@@ -80,6 +81,53 @@ provide(
   'showBranding',
   computed(() => !invitationData.value?.is_published || Boolean(invitationData.value?.show_branding))
 )
+
+const activeTemplateSlug = computed(() => {
+  return String(
+    invitationData.value?.template_slug ||
+      invitationData.value?.templateDesign?.slug ||
+      route.params?.templateSlug ||
+      '',
+  )
+    .trim()
+    .toLowerCase()
+})
+
+provide('templateSlug', activeTemplateSlug)
+provide(
+  'invitationPackage',
+  computed(() => invitationData.value?.package || 'basic'),
+)
+
+const demoDisplayName = computed(() => {
+  const fromData = invitationData.value?.templateDesign?.name || invitationData.value?.templateName
+  if (fromData) return fromData
+  const slug = activeTemplateSlug.value
+  if (!slug) return 'Desain Undangan'
+  return slug
+    .split('-')
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(' ')
+})
+
+const demoCreateRoute = computed(() => ({
+  path: '/create',
+  query: {
+    ...(activeTemplateSlug.value ? { template: activeTemplateSlug.value } : {}),
+    utm_source: 'demo_bar',
+    utm_medium: 'internal_cta',
+    utm_campaign: 'demo_to_studio',
+  },
+}))
+
+function trackDemoCta(ctaTarget) {
+  analytics.trackAction('Demo CTA - Clicked', {
+    source: 'demo_floating_bar',
+    cta_target: ctaTarget,
+    ...(activeTemplateSlug.value ? { recommended_template: activeTemplateSlug.value } : {}),
+  })
+}
 
 const isAnyPreview = computed(() => {
   return Boolean(
@@ -364,6 +412,7 @@ onMounted(async () => {
         musicChoice: normalizedMusic,
         audioStart: demoPreset.audioStart ?? demoData.audioStart ?? 0,
         audioEnd: demoPreset.audioEnd ?? demoData.audioEnd ?? 0,
+        is_published: true,
         show_branding: false,
         designConfig: null,
       }
@@ -1111,6 +1160,51 @@ function getLocalPreviewPayload(slug) {
                 Tutup
               </button>
             </div>
+          </div>
+        </div>
+      </Teleport>
+
+      <!-- Floating Conversion Bar exclusively on /demo/:templateSlug (SAT-118) -->
+      <Teleport to="body">
+        <div
+          v-if="isDemoMode && !isInsideFrame && !demoBarDismissed"
+          data-testid="demo-conversion-bar"
+          role="region"
+          aria-label="Aksi pratinjau desain"
+          class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[75] w-[calc(100%-1.5rem)] max-w-xl rounded-2xl bg-[#111315]/95 text-white border border-white/15 shadow-2xl px-3.5 py-2.5 sm:px-4 sm:py-3 flex items-center justify-between gap-2.5 backdrop-blur-md"
+        >
+          <div class="min-w-0 flex-1">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-300 leading-none">
+              Mode Demo
+            </p>
+            <p class="text-xs sm:text-sm font-bold text-white truncate mt-0.5">
+              {{ demoDisplayName }}
+            </p>
+          </div>
+
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <router-link
+              to="/templates"
+              @click="trackDemoCta('browse_templates')"
+              class="hidden sm:inline-flex items-center justify-center min-h-[44px] px-3 py-2 rounded-xl border border-white/20 hover:bg-white/10 text-white text-xs font-semibold transition-colors cursor-pointer"
+            >
+              Semua Tema
+            </router-link>
+            <router-link
+              :to="demoCreateRoute"
+              @click="trackDemoCta('create_template')"
+              class="inline-flex items-center justify-center min-h-[44px] px-3.5 sm:px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-colors whitespace-nowrap cursor-pointer"
+            >
+              Pakai Tema Ini Gratis
+            </router-link>
+            <button
+              type="button"
+              @click="demoBarDismissed = true"
+              aria-label="Tutup bar demo"
+              class="w-9 h-9 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+            >
+              <i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i>
+            </button>
           </div>
         </div>
       </Teleport>

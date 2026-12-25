@@ -440,6 +440,9 @@ function gaEventName(name) {
       'Calculator - Calculated': 'calculator_calculated',
       'Calculator CTA - Clicked': 'calculator_cta_clicked',
       'Calculator - Shared': 'calculator_shared',
+      'Watermark - Clicked': 'watermark_clicked',
+      'Demo CTA - Clicked': 'demo_cta_clicked',
+      'Studio - Cross Device Handoff': 'studio_cross_device_handoff',
       Logout: 'logout',
     }[name] ||
     String(name)
