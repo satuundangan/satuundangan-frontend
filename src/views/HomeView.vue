@@ -1,36 +1,41 @@
 <template>
-  <div class="bg-white text-[#111315] min-h-screen">
+  <div ref="homeRootRef" class="bg-white text-[#111315] min-h-screen">
     <Navbar @create-invitation="handleHeroCreate()" />
 
-    <!-- Hero Showcase Section -->
-    <HeroSection @create-invitation="handleHeroCreate" />
+    <main>
+      <!-- Hero Showcase Section -->
+      <HeroSection @create-invitation="handleHeroCreate" />
 
-    <!-- Mission Showcase Section (Expressive Typography + Inline Counters + Perimeter UI) -->
-    <MissionShowcaseSection />
+      <!-- Mission Showcase Section (Expressive Typography + Inline Counters + Perimeter UI) -->
+      <MissionShowcaseSection />
 
-    <!-- Asymmetric 3-Column Bento Grid Feature Showcase (#features anchor) -->
-    <ApproachBentoSection />
+      <!-- Asymmetric 3-Column Bento Grid Feature Showcase (#features anchor) -->
+      <ApproachBentoSection />
 
-    <!-- Metrics & Satisfaction Milestone Transition -->
-    <MetricsMilestoneSection />
+      <!-- Metrics & Satisfaction Milestone Transition -->
+      <MetricsMilestoneSection />
 
-    <!-- Template Catalog Section (#templates) -->
-    <section id="templates" class="bg-[#F7F8FA] py-16 sm:py-24 px-5 sm:px-6 border-t border-[#EAECEF] scroll-mt-20">
-      <div class="max-w-[1200px] mx-auto">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
-          <div>
-            <p class="text-xs font-medium text-[#2563EB] tracking-tight mb-3">
-              Katalog Template Pilihan
-            </p>
-            <h2
-              class="font-display font-medium text-[30px] sm:text-[42px] leading-[1.12] tracking-[-0.03em] text-[#111315]"
-            >
-              Pilih desain yang paling sesuai acaramu.
-            </h2>
-          </div>
+      <!-- Template Catalog Section (#templates) -->
+      <section
+        id="templates"
+        ref="catalogSectionRef"
+        class="bg-[#F7F8FA] py-16 sm:py-24 px-5 sm:px-6 border-t border-[#EAECEF] scroll-mt-20"
+      >
+        <div class="max-w-[1200px] mx-auto">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+            <div data-catalog-head>
+              <p class="text-xs font-medium text-[#2563EB] tracking-tight mb-3">
+                Katalog Template Pilihan
+              </p>
+              <h2
+                class="font-display font-medium text-[30px] sm:text-[42px] leading-[1.12] tracking-[-0.03em] text-[#111315]"
+              >
+                Pilih desain yang paling sesuai acaramu.
+              </h2>
+            </div>
 
-          <!-- Search Input -->
-          <div class="w-full lg:w-80">
+            <!-- Search Input -->
+            <div data-catalog-head class="w-full lg:w-80">
             <div class="relative flex items-center">
               <i
                 class="pi pi-search absolute left-4 text-[#8A909A] text-xs pointer-events-none"
@@ -179,10 +184,15 @@
         </div>
 
         <!-- Templates Grid (6 curated cards for calm homepage pacing) -->
-        <div v-else class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+        <div
+          v-else
+          ref="catalogGridRef"
+          class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"
+        >
           <div
             v-for="item in filteredTemplates.slice(0, 6)"
             :key="item.id"
+            data-catalog-card
             class="bg-white rounded-[24px] overflow-hidden border border-[#EAECEF] hover:border-[#D3D8E0] hover:-translate-y-1 transition-all duration-300 group flex flex-col shadow-[0_6px_20px_rgba(17,19,21,0.03)] hover:shadow-[0_18px_40px_-14px_rgba(17,19,21,0.1)]"
           >
             <!-- Clean Architectural Screen Frame -->
@@ -333,9 +343,13 @@
     </section>
 
     <!-- Transparent Pricing Section (#pricing) -->
-    <section id="pricing" class="bg-white py-16 sm:py-24 px-5 sm:px-6 border-t border-[#EAECEF] scroll-mt-20">
+    <section
+      id="pricing"
+      ref="pricingSectionRef"
+      class="bg-white py-16 sm:py-24 px-5 sm:px-6 border-t border-[#EAECEF] scroll-mt-20"
+    >
       <div class="max-w-[1200px] mx-auto">
-        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+        <div data-pricing-head class="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
           <p class="text-xs font-medium text-[#2563EB] tracking-tight mb-3">
             Paket &amp; Harga Transparan
           </p>
@@ -355,6 +369,8 @@
           <div
             v-for="plan in pricingPlans"
             :key="plan.id"
+            data-pricing-card
+            :data-pricing-highlighted="plan.highlighted ? 'true' : undefined"
             :class="[
               'rounded-[28px] p-7 sm:p-8 flex flex-col transition-all duration-200 relative',
               plan.highlighted
@@ -448,6 +464,7 @@
             <span
               v-for="method in ['QRIS', 'BCA', 'Mandiri', 'BNI', 'BRI', 'GoPay', 'OVO', 'ShopeePay']"
               :key="method"
+              data-payment-chip
               class="px-3.5 py-1.5 bg-[#F7F8FA] rounded-full border border-[#EAECEF] text-xs font-semibold text-[#111315]"
             >
               {{ method }}
@@ -523,8 +540,12 @@
     <FaqSection />
 
     <!-- Minimalist Custom Theme CTA Card -->
-    <section class="bg-white py-14 sm:py-20 px-5 sm:px-6 border-t border-[#EAECEF]">
+    <section
+      ref="customCtaSectionRef"
+      class="bg-white py-14 sm:py-20 px-5 sm:px-6 border-t border-[#EAECEF]"
+    >
       <div
+        data-custom-cta-card
         class="max-w-[1200px] mx-auto bg-[#111315] text-white rounded-[28px] sm:rounded-[36px] p-8 sm:p-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8"
       >
         <div class="max-w-xl">
@@ -545,26 +566,32 @@
         <a
           href="https://wa.me/6285121266550?text=Halo%20SatuUndangan%2C%20saya%20ingin%20request%20desain%20undangan%20custom"
           target="_blank"
-          class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-7 py-3.5 rounded-full text-sm font-medium transition-colors inline-flex items-center gap-2 shrink-0"
+          class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-7 py-3.5 rounded-full text-sm font-medium transition-colors inline-flex items-center gap-2 shrink-0 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
         >
           <i class="pi pi-whatsapp text-sm" aria-hidden="true"></i>
           <span>Diskusi via WhatsApp</span>
         </a>
       </div>
     </section>
+    </main>
 
     <Footer />
 
     <!-- Modal Pilih Template -->
-    <div
-      v-if="showModal"
-      class="fixed inset-0 z-50 bg-[#111315]/55 backdrop-blur-sm flex items-center justify-center md:p-6 overflow-hidden"
-      @click="showModal = false"
-    >
+    <Transition :css="false" @enter="modalEnter" @leave="modalLeave">
       <div
-        class="bg-white md:rounded-[28px] w-full max-w-6xl h-[100dvh] md:h-[85vh] md:max-h-[85vh] overflow-hidden shadow-2xl border border-[#EAECEF] flex flex-col md:flex-row relative"
-        @click.stop
+        v-if="showModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="template-modal-title"
+        class="fixed inset-0 z-50 bg-[#111315]/55 backdrop-blur-sm flex items-center justify-center md:p-6 overflow-hidden"
+        @click="showModal = false"
       >
+        <div
+          data-motion-modal-panel
+          class="bg-white md:rounded-[28px] w-full max-w-6xl h-[100dvh] md:h-[85vh] md:max-h-[85vh] overflow-hidden shadow-2xl border border-[#EAECEF] flex flex-col md:flex-row relative"
+          @click.stop
+        >
         <!-- Sidebar Filter (Desktop) -->
         <aside class="w-64 bg-[#F7F8FA] border-r border-[#EAECEF] p-6 hidden md:flex flex-col">
           <h3 class="font-display font-medium text-base text-[#111315] mb-6">Filter Desain</h3>
@@ -633,7 +660,10 @@
           >
             <div class="flex items-center justify-between">
               <div>
-                <h3 class="font-display text-lg sm:text-xl font-medium text-[#111315]">
+                <h3
+                  id="template-modal-title"
+                  class="font-display text-lg sm:text-xl font-medium text-[#111315]"
+                >
                   Pilih Template
                 </h3>
                 <p class="text-xs text-[#6B7280] hidden sm:block">
@@ -855,7 +885,8 @@
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </Transition>
 
     <!-- Mobile Sticky Conversion Bar -->
     <aside
@@ -909,11 +940,27 @@ import {
   MIN_GROUP_SIZE,
 } from '@/utils/templateFilters'
 import { resolveTemplateThumbnail } from '@/utils/templateRegistry'
+import {
+  ensureScrollTrigger,
+  createLandingMotion,
+  revealOnScroll,
+  batchRevealCards,
+  animateFilteredItems,
+  modalEnter,
+  modalLeave,
+} from '@/utils/landingMotion'
 
 const router = useRouter()
 const route = useRoute()
+const homeRootRef = ref(null)
+const catalogSectionRef = ref(null)
+const catalogGridRef = ref(null)
+const pricingSectionRef = ref(null)
+const customCtaSectionRef = ref(null)
 const showModal = ref(false)
 const selectedPlan = ref('premium')
+let cleanupHomeMotion = null
+let hasInitializedCatalog = false
 
 function handleHeroCreate(payload = null) {
   const hint = payload?.coupleHint?.trim()
@@ -1092,7 +1139,11 @@ async function loadTemplates() {
 }
 
 onMounted(async () => {
+  bindHomeMotion()
   await loadTemplates()
+  hasInitializedCatalog = true
+  await nextTick()
+  bindCatalogCards()
 
   try {
     const pkgData = await getPackages()
@@ -1119,11 +1170,91 @@ onMounted(async () => {
     console.error('Gagal ambil artikel blog:', e)
   }
 
+  await nextTick()
+  ensureScrollTrigger()?.refresh?.()
+
   window.addEventListener('scroll', checkScrollPosition, { passive: true })
+  window.addEventListener('keydown', handleEscapeModal)
 })
+
+function handleEscapeModal(event) {
+  if (event.key === 'Escape' && showModal.value) {
+    showModal.value = false
+  }
+}
+
+function bindHomeMotion() {
+  cleanupHomeMotion?.()
+  cleanupHomeMotion = createLandingMotion(homeRootRef.value, ({ gsap: g }) => {
+    if (catalogSectionRef.value) {
+      const cq = g.utils.selector(catalogSectionRef.value)
+      revealOnScroll(cq('[data-catalog-head]'), {
+        trigger: catalogSectionRef.value,
+        start: 'top 92%',
+        y: 26,
+        stagger: 0.1,
+        duration: 0.72,
+      })
+    }
+
+    if (pricingSectionRef.value) {
+      const pq = g.utils.selector(pricingSectionRef.value)
+      revealOnScroll(pq('[data-pricing-head]'), {
+        trigger: pricingSectionRef.value,
+        start: 'top 92%',
+        y: 26,
+        duration: 0.72,
+      })
+      revealOnScroll(pq('[data-pricing-card]'), {
+        trigger: pq('[data-pricing-card]')[0] || pricingSectionRef.value,
+        start: 'top 94%',
+        y: 42,
+        scale: 0.965,
+        stagger: 0.11,
+        duration: 0.8,
+      })
+      revealOnScroll(pq('[data-payment-chip]'), {
+        trigger: pq('[data-payment-chip]')[0] || pricingSectionRef.value,
+        start: 'top 95%',
+        y: 14,
+        scale: 0.94,
+        stagger: 0.035,
+        duration: 0.5,
+      })
+    }
+
+    if (customCtaSectionRef.value) {
+      const ctaCard = customCtaSectionRef.value.querySelector('[data-custom-cta-card]')
+      if (ctaCard) {
+        revealOnScroll(ctaCard, {
+          trigger: customCtaSectionRef.value,
+          start: 'top 92%',
+          y: 36,
+          scale: 0.965,
+          duration: 0.82,
+        })
+      }
+    }
+  })
+}
+
+let catalogBatchTriggers = []
+function bindCatalogCards() {
+  catalogBatchTriggers.forEach((st) => st?.kill?.())
+  catalogBatchTriggers = []
+  const cards = catalogGridRef.value?.querySelectorAll('[data-catalog-card]')
+  if (cards?.length) {
+    catalogBatchTriggers = batchRevealCards(cards, { start: 'top 96%', y: 34, stagger: 0.065 })
+  }
+}
 
 onUnmounted(() => {
   window.removeEventListener('scroll', checkScrollPosition)
+  window.removeEventListener('keydown', handleEscapeModal)
+  catalogBatchTriggers.forEach((st) => st?.kill?.())
+  catalogBatchTriggers = []
+  cleanupHomeMotion?.()
+  cleanupHomeMotion = null
 })
 
 const showMobileSticky = ref(false)
@@ -1243,6 +1374,15 @@ function resetAllFilters() {
   searchQuery.value = ''
   modalSearchQuery.value = ''
 }
+
+watch([selectedCategory, selectedTier, searchQuery], async () => {
+  if (!hasInitializedCatalog) return
+  await nextTick()
+  const cards = catalogGridRef.value?.querySelectorAll('[data-catalog-card]')
+  if (cards?.length) {
+    animateFilteredItems(cards, { y: 16, duration: 0.36, stagger: 0.045 })
+  }
+})
 
 watch([selectedCategory, selectedTier], ([gaya, paket]) => {
   const query = { ...route.query }

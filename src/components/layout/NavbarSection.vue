@@ -1,5 +1,6 @@
 <template>
   <nav
+    ref="navRef"
     :class="[
       'fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b',
       isScrolled
@@ -50,8 +51,10 @@
           <button
             @click="toolsDropdownOpen = !toolsDropdownOpen"
             type="button"
+            :aria-expanded="toolsDropdownOpen"
+            aria-haspopup="menu"
             :class="[
-              'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs lg:text-[13px] font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer',
+              'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs lg:text-[13px] font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2563EB] focus-visible:outline-offset-2',
               toolsDropdownOpen
                 ? 'bg-white text-[#111315] shadow-xs'
                 : 'text-[#6B7280] hover:text-[#111315] hover:bg-white',
@@ -199,12 +202,25 @@
 
       <!-- Mobile & Tablet Menu Button -->
       <button
+        type="button"
         @click="sidebarOpen = true"
-        class="lg:hidden w-10 h-10 rounded-full border border-[#EAECEF] bg-[#F7F8FA] text-[#111315] hover:border-[#111315] transition-colors flex items-center justify-center shrink-0 cursor-pointer"
+        :aria-expanded="sidebarOpen"
+        class="lg:hidden w-11 h-11 rounded-full border border-[#EAECEF] bg-[#F7F8FA] text-[#111315] hover:border-[#111315] transition-colors flex items-center justify-center shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2563EB] focus-visible:outline-offset-2"
         aria-label="Menu Navigasi"
       >
         <i class="pi pi-bars text-sm" aria-hidden="true"></i>
       </button>
+    </div>
+
+    <!-- Hairline GSAP Scroll Progress Bar -->
+    <div
+      class="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] overflow-hidden"
+      aria-hidden="true"
+    >
+      <div
+        ref="progressBarRef"
+        class="h-full w-full bg-gradient-to-r from-[#2563EB] via-[#60A5FA] to-[#EA724E] origin-left scale-x-0"
+      ></div>
     </div>
   </nav>
 
@@ -309,12 +325,16 @@ import Swal from 'sweetalert2'
 import { useToast } from 'vue-toastification'
 import { onClickOutside } from '@vueuse/core'
 import { useRoute, useRouter } from 'vue-router'
+import { createLandingMotion } from '@/utils/landingMotion'
 
+const navRef = ref(null)
+const progressBarRef = ref(null)
 const show = ref(false)
 const authMode = ref('login')
 const sidebarOpen = ref(false)
 const isScrolled = ref(false)
 const router = useRouter()
+let cleanupNavMotion = null
 
 watch(sidebarOpen, (val) => {
   if (val) {
@@ -435,22 +455,52 @@ const handleLogout = async () => {
 }
 
 const handleScroll = () => {
-   isScrolled.value = window.scrollY > 50
+  isScrolled.value = window.scrollY > 50
+}
+
+const handleKeydown = (event) => {
+  if (event.key === 'Escape') {
+    sidebarOpen.value = false
+    toolsDropdownOpen.value = false
+    dropdownOpen.value = false
+  }
 }
 
 onMounted(() => {
-   window.addEventListener('scroll', handleScroll)
+  window.addEventListener('scroll', handleScroll, { passive: true })
+  window.addEventListener('keydown', handleKeydown)
+
+  cleanupNavMotion = createLandingMotion(navRef.value, ({ gsap: g }) => {
+    if (!progressBarRef.value) return
+    g.fromTo(
+      progressBarRef.value,
+      { scaleX: 0 },
+      {
+        scaleX: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: document.documentElement,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.25,
+        },
+      },
+    )
+  })
 })
 
 onUnmounted(() => {
-   window.removeEventListener('scroll', handleScroll)
+  window.removeEventListener('scroll', handleScroll)
+  window.removeEventListener('keydown', handleKeydown)
+  cleanupNavMotion?.()
+  cleanupNavMotion = null
 })
 </script>
 
 <style scoped>
 .slide-fade-enter-active,
 .slide-fade-leave-active {
-  transition: all 0.3s ease;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
 }
 .slide-fade-enter-from,
 .slide-fade-leave-to {

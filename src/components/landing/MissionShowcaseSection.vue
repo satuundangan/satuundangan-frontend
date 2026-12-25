@@ -1,7 +1,6 @@
 <template>
-  <section class="bg-white py-10 sm:py-16 px-4 sm:px-6">
+  <section ref="sectionRef" class="bg-white py-10 sm:py-16 px-4 sm:px-6">
     <div
-      ref="elementRef"
       class="max-w-[1200px] mx-auto bg-[#F5F7FA] border border-[#EAECEF] rounded-[28px] sm:rounded-[40px] relative overflow-hidden py-16 sm:py-24 lg:py-28 px-5 sm:px-10"
     >
       <!-- Perimeter Floating Product UI Fragments (Desktop) -->
@@ -11,10 +10,8 @@
       >
         <!-- Top-Left: RSVP Realtime Counter Pill -->
         <div
-          :class="[
-            'arch-reveal absolute left-8 xl:left-12 top-10 bg-white border border-[#EAECEF] rounded-2xl px-4 py-3 shadow-[0_14px_34px_-12px_rgba(17,19,21,0.1)] -rotate-3',
-            isVisible ? 'translate-y-0 opacity-100' : '-translate-y-6 opacity-0',
-          ]"
+          data-mission-card="tl"
+          class="absolute left-8 xl:left-12 top-10 bg-white border border-[#EAECEF] rounded-2xl px-4 py-3 shadow-[0_14px_34px_-12px_rgba(17,19,21,0.1)] -rotate-3 will-change-transform"
         >
           <div class="flex items-center gap-2.5">
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
@@ -29,10 +26,8 @@
 
         <!-- Bottom-Left: Check-in Ticket -->
         <div
-          :class="[
-            'arch-reveal absolute left-10 xl:left-14 bottom-10 bg-white border border-[#EAECEF] rounded-2xl px-4 py-3 shadow-[0_14px_34px_-12px_rgba(17,19,21,0.1)] rotate-3',
-            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0',
-          ]"
+          data-mission-card="bl"
+          class="absolute left-10 xl:left-14 bottom-10 bg-white border border-[#EAECEF] rounded-2xl px-4 py-3 shadow-[0_14px_34px_-12px_rgba(17,19,21,0.1)] rotate-3 will-change-transform"
         >
           <div class="flex items-center gap-2.5">
             <div class="w-8 h-8 rounded-xl bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center">
@@ -47,10 +42,8 @@
 
         <!-- Top-Right: Share Link Card -->
         <div
-          :class="[
-            'arch-reveal absolute right-8 xl:right-12 top-12 bg-white border border-[#EAECEF] rounded-2xl px-4 py-3 shadow-[0_14px_34px_-12px_rgba(17,19,21,0.1)] rotate-3',
-            isVisible ? 'translate-y-0 opacity-100' : '-translate-y-6 opacity-0',
-          ]"
+          data-mission-card="tr"
+          class="absolute right-8 xl:right-12 top-12 bg-white border border-[#EAECEF] rounded-2xl px-4 py-3 shadow-[0_14px_34px_-12px_rgba(17,19,21,0.1)] rotate-3 will-change-transform"
         >
           <div class="flex items-center gap-2.5">
             <div class="w-8 h-8 rounded-full bg-[#111315] text-white flex items-center justify-center text-xs font-medium">
@@ -65,10 +58,8 @@
 
         <!-- Bottom-Right: Wedding Planner Budget Chip -->
         <div
-          :class="[
-            'arch-reveal absolute right-10 xl:right-16 bottom-12 bg-white border border-[#EAECEF] rounded-2xl px-4 py-3 shadow-[0_14px_34px_-12px_rgba(17,19,21,0.1)] -rotate-3',
-            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0',
-          ]"
+          data-mission-card="br"
+          class="absolute right-10 xl:right-16 bottom-12 bg-white border border-[#EAECEF] rounded-2xl px-4 py-3 shadow-[0_14px_34px_-12px_rgba(17,19,21,0.1)] -rotate-3 will-change-transform"
         >
           <div class="flex items-center gap-3">
             <div class="w-8 h-8 rounded-xl bg-orange-50 text-[#EA724E] flex items-center justify-center">
@@ -84,22 +75,17 @@
 
       <!-- Centerpiece Expressive Sentence with Inline Animated Tokens -->
       <div class="relative z-10 max-w-[760px] mx-auto text-center">
-        <p class="text-xs font-medium text-[#2563EB] tracking-tight mb-5">
+        <p data-mission-copy class="text-xs font-medium text-[#2563EB] tracking-tight mb-5">
           Kenapa SatuUndangan Hadir
         </p>
 
         <h2
+          data-mission-copy
           class="font-display font-medium text-[26px] sm:text-[40px] lg:text-[46px] leading-[1.24] tracking-[-0.03em] text-[#111315]"
         >
-          Misi kami membantu
+          Misi kami membantu pasangan merayakan
           <span
-            ref="counterRef"
-            class="inline-flex items-center px-3 sm:px-4 py-1 rounded-full bg-white border border-[#EAECEF] text-[#2563EB] font-semibold text-[21px] sm:text-[31px] lg:text-[36px] leading-none align-middle tabular-nums shadow-[0_6px_18px_rgba(17,19,21,0.06)] mx-1"
-          >
-            {{ coupleCount }}rb+
-          </span>
-          pasangan merayakan
-          <span
+            data-mission-token="heart"
             class="inline-flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-[#EA724E] text-white align-middle shadow-[0_8px_18px_rgba(234,114,78,0.28)] mx-1 -rotate-6"
             aria-hidden="true"
           >
@@ -107,6 +93,7 @@
           </span>
           momen indah lebih rapi lewat undangan
           <span
+            data-mission-token="photo"
             class="inline-block w-14 h-9 sm:w-20 sm:h-11 rounded-full overflow-hidden border-2 border-white shadow-[0_8px_18px_rgba(17,19,21,0.12)] align-middle mx-1"
           >
             <img
@@ -122,21 +109,30 @@
           digital modern.
         </h2>
 
-        <p class="mt-6 text-sm sm:text-[15px] text-[#6B7280] max-w-lg mx-auto leading-relaxed">
+        <p
+          data-mission-copy
+          class="mt-6 text-sm sm:text-[15px] text-[#6B7280] max-w-lg mx-auto leading-relaxed"
+        >
           Tidak perlu cetak mahal atau repot mendata balasan chat. Kelola daftar tamu, amplop
           QRIS, hingga susunan acara pernikahan dalam satu platform ringan.
         </p>
 
         <!-- Compact Mobile UI Chips Row -->
         <div class="mt-8 grid grid-cols-2 gap-2.5 lg:hidden text-left">
-          <div class="bg-white border border-[#EAECEF] rounded-2xl p-3 flex items-center gap-2.5">
+          <div
+            data-mission-mobile-chip
+            class="bg-white border border-[#EAECEF] rounded-2xl p-3 flex items-center gap-2.5"
+          >
             <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
             <div class="min-w-0">
               <p class="text-[10px] text-[#6B7280]">RSVP Real-time</p>
               <p class="text-xs font-semibold text-[#111315] tabular-nums truncate">284 / 310 Tamu</p>
             </div>
           </div>
-          <div class="bg-white border border-[#EAECEF] rounded-2xl p-3 flex items-center gap-2.5">
+          <div
+            data-mission-mobile-chip
+            class="bg-white border border-[#EAECEF] rounded-2xl p-3 flex items-center gap-2.5"
+          >
             <i class="pi pi-qrcode text-[#2563EB] text-xs shrink-0" aria-hidden="true"></i>
             <div class="min-w-0">
               <p class="text-[10px] text-[#6B7280]">Layar Sapa</p>
@@ -150,11 +146,72 @@
 </template>
 
 <script setup>
-import { useScrollReveal, useCountUp } from '@/composables/useScrollMotion'
+import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { createLandingMotion, revealOnScroll } from '@/utils/landingMotion'
 
-const { elementRef, isVisible } = useScrollReveal({ threshold: 0.15 })
-const { displayValue: coupleCount, triggerRef: counterRef } = useCountUp(5, {
-  start: 1,
-  duration: 950,
+const sectionRef = ref(null)
+let cleanupMotion = null
+
+onMounted(() => {
+  cleanupMotion = createLandingMotion(sectionRef.value, ({ gsap: g, root, isDesktop }) => {
+    const q = g.utils.selector(root)
+
+    revealOnScroll(q('[data-mission-copy]'), {
+      trigger: root,
+      start: 'top 92%',
+      y: 28,
+      stagger: 0.1,
+      duration: 0.8,
+      onEnterExtra: () => {
+        g.fromTo(
+          q('[data-mission-token="heart"]'),
+          { scale: 0.65, rotate: -20 },
+          { scale: 1, rotate: -6, duration: 0.72, delay: 0.18, ease: 'back.out(2)', clearProps: 'transform' },
+        )
+        g.fromTo(
+          q('[data-mission-token="photo"]'),
+          { scale: 0.72, rotate: 8 },
+          { scale: 1, rotate: 0, duration: 0.72, delay: 0.28, ease: 'back.out(1.7)', clearProps: 'transform' },
+        )
+      },
+    })
+
+    if (isDesktop) {
+      const cards = [
+        { sel: '[data-mission-card="tl"]', from: { x: -42, y: -26, rotate: -9 }, to: { x: 10, y: 18, rotate: -2 } },
+        { sel: '[data-mission-card="bl"]', from: { x: -46, y: 34, rotate: 9 }, to: { x: 12, y: -22, rotate: 2 } },
+        { sel: '[data-mission-card="tr"]', from: { x: 42, y: -26, rotate: 9 }, to: { x: -10, y: 20, rotate: 2 } },
+        { sel: '[data-mission-card="br"]', from: { x: 46, y: 34, rotate: -9 }, to: { x: -12, y: -20, rotate: -2 } },
+      ]
+
+      cards.forEach(({ sel, from, to }) => {
+        const el = root.querySelector(sel)
+        if (!el) return
+        g.fromTo(el, from, {
+          ...to,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: root,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.85,
+          },
+        })
+      })
+    } else {
+      revealOnScroll(q('[data-mission-mobile-chip]'), {
+        trigger: root,
+        start: 'top 86%',
+        y: 22,
+        stagger: 0.1,
+        duration: 0.62,
+      })
+    }
+  })
+})
+
+onBeforeUnmount(() => {
+  cleanupMotion?.()
+  cleanupMotion = null
 })
 </script>

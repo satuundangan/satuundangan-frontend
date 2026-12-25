@@ -96,11 +96,13 @@
 
     <div
       v-else-if="items.length > 0"
+      ref="gridRef"
       class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5"
     >
       <article
         v-for="item in items"
         :key="item.id"
+        data-catalog-tile
         @click="$emit('select', item)"
         class="bg-white rounded-3xl overflow-hidden border border-border-subtle hover:border-ink hover:shadow-[0_18px_40px_-12px_rgba(17,19,21,0.12)] hover:-translate-y-1 transition-all duration-300 cursor-pointer group flex flex-col"
       >
@@ -185,7 +187,14 @@
 </template>
 
 <script setup>
-defineProps({
+import { ref, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
+import {
+  batchRevealCards,
+  animateFilteredItems,
+  prefersReducedMotion,
+} from '@/utils/landingMotion'
+
+const props = defineProps({
   items: { type: Array, default: () => [] },
   categories: { type: Array, default: () => [] },
   category: { type: String, default: 'all' },
@@ -197,6 +206,56 @@ defineProps({
   resolveImageUrl: { type: Function, required: true },
 })
 defineEmits(['update:category', 'update:style', 'update:searchQuery', 'update:sort', 'select'])
+
+const gridRef = ref(null)
+let batchTriggers = []
+let hasInitialBatch = false
+
+function clearBatch() {
+  batchTriggers.forEach((st) => st?.kill?.())
+  batchTriggers = []
+}
+
+function bindInitialBatch() {
+  clearBatch()
+  if (prefersReducedMotion()) return
+  const tiles = gridRef.value?.querySelectorAll('[data-catalog-tile]')
+  if (tiles?.length) {
+    batchTriggers = batchRevealCards(tiles, { start: 'top 96%', y: 28, stagger: 0.05 })
+    hasInitialBatch = true
+  }
+}
+
+onMounted(async () => {
+  if (!props.loading && props.items.length) {
+    await nextTick()
+    bindInitialBatch()
+  }
+})
+
+watch(
+  () => props.loading,
+  async (isLoading) => {
+    if (!isLoading && props.items.length) {
+      await nextTick()
+      bindInitialBatch()
+    }
+  },
+)
+
+watch(
+  () => [props.category, props.style, props.sort, props.searchQuery],
+  async () => {
+    if (!hasInitialBatch || props.loading) return
+    await nextTick()
+    const tiles = gridRef.value?.querySelectorAll('[data-catalog-tile]')
+    if (tiles?.length) {
+      animateFilteredItems([...tiles].slice(0, 8), { y: 12, duration: 0.28, stagger: 0.025 })
+    }
+  },
+)
+
+onBeforeUnmount(clearBatch)
 
 const FALLBACK_PIXEL =
   'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII='

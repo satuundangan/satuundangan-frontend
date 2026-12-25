@@ -87,11 +87,11 @@ describe('Outcrowd Light Architectural Landing Remake', () => {
     expect(emitted[0][0]).toEqual({ coupleHint: 'Damar & Alya' })
   })
 
-  it('MissionShowcaseSection renders live counter and expressive architectural layout', () => {
+  it('MissionShowcaseSection renders expressive architectural layout without unverified claims', () => {
     const wrapper = mount(MissionShowcaseSection)
-    expect(wrapper.text()).toContain('Misi kami membantu')
-    expect(wrapper.text()).toContain('5rb+')
+    expect(wrapper.text()).toContain('Misi kami membantu pasangan merayakan')
     expect(wrapper.text()).toContain('RSVP Terkonfirmasi')
+    expect(wrapper.text()).not.toContain('5rb+')
   })
 
   it('ApproachBentoSection handles interactive chart, card deck swap, QR check-in, and module switches', async () => {
@@ -113,12 +113,12 @@ describe('Outcrowd Light Architectural Landing Remake', () => {
     expect(switches[0].attributes('aria-checked')).toBe('false')
   })
 
-  it('MetricsMilestoneSection displays KPIs and SVG radial gauge percentage', () => {
+  it('MetricsMilestoneSection displays verified platform speed and active duration metrics', () => {
     const wrapper = mount(MetricsMilestoneSection)
-    expect(wrapper.text()).toContain('Merayakan ribuan momen bahagiamu')
-    expect(wrapper.text()).toContain('98%')
+    expect(wrapper.text()).toContain('Merayakan momen bahagiamu')
     expect(wrapper.text()).toContain('<5 Menit')
     expect(wrapper.text()).toContain('365+1 Hari')
+    expect(wrapper.text()).not.toContain('98%')
   })
 
   it('EditorialBlogSection renders indexed 01 articles row with link', () => {
