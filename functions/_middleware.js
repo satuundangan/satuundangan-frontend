@@ -196,7 +196,6 @@ export async function onRequest(context) {
     }
     return addSecurityHeaders(asset)
   }
-  }
 
   if (shouldSkipSeo(url.pathname)) return addSecurityHeaders(await next())
 
