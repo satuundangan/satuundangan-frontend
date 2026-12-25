@@ -500,9 +500,14 @@ const formatPrice = (price) => {
 const goToCreate = (item) => {
   if (item) {
     localStorage.setItem('selectedTemplate', JSON.stringify(item))
-    localStorage.setItem('selectedPackage', item.isPremium ? 'premium' : 'free')
+    localStorage.setItem('selectedPackage', 'premium')
+    localStorage.removeItem('editInvitationId')
     localStorage.removeItem('selectedSections')
     localStorage.removeItem('finalPayload')
+  }
+  if (item?.slug) {
+    router.push({ path: '/create', query: { template: item.slug } })
+    return
   }
   router.push('/create')
 }

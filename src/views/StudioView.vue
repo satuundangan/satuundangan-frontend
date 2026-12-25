@@ -78,24 +78,47 @@
               <i class="fa-solid fa-circle-info text-[9px] text-slate-400 hidden sm:inline" aria-hidden="true"></i>
             </button>
 
-            <!-- Cross Device Info Popover -->
+            <!-- Cross Device Info Popover (ADM-094 + SAT-118) -->
             <div
               v-if="showCrossDeviceInfo"
-              class="absolute right-0 top-full mt-2 w-72 p-3 bg-white border border-slate-200 rounded-2xl shadow-xl z-50 text-left text-xs space-y-2 animate-scale-up"
+              class="fixed sm:absolute right-3 sm:right-0 top-14 sm:top-full sm:mt-2 w-[calc(100vw-1.5rem)] max-w-72 p-3.5 bg-white border border-slate-200 rounded-2xl shadow-xl z-50 text-left text-xs space-y-2.5 animate-scale-up"
             >
-              <div class="flex items-center justify-between pb-1 border-b border-border-subtle">
+              <div class="flex items-center justify-between pb-1.5 border-b border-border-subtle">
                 <span class="font-extrabold text-slate-800 text-[11px] flex items-center gap-1.5">
-                  <i class="fa-solid fa-laptop text-cobalt"></i> Info Penyimpanan Draf
+                  <i class="fa-solid fa-laptop text-cobalt" aria-hidden="true"></i> Lanjutkan Edit di Laptop
                 </span>
-                <button @click="showCrossDeviceInfo = false" class="text-slate-400 hover:text-slate-600">
-                  <i class="fa-solid fa-xmark text-xs"></i>
+                <button
+                  type="button"
+                  aria-label="Tutup info penyimpanan draf"
+                  @click="showCrossDeviceInfo = false"
+                  class="text-slate-500 hover:text-slate-700 w-7 h-7 flex items-center justify-center rounded-full hover:bg-slate-100 cursor-pointer"
+                >
+                  <i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i>
                 </button>
               </div>
-              <p class="text-[11px] text-slate-500 leading-relaxed">
-                Draf formulir Anda tersimpan otomatis di peramban ini. Untuk melanjutkan di perangkat lain, klik <b>Simpan</b> dan masuk ke akun Anda.
+              <p class="text-[11px] text-slate-600 leading-relaxed">
+                Draf formulir tersimpan otomatis di peramban ini. Lebih nyaman edit di layar besar? Kirim link Studio ke laptop atau klik <b>Simpan</b> agar draf tersinkron ke akunmu.
               </p>
-              <div class="pt-1 text-[10px] text-emerald-600 font-semibold flex items-center gap-1">
-                <i class="fa-solid fa-shield-check"></i> Draf lokal aman meskipun halaman dimuat ulang.
+              <div class="grid grid-cols-2 gap-2 pt-0.5">
+                <button
+                  type="button"
+                  @click="copyDesktopStudioLink"
+                  class="min-h-[38px] px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 font-bold text-[11px] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                >
+                  <i class="fa-regular fa-copy text-cobalt text-[11px]" aria-hidden="true"></i>
+                  <span>Salin Link</span>
+                </button>
+                <button
+                  type="button"
+                  @click="sendStudioLinkToWhatsApp"
+                  class="min-h-[38px] px-2.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-[11px] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                >
+                  <i class="fa-brands fa-whatsapp text-xs" aria-hidden="true"></i>
+                  <span>Kirim ke WA</span>
+                </button>
+              </div>
+              <div class="pt-1 text-[10px] text-emerald-700 font-semibold flex items-center gap-1">
+                <i class="fa-solid fa-shield-check" aria-hidden="true"></i> Draf lokal dan foto aman saat halaman dimuat ulang.
               </div>
             </div>
           </div>
@@ -143,16 +166,25 @@
         <div class="flex-1 flex overflow-hidden">
           <!-- Sidebar Sub-Nav -->
           <nav data-tour="studio-tabs" class="w-[74px] sm:w-[82px] bg-white border-r border-border-subtle flex flex-col items-center py-5 gap-2.5 shrink-0">
-          <button v-for="tab in tabOptions" :key="tab.id" 
+          <button v-for="tab in tabOptions" :key="tab.id"
+                  type="button"
                   @click="activeTab = tab.id"
                   :class="[
-                    'w-16 py-2 rounded-2xl flex flex-col items-center justify-center gap-1.5 px-1 transition-all cursor-pointer',
+                    'relative w-16 py-2 rounded-2xl flex flex-col items-center justify-center gap-1.5 px-1 transition-all cursor-pointer',
                     activeTab === tab.id 
                       ? 'bg-cobalt text-white shadow-sm shadow-cobalt/20' 
                       : 'text-ink-muted hover:text-cobalt hover:bg-surface'
                   ]"
                   :title="tab.label">
-            <i :class="['fa-solid', tab.icon, 'text-base sm:text-lg']"></i>
+            <span
+              v-if="tabErrorCounts[tab.id]"
+              data-testid="tab-error-badge"
+              class="absolute -top-1 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold flex items-center justify-center leading-none shadow-xs"
+              :aria-label="`${tabErrorCounts[tab.id]} data wajib belum lengkap di tab ${tab.label}`"
+            >
+              {{ tabErrorCounts[tab.id] }}
+            </span>
+            <i :class="['fa-solid', tab.icon, 'text-base sm:text-lg']" aria-hidden="true"></i>
             <span class="text-[9px] font-bold leading-tight text-center tracking-normal">{{ tab.shortLabel }}</span>
           </button>
         </nav>
@@ -1332,8 +1364,14 @@
   </div> <!-- Closes Main Workspace Div -->
 
     <!-- Floating Preview Trigger Button for Mobile devices (< md; tablet uses header Pratinjau btn) -->
-    <button @click="showMobilePreview = true" class="md:hidden fixed bottom-6 right-6 z-40 w-12 h-12 bg-cobalt text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-105 transition-all" aria-label="Buka Pratinjau Mobile">
-       <i class="fa-solid fa-eye text-base"></i>
+    <button
+      type="button"
+      @click="showMobilePreview = true"
+      class="md:hidden fixed bottom-5 right-4 z-40 min-h-[44px] px-4 py-2.5 bg-cobalt hover:bg-cobalt-dark text-white rounded-full shadow-xl flex items-center justify-center gap-2 text-xs font-bold transition-all cursor-pointer"
+      aria-label="Buka Pratinjau Undangan"
+    >
+      <i class="fa-solid fa-eye text-sm" aria-hidden="true"></i>
+      <span>Pratinjau</span>
     </button>
 
     <!-- Fullscreen Mobile & Tablet Preview Sheet (< xl) -->
@@ -1463,8 +1501,14 @@
        </div>
     </Transition>
 
-    <AuthModal v-if="showLogin" :show="showLogin" :authMode="authMode" @close="cancelLogin"
-      @update:authMode="authMode = $event" />
+    <AuthModal
+      v-if="showLogin"
+      :show="showLogin"
+      :authMode="authMode"
+      :contextNotice="studioAuthContextNotice"
+      @close="cancelLogin"
+      @update:authMode="authMode = $event"
+    />
   </div>
 </template>
 
@@ -1504,6 +1548,7 @@ import { useToast } from 'vue-toastification'
 import { useAuthStore } from '@/stores/auth'
 import BrandLogo from '@/components/landing/BrandLogo.vue'
 import { analytics } from '@/api/analytics'
+import { DRAFT_MEDIA_KEYS, saveDraftMedia, loadDraftMedia, clearDraftMedia } from '@/utils/draftMediaStore'
 import { uploadFileApi } from '@/api/file'
 import { getInvitationById, createInvitation, updateInvitation, checkSubdomainAvailability } from '@/api/invitation'
 import { getTemplateDesignBySlug } from '@/api/templateDesign'
@@ -1570,9 +1615,79 @@ const filteredAudioList = computed(() => {
   return list
 })
 const showLogin = ref(false)
-const authMode = ref('login')
+const authMode = ref('register')
+const studioAuthContextNotice =
+  'Draf undangan dan foto yang sudah kamu isi aman tersimpan. Daftar gratis dalam 10 detik untuk menyimpan permanen dan lanjut ke pratinjau penuh.'
 const auth = useAuthStore()
 const isAuthenticated = computed(() => !!auth.token || !!auth.isAuthenticated)
+
+// Cross-tab validation mapping (SAT-118)
+const FIELD_TO_TAB = {
+  title: 'mempelai',
+  brideName: 'mempelai',
+  bridePhoto: 'mempelai',
+  groomName: 'mempelai',
+  groomPhoto: 'mempelai',
+  isSingleEvent: 'acara',
+  dateTime: 'acara',
+  map: 'acara',
+  akadDateTime: 'acara',
+  akadMap: 'acara',
+  resepsiDateTime: 'acara',
+  resepsiMap: 'acara',
+  photoCouple: 'media',
+}
+
+const TAB_LABELS = {
+  features: 'Komponen',
+  mempelai: 'Mempelai',
+  acara: 'Acara',
+  media: 'Media',
+  ekstra: 'Ekstra',
+}
+
+const tabErrorCounts = computed(() => {
+  const counts = { features: 0, mempelai: 0, acara: 0, media: 0, ekstra: 0 }
+  for (const [field, msg] of Object.entries(validationErrors.value || {})) {
+    if (!msg) continue
+    const tab = FIELD_TO_TAB[field]
+    if (tab && counts[tab] !== undefined) counts[tab]++
+  }
+  return counts
+})
+
+const getStudioShareUrl = () => {
+  const slug = selectedTemplate.value?.slug || route.query?.template || ''
+  const base = 'https://www.satuundangan.id/create'
+  return slug ? `${base}?template=${encodeURIComponent(slug)}` : base
+}
+
+const copyDesktopStudioLink = async () => {
+  const url = getStudioShareUrl()
+  analytics.trackAction('Studio - Cross Device Handoff', {
+    method: 'copy_link',
+    template_id: getSelectedTemplateDesignId() || undefined,
+  })
+  try {
+    if (navigator.clipboard) {
+      await navigator.clipboard.writeText(url)
+      toast.success('Link Studio tersalin! Buka di laptop untuk lanjut mengedit.')
+      return
+    }
+  } catch {}
+  toast.info(`Buka link ini di laptop: ${url}`)
+}
+
+const sendStudioLinkToWhatsApp = () => {
+  const url = getStudioShareUrl()
+  analytics.trackAction('Studio - Cross Device Handoff', {
+    method: 'whatsapp',
+    template_id: getSelectedTemplateDesignId() || undefined,
+  })
+  const tplName = selectedTemplate.value?.name || 'Undangan Digital'
+  const text = `Lanjut edit desain ${tplName} di laptop:\n${url}`
+  window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank')
+}
 
 // Draft status & recovery states (ADM-094)
 const showCrossDeviceInfo = ref(false)
@@ -1600,7 +1715,24 @@ const applyDraftRecovery = (showToast = true) => {
   }
 
   if (!pendingDraftRecovery.value) return
+
+  // SAT-118: Preserve non-empty in-memory media fields so cleanForDraft's stripped nulls
+  // never wipe freshly uploaded/cropped photos right after inline register/login.
+  const preservedMedia = {}
+  for (const key of DRAFT_MEDIA_KEYS) {
+    if (formData.value[key]) {
+      preservedMedia[key] = formData.value[key]
+    }
+  }
+
   deepMerge(formData.value, pendingDraftRecovery.value.formData)
+
+  for (const [key, val] of Object.entries(preservedMedia)) {
+    if (!formData.value[key]) {
+      formData.value[key] = val
+    }
+  }
+
   if (pendingDraftRecovery.value.sections) {
     Object.keys(pendingDraftRecovery.value.sections).forEach((k) => {
       sections.value[k] = pendingDraftRecovery.value.sections[k]
@@ -2290,6 +2422,8 @@ const saveDraft = (data) => {
     if (!route.params?.id) {
       localStorage.setItem('selectedSections', JSON.stringify(Object.keys(sections.value).filter(k => sections.value[k])))
     }
+    // Persist large cropped photos/files in IndexedDB so Google OAuth full redirects never lose media (SAT-118)
+    saveDraftMedia(draftKey, data)
     lastSavedTime.value = new Date()
   } catch (e) {
     console.warn('Gagal menyimpan draf ke localStorage:', e)
@@ -2299,7 +2433,11 @@ const saveDraft = (data) => {
 
 const clearDraft = () => {
   localStorage.removeItem('invitation_form_draft')
-  if (route.params.id) localStorage.removeItem(`invitation_draft_${route.params.id}`)
+  clearDraftMedia('invitation_form_draft')
+  if (route.params.id) {
+    localStorage.removeItem(`invitation_draft_${route.params.id}`)
+    clearDraftMedia(`invitation_draft_${route.params.id}`)
+  }
   localStorage.removeItem('selectedSections')
   localStorage.removeItem('nova_draft')
 }
@@ -2488,10 +2626,22 @@ onMounted(async () => {
                 minute: '2-digit',
               })
               // Jika ada draft tersimpan (< 24 jam) saat membuka /create baru, pulihkan draf secara otomatis ke formData
+              const hadFreshHeroPrefill = Boolean(
+                formData.value.title && (formData.value.groomName || formData.value.brideName) && !draft?.formData?.title
+              )
               if (localStorage.getItem('pending_save_after_login') === 'true') {
                  applyDraftRecovery(false)
-              } else {
+              } else if (!hadFreshHeroPrefill) {
                  applyDraftRecovery(true)
+              }
+              // Restore cropped photos/blobs saved in IndexedDB across Google OAuth redirect (SAT-118)
+              const restoredMedia = await loadDraftMedia('invitation_form_draft')
+              if (restoredMedia) {
+                 for (const [k, v] of Object.entries(restoredMedia)) {
+                    if (v && !formData.value[k]) {
+                       formData.value[k] = v
+                    }
+                 }
               }
               const explicitPlan = String(route.query.plan || '').trim().toLowerCase()
               if (['basic', 'premium', 'eksklusif'].includes(explicitPlan)) {
@@ -2828,14 +2978,38 @@ function validateForm() {
    }
 
    if (!isValid) {
-     const firstField = Object.keys(validationErrors.value)[0] || 'unknown'
+     const errorFields = Object.keys(validationErrors.value)
+     const firstField = errorFields[0] || 'unknown'
+     const targetTab = FIELD_TO_TAB[firstField]
+     const targetTabLabel = targetTab ? TAB_LABELS[targetTab] : ''
+     const errorCount = errorFields.length
+
      analytics.trackAction('Studio - Validation Failed', {
        tab: activeTab.value,
        field: firstField,
-       count: Object.keys(validationErrors.value).length,
+       count: errorCount,
        template_id: getSelectedTemplateDesignId() || undefined,
      })
-     toast.warning("Mohon lengkapi data yang wajib diisi terlebih dahulu")
+
+     // SAT-118: Automatically switch to the tab with the first missing field and scroll it into view
+     if (targetTab && activeTab.value !== targetTab) {
+       activeTab.value = targetTab
+     }
+     nextTick(() => {
+       const fieldEl =
+         document.querySelector(`[data-field="${firstField}"]`) ||
+         document.querySelector(`#${firstField}`)
+       if (fieldEl && typeof fieldEl.scrollIntoView === 'function') {
+         fieldEl.scrollIntoView({ behavior: 'smooth', block: 'center' })
+       }
+     })
+
+     const tabCount = targetTab ? tabErrorCounts.value[targetTab] : errorCount
+     toast.warning(
+       targetTabLabel
+         ? `Masih ada ${errorCount} data wajib belum lengkap (${tabCount} di tab ${targetTabLabel}).`
+         : 'Mohon lengkapi data yang wajib diisi terlebih dahulu'
+     )
    }
    return isValid
 }
@@ -3240,9 +3414,10 @@ async function saveAndPreview() {
         tab: activeTab.value,
         template_id: getSelectedTemplateDesignId() || undefined,
       })
-      toast.warning("Silakan masuk atau daftar terlebih dahulu untuk menyimpan undangan.")
       localStorage.setItem('pending_save_after_login', 'true')
       saveDraft(formData.value)
+      await saveDraftMedia(route.params?.id ? `invitation_draft_${route.params.id}` : 'invitation_form_draft', formData.value)
+      authMode.value = 'register'
       showLogin.value = true
       return
    }
