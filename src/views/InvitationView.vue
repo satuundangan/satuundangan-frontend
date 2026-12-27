@@ -7,6 +7,7 @@ import {
   getCustomSubdomain,
 } from '@/api/invitation'
 import { getTemplateDesignBySlug } from '@/api/templateDesign'
+import { ORIGINAL_SLUG_ALIASES, ORIGINAL_TEMPLATE_OVERRIDES } from '@/utils/originalTemplateOverrides'
 import GuestTriviaAndSongDock from '@/components/invitation/GuestTriviaAndSongDock.vue'
 import { analytics } from '@/api/analytics'
 import { featuresFor } from '@/config/packageFeatures'
@@ -100,9 +101,13 @@ provide(
 )
 
 const demoDisplayName = computed(() => {
+  const slug = activeTemplateSlug.value
+  const canonicalSlug = slug ? ORIGINAL_SLUG_ALIASES[slug] || slug : ''
+  if (canonicalSlug && ORIGINAL_TEMPLATE_OVERRIDES[canonicalSlug]?.name) {
+    return ORIGINAL_TEMPLATE_OVERRIDES[canonicalSlug].name
+  }
   const fromData = invitationData.value?.templateDesign?.name || invitationData.value?.templateName
   if (fromData) return fromData
-  const slug = activeTemplateSlug.value
   if (!slug) return 'Desain Undangan'
   return slug
     .split('-')
@@ -305,7 +310,8 @@ onMounted(async () => {
         import('@/api/templateDemoPresets'),
       ])
       // Handle Demo Mode — render immediately with local demo data to eliminate waiting latency
-      const templateSlug = route.params.templateSlug
+      const rawTemplateSlug = String(route.params.templateSlug || '').trim().toLowerCase()
+      const templateSlug = ORIGINAL_SLUG_ALIASES[rawTemplateSlug] || rawTemplateSlug
       const demoPreset = getDemoPreset(templateSlug)
 
       const defaultDemoMusic = {
