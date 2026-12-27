@@ -60,6 +60,7 @@ const SAFE_KEYS = new Set([
   'calculator_type',
   'cta_target',
   'recommended_template',
+  'theme_slug',
   'share_channel',
   'score_bucket',
   'weton_category',
@@ -126,8 +127,21 @@ export function analyticsRouteContext(route = {}) {
   }
 }
 
+const BOT_USER_AGENT_RE =
+  /(?:googlebot|adsbot|mediapartners-google|apis-google|google-inspectiontool|googleother|bingbot|bingpreview|slurp|duckduckbot|baiduspider|yandexbot|sogou|exabot|facebot|facebookexternalhit|meta-externalagent|whatsapp|telegrambot|twitterbot|linkedinbot|discordbot|slackbot|pinterestbot|bytespider|tiktokspider|petalbot|applebot|ahrefsbot|semrushbot|mj12bot|dotbot|rogerbot|screaming\s*frog|dataforseo|gptbot|oai-searchbot|chatgpt-user|claudebot|anthropic-ai|perplexitybot|ccbot|headlesschrome|phantomjs|slimerjs|playwright|puppeteer|selenium|cypress|chrome-lighthouse|lighthouse|pagespeed|gtmetrix|pingdom|uptimerobot|statuscake|datadog|newrelic|\bbot\b|\bcrawler\b|\bspider\b|^curl\/|^wget\/|python-requests|go-http-client|node-fetch|undici|axios\/)/i
+
+/** Detect search crawlers, social link previewers, and headless automation (SAT-117). */
+export function isAutomatedBotClient(nav = typeof navigator !== 'undefined' ? navigator : null) {
+  if (!nav) return false
+  if (import.meta.env.VITE_ANALYTICS_ALLOW_WEBDRIVER !== 'true' && Boolean(nav.webdriver)) {
+    return true
+  }
+  const ua = String(nav.userAgent || '')
+  return Boolean(ua && BOT_USER_AGENT_RE.test(ua))
+}
+
 function canTrack(context = current) {
-  if (adminIdentity || !environmentEnabled()) return false
+  if (adminIdentity || !environmentEnabled() || isAutomatedBotClient()) return false
   const area = context?.site_area || classifyAnalyticsRoute({ path: window.location.pathname })
   return area !== 'admin' && area !== 'test'
 }
@@ -442,6 +456,7 @@ function gaEventName(name) {
       'Calculator - Shared': 'calculator_shared',
       'Watermark - Clicked': 'watermark_clicked',
       'Demo CTA - Clicked': 'demo_cta_clicked',
+      'Blog CTA - Clicked': 'blog_cta_clicked',
       'Studio - Cross Device Handoff': 'studio_cross_device_handoff',
       Logout: 'logout',
     }[name] ||

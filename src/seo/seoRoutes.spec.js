@@ -157,8 +157,13 @@ describe('seoRoutes', () => {
       expect(jawa.description).toContain('Jawa Truntum')
 
       const naruto = resolveDemoSeo('/demo/naruto')
-      expect(naruto.title).toBe('Demo Undangan Digital Naruto - Satu Undangan')
+      expect(naruto.title).toBe('Demo Undangan Digital Desa Daun Senja - Satu Undangan')
       expect(naruto.canonical).toBe('https://www.satuundangan.id/demo/naruto')
+
+      const desaAlias = resolveDemoSeo('/demo/desa-daun-senja')
+      expect(desaAlias.title).toBe('Demo Undangan Digital Desa Daun Senja - Satu Undangan')
+      expect(desaAlias.canonical).toBe('https://www.satuundangan.id/demo/desa-daun-senja')
+      expect(desaAlias.ogImage).toBe('https://www.satuundangan.id/assets/templates/naruto.webp')
 
       const custom = resolveDemoSeo('/demo/tema-custom-baru')
       expect(custom.title).toBe('Demo Undangan Digital Tema Custom Baru - Satu Undangan')

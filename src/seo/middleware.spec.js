@@ -196,11 +196,11 @@ describe('middleware: SAT-148 prerender strip, SAT-160 noindex, SAT-163 /demo/:s
     expect(html).not.toContain('Prerendered Home')
   })
 
-  it('injects unique title, description, and canonical on /demo/:slug (SAT-163)', async () => {
+  it('injects unique title, description, and canonical on /demo/:slug (SAT-163, SAT-146)', async () => {
     const { status, html } = await visit('/demo/naruto', { shell: PRERENDERED_SHELL })
 
     expect(status).toBe(200)
-    expect(html).toContain('<title>Demo Undangan Digital Naruto - Satu Undangan</title>')
+    expect(html).toContain('<title>Demo Undangan Digital Desa Daun Senja - Satu Undangan</title>')
     expect(html).toContain('href="https://www.satuundangan.id/demo/naruto"')
     expect(html).not.toContain('Prerendered Home')
   })

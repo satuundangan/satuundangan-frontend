@@ -55,19 +55,19 @@
           <div class="wanted-corner bottom-2 left-2">✦</div>
           <div class="wanted-corner bottom-2 right-2">✦</div>
 
-          <h1 class="font-pirate text-4xl md:text-5xl text-[#3a2312] tracking-[0.15em] leading-none mt-1">WANTED</h1>
+          <h1 class="font-pirate text-3xl md:text-4xl text-[#3a2312] tracking-[0.12em] leading-none mt-1">BOARDING PASS</h1>
           <div class="flex items-center justify-center gap-2 my-2">
             <span class="h-[2px] w-8 bg-[#7a4a1e]"></span>
-            <span class="font-wanted text-[10px] tracking-[0.35em] text-[#7a4a1e] uppercase">Dead or Alive</span>
+            <span class="font-wanted text-[10px] tracking-[0.28em] text-[#7a4a1e] uppercase">Pelayaran Seumur Hidup</span>
             <span class="h-[2px] w-8 bg-[#7a4a1e]"></span>
           </div>
 
-          <!-- Portrait mugshot area -->
+          <!-- Portrait emblem area -->
           <div class="relative mx-auto mt-3 mb-2 w-32 h-32 border-4 border-[#6b3f18] bg-[#efe0bb] overflow-hidden shadow-inner flex items-center justify-center">
-            <img :src="assets.strawHat" alt="topi jerami" class="w-24 h-auto mix-blend-multiply" />
+            <img :src="assets.strawHat" alt="kompas pelayaran" class="w-24 h-24 object-contain" />
           </div>
 
-          <p class="font-wanted text-[9px] tracking-[0.3em] text-[#7a4a1e] uppercase">Sang Buronan</p>
+          <p class="font-wanted text-[9px] tracking-[0.3em] text-[#7a4a1e] uppercase">Mempelai Berlayar</p>
           <h2
             data-op-couple
             class="font-pirate text-[26px] leading-[1.05] text-[#3a2312] px-1 break-words hyphens-auto mb-2"
@@ -84,7 +84,7 @@
           </div>
 
           <button @click="openInvitation" class="pirate-btn w-full py-2.5 text-lg font-pirate tracking-widest animate-pulse-soft mt-2">
-            ⚓ BUKA UNDANGAN
+            <i class="fa-solid fa-anchor mr-1.5" aria-hidden="true"></i> BUKA UNDANGAN
           </button>
         </div>
       </div>
@@ -106,7 +106,7 @@
           <div v-observe class="relative">
             <p class="font-wanted text-[11px] tracking-[0.4em] text-[#f9c74f] uppercase mb-4">{{ data.heroLabel || 'The Wedding Of' }}</p>
 
-            <img :src="assets.sunny" alt="kapal bajak laut" class="w-64 md:w-80 mx-auto drop-shadow-[0_18px_25px_rgba(0,0,0,0.45)] animate-sail" />
+            <img :src="assets.sunny" alt="bahtera pelayaran" class="w-64 md:w-80 mx-auto drop-shadow-[0_18px_25px_rgba(0,0,0,0.45)] animate-sail" />
 
             <div class="ocean-plaque mt-2 px-6 py-6 max-w-xl mx-auto">
               <h2 class="font-wanted text-[10px] tracking-[0.35em] text-[#7a4a1e] uppercase mb-2">Dengan penuh syukur, kami akan menikah</h2>
@@ -116,11 +116,11 @@
                 {{ data.brideName?.split(' ')[0] || 'Sari' }}
               </h1>
               <div class="flex items-center justify-center gap-3 my-4">
-                <span class="text-[#b5171e] text-xl">☠</span>
+                <i class="fa-solid fa-compass text-[#b5171e] text-lg" aria-hidden="true"></i>
                 <span class="h-[2px] flex-1 max-w-[80px] bg-[#7a4a1e]"></span>
                 <span class="font-wanted text-sm text-[#5a3a1c] tracking-widest">{{ formatDate(data.akadLocation?.dateTime || data.resepsiLocation?.dateTime) }}</span>
                 <span class="h-[2px] flex-1 max-w-[80px] bg-[#7a4a1e]"></span>
-                <span class="text-[#b5171e] text-xl">☠</span>
+                <i class="fa-solid fa-compass text-[#b5171e] text-lg" aria-hidden="true"></i>
               </div>
               <p class="text-sm text-[#5a3a1c] italic">"Dua hati menyatu menuju satu tujuan: kebahagiaan seumur hidup."</p>
             </div>
@@ -152,7 +152,7 @@
           </div>
         </section>
 
-        <!-- COUPLE — Wanted Posters -->
+        <!-- COUPLE: Boarding Pass Cards -->
         <section id="couple" v-if="isSectionEnabled('couple')" class="space-y-8">
           <div class="text-center" v-observe>
             <h2 class="font-pirate text-3xl md:text-4xl text-[#f9c74f] drop-shadow-[0_2px_0_#0b2c48]">Kedua Mempelai</h2>
@@ -160,13 +160,13 @@
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <!-- Groom poster -->
+            <!-- Groom card -->
             <div class="wanted-poster p-5 pb-6 text-center" v-observe>
-              <h3 class="font-pirate text-3xl text-[#3a2312] tracking-widest">WANTED</h3>
-              <p class="font-wanted text-[9px] tracking-[0.3em] text-[#7a4a1e] uppercase mb-3">Dead or Alive</p>
+              <h3 class="font-pirate text-2xl text-[#3a2312] tracking-widest">NAHKODA</h3>
+              <p class="font-wanted text-[9px] tracking-[0.28em] text-[#7a4a1e] uppercase mb-3">Pelayaran Seumur Hidup</p>
               <div class="mx-auto mb-4 w-40 h-44 border-4 border-[#6b3f18] bg-[#efe0bb] overflow-hidden flex items-center justify-center">
                 <img v-if="data.groomPhotoUrl" :src="data.groomPhotoUrl" class="w-full h-full object-cover sepia-[.25]" />
-                <span v-else class="text-6xl">🏴‍☠️</span>
+                <i v-else class="fa-solid fa-compass text-5xl text-[#7a4a1e]" aria-hidden="true"></i>
               </div>
               <h3 class="font-pirate text-3xl text-[#b5171e] mb-1">{{ data.groomName || 'Rian Pratama' }}</h3>
               <p class="text-sm text-[#5a3a1c] mb-4">Putra dari {{ data.parents?.groomParents || 'Bapak Mahendra & Ibu Ratna' }}</p>
@@ -177,13 +177,13 @@
               </div>
             </div>
 
-            <!-- Bride poster -->
+            <!-- Bride card -->
             <div class="wanted-poster p-5 pb-6 text-center" v-observe>
-              <h3 class="font-pirate text-3xl text-[#3a2312] tracking-widest">WANTED</h3>
-              <p class="font-wanted text-[9px] tracking-[0.3em] text-[#7a4a1e] uppercase mb-3">Dead or Alive</p>
+              <h3 class="font-pirate text-2xl text-[#3a2312] tracking-widest">PELAUT</h3>
+              <p class="font-wanted text-[9px] tracking-[0.28em] text-[#7a4a1e] uppercase mb-3">Pelayaran Seumur Hidup</p>
               <div class="mx-auto mb-4 w-40 h-44 border-4 border-[#6b3f18] bg-[#efe0bb] overflow-hidden flex items-center justify-center">
                 <img v-if="data.bridePhotoUrl" :src="data.bridePhotoUrl" class="w-full h-full object-cover sepia-[.25]" />
-                <span v-else class="text-6xl">🌊</span>
+                <i v-else class="fa-solid fa-anchor text-5xl text-[#1e3a8a]" aria-hidden="true"></i>
               </div>
               <h3 class="font-pirate text-3xl text-[#b5171e] mb-1">{{ data.brideName || 'Sari Dewi' }}</h3>
               <p class="text-sm text-[#5a3a1c] mb-4">Putri dari {{ data.parents?.brideParents || 'Bapak Gunawan & Ibu Sulastri' }}</p>
@@ -254,7 +254,7 @@
             <!-- Resepsi -->
             <div class="parchment-card p-6" v-observe>
               <div class="flex items-center gap-3 mb-5">
-                <span class="text-4xl">🏴‍☠️</span>
+                <i class="fa-solid fa-compass text-3xl text-[#b5171e]" aria-hidden="true"></i>
                 <div>
                   <h3 class="font-pirate text-2xl text-[#b5171e]">Resepsi</h3>
                   <p class="font-wanted text-[9px] text-[#7a4a1e] uppercase tracking-[0.3em]">Jamuan Resepsi</p>
@@ -401,14 +401,14 @@
                 <div v-if="msg.totalGuests > 1" class="text-[10px] text-[#7a4a1e] mt-1 font-wanted uppercase tracking-widest">{{ msg.totalGuests }} orang</div>
               </div>
 
-              <div v-if="guestMessages.length === 0" class="text-center py-10 text-[#7a4a1e] font-wanted uppercase tracking-widest">— Belum ada transmisi —</div>
+              <div v-if="guestMessages.length === 0" class="text-center py-10 text-[#7a4a1e] font-wanted uppercase tracking-widest">Belum ada pesan</div>
             </div>
           </div>
         </section>
 
         <!-- FOOTER -->
         <footer class="text-center py-16 relative" v-observe>
-          <img :src="assets.sunny" alt="kapal bajak laut" class="w-40 mx-auto opacity-90 animate-sail" />
+          <img :src="assets.sunny" alt="bahtera pelayaran" class="w-40 mx-auto opacity-90 animate-sail" />
           <div class="ocean-plaque max-w-md mx-auto mt-4 px-6 py-6">
             <p class="font-pirate text-2xl text-[#b5171e] mb-2">Terima Kasih!</p>
             <p class="text-sm text-[#5a3a1c] uppercase tracking-[0.2em] font-wanted">
@@ -448,8 +448,8 @@ const isOpened = ref(false)
 const isPreviewMode = computed(() => props.data?.id === 'live-preview' || props.data?.id === 0)
 
 const assets = {
-  sunny: '/assets/images/one-piece/thousand-sunny.png',
-  strawHat: '/assets/images/one-piece/straw-hat.jpeg',
+  sunny: '/assets/images/original/bahtera-klasik.svg',
+  strawHat: '/assets/images/original/kompas-pelayaran.svg',
 }
 
 const data = ref(props.data || {})
@@ -490,12 +490,12 @@ const seaCanvas = ref(null)
 
 const navItems = computed(() => {
   const items = [
-    { id: 'home', label: 'Deck', icon: 'fa-solid fa-anchor' },
-    { id: 'couple', label: 'Crew', icon: 'fa-solid fa-skull-crossbones' },
-    { id: 'story', label: 'Log', icon: 'fa-solid fa-book' },
-    { id: 'event', label: 'Island', icon: 'fa-solid fa-map-location-dot' },
-    { id: 'gallery', label: 'Album', icon: 'fa-solid fa-images' },
-    { id: 'gift', label: 'Chest', icon: 'fa-solid fa-sack-dollar' },
+    { id: 'home', label: 'Beranda', icon: 'fa-solid fa-anchor' },
+    { id: 'couple', label: 'Mempelai', icon: 'fa-solid fa-compass' },
+    { id: 'story', label: 'Kisah', icon: 'fa-solid fa-book' },
+    { id: 'event', label: 'Acara', icon: 'fa-solid fa-map-location-dot' },
+    { id: 'gallery', label: 'Galeri', icon: 'fa-solid fa-images' },
+    { id: 'gift', label: 'Hadiah', icon: 'fa-solid fa-gift' },
     { id: 'rsvp', label: 'RSVP', icon: 'fa-solid fa-envelope' },
   ]
   return items.filter((item) => {
@@ -546,6 +546,7 @@ function initParticleEngine() {
   const canvas = seaCanvas.value
   if (!canvas) return
   const ctx = canvas.getContext('2d')
+  if (!ctx) return
   const resize = () => {
     canvas.width = window.innerWidth
     canvas.height = window.innerHeight
@@ -599,7 +600,7 @@ function initScrollSpy() {
 }
 
 function getMusicUrl(choice) {
-  if (!choice) return '/audio/one-piece-luffy.mp3'
+  if (!choice) return '/audio/wedding-acoustic-morning.mp3'
   if (choice.startsWith('yt:')) return choice
   if (choice.includes('/') || choice.includes('http')) return choice
   return `/audio/${choice}`

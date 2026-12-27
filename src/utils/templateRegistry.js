@@ -1,3 +1,5 @@
+import { ORIGINAL_SLUG_ALIASES } from './originalTemplateOverrides.js'
+
 const templateModules = import.meta.glob('../templates/*.vue')
 
 export const FALLBACK_TEMPLATE_KEY = 'dark-elegant'
@@ -27,13 +29,15 @@ export function normalizeTemplateKey(value) {
 
 export function resolveTemplateKey(slug, componentKey, registry = templateLoaders) {
   const bySlug = normalizeTemplateKey(slug)
-  if (bySlug && registry[bySlug]) return bySlug
+  const aliasedSlug = bySlug ? ORIGINAL_SLUG_ALIASES[bySlug] || bySlug : ''
+  if (aliasedSlug && registry[aliasedSlug]) return aliasedSlug
   const byComponent = normalizeTemplateKey(componentKey)
-  if (byComponent && registry[byComponent]) return byComponent
+  const aliasedComponent = byComponent ? ORIGINAL_SLUG_ALIASES[byComponent] || byComponent : ''
+  if (aliasedComponent && registry[aliasedComponent]) return aliasedComponent
   return FALLBACK_TEMPLATE_KEY
 }
 
-const THUMB_VERSION = 'v=20261207a'
+const THUMB_VERSION = 'v=20261227a'
 
 const LOCAL_TEMPLATE_THUMBNAILS = {
   'azure-shores': `/assets/templates/azure-shores.webp?${THUMB_VERSION}`,
@@ -76,7 +80,8 @@ const LOCAL_TEMPLATE_THUMBNAILS = {
 
 export function resolveTemplateThumbnail(template) {
   if (!template) return ''
-  const slug = normalizeTemplateKey(template.slug)
+  const rawSlug = normalizeTemplateKey(template.slug)
+  const slug = ORIGINAL_SLUG_ALIASES[rawSlug] || rawSlug
 
   // Prioritize crisp local screenshots captured from latest live demo templates
   if (slug && LOCAL_TEMPLATE_THUMBNAILS[slug]) {

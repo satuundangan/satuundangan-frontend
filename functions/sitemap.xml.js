@@ -1,151 +1,53 @@
-// Proxies /sitemap.xml to the backend's dynamic sitemap (undangan-online-api-nestjs's
-// GET /sitemap.xml). `satuundangan-frontend/public/sitemap.xml` was deleted alongside this file so
-// the old stale static asset can never shadow this route again.
+// Proxies /sitemap.xml to the backend's dynamic sitemap and ensures every static
+// tool & programmatic SEO theme route from `THEME_SEO_DATA` is always present (SAT-156, SAT-162).
 import { backendOriginFor } from '../src/seo/seoRoutes.js'
+import { THEME_SEO_DATA } from '../src/utils/themeSeoData.js'
 
-const FALLBACK_SITEMAP = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://www.satuundangan.id/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://www.satuundangan.id/blog</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.satuundangan.id/templates</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.satuundangan.id/tools/love-calculator</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.satuundangan.id/tools/kalkulator-weton</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.satuundangan.id/wedding-planner</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.satuundangan.id/create</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.satuundangan.id/tentang-kami</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.satuundangan.id/tema/undangan-digital-adat-jawa</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.satuundangan.id/tema/undangan-digital-adat-sunda</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.satuundangan.id/tema/undangan-digital-adat-minang</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.satuundangan.id/tema/undangan-digital-adat-palembang</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.satuundangan.id/tema/undangan-digital-adat-betawi</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.satuundangan.id/tema/undangan-digital-adat-bali</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.satuundangan.id/tema/undangan-digital-adat-batak</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.satuundangan.id/tema/undangan-digital-islami</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.satuundangan.id/tema/undangan-digital-modern-minimalis</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.satuundangan.id/tema/undangan-digital-quiet-luxury</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.satuundangan.id/tema/undangan-digital-adat-bugis</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.satuundangan.id/tema/undangan-digital-adat-dayak</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.satuundangan.id/tema/undangan-digital-anime-wibu</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.satuundangan.id/tema/undangan-digital-rustic-floral</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.satuundangan.id/terms</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://www.satuundangan.id/privacy</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-</urlset>`
+const BASE_STATIC_URLS = [
+  { loc: 'https://www.satuundangan.id/', changefreq: 'weekly', priority: '1.0' },
+  { loc: 'https://www.satuundangan.id/blog', changefreq: 'daily', priority: '0.8' },
+  { loc: 'https://www.satuundangan.id/templates', changefreq: 'weekly', priority: '0.8' },
+  { loc: 'https://www.satuundangan.id/tools/love-calculator', changefreq: 'weekly', priority: '0.9' },
+  { loc: 'https://www.satuundangan.id/tools/kalkulator-weton', changefreq: 'weekly', priority: '0.9' },
+  { loc: 'https://www.satuundangan.id/wedding-planner', changefreq: 'weekly', priority: '0.9' },
+  { loc: 'https://www.satuundangan.id/create', changefreq: 'monthly', priority: '0.7' },
+  { loc: 'https://www.satuundangan.id/tentang-kami', changefreq: 'monthly', priority: '0.5' },
+  { loc: 'https://www.satuundangan.id/terms', changefreq: 'yearly', priority: '0.3' },
+  { loc: 'https://www.satuundangan.id/privacy', changefreq: 'yearly', priority: '0.3' },
+]
+
+const THEME_URLS = Object.keys(THEME_SEO_DATA).map((slug) => ({
+  loc: `https://www.satuundangan.id/tema/${slug}`,
+  changefreq: 'weekly',
+  priority: '0.8',
+}))
+
+const REQUIRED_URLS = [
+  { loc: 'https://www.satuundangan.id/tools/love-calculator', changefreq: 'weekly', priority: '0.9' },
+  { loc: 'https://www.satuundangan.id/tools/kalkulator-weton', changefreq: 'weekly', priority: '0.9' },
+  ...THEME_URLS,
+]
+
+function urlBlock(entry) {
+  return `  <url>\n    <loc>${entry.loc}</loc>\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>\n  </url>`
+}
+
+const FALLBACK_SITEMAP = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[
+  ...BASE_STATIC_URLS,
+  ...THEME_URLS,
+]
+  .map(urlBlock)
+  .join('\n')}\n</urlset>`
 
 const RESPONSE_HEADERS = {
   'content-type': 'application/xml; charset=utf-8',
   'cache-control': 'public, max-age=3600',
 }
 
-const REQUIRED_STATIC_URLS = [
-  { loc: 'https://www.satuundangan.id/tools/love-calculator', changefreq: 'weekly', priority: '0.9' },
-  { loc: 'https://www.satuundangan.id/tools/kalkulator-weton', changefreq: 'weekly', priority: '0.9' },
-]
-
 function ensureRequiredUrls(xml) {
-  const missing = REQUIRED_STATIC_URLS.filter((entry) => !xml.includes(`<loc>${entry.loc}</loc>`))
+  const missing = REQUIRED_URLS.filter((entry) => !xml.includes(`<loc>${entry.loc}</loc>`))
   if (!missing.length || !xml.includes('</urlset>')) return xml
-  const blocks = missing
-    .map(
-      (entry) =>
-        `  <url>\n    <loc>${entry.loc}</loc>\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>\n  </url>`,
-    )
-    .join('\n')
+  const blocks = missing.map(urlBlock).join('\n')
   return xml.replace('</urlset>', `${blocks}\n</urlset>`)
 }
 

@@ -311,7 +311,7 @@ onMounted(async () => {
       const defaultDemoMusic = {
         // Anime & Pop Culture
         'demon-slayer': 'wedding-instrumental-garden.mp3',
-        'one-piece': 'one-piece-luffy.mp3',
+        'one-piece': 'wedding-acoustic-morning.mp3',
         'naruto': 'wedding-instrumental-garden.mp3',
         'kimi-no-na-wa': 'wedding-romantic-aisle.mp3',
         'pixel-quest': 'gaming-8bit-chiptune.mp3',
