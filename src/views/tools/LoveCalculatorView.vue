@@ -1314,6 +1314,21 @@
             </div>
           </div>
         </div>
+        <div class="pt-4 border-t border-stone-200 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-700">
+            Koleksi Tema Undangan Adat &amp; Populer
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <router-link
+              v-for="item in themeHubLinks"
+              :key="item.to"
+              :to="item.to"
+              class="inline-flex items-center min-h-[44px] px-4 py-2 rounded-xl border border-stone-300 bg-white hover:bg-stone-100 text-slate-900 text-xs font-bold transition-colors cursor-pointer"
+            >
+              {{ item.label }}
+            </router-link>
+          </div>
+        </div>
       </section>
     </main>
 
@@ -1344,6 +1359,15 @@ import {
 } from '@/utils/calculatorCardGenerator'
 
 // --- Tabs State ---
+const themeHubLinks = [
+  { label: 'Adat Jawa', to: '/tema/undangan-digital-adat-jawa' },
+  { label: 'Adat Sunda', to: '/tema/undangan-digital-adat-sunda' },
+  { label: 'Adat Minang', to: '/tema/undangan-digital-adat-minang' },
+  { label: 'Islami & Syari', to: '/tema/undangan-digital-islami' },
+  { label: 'Adat Bali', to: '/tema/undangan-digital-adat-bali' },
+  { label: 'Game Pixel Retro', to: '/tema/undangan-digital-game-pixel-retro' },
+]
+
 const activeTab = ref('name') // 'name' | 'weton' | 'zodiac'
 const isGeneratingCard = ref(false)
 const cardShareStatus = reactive({ name: '', weton: '', zodiac: '' })

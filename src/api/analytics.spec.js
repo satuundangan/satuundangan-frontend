@@ -183,4 +183,46 @@ describe('canonical analytics measurement', () => {
     })
     expect(JSON.stringify(provider.track.mock.calls)).not.toContain('kalkulator+weton+jodoh')
   })
+
+  it('suppresses crawlers, social previewers, headless browsers, and webdriver (SAT-117)', async () => {
+    const { analytics, isAutomatedBotClient } = await import('./analytics.js')
+
+    expect(
+      isAutomatedBotClient({
+        userAgent: 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
+        webdriver: false,
+      }),
+    ).toBe(true)
+    expect(isAutomatedBotClient({ userAgent: 'facebookexternalhit/1.1', webdriver: false })).toBe(true)
+    expect(isAutomatedBotClient({ userAgent: 'WhatsApp/2.23.20.0 A', webdriver: false })).toBe(true)
+    expect(isAutomatedBotClient({ userAgent: 'Mozilla/5.0 AhrefsBot/7.0', webdriver: false })).toBe(true)
+    expect(isAutomatedBotClient({ userAgent: 'Mozilla/5.0 HeadlessChrome/120.0', webdriver: false })).toBe(true)
+    expect(
+      isAutomatedBotClient({
+        userAgent:
+          'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/130.0.0.0 Mobile Safari/537.36',
+        webdriver: true,
+      }),
+    ).toBe(true)
+    expect(
+      isAutomatedBotClient({
+        userAgent:
+          'Mozilla/5.0 (Linux; Android 14; SM-A546E) AppleWebKit/537.36 Chrome/130.0.0.0 Mobile Safari/537.36',
+        webdriver: false,
+      }),
+    ).toBe(false)
+
+    const origUa = navigator.userAgent
+    Object.defineProperty(navigator, 'userAgent', {
+      value: 'Mozilla/5.0 (compatible; Googlebot/2.1)',
+      configurable: true,
+    })
+    analytics.trackNavigation(route('/templates', 'Templates'), route('/', 'home'))
+    analytics.trackAction('Template - Previewed', { recommended_template: 'jawa-truntum' })
+    await flushPromises()
+    expect(provider.track).not.toHaveBeenCalled()
+    expect(window.gtag).not.toHaveBeenCalled()
+
+    Object.defineProperty(navigator, 'userAgent', { value: origUa, configurable: true })
+  })
 })

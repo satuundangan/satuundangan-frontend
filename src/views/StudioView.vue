@@ -1602,6 +1602,23 @@ const musicCategories = computed(() => {
 
 const filteredAudioList = computed(() => {
   let list = audioList.value || []
+  const savedMusic = String(formData.value?.music || '').trim()
+  if (
+    route.params.id &&
+    savedMusic &&
+    savedMusic !== 'custom' &&
+    !list.some((a) => String(a.url || '').trim() === savedMusic)
+  ) {
+    list = [
+      {
+        id: 'saved-current-track',
+        title: 'Musik Tersimpan Undangan Ini',
+        category: 'tersimpan',
+        url: savedMusic,
+      },
+      ...list,
+    ]
+  }
   if (musicCategoryFilter.value !== 'all') {
     list = list.filter(a => (a.category || '').toLowerCase() === musicCategoryFilter.value.toLowerCase())
   }

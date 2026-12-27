@@ -1,4 +1,5 @@
 import { apiFetch } from './client'
+import { applyOriginalTemplateOverrides } from '../utils/originalTemplateOverrides.js'
 
 function withParams(path, params = {}) {
   const searchParams = new URLSearchParams()
@@ -16,12 +17,16 @@ export const createTemplateDesign = (data) =>
     body: JSON.stringify(data),
   })
 
-export const getTemplateDesigns = (params) =>
-  params ? apiFetch(withParams('/template-design', params)) : apiFetch('/template-design')
+export const getTemplateDesigns = async (params) => {
+  const res = await (params ? apiFetch(withParams('/template-design', params)) : apiFetch('/template-design'))
+  return applyOriginalTemplateOverrides(res)
+}
 
-export const getTemplateDesignById = (id) => apiFetch(`/template-design/${id}`)
+export const getTemplateDesignById = async (id) =>
+  applyOriginalTemplateOverrides(await apiFetch(`/template-design/${id}`))
 
-export const getTemplateDesignBySlug = (slug) => apiFetch(`/template-design/slug/${slug}`)
+export const getTemplateDesignBySlug = async (slug) =>
+  applyOriginalTemplateOverrides(await apiFetch(`/template-design/slug/${slug}`))
 
 export const updateTemplateDesign = (id, data) =>
   apiFetch(`/template-design/${id}`, {

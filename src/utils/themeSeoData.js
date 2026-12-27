@@ -8,9 +8,9 @@ export const THEME_SEO_DATA = {
     slug: 'undangan-digital-adat-jawa',
     name: 'Adat Jawa',
     badge: 'Tradisi Adiluhung Keraton',
-    metaTitle: 'Undangan Digital Adat Jawa Modern, Elegan & Sakral | SatuUndangan',
+    metaTitle: 'Undangan Digital Adat Jawa Truntum Elegan & Gamelan | SatuUndangan',
     metaDescription:
-      'Pilihan template undangan digital pernikahan adat Jawa mewah dengan ornamen batik Truntum, gending gamelan sakral, serta panduan prosesi Siraman, Midodareni & Panggih lengkap.',
+      'Buat undangan digital pernikahan adat Jawa motif batik Truntum dengan gamelan klasik, redaksi Serat Ulem, RSVP WhatsApp, dan amplop digital QRIS. Coba edit gratis.',
     h1: 'Undangan Digital Pernikahan Adat Jawa yang Sakral & Elegan',
     heroSubtitle:
       'Satukan kesakralan pakem leluhur Keraton Jawa dengan kemudahan era digital. Dilengkapi ornamen batik bermakna, latar musik gending gamelan syahdu, buku tamu QR code, dan konfirmasi RSVP WhatsApp instan.',
@@ -109,6 +109,28 @@ Rawuh saha donga pangestu panjenengan dados bingahing manah kawulo sakulowarga. 
         answer:
           'Ya, tersedia fitur amplop digital aman dengan nomor rekening, QRIS, dan konfirmasi pengiriman kado fisik ke alamat pengantin lengkap dengan nomor resi.',
       },
+      {
+        question: 'Apakah jadwal Siraman, Midodareni, Ijab, dan Panggih bisa dipisah per tamu?',
+        answer:
+          'Bisa. Anda dapat menampilkan jadwal khusus sesuai kelompok tamu serta mengirimkan tautan personal melalui WhatsApp agar kerabat langsung melihat sesi acara yang tepat.',
+      },
+    ],
+    relatedLinks: [
+      {
+        label: 'Makna Balangan Suruh & Kacar-Kucur Jawa Solo',
+        to: '/blog/makna-filosofis-balangan-suruh-kacar-kucur-jawa-solo',
+        tag: 'Panduan Adat',
+      },
+      {
+        label: 'Kalkulator Weton Jodoh Primbon Jawa',
+        to: '/tools/kalkulator-weton',
+        tag: 'Alat Gratis',
+      },
+      {
+        label: 'Wedding Planner & Kalkulator Budget',
+        to: '/wedding-planner',
+        tag: 'Perencanaan',
+      },
     ],
   },
 
@@ -116,9 +138,9 @@ Rawuh saha donga pangestu panjenengan dados bingahing manah kawulo sakulowarga. 
     slug: 'undangan-digital-adat-sunda',
     name: 'Adat Sunda',
     badge: 'Keanggunan Parahyangan Nan Luhur',
-    metaTitle: 'Undangan Digital Adat Sunda Elegan & Modern | SatuUndangan',
+    metaTitle: 'Undangan Digital Adat Sunda Siger & Degung Elegan | SatuUndangan',
     metaDescription:
-      'Undangan digital pernikahan adat Sunda dengan sentuhan kecapi suling Parahyangan, ornamen Siger emas, dan panduan lengkap prosesi Ngeuyeuk Seureuh.',
+      'Buat undangan digital pernikahan adat Sunda bernuansa Parahyangan dengan musik kacapi suling, contoh wording Sunda lemes, RSVP WhatsApp, dan amplop QRIS. Coba gratis.',
     h1: 'Undangan Digital Pernikahan Adat Sunda Anggun & Penuh Makna',
     heroSubtitle:
       'Rayakan ikatan suci berbalut kesantunan budaya Tatar Sunda. Dari sakralnya Siraman Ngaras, Ngeuyeuk Seureuh, hingga riangnya Huap Lingkung dan Saweran, dihadirkan dalam desain undangan website interaktif.',
@@ -212,6 +234,33 @@ Kacida bingahna manah saupami Bapa/Ibu/Saderek tiasa sumping sarta ngiring ngadu
         answer:
           'SatuUndangan menyediakan generator pesan WhatsApp otomatis yang dapat disesuaikan dengan sapaan hormat (seperti "Kahatur Kanca/Wargi", "Bapa/Ibu Pupuhu") sehingga tetap menjunjung tinggi tata krama.',
       },
+      {
+        question: 'Apakah tersedia pilihan musik kacapi suling dan degung Sunda?',
+        answer:
+          'Ya, pustaka musik SatuUndangan menyediakan iringan tradisional Kacapi Suling Degung Sunda yang dapat langsung diputar atau diganti sesuai selera keluarga.',
+      },
+      {
+        question: 'Bisakah menambahkan QRIS dan nomor rekening untuk kado digital?',
+        answer:
+          'Tersedia. Anda dapat mencantumkan rekening bank, kode QRIS, dan alamat pengiriman hadiah fisik dalam satu bagian amplop digital yang rapi.',
+      },
+    ],
+    relatedLinks: [
+      {
+        label: 'Tata Cara Sawer Panganten & Meuleum Harupat',
+        to: '/blog/tata-cara-adat-sunda-sawer-panganten-huap-lingkung-meuleum-harupat',
+        tag: 'Panduan Adat',
+      },
+      {
+        label: 'Kalkulator Kecocokan Cinta & Weton',
+        to: '/tools/kalkulator-weton',
+        tag: 'Alat Gratis',
+      },
+      {
+        label: 'Wedding Planner & Checklist Persiapan',
+        to: '/wedding-planner',
+        tag: 'Perencanaan',
+      },
     ],
   },
 
@@ -219,9 +268,9 @@ Kacida bingahna manah saupami Bapa/Ibu/Saderek tiasa sumping sarta ngiring ngadu
     slug: 'undangan-digital-adat-minang',
     name: 'Adat Minang',
     badge: 'Kemegahan Suntiang & Marapulai',
-    metaTitle: 'Undangan Digital Adat Minang Mewah & Berkelas | SatuUndangan',
+    metaTitle: 'Undangan Digital Adat Minang Suntiang Emas Mewah | SatuUndangan',
     metaDescription:
-      'Pilihan undangan digital tema adat Minangkabau dengan ukiran Rumah Gadang, ornamen Suntiang emas, salawaik dulang, dan panduan prosesi Batimbang Tando.',
+      'Desain undangan digital pernikahan adat Minangkabau merah marun dan emas Suntiang untuk baralek gadang. Dukung gelar marapulai, live streaming, dan RSVP WhatsApp. Coba gratis.',
     h1: 'Undangan Digital Pernikahan Adat Minang Mewah & Beradat',
     heroSubtitle:
       'Hadirkan keagungan marwah Ranah Minang ke dalam genggaman kerabat. Lengkap dengan kemilau Suntiang emas, alunan talempong, silsilah pasumandan, petunjuk jalan alek gadang, dan amplop digital praktis.',
@@ -316,6 +365,33 @@ Kok tibo kami mananti, kok tibo mambari donga barakah. Tarimo kasih ateh kahadir
         question: 'Apakah bisa ditambahkan streaming langsung (Live Streaming Youtube/Instagram)?',
         answer:
           'Bisa, Anda cukup memasukkan tautan YouTube Live atau Instagram Live pada seksi Streaming Acara agar kerabat di luar kota tetap bisa menyaksikan akad nikah secara real-time.',
+      },
+      {
+        question: 'Apakah jadwal akad nikah dan pesta baralek gadang bisa tampil di hari berbeda?',
+        answer:
+          'Tentu. Setiap sesi memiliki tanggal, jam, alamat, dan tombol Google Maps terpisah sehingga keluarga dari rantau maupun kampung halaman tidak salah jadwal.',
+      },
+      {
+        question: 'Apakah fitur amplop digital mendukung transfer bank dan QRIS?',
+        answer:
+          'Ya, tersedia fitur salin nomor rekening otomatis, QRIS, serta pencatatan konfirmasi hadiah bagi kerabat yang belum bisa hadir langsung.',
+      },
+    ],
+    relatedLinks: [
+      {
+        label: 'Panduan Budget & Checklist di Wedding Planner',
+        to: '/wedding-planner',
+        tag: 'Perencanaan',
+      },
+      {
+        label: 'Koleksi Undangan Islami & Walimatul Ursy',
+        to: '/tema/undangan-digital-islami',
+        tag: 'Tema Terkait',
+      },
+      {
+        label: 'Cek Kecocokan Nama & Zodiak Pasangan',
+        to: '/tools/love-calculator',
+        tag: 'Alat Gratis',
       },
     ],
   },
@@ -534,9 +610,9 @@ Kehadiran dan doa restu para tetangga dan kerabat jadi berkah luar biasa buat ka
     slug: 'undangan-digital-adat-bali',
     name: 'Adat Bali',
     badge: 'Kesakralan Filosofi Tri Hita Karana',
-    metaTitle: 'Undangan Digital Adat Bali Payas Agung Sakral | SatuUndangan',
+    metaTitle: 'Undangan Digital Adat Bali Pawiwahan & Payas Agung | SatuUndangan',
     metaDescription:
-      'Undangan digital pernikahan adat Bali (Pawiwahan) berhias ukiran Prada emas, alunan rindik bambu merdu, dan panduan lengkap prosesi Mepamit.',
+      'Buat undangan digital pawiwahan adat Bali berornamen emas dengan musik rindik bambu, dukungan zona waktu WITA, contoh teks Om Swastyastu, dan amplop QRIS. Coba gratis.',
     h1: 'Undangan Digital Pernikahan Adat Bali Suci & Megah',
     heroSubtitle:
       'Hadirkan keindahan pulau dewata dalam undangan website pernikahan Anda. Harmoni corak kriya Bali, lantunan gamelan rindik syahdu, serta navigasi banjar dan griya yang praktis bagi para tamiu undangan.',
@@ -634,6 +710,33 @@ Om Shanti Shanti Shanti Om`,
         question: 'Apakah bisa digunakan untuk tamu mancanegara (bilingual Indonesia - Inggris)?',
         answer:
           'Ya, Anda dapat menyusun teks dwibahasa (Bahasa Indonesia & Bahasa Inggris) agar teman dan kolega ekspatriat di Bali memahami setiap detail acara dengan jelas.',
+      },
+      {
+        question: 'Apakah tersedia musik latar rindik dan gamelan Bali?',
+        answer:
+          'Ya, Anda dapat langsung memilih iringan tradisional Rindik dan Gamelan Bali dari pustaka musik aman di Studio Editor SatuUndangan.',
+      },
+      {
+        question: 'Bagaimana tamu di luar pulau mengirimkan kado atau amplop digital?',
+        answer:
+          'Tamu dapat menggunakan fitur amplop digital dengan nomor rekening bank, QRIS, maupun alamat pengiriman kado fisik lengkap dengan tombol salin cepat.',
+      },
+    ],
+    relatedLinks: [
+      {
+        label: 'Urutan Pawiwahan Adat Bali: Mepamit hingga Madengen-dengen',
+        to: '/blog/urutan-pawiwahan-adat-bali-mepamit-madengen-dengen',
+        tag: 'Panduan Adat',
+      },
+      {
+        label: 'Kalkulator Kecocokan Weton & Pasangan',
+        to: '/tools/kalkulator-weton',
+        tag: 'Alat Gratis',
+      },
+      {
+        label: 'Wedding Planner & Kalkulator Budget Gratis',
+        to: '/wedding-planner',
+        tag: 'Perencanaan',
       },
     ],
   },
@@ -745,9 +848,9 @@ Sai dipatiur Tuhan ma pardalanan ni ulaon on, jala sai dipasupasu ma hita saluhu
     slug: 'undangan-digital-islami',
     name: "Islami & Syar'i",
     badge: "Nuansa Syar'i Penuh Keberkahan",
-    metaTitle: "Undangan Digital Islami & Syar'i Elegan Gratis | SatuUndangan",
+    metaTitle: "Undangan Digital Islami & Walimatul Ursy Syar'i | SatuUndangan",
     metaDescription:
-      "Buat undangan digital pernikahan Islami dengan kaligrafi Asmaul Husna, ayat suci Al-Qur'an Ar-Rum 21, lagu nasyid syahdu, serta pemisahan sesi tamu ikhwan & akhwat.",
+      "Buat undangan digital pernikahan Islami dengan kaligrafi emas, ayat QS. Ar-Rum: 21, opsi tanpa foto wajah, info sesi tamu ikhwan-akhwat, dan amplop QRIS. Coba gratis.",
     h1: "Undangan Digital Pernikahan Islami & Syar'i Penuh Berkah",
     heroSubtitle:
       "Wujudkan walimatul 'ursy yang barakah, menenteramkan, dan sesuai sunnah. Lengkap dengan teks ayat Al-Qur'an Ar-Rum 21, opsi pengaturan sesi kedatangan tamu ikhwan-akhwat, doa restu digital, serta amplop transfer tanpa riba.",
@@ -844,7 +947,39 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh`,
       {
         question: 'Apakah musik latar bisa dimatikan atau dipilih yang murni instrumen akustik halal?',
         answer:
-          'Tentu. Musik latar bersifat opsional dan memiliki tombol mute yang mudah diakses. Kami menyediakan varian instrumen petikan gambus nasyid bebas vokal.',
+          'Tentu. Musik latar bersifat opsional dan memiliki tombol mute yang mudah diakses. Kami menyediakan varian instrumen akustik tenang tanpa vokal, atau Anda bisa menonaktifkan musik sepenuhnya.',
+      },
+      {
+        question: 'Apakah jadwal akad nikah dan walimatul ursy bisa ditulis terpisah?',
+        answer:
+          'Bisa. Anda dapat mencantumkan waktu, lokasi masjid untuk akad, gedung atau rumah untuk walimatul ursy, serta tombol navigasi peta yang berbeda untuk masing-masing sesi.',
+      },
+      {
+        question: 'Apakah tersedia fitur amplop digital dan konfirmasi RSVP WhatsApp?',
+        answer:
+          'Ya. Tersedia tombol salin rekening bank, dukungan QRIS, buku doa restu digital, serta tautan undangan personal untuk dibagikan langsung melalui WhatsApp.',
+      },
+    ],
+    relatedLinks: [
+      {
+        label: 'Teks MC Akad Nikah Islami Khidmat & Runtut',
+        to: '/blog/teks-mc-akad-nikah-islami-khidmat-ijab-kabul',
+        tag: 'Panduan Akad',
+      },
+      {
+        label: 'Tugas & Tanggung Jawab Saksi Nikah',
+        to: '/blog/tugas-tanggung-jawab-saksi-nikah-hukum-islam-negara',
+        tag: 'Edukasi Nikah',
+      },
+      {
+        label: 'Biaya Nikah di KUA vs Luar KUA 2026',
+        to: '/blog/perbandingan-biaya-nikah-di-kua-vs-luar-kantor-penghulu',
+        tag: 'Budget Nikah',
+      },
+      {
+        label: 'Wedding Planner & Kalkulator Budget Gratis',
+        to: '/wedding-planner',
+        tag: 'Perencanaan',
       },
     ],
   },
@@ -1261,98 +1396,456 @@ Kehadiran serta doa restu sanak keluarga, handai tolan, dan para tetua adat meru
 
   'undangan-digital-anime-wibu': {
     slug: 'undangan-digital-anime-wibu',
-    name: 'Anime, Pop Culture & Gaming',
-    badge: 'Kisah Cinta Epik Penggemar Anime & Gamer',
-    metaTitle: 'Undangan Digital Pernikahan Tema Anime & Gaming Unik | SatuUndangan',
+    name: 'Ilustrasi Anime & Gaming',
+    badge: 'Tema Kreatif Ilustrasi & Pop Culture',
+    metaTitle: 'Undangan Digital Pernikahan Ilustrasi Anime & Gaming | SatuUndangan',
     metaDescription:
-      'Undangan digital pernikahan kreatif bertema Anime (Naruto, One Piece, Kimi no Na wa) dan Retro Gaming Pixel Quest dengan soundtrack BGM favoritmu!',
-    h1: 'Undangan Digital Pernikahan Tema Anime & Gaming Unik',
+      'Undangan digital pernikahan ilustrasi orisinal bergaya Jepang dan retro game 8-bit: Komet Senja, Lentera Wisteria, Desa Daun Senja, Pelayaran Berdua, dan Pixel Quest.',
+    h1: 'Undangan Digital Pernikahan Ilustrasi Anime & Gaming Orisinal',
     heroSubtitle:
-      'Tulis babak cinta epikmu layaknya petualangan anime impian. Dilengkapi ornamen chibi, countdown quest pernikahan, soundtrack BGM ikonik, timeline love story ala RPG, dan RSVP interaktif.',
+      'Rayakan hari bahagiamu dengan desain ilustrasi Jepang dan nuansa retro game yang berbeda dari undangan biasa. Lengkap dengan timeline kisah cinta, hitung mundur acara, peta lokasi, dan RSVP interaktif.',
     colorAccent: '#e11d48',
     badgeBg: 'bg-rose-100 text-rose-800 border-rose-200',
     gradientBg: 'from-rose-950/20 via-pink-900/10 to-transparent',
-    curatedTemplateSlugs: ['kimi-no-na-wa', 'naruto', 'one-piece', 'pixel-quest'],
+    curatedTemplateSlugs: ['kimi-no-na-wa', 'demon-slayer', 'naruto', 'one-piece', 'pixel-quest'],
     keywords: [
       'undangan pernikahan tema anime',
-      'undangan digital kimi no na wa',
+      'undangan digital ilustrasi jepang',
       'undangan pernikahan wibu unik',
       'undangan pixel quest gaming',
-      'wedding invitation anime soundtrack',
+      'undangan pernikahan lentera wisteria',
     ],
     highlights: [
-      { icon: 'fa-solid fa-gamepad', title: 'Main Quest: The Wedding', desc: 'Susunan rundown acara disajikan seru layaknya alur misi RPG co-op seumur hidup.' },
-      { icon: 'fa-solid fa-music', title: 'BGM Anime & Gaming Favorit', desc: 'Nyalakan lagu Radwimps, theme song Naruto, atau chiptune 8-bit nostaljik.' },
-      { icon: 'fa-solid fa-dice-d20', title: 'Desain Unik & Tidak Pasaran', desc: 'Buat tamu berdecak kagum dengan undangan yang benar-benar mencerminkan hobimu.' },
-      { icon: 'fa-solid fa-heart-pulse', title: 'Love Story Quest Timeline', desc: 'Kisah pertemuan pertama, jadian, hingga lamaran digambarkan menarik.' },
+      { icon: 'fa-solid fa-gamepad', title: 'Alur Acara Bergaya Quest', desc: 'Susunan rundown acara tampil menarik dan tetap mudah dibaca tamu semua usia.' },
+      { icon: 'fa-solid fa-music', title: 'Musik Instrumental & Chiptune', desc: 'Pilih instrumen romantis, akustik hangat, atau musik 8-bit bebas lisensi.' },
+      { icon: 'fa-solid fa-dice-d20', title: 'Ilustrasi Orisinal & Unik', desc: 'Lima konsep visual berbeda dari langit senja, festival lentera, hingga pixel retro.' },
+      { icon: 'fa-solid fa-heart-pulse', title: 'Timeline Kisah Cinta', desc: 'Ceritakan awal pertemuan, momen lamaran, hingga hari pernikahan secara berurutan.' },
     ],
     traditionGuide: {
-      title: 'Merancang Pernikahan Bertema Pop Culture yang Fun & Sopan',
+      title: 'Merancang Pernikahan Bertema Ilustrasi & Pop Culture yang Sopan',
       intro:
-        'Pernikahan tema anime atau gaming tetap bisa berjalan sakral di mata orang tua dan seru di mata teman sebaya dengan sentuhan kreatif yang pas:',
+        'Pernikahan bertema ilustrasi Jepang atau game tetap bisa terasa sakral bagi keluarga besar dan berkesan bagi teman komunitas:',
       steps: [
         {
           step: '1',
-          name: 'The Sacred Ceremony (Main Quest)',
+          name: 'Akad atau Pemberkatan Khidmat',
           description:
-            'Ijab qabul atau pemberkatan nikah tetap dijalankan dengan khidmat sesuai tuntunan agama dan restu kedua orang tua.',
+            'Prosesi inti tetap dijalankan dengan tertib dan hangat sesuai tradisi keluarga serta agama kedua mempelai.',
         },
         {
           step: '2',
-          name: 'Grand Entrance & Opening Theme',
+          name: 'Sesi Pembuka & Musik Latar',
           description:
-            'Kedua mempelai memasuki ruangan resepsi diiringi soundtrack orkestra anime favorit (seperti Nandemonaiya atau Sparkle).',
+            'Iringi momen masuk mempelai dengan aransemen orkestra instrumental atau musik akustik lembut agar suasana tetap romantis.',
         },
         {
           step: '3',
-          name: 'Interactive Guild Gathering',
+          name: 'Area Foto & Interaksi Tamu',
           description:
-            'Jamuan makan santai dengan photo booth berproperti pedang cosplay, topi luffy, atau pose ikonik bersama para tamu.',
+            'Siapkan sudut foto bertema lentera malam, bunga sakura, atau elemen game retro untuk kenang-kenangan tamu.',
         },
         {
           step: '4',
-          name: 'Level Clear & Farewell Loot',
+          name: 'Souvenir Bertema Personal',
           description:
-            'Pemberian souvenir bertema unik (kartu member guild, enamel pin karakter) dan foto bersama seluruh rekan komunitas.',
+            'Bagikan souvenir fungsional dengan sentuhan warna atau ilustrasi pasangan agar tetap bermanfaat bagi semua tamu.',
         },
       ],
-      musicRecommendations: 'Radwimps (Sparkle / Nandemonaiya Piano), Naruto Wind Akustik, One Piece Binks Sake Orkes, 8-Bit Lo-fi Love',
+      musicRecommendations: 'Romantic Aisle Walk, Garden Serenade Instrumental, Acoustic Morning Promise, Pixel Adventure 8-Bit Chiptune',
       dressCodeTip:
-        'Formal elegan dengan sentuhan aksen warna karakter favorit (misal dasi navy dengan pin anime, bros sakura, atau sneakers wedding santai).',
+        'Busana formal dengan sentuhan palet warna senada seperti biru malam, ungu wisteria, krem hangat, atau terracotta.',
       wordingSample: {
-        title: 'Contoh Wording Undangan Tema Anime Romantis',
-        content: `"Even if the world ends tomorrow, I'd still want to spend forever by your side."
+        title: 'Contoh Teks Undangan Tema Ilustrasi & Gaming',
+        content: `Dengan penuh rasa syukur, dua petualang siap memulai babak baru kehidupan bersama.
 
-Two players have decided to embark on a lifelong co-op quest!
-With immense joy, we invite our beloved nakama to celebrate our wedding:
+Kami mengundang Bapak/Ibu/Saudara/i dan sahabat terdekat untuk hadir dalam acara pernikahan kami:
 
-(Player 1: Nama Pengantin Wanita)
+(Nama Mempelai Wanita)
 &
-(Player 2: Nama Pengantin Pria)
+(Nama Mempelai Pria)
 
-Main Quest Time & Coordinates:
-Date: Saturday, 18 December 2026
-Quest Start: 10:00 AM
-Spawn Point: The Grand Hall, Yogyakarta
+Waktu & Lokasi:
+Tanggal: Sabtu, 18 Desember 2027
+Akad Nikah: 09.00 WIB
+Resepsi: 11.30 WIB
+Tempat: The Grand Hall, Yogyakarta
 
-Equip your finest attire, bring your warmest wishes, and let's unlock this new achievement together!`,
+Kehadiran dan doa restu Anda adalah bagian terpenting dalam perjalanan kami.`,
       },
     },
     faqs: [
       {
         question: 'Apakah orang tua yang sepuh tidak akan bingung membaca undangannya?',
         answer:
-          'Tetap mudah dipahami! Desain kami mengombinasikan visual kreatif dengan informasi tanggal, jam, dan lokasi yang sangat jelas dan mudah dibaca oleh semua usia.',
+          'Tetap mudah dipahami. Desain kami mengombinasikan visual kreatif dengan informasi tanggal, jam, dan lokasi yang jelas dan terbaca oleh semua usia.',
       },
       {
-        question: 'Bisakah saya memasang foto kami berdua dalam versi gambar ilustrasi anime?',
+        question: 'Bisakah saya memasang foto kami berdua dalam versi ilustrasi buatan sendiri?',
         answer:
-          'Sangat bisa! Anda dapat memasang foto ilustrasi anime / chibi buatan artist kesayangan Anda pada bagian foto profil kedua mempelai.',
+          'Sangat bisa. Anda dapat mengunggah foto ilustrasi pasangan pada kolom foto profil mempelai di Studio Editor.',
       },
       {
         question: 'Apakah musik otomatis terputar saat undangan dibuka?',
         answer:
-          'Musik dapat diaktifkan secara interaktif saat tamu menekan tombol "Buka Undangan" untuk mematuhi kebijakan autoplay browser modern.',
+          'Musik dapat diaktifkan saat tamu menekan tombol Buka Undangan agar sesuai dengan aturan autoplay browser modern.',
+      },
+    ],
+    relatedLinks: [
+      {
+        label: 'Koleksi Undangan Game & Pixel Retro 8-Bit',
+        to: '/tema/undangan-digital-game-pixel-retro',
+        tag: 'Tema Niche',
+      },
+      {
+        label: 'Koleksi Undangan Jepang & Sakura Romantis',
+        to: '/tema/undangan-digital-jepang-sakura',
+        tag: 'Tema Niche',
+      },
+      {
+        label: 'Wedding Planner & Kalkulator Budget Gratis',
+        to: '/wedding-planner',
+        tag: 'Perencanaan',
+      },
+    ],
+  },
+
+  'undangan-digital-game-pixel-retro': {
+    slug: 'undangan-digital-game-pixel-retro',
+    name: 'Game & Pixel Retro 8-Bit',
+    badge: 'Desain Retro Arcade & Neon',
+    metaTitle: 'Undangan Digital Tema Game Pixel 8-Bit & Retro Neon | SatuUndangan',
+    metaDescription:
+      'Buat undangan digital pernikahan tema game retro pixel art 8-bit, cyberpunk neon, dan vintage nostalgia lengkap dengan musik chiptune, timeline, dan RSVP online.',
+    h1: 'Undangan Digital Pernikahan Tema Game Pixel & Retro Arcade',
+    heroSubtitle:
+      'Cocok untuk pasangan gamer dan pencinta estetika retro. Pilih desain 8-bit Pixel Quest, neon futuristik, atau nuansa nostalgia hangat dengan navigasi peta dan buku tamu digital.',
+    colorAccent: '#4338ca',
+    badgeBg: 'bg-indigo-100 text-indigo-800 border-indigo-200',
+    gradientBg: 'from-indigo-950/20 via-slate-900/10 to-transparent',
+    curatedTemplateSlugs: ['pixel-quest', 'cyberpunk-neon', 'retro-nostalgia'],
+    keywords: [
+      'undangan pernikahan tema game',
+      'undangan digital pixel art 8 bit',
+      'undangan pernikahan gamer unik',
+      'undangan digital cyberpunk neon',
+      'undangan pernikahan retro arcade',
+    ],
+    highlights: [
+      { icon: 'fa-solid fa-gamepad', title: 'Gaya Pixel Art 8-Bit', desc: 'Nuansa permainan klasik dengan tombol dan panel info yang tetap jelas.' },
+      { icon: 'fa-solid fa-music', title: 'Audio Chiptune Bebas Lisensi', desc: 'Dilengkapi musik Pixel Adventure 8-Bit Chiptune yang ceria dan ringan.' },
+      { icon: 'fa-solid fa-clock', title: 'Hitung Mundur Real-Time', desc: 'Pantau sisa waktu menuju hari pernikahan langsung dari layar ponsel.' },
+      { icon: 'fa-solid fa-mobile-screen-button', title: 'Ringan di Semua Ponsel', desc: 'Tata letak responsif agar nyaman dibaca tamu keluarga maupun komunitas.' },
+    ],
+    traditionGuide: {
+      title: 'Tips Menyusun Pernikahan Tema Game agar Tetap Elegan',
+      intro:
+        'Kunci undangan bertema game yang berkelas adalah keseimbangan antara nuansa nostalgia dan kejelasan informasi bagi seluruh tamu undangan:',
+      steps: [
+        {
+          step: '1',
+          name: 'Gunakan Bahasa yang Jelas di Jadwal Utama',
+          description:
+            'Istilah permainan cocok untuk judul kisah cinta atau pembuka, tetapi tanggal, jam, dan alamat acara sebaiknya tetap ditulis dalam bahasa sehari-hari.',
+        },
+        {
+          step: '2',
+          name: 'Pilih Musik Latar yang Tidak Terlalu Keras',
+          description:
+            'Gunakan instrumen chiptune ringan atau piano instrumental agar tamu bisa membaca isi undangan dengan nyaman.',
+        },
+        {
+          step: '3',
+          name: 'Atur Dress Code Fleksibel',
+          description:
+            'Padukan busana rapi seperti batik atau jas dengan warna aksen tema neon atau pastel retro agar keluarga tetap nyaman.',
+        },
+        {
+          step: '4',
+          name: 'Sediakan Buku Tamu Digital',
+          description:
+            'Ajak sahabat satu komunitas menuliskan ucapan dan konfirmasi kehadiran secara langsung melalui formulir RSVP.',
+        },
+      ],
+      musicRecommendations: 'Pixel Adventure 8-Bit Chiptune, Acoustic Morning Promise, Warm Reception Glow',
+      dressCodeTip: 'Smart casual atau formal gelap dengan sentuhan warna ungu indigo, biru elektrik, atau krem vintage.',
+      wordingSample: {
+        title: 'Contoh Wording Undangan Tema Game Retro',
+        content: `Dua pemain siap melanjutkan petualangan baru seumur hidup.
+
+Dengan penuh rasa syukur, kami mengundang Bapak/Ibu/Saudara/i serta sahabat untuk hadir pada perayaan pernikahan kami:
+
+(Nama Mempelai Wanita)
+&
+(Nama Mempelai Pria)
+
+Akad Nikah:
+Sabtu, 14 Agustus 2027 | 09.00 WIB
+
+Resepsi:
+Sabtu, 14 Agustus 2027 | 11.30 - 14.00 WIB
+Lokasi: Gedung Pertemuan ...
+
+Kehadiran dan doa restu Anda sangat berarti bagi kami.`,
+      },
+    },
+    faqs: [
+      {
+        question: 'Apakah tema game retro tetap cocok untuk tamu keluarga besar?',
+        answer:
+          'Ya. Struktur jadwal acara, peta Google Maps, dan formulir RSVP disusun rapi sehingga mudah dibaca oleh kerabat dari berbagai usia.',
+      },
+      {
+        question: 'Apakah bisa mengganti musik chiptune ke lagu instrumental lembut?',
+        answer:
+          'Bisa. Di Studio Editor, Anda dapat memilih musik klasik atau akustik dari pustaka aman maupun mengunggah file audio sendiri.',
+      },
+      {
+        question: 'Apakah tersedia fitur amplop digital dan QR code check-in?',
+        answer:
+          'Tersedia sesuai paket yang dipilih saat checkout, lengkap dengan buku tamu dan pengiriman pesan WhatsApp personal.',
+      },
+    ],
+    relatedLinks: [
+      {
+        label: 'Koleksi Ilustrasi Anime & Pop Culture',
+        to: '/tema/undangan-digital-anime-wibu',
+        tag: 'Tema Terkait',
+      },
+      {
+        label: 'Koleksi Ilustrasi Kreatif & Kucing Pastel',
+        to: '/tema/undangan-digital-pop-culture-kreatif',
+        tag: 'Tema Terkait',
+      },
+      {
+        label: 'Wedding Planner & Kalkulator Budget Gratis',
+        to: '/wedding-planner',
+        tag: 'Perencanaan',
+      },
+    ],
+  },
+
+  'undangan-digital-jepang-sakura': {
+    slug: 'undangan-digital-jepang-sakura',
+    name: 'Jepang & Sakura Romantis',
+    badge: 'Estetika Musim Semi & Lentera Malam',
+    metaTitle: 'Undangan Digital Tema Jepang, Sakura & Lentera Wisteria | SatuUndangan',
+    metaDescription:
+      'Pilihan undangan digital pernikahan tema Jepang orisinal bernuansa bunga sakura, lentera wisteria, dan langit komet senja. Coba edit gratis sebelum membagikan.',
+    h1: 'Undangan Digital Pernikahan Tema Jepang, Sakura & Lentera Senja',
+    heroSubtitle:
+      'Hadirkan ketenangan taman sakura musim semi, kehangatan lentera wisteria malam, dan langit senja yang romantis dalam undangan digital responsif untuk ponsel dan desktop.',
+    colorAccent: '#be185d',
+    badgeBg: 'bg-pink-100 text-pink-800 border-pink-200',
+    gradientBg: 'from-pink-950/15 via-purple-900/10 to-transparent',
+    curatedTemplateSlugs: ['sakura-blossom', 'demon-slayer', 'kimi-no-na-wa'],
+    keywords: [
+      'undangan pernikahan tema jepang',
+      'undangan digital bunga sakura',
+      'undangan pernikahan lentera wisteria',
+      'undangan digital langit senja jepang',
+      'undangan pernikahan estetik jepang',
+    ],
+    highlights: [
+      { icon: 'fa-solid fa-fan', title: 'Nuansa Bunga Sakura & Wisteria', desc: 'Animasi kelopak lembut yang tetap ringan dibuka di jaringan seluler.' },
+      { icon: 'fa-solid fa-moon', title: 'Palet Malam & Senja Elegan', desc: 'Cocok untuk acara sore hingga resepsi makan malam intim.' },
+      { icon: 'fa-solid fa-images', title: 'Galeri Prewedding Rapi', desc: 'Tampilkan potret prewedding bernuansa taman atau kimono dengan proporsi seimbang.' },
+      { icon: 'fa-solid fa-paper-plane', title: 'Sebar Tautan Personal WA', desc: 'Buat link khusus dengan nama setiap tamu agar lebih sopan saat dibagikan.' },
+    ],
+    traditionGuide: {
+      title: 'Inspirasi Acara Pernikahan Bernuansa Jepang Minimalis',
+      intro:
+        'Estetika Jepang mengutamakan kesederhanaan, detail yang rapi, dan kehangatan suasana bagi para tamu:',
+      steps: [
+        {
+          step: '1',
+          name: 'Palet Warna Lembut',
+          description:
+            'Gunakan perpaduan merah muda sakura, ungu wisteria, krem kertas, dan aksen kayu gelap untuk dekorasi pelaminan.',
+        },
+        {
+          step: '2',
+          name: 'Pencahayaan Lentera Sore',
+          description:
+            'Untuk resepsi sore atau malam, lampu hangat berbentuk lentera memberi suasana intim tanpa dekorasi berlebihan.',
+        },
+        {
+          step: '3',
+          name: 'Hidangan & Sudut Teh',
+          description:
+            'Sediakan sajian teh melati atau matcha di sudut jamuan sebagai pelengkap manis bagi para tamu.',
+        },
+        {
+          step: '4',
+          name: 'Alur Acara Ringkas & Tepat Waktu',
+          description:
+            'Tulis rundown jelas di undangan digital agar tamu mudah menyesuaikan waktu kedatangan.',
+        },
+      ],
+      musicRecommendations: 'Garden Serenade Instrumental, Romantic Aisle Walk, Debussy Clair de Lune',
+      dressCodeTip: 'Batik motif halus, gaun pastel, setelan krem, atau busana bernuansa dusty pink dan navy.',
+      wordingSample: {
+        title: 'Contoh Redaksi Undangan Tema Jepang Romantis',
+        content: `Seperti bunga yang mekar pada musimnya, kami bersyukur dipertemukan untuk membangun rumah tangga bersama.
+
+Dengan penuh sukacita, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam pernikahan kami:
+
+(Nama Mempelai Wanita)
+&
+(Nama Mempelai Pria)
+
+Waktu Akad & Resepsi:
+Minggu, 12 September 2027
+Akad: 09.00 WIB | Resepsi: 11.30 WIB
+Tempat: Taman Paviliun ...
+
+Doa restu dan kehadiran Anda adalah kebahagiaan bagi keluarga kami.`,
+      },
+    },
+    faqs: [
+      {
+        question: 'Apakah desain bertema Jepang tersedia untuk mode terang dan gelap?',
+        answer:
+          'Ya. Anda dapat memilih Sakura Blossom yang cerah pastel, Lentera Wisteria bernuansa malam elegan, atau Komet Senja yang sinematik.',
+      },
+      {
+        question: 'Bisakah memakai foto prewedding studio biasa tanpa tema Jepang?',
+        answer:
+          'Sangat bisa. Palet warna bunga sakura dan langit senja tetap serasi dipadukan dengan foto prewedding kasual maupun formal.',
+      },
+      {
+        question: 'Apakah ada biaya sebelum saya mencoba mengisi data?',
+        answer:
+          'Tidak. Anda bebas memilih tema, mengisi data, dan melihat pratinjau di Studio Editor secara gratis, lalu membayar saat siap membagikan undangan.',
+      },
+    ],
+    relatedLinks: [
+      {
+        label: 'Koleksi Rustic Floral & Botanical',
+        to: '/tema/undangan-digital-rustic-floral',
+        tag: 'Tema Terkait',
+      },
+      {
+        label: 'Koleksi Ilustrasi Anime & Gaming',
+        to: '/tema/undangan-digital-anime-wibu',
+        tag: 'Tema Terkait',
+      },
+      {
+        label: 'Rundown Intimate Wedding Sore Hari',
+        to: '/blog/rundown-intimate-wedding-outdoor-sore-hari-romantis-santai',
+        tag: 'Inspirasi Acara',
+      },
+    ],
+  },
+
+  'undangan-digital-pop-culture-kreatif': {
+    slug: 'undangan-digital-pop-culture-kreatif',
+    name: 'Ilustrasi Kreatif & Kucing Pastel',
+    badge: 'Playful, Manis & Bebas Repot',
+    metaTitle: 'Undangan Digital Ilustrasi Lucu, Kucing & Pastel Aesthetic | SatuUndangan',
+    metaDescription:
+      'Desain undangan digital pernikahan ilustrasi menggemaskan: tema kucing Meowly Married, Purrfect Match, Doodle Sage Love, dan pastel Strawberry Matcha. Coba gratis.',
+    h1: 'Undangan Digital Pernikahan Ilustrasi Lucu & Pastel Playful',
+    heroSubtitle:
+      'Tunjukkan sisi hangat dan ceria hubungan kalian lewat ilustrasi karakter kucing, gambar garis doodle sage, atau warna pastel segar yang tetap memuat informasi acara secara lengkap.',
+    colorAccent: '#0f766e',
+    badgeBg: 'bg-teal-100 text-teal-800 border-teal-200',
+    gradientBg: 'from-teal-950/15 via-emerald-900/5 to-transparent',
+    curatedTemplateSlugs: ['meowly-married', 'purrfect-match', 'doodle-sage-love', 'strawberry-matcha'],
+    keywords: [
+      'undangan pernikahan tema kucing',
+      'undangan digital ilustrasi lucu',
+      'undangan pernikahan pastel sage',
+      'undangan digital strawberry matcha',
+      'undangan pernikahan doodle unik',
+    ],
+    highlights: [
+      { icon: 'fa-solid fa-paw', title: 'Ramah Pecinta Kucing', desc: 'Cocok bagi pasangan yang ingin menghadirkan karakter anabul kesayangan.' },
+      { icon: 'fa-solid fa-palette', title: 'Warna Pastel Nyaman Dibaca', desc: 'Kombinasi sage, krem hangat, dan stroberi lembut yang tetap jelas kontrasnya.' },
+      { icon: 'fa-solid fa-images', title: 'Fleksibel Foto atau Ilustrasi', desc: 'Bisa menampilkan foto asli maupun gambar ilustrasi kartun pasangan.' },
+      { icon: 'fa-solid fa-envelope-open-text', title: 'RSVP & Ucapan Langsung', desc: 'Kumpulkan doa dan konfirmasi jumlah tamu langsung dari halaman undangan.' },
+    ],
+    traditionGuide: {
+      title: 'Cara Menjaga Undangan Bernuansa Ceria Tetap Rapi',
+      intro:
+        'Tema playful bisa tampil sangat rapi jika informasi utama tetap menjadi prioritas pembaca:',
+      steps: [
+        {
+          step: '1',
+          name: 'Prioritaskan Nama, Tanggal, dan Lokasi',
+          description:
+            'Pastikan nama lengkap pengantin, orang tua, tanggal acara, serta tautan peta terisi akurat.',
+        },
+        {
+          step: '2',
+          name: 'Ceritakan Momen Kecil yang Berkesan',
+          description:
+            'Gunakan seksi kisah cinta untuk berbagi cerita lucu pertama bertemu atau hobi yang kalian sukai bersama.',
+        },
+        {
+          step: '3',
+          name: 'Sesuaikan Nada Pesan WhatsApp',
+          description:
+            'Kirim pesan formal untuk orang tua atau rekan kerja, dan pesan santai untuk teman dekat.',
+        },
+        {
+          step: '4',
+          name: 'Tentukan Dress Code Ceria',
+          description:
+            'Palet pastel seperti sage, beige, putih gading, atau pink muda akan terlihat kompak saat sesi foto bersama.',
+        },
+      ],
+      musicRecommendations: 'Acoustic Morning Promise, Warm Reception Glow, Soft Piano Romance',
+      dressCodeTip: 'Casual chic atau semi-formal dengan pilihan warna sage green, krem, putih, atau dusty rose.',
+      wordingSample: {
+        title: 'Contoh Teks Undangan Tema Ilustrasi Ceria',
+        content: `Dari banyak cerita sederhana yang kita lewati, akhirnya tiba hari untuk merayakan babak paling membahagiakan.
+
+Kami mengundang sahabat, kerabat, dan keluarga tercinta untuk hadir di acara pernikahan kami:
+
+(Nama Mempelai Wanita)
+&
+(Nama Mempelai Pria)
+
+Hari & Tanggal: Sabtu, 20 November 2027
+Akad Nikah: 09.00 WIB
+Resepsi: 11.30 WIB
+Lokasi: Taman & Ruang Kumpul ...
+
+Sampai bertemu di hari bahagia kami.`,
+      },
+    },
+    faqs: [
+      {
+        question: 'Apakah saya bisa memakai ilustrasi wajah atau kucing sendiri di undangan?',
+        answer:
+          'Bisa. Unggah gambar ilustrasi PNG atau JPG milik Anda pada bagian foto mempelai dan galeri melalui Studio Editor.',
+      },
+      {
+        question: 'Apakah tema kucing tetap memiliki fitur amplop digital dan buku tamu?',
+        answer:
+          'Ya. Seluruh tema mendukung RSVP, buku ucapan, peta Google Maps, dan amplop digital sesuai paket yang dipilih.',
+      },
+      {
+        question: 'Apakah undangan ini nyaman dibuka lewat WhatsApp di HP layar kecil?',
+        answer:
+          'Ya, tampilan setiap kartu dan teks sudah diuji di layar ponsel mulai dari 375px tanpa perlu menggeser layar ke samping.',
+      },
+    ],
+    relatedLinks: [
+      {
+        label: 'Koleksi Rustic Floral & Botanical',
+        to: '/tema/undangan-digital-rustic-floral',
+        tag: 'Tema Terkait',
+      },
+      {
+        label: 'Koleksi Game & Pixel Retro 8-Bit',
+        to: '/tema/undangan-digital-game-pixel-retro',
+        tag: 'Tema Terkait',
+      },
+      {
+        label: 'Kalkulator Kecocokan Nama & Zodiak',
+        to: '/tools/love-calculator',
+        tag: 'Alat Gratis',
       },
     ],
   },
