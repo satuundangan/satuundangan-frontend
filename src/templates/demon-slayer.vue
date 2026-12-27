@@ -161,7 +161,7 @@
     />
 
     <!-- ============================================================== -->
-    <!-- 4. FLOATING BOTTOM NAVIGATION (Kisatsutai Uniform Belt Dock)   -->
+    <!-- 4. FLOATING BOTTOM NAVIGATION (Evening Lantern Dock)          -->
     <!-- ============================================================== -->
     <nav
       v-if="isOpened"
@@ -179,7 +179,7 @@
               : 'text-[#9b5de5]/75 hover:text-[#f4f7f5]'
           "
         >
-          <!-- Active Fire Ring / Demon Slayer Haori Dot -->
+          <!-- Active Lantern Indicator -->
           <div
             v-if="activeSection === item.id"
             class="absolute -top-1 w-2 h-0.5 bg-gradient-to-r from-[#c93b2b] via-[#ffb703] to-[#c93b2b] rounded-full"
@@ -193,7 +193,7 @@
     </nav>
 
     <!-- ============================================================== -->
-    <!-- 5. WELCOME GATE (Gulungan Misi Korps Pemburu Iblis)            -->
+    <!-- 5. WELCOME GATE (Gulungan Undangan Lentera Wisteria)           -->
     <!-- ============================================================== -->
     <transition name="scroll-gate">
       <div
@@ -203,7 +203,7 @@
         <!-- Atmospheric Wisteria Fog & Flaming Embers -->
         <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_70%_50%_at_50%_40%,rgba(155,93,229,0.18),transparent_70%)]"></div>
 
-        <!-- The Demon Slayer Mission Scroll Card -->
+        <!-- The Wisteria Lantern Scroll Card -->
         <div
           class="relative w-full max-w-md my-auto rounded-3xl p-6 sm:p-8 text-center border-2 border-[#ffb703]/60 shadow-[0_20px_60px_rgba(0,0,0,0.85)] bg-gradient-to-b from-[#13231a] via-[#101b15] to-[#0c1611] overflow-hidden animate-fade-in"
         >
@@ -234,24 +234,24 @@
           <!-- Mission Badge / Title -->
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#ffb703]/40 bg-[#0c1611]/80 text-[#ffb703] text-[10px] font-mono uppercase tracking-[0.35em] mb-4">
             <i class="fa-solid fa-fire text-[#c93b2b]"></i>
-            <span>Misi Suci Kisatsutai</span>
+            <span>Undangan Malam Lentera</span>
             <i class="fa-solid fa-fire text-[#c93b2b]"></i>
           </div>
 
-          <!-- Kanji & Japanese Romantic Subtitle -->
+          <!-- Japanese Romantic Subtitle -->
           <div class="text-[11px] tracking-[0.4em] text-[#e0aaff] font-serif uppercase mb-2">
-            鬼滅の愛・永遠の契り
+            藤灯りの契り・永遠の愛
           </div>
 
           <!-- The Wedding Of -->
           <h2 class="text-xs font-mono uppercase tracking-[0.5em] text-[#f4f7f5]/80">
-            Pernikahan Suci Pemburu Iblis
+            Perayaan Cinta Lentera Wisteria
           </h2>
 
           <!-- Couple Names -->
           <div class="my-5 space-y-1">
             <h1 class="text-4xl sm:text-5xl font-serif font-black tracking-tight text-[#ffb703] drop-shadow-[0_2px_12px_rgba(255,183,3,0.4)]">
-              {{ data.groomName?.split(' ')[0] || 'Tanjiro' }}
+              {{ data.groomName?.split(' ')[0] || 'Kenji' }}
             </h1>
             <div class="flex items-center justify-center gap-3 my-1">
               <span class="h-[1px] w-12 bg-gradient-to-r from-transparent via-[#ffb703] to-transparent"></span>
@@ -259,7 +259,7 @@
               <span class="h-[1px] w-12 bg-gradient-to-r from-transparent via-[#ffb703] to-transparent"></span>
             </div>
             <h1 class="text-4xl sm:text-5xl font-serif font-black tracking-tight text-[#e0aaff] drop-shadow-[0_2px_12px_rgba(224,170,255,0.4)]">
-              {{ data.brideName?.split(' ')[0] || 'Kanao' }}
+              {{ data.brideName?.split(' ')[0] || 'Hanabi' }}
             </h1>
           </div>
 
@@ -270,8 +270,8 @@
 
           <!-- Wisteria Protection Seal (Segel Wisteria Pelindung) -->
           <div class="relative max-w-xs mx-auto p-4 rounded-2xl bg-[#0b1410]/90 border border-[#9b5de5]/40 shadow-inner mb-6">
-            <div class="text-[9px] uppercase tracking-[0.3em] text-[#e0aaff]/80 font-mono mb-1">
-              Kepada Yth. Pendekar / Rekan Seperjuangan:
+            <div class="text-[9px] uppercase tracking-[0.28em] text-[#e0aaff]/85 font-mono mb-1">
+              Kepada Yth. Bapak/Ibu/Saudara/i:
             </div>
             <div class="text-lg sm:text-xl font-bold text-[#ffb703] truncate py-0.5">
               {{ data.guestName || 'Tamu Kehormatan' }}
@@ -281,7 +281,7 @@
             </div>
           </div>
 
-          <!-- Action Button: Open Scroll with Hinokami Flame Slash -->
+          <!-- Action Button: Open Scroll with Golden Lantern Arc -->
           <button
             @click="openInvitationWithSlash"
             class="group relative w-full py-4 px-6 rounded-2xl overflow-hidden font-mono font-bold tracking-[0.25em] text-sm uppercase text-[#0d1712] bg-gradient-to-r from-[#ffb703] via-[#f77f00] to-[#c93b2b] shadow-[0_0_24px_rgba(255,183,3,0.45)] hover:shadow-[0_0_35px_rgba(201,59,43,0.7)] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
@@ -307,7 +307,7 @@
       class="opacity-0 transition-opacity duration-1000 min-h-screen relative z-10 pb-28"
     >
       <!-- ============================================================ -->
-      <!-- SECTION 1: HERO (Tarian Hinokami & Pelataran Wisteria)       -->
+      <!-- SECTION 1: HERO (Lentera Hangat & Pelataran Wisteria)        -->
       <!-- ============================================================ -->
       <section
         id="home"
@@ -322,7 +322,7 @@
           <!-- Japanese Calligraphy Banner -->
           <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full border border-[#ffb703]/40 bg-[#0e1a14]/90 text-[#ffb703] text-[11px] font-mono uppercase tracking-[0.35em]">
             <i class="fa-solid fa-star text-[9px]"></i>
-            {{ data.heroLabel || 'The Holy Union of Demon Slayers' }}
+            {{ data.heroLabel || 'Ikrar Suci di Bawah Lentera Wisteria' }}
             <i class="fa-solid fa-star text-[9px]"></i>
           </div>
 
@@ -360,9 +360,9 @@
           <!-- Names Headline -->
           <div class="space-y-2 pt-4">
             <h1 class="text-4xl sm:text-6xl md:text-7xl font-serif font-black tracking-tight text-[#f4f7f5] drop-shadow-[0_4px_20px_rgba(0,0,0,0.9)]">
-              <span class="text-[#ffb703]">{{ data.groomName?.split(' ')[0] || 'Tanjiro' }}</span>
+              <span class="text-[#ffb703]">{{ data.groomName?.split(' ')[0] || 'Kenji' }}</span>
               <span class="text-2xl sm:text-4xl font-serif italic text-[#c93b2b] mx-2 md:mx-4">&amp;</span>
-              <span class="text-[#e0aaff]">{{ data.brideName?.split(' ')[0] || 'Kanao' }}</span>
+              <span class="text-[#e0aaff]">{{ data.brideName?.split(' ')[0] || 'Hanabi' }}</span>
             </h1>
 
             <p class="text-xs sm:text-sm md:text-base font-mono tracking-[0.25em] text-[#f4f7f5]/80 uppercase">
@@ -382,7 +382,7 @@
         v-observe
       >
         <div class="max-w-3xl mx-auto space-y-8 text-center">
-          <!-- Tsuba Shinobu / Butterfly Wing Icon SVG -->
+          <!-- Butterfly Crest SVG -->
           <div class="w-16 h-16 mx-auto filter drop-shadow-[0_0_12px_rgba(155,93,229,0.6)]">
             <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
               <!-- Butterfly Wings -->
@@ -415,7 +415,7 @@
             </blockquote>
 
             <p class="text-xs font-mono tracking-wider text-[#e0aaff] pt-2">
-              — {{ data.quote?.source || 'QS. Ar-Rum: 21 & Ikrar Korps Pemburu Iblis' }} —
+              {{ data.quote?.source || 'QS. Ar-Rum: 21' }}
             </p>
           </div>
         </div>
@@ -470,15 +470,15 @@
               <!-- Names & Lineage -->
               <div class="space-y-2">
                 <h3 class="text-2xl sm:text-3xl font-serif font-black text-[#ffb703]">
-                  {{ data.groomName || 'Kamado Tanjiro' }}
+                  {{ data.groomName || 'Kenji Mahendra' }}
                 </h3>
                 <p class="text-xs font-mono uppercase tracking-widest text-[#f4f7f5]/80">
-                  {{ data.groomNickname ? `"${data.groomNickname}"` : 'Pendekar Tarian Hinokami' }}
+                  {{ data.groomNickname ? `"${data.groomNickname}"` : 'Mempelai Pria' }}
                 </p>
                 <div class="text-xs text-[#f4f7f5]/70 pt-2 leading-relaxed">
                   <p class="font-bold text-[#f4f7f5]/90">Putra Tercinta dari:</p>
-                  <p>{{ data.groomFather || 'Bapak Tanjuro Kamado' }}</p>
-                  <p>&amp; {{ data.groomMother || 'Ibu Kie Kamado' }}</p>
+                  <p>{{ data.groomFather || 'Bapak Hendra Mahendra' }}</p>
+                  <p>&amp; {{ data.groomMother || 'Ibu Nadia Permata' }}</p>
                 </div>
               </div>
 
@@ -521,15 +521,15 @@
               <!-- Names & Lineage -->
               <div class="space-y-2">
                 <h3 class="text-2xl sm:text-3xl font-serif font-black text-[#e0aaff]">
-                  {{ data.brideName || 'Tsuyuri Kanao' }}
+                  {{ data.brideName || 'Hanabi Larasati' }}
                 </h3>
                 <p class="text-xs font-mono uppercase tracking-widest text-[#f4f7f5]/80">
-                  {{ data.brideNickname ? `"${data.brideNickname}"` : 'Pendekar Nafas Bunga' }}
+                  {{ data.brideNickname ? `"${data.brideNickname}"` : 'Mempelai Wanita' }}
                 </p>
                 <div class="text-xs text-[#f4f7f5]/70 pt-2 leading-relaxed">
                   <p class="font-bold text-[#f4f7f5]/90">Putri Tercinta dari:</p>
-                  <p>{{ data.brideFather || 'Bapak Kocho (Wali)' }}</p>
-                  <p>&amp; {{ data.brideMother || 'Ibu Kanae Kocho' }}</p>
+                  <p>{{ data.brideFather || 'Bapak Darmawan Larasati' }}</p>
+                  <p>&amp; {{ data.brideMother || 'Ibu Lestari Wijaya' }}</p>
                 </div>
               </div>
 
@@ -723,7 +723,7 @@
                   {{ data.resepsiLocation?.locationName || 'Paviliun Kediaman Kupu-kupu (Butterfly Mansion)' }}
                 </p>
                 <p class="leading-relaxed">
-                  {{ data.resepsiLocation?.address || 'Kompleks Markas Utama Korps Pemburu Iblis' }}
+                  {{ data.resepsiLocation?.address || 'Taman Paviliun Lentera Wisteria' }}
                 </p>
               </div>
 
@@ -763,7 +763,7 @@
               <span>Tata Busana / Dress Code</span>
             </div>
             <p class="text-xs text-[#f4f7f5]/80 leading-relaxed">
-              {{ data.dressCode?.description || data.dressCode || 'Pakaian Formal / Batik / Nuansa Demon Slayer (Deep Forest Green, Obsidian Noir, Wisteria Lilac, atau Sentuhan Emas & Api).' }}
+              {{ data.dressCode?.description || data.dressCode || 'Pakaian Formal, Batik, atau Nuansa Lentera Wisteria (Hijau Tua, Hitam Elegan, Ungu Wisteria, atau Aksen Emas Hangat).' }}
             </p>
             <DressCodeSwatches
               v-if="data.designSettings?.dressCodeColors?.length || data.dressCodeColors?.length"
@@ -773,7 +773,7 @@
               <span class="w-5 h-5 rounded-full bg-[#1a4731] border border-white/20 shadow" title="Forest Green"></span>
               <span class="w-5 h-5 rounded-full bg-[#0f1412] border border-white/20 shadow" title="Obsidian Noir"></span>
               <span class="w-5 h-5 rounded-full bg-[#9b5de5] border border-white/20 shadow" title="Wisteria Purple"></span>
-              <span class="w-5 h-5 rounded-full bg-[#ffb703] border border-white/20 shadow" title="Hinokami Gold"></span>
+              <span class="w-5 h-5 rounded-full bg-[#ffb703] border border-white/20 shadow" title="Lantern Gold"></span>
             </div>
           </div>
         </div>
@@ -1171,7 +1171,7 @@
               </div>
 
               <div v-if="guestMessages.length === 0" class="text-center py-8 text-[#f4f7f5]/50 font-mono text-xs">
-                — Belum ada doa yang terkirim. Jadilah yang pertama! —
+                Belum ada doa yang terkirim. Jadilah yang pertama!
               </div>
             </div>
           </div>
@@ -1225,7 +1225,7 @@
             Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila rekan sekalian berkenan hadir dan memberikan doa restu.
           </p>
           <p class="text-[11px] font-mono text-[#e0aaff] pt-2">
-            © {{ new Date().getFullYear() }} {{ data.groomName?.split(' ')[0] || 'Tanjiro' }} &amp; {{ data.brideName?.split(' ')[0] || 'Kanao' }}
+            © {{ new Date().getFullYear() }} {{ data.groomName?.split(' ')[0] || 'Kenji' }} &amp; {{ data.brideName?.split(' ')[0] || 'Hanabi' }}
           </p>
         </div>
 
@@ -1316,8 +1316,8 @@ const bankAccounts = computed(() => {
     return data.value.bankAccounts
   }
   return [
-    { bank: 'BCA', number: '8219082341', name: 'Tanjiro Kamado' },
-    { bank: 'Mandiri', number: '1370019283741', name: 'Kanao Tsuyuri' },
+    { bank: 'BCA', number: '8219082341', name: 'Kenji Mahendra' },
+    { bank: 'Mandiri', number: '1370019283741', name: 'Hanabi Larasati' },
   ]
 })
 
@@ -1428,10 +1428,10 @@ function addToCalendar(event, titlePrefix = 'Pernikahan') {
   const end = new Date(start.getTime() + 3 * 60 * 60 * 1000)
   const fmt = (d) => d.toISOString().replace(/-|:|\.\d\d\d/g, '')
   const title = encodeURIComponent(
-    `${titlePrefix} ${data.value.groomName || 'Tanjiro'} & ${data.value.brideName || 'Kanao'}`,
+    `${titlePrefix} ${data.value.groomName || 'Kenji'} & ${data.value.brideName || 'Hanabi'}`,
   )
   const details = encodeURIComponent(
-    event.description || 'Pernikahan Korps Pemburu Iblis: Tarian Hinokami & Bunga Wisteria',
+    event.description || 'Perayaan Pernikahan Lentera Wisteria: Cahaya Lentera & Bunga Wisteria',
   )
   const location = encodeURIComponent(event.address || event.locationName || '')
   return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${fmt(start)}/${fmt(end)}&details=${details}&location=${location}`
@@ -1443,7 +1443,7 @@ function scrollToSection(id) {
   if (el) el.scrollIntoView({ behavior: 'smooth' })
 }
 
-// Open Invitation with Hinokami Fire Slash FX
+// Open Invitation with Golden Lantern Light Arc FX
 function openInvitationWithSlash() {
   triggerSlashEffect(() => {
     isOpened.value = true
@@ -1461,6 +1461,10 @@ function triggerSlashEffect(callback) {
     return
   }
   const ctx = canvas.getContext('2d')
+  if (!ctx) {
+    if (callback) callback()
+    return
+  }
   canvas.width = window.innerWidth
   canvas.height = window.innerHeight
 
@@ -1542,11 +1546,12 @@ function triggerSlashEffect(callback) {
   renderSlash()
 }
 
-// Ambient Canvas FX: Falling Wisteria Petals & Golden Hinokami Embers
+// Ambient Canvas FX: Falling Wisteria Petals & Golden Lantern Embers
 function initParticleCanvas() {
   const canvas = particleCanvas.value
   if (!canvas) return
   const ctx = canvas.getContext('2d')
+  if (!ctx) return
 
   function resize() {
     canvas.width = window.innerWidth
@@ -1679,7 +1684,7 @@ async function submitRsvp() {
       attendance: rsvp.value.attendance,
       totalGuests: rsvp.value.totalGuests,
     })
-    toast.success('Doa restu berhasil terkirim ke markas pemburu iblis!')
+    toast.success('Doa restu berhasil terkirim!')
     rsvp.value.message = ''
   } catch (err) {
     console.error(err)
@@ -1700,20 +1705,20 @@ async function loadWishes() {
   } else {
     guestMessages.value = [
       {
-        name: 'Giyuu Tomioka',
-        message: 'Semoga ikrar suci kalian berdua senantiasa kokoh bagaikan tenangnya permukaan air yang tak tergoyahkan. Selamat menempuh hidup baru.',
+        name: 'Dimas Santoso',
+        message: 'Semoga ikrar suci kalian berdua selalu kokoh dan membawa ketenangan bagi keluarga kecil yang dibangun bersama. Selamat menempuh hidup baru.',
         attendance: 'hadir',
         totalGuests: 1,
       },
       {
-        name: 'Kyojuro Rengoku',
-        message: 'SET! SET! MAHABAHAGIA! Nyalakan api cintamu selamanya hingga menggetarkan seluruh angkasa! Selamat untuk kalian berdua!',
+        name: 'Bagus Prakoso',
+        message: 'Selamat berbahagia untuk Kenji dan Hanabi. Semoga langkah kalian berdua selalu hangat, saling menguatkan, dan penuh berkah sepanjang masa.',
         attendance: 'hadir',
         totalGuests: 2,
       },
       {
-        name: 'Shinobu Kocho',
-        message: 'Di bawah naungan aroma wisteria yang selalu melindungi kita, semoga kebahagiaan kalian selalu mekar indah tanpa pernah layu.',
+        name: 'Nadia Kusuma',
+        message: 'Di bawah nuansa bunga wisteria yang teduh, semoga cinta kalian terus mekar dengan damai dan penuh kebahagiaan.',
         attendance: 'hadir',
         totalGuests: 1,
       },
@@ -1740,7 +1745,7 @@ onUnmounted(() => {
 
 <style scoped>
 
-/* Typography for Demon Slayer Theme */
+/* Typography for Lentera Wisteria Theme */
 .demon-slayer-theme {
   font-family: 'Shippori Mincho', serif;
 }
@@ -1753,7 +1758,7 @@ onUnmounted(() => {
   font-family: 'Space Mono', monospace;
 }
 
-/* Authentic Demon Slayer Tanjiro Ichimatsu Checkered Pattern */
+/* Traditional Ichimatsu Checkered Pattern */
 .ichimatsu-pattern {
   background-color: #0d1712;
   background-image:

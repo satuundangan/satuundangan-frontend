@@ -1,5 +1,6 @@
 import { BASE_URL, apiFetch } from './client.js'
 import { uploadFileApi } from './file.js'
+import { buildSafePublicAudioList } from '../utils/safeAudioCatalog.js'
 
 function withParams(path, params = {}) {
   const searchParams = new URLSearchParams()
@@ -11,8 +12,16 @@ function withParams(path, params = {}) {
   return query ? `${path}?${query}` : path
 }
 
-// Audio Tracks
-export const fetchPublicAudio = () => apiFetch('/audio')
+// Audio Tracks (SAT-145: filter public selectable library to safe tracks only; admin stays raw)
+export const fetchPublicAudio = async () => {
+  try {
+    const res = await apiFetch('/audio')
+    const list = Array.isArray(res) ? res : res?.data || []
+    return buildSafePublicAudioList(list)
+  } catch {
+    return buildSafePublicAudioList([])
+  }
+}
 export const fetchAdminAudio = (params) => apiFetch(withParams('/admin/audio', params))
 export const createAdminAudio = (payload) =>
   apiFetch('/admin/audio', {

@@ -681,52 +681,52 @@ export const TEMPLATE_DEMO_PRESETS = {
   },
 
   'demon-slayer': {
-    title: 'Sumpah Abadi Bunga Wisteria: Kenjiro & Hanabi',
-    slug: 'kenjiro-hanabi',
-    coupleName: 'Kenjiro & Hanabi',
-    groomName: 'Kenjiro Kamado, S.T.',
-    brideName: 'Hanabi Tsuyuri, S.Farm.',
-    groomNickname: 'Kenjiro',
+    title: 'Lentera Wisteria: Kenji & Hanabi',
+    slug: 'kenji-hanabi',
+    coupleName: 'Kenji & Hanabi',
+    groomName: 'Kenji Mahendra, S.T.',
+    brideName: 'Hanabi Larasati, S.Farm.',
+    groomNickname: 'Kenji',
     brideNickname: 'Hanabi',
     parents: {
-      groomParents: 'Bpk. Tanjuro Kamado & Ibu Kie Kamado',
-      brideParents: 'Bpk. Kanae Tsuyuri & Ibu Shinobu Tsuyuri',
+      groomParents: 'Bpk. Hendra Mahendra & Ibu Nadia Permata',
+      brideParents: 'Bpk. Darmawan Larasati & Ibu Lestari Wijaya',
     },
-    quoteText: 'Tak peduli seberapa pekat kegelapan malam, mentari fajar Hinokami Kagura akan selalu terbit. Di bawah rimbun pohon Wisteria suci, pedang kita menyatu dalam ikrar cinta sejati.',
-    quoteSource: 'Demon Slayer Corps Vow / QS. Ar-Rum: 21',
+    quoteText: 'Di bawah hangatnya cahaya lentera malam dan rimbun bunga wisteria, dua hati bertemu dalam doa dan ikrar cinta sejati untuk melangkah bersama.',
+    quoteSource: 'QS. Ar-Rum: 21',
     dateTime: '2027-07-07T09:00:00.000Z',
     akadLocation: {
       mapUrl: 'https://maps.app.goo.gl/uXvG7T7uYxM2YxXz5',
-      description: 'Paviliun Wisteria Suci, Eco Art Park Sentul City, Babakan Madang, Bogor, Jawa Barat',
+      description: 'Paviliun Taman Wisteria, Eco Art Park Sentul City, Babakan Madang, Bogor, Jawa Barat',
       dateTime: '2027-07-07T09:00:00.000Z',
     },
     resepsiLocation: {
       mapUrl: 'https://maps.app.goo.gl/uXvG7T7uYxM2YxXz5',
-      description: 'The Wisteria Forest Sanctuary, Sentul Highland Grand Ballroom, Sentul, Bogor',
+      description: 'Taman Lentera Sanctuary, Sentul Highland Grand Ballroom, Sentul, Bogor',
       dateTime: '2027-07-07T12:00:00.000Z',
     },
-    dressCode: 'Demon Slayer Green Ichimatsu, Lavender Wisteria, Kimono Modern / Busana Semi Formal',
-    musicChoice: 'wedding-instrumental-garden.mp3',
+    dressCode: 'Hijau Tua, Ungu Wisteria, Kimono Modern, atau Busana Semi Formal',
+    musicChoice: 'wedding-sacred-ceremony.mp3',
     bankAccounts: [
-      { bankName: 'BCA', accountNumber: '7729104821', accountName: 'Kenjiro Kamado' },
-      { bankName: 'Bank Mandiri', accountNumber: '137002938471', accountName: 'Hanabi Tsuyuri' }
+      { bankName: 'BCA', accountNumber: '7729104821', accountName: 'Kenji Mahendra' },
+      { bankName: 'Bank Mandiri', accountNumber: '137002938471', accountName: 'Hanabi Larasati' }
     ]
   },
 
   'one-piece': {
-    title: 'Pesta Bahtera Grand Line: Aldi & Clarissa',
+    title: 'Pelayaran Berdua: Aldi & Clarissa',
     slug: 'aldi-clarissa',
     coupleName: 'Aldi & Clarissa',
-    groomName: 'Aldi Pratama (Kapten Topi Jerami)',
-    brideName: 'Clarissa Maharani (Ratu Samudra)',
+    groomName: 'Aldi Pratama, S.Kom.',
+    brideName: 'Clarissa Maharani, S.Psi.',
     groomNickname: 'Aldi',
     brideNickname: 'Clarissa',
     parents: {
       groomParents: 'Bpk. Surya Pratama & Ibu Ratna Pratama',
       brideParents: 'Bpk. Hendra Kusuma & Ibu Dewi Kusuma',
     },
-    quoteText: 'Di seluruh lautan Grand Line hingga ke Laugh Tale, petualangan terhebat bukanlah menaklukkan samudra luas, melainkan mengarungi bahtera kehidupan bersama pelengkap jiwa kita!',
-    quoteSource: 'Straw Hat Pirates Creed',
+    quoteText: 'Petualangan terindah bukan tentang seberapa jauh bahtera berlayar, melainkan tentang siapa yang setia memegang kompas di samping kita sepanjang perjalanan hidup.',
+    quoteSource: 'QS. Ar-Rum: 21',
     dateTime: '2027-08-28T16:00:00.000Z',
     akadLocation: {
       mapUrl: 'https://maps.app.goo.gl/uXvG7T7uYxM2YxXz5',
@@ -735,11 +735,11 @@ export const TEMPLATE_DEMO_PRESETS = {
     },
     resepsiLocation: {
       mapUrl: 'https://maps.app.goo.gl/uXvG7T7uYxM2YxXz5',
-      description: 'Thousand Sunny Ocean Ballroom, Mercure Convention Centre Ancol, Jl. Pantai Indah, Jakarta Utara',
+      description: 'Ocean Horizon Ballroom, Mercure Convention Centre Ancol, Jl. Pantai Indah, Jakarta Utara',
       dateTime: '2027-08-28T18:30:00.000Z',
     },
-    dressCode: 'Nautical White, Crimson Red, Ocean Blue, Straw Yellow & Casual Tropical Party',
-    musicChoice: 'one-piece-luffy.mp3',
+    dressCode: 'Putih Nautical, Biru Laut, Krem Pasir, dan Sentuhan Kuning Keemasan',
+    musicChoice: 'wedding-acoustic-morning.mp3',
     bankAccounts: [
       { bankName: 'BCA', accountNumber: '8820194821', accountName: 'Aldi Pratama' },
       { bankName: 'Bank Mandiri', accountNumber: '137001928374', accountName: 'Clarissa Maharani' }
@@ -1166,23 +1166,23 @@ export const TEMPLATE_DEMO_PRESETS = {
   },
 
   'kimi-no-na-wa': {
-    title: 'Musubi & Takdir Bintang: Taki & Mitsuha',
-    slug: 'taki-mitsuha',
-    coupleName: 'Taki & Mitsuha',
-    groomName: 'Taki Tachibana, B.Arch.',
-    brideName: 'Mitsuha Miyamizu, B.A.',
-    groomNickname: 'Taki',
-    brideNickname: 'Mitsuha',
+    title: 'Komet Senja: Arya & Kirana',
+    slug: 'arya-kirana',
+    coupleName: 'Arya & Kirana',
+    groomName: 'Arya Pradipta, B.Arch.',
+    brideName: 'Kirana Maheswari, B.A.',
+    groomNickname: 'Arya',
+    brideNickname: 'Kirana',
     parents: {
-      groomParents: 'Mr. Tachibana & Mrs. Tachibana',
-      brideParents: 'Mr. Toshiki Miyamizu & Mrs. Hitoha Miyamizu',
+      groomParents: 'Bpk. Darmawan Pradipta & Ibu Laras Pradipta',
+      brideParents: 'Bpk. Suryo Maheswari & Ibu Ratih Maheswari',
     },
-    quoteText: 'Musubi adalah aliran waktu. Menghubungkan orang, terpilin, terurai, dan saling bertaut kembali. Siapa pun namamu, aku tahu hatiku selalu mencari dirimu.',
-    quoteSource: 'Kimi no Na wa (Your Name)',
+    quoteText: 'Di antara langit senja dan lintasan komet yang singkat, setiap doa yang terucap mempertemukan dua langkah pada waktu yang paling tepat.',
+    quoteSource: 'QS. Ar-Rum: 21',
     dateTime: '2027-08-08T15:00:00.000Z',
     akadLocation: {
       mapUrl: 'https://maps.app.goo.gl/uXvG7T7uYxM2YxXz5',
-      description: 'Suga Shrine Staircase Courtyard / Hoshinoya Twilight Garden, Jakarta',
+      description: 'Sky Terrace Courtyard, Twilight Garden, Jakarta Selatan',
       dateTime: '2027-08-08T15:00:00.000Z',
     },
     resepsiLocation: {
@@ -1190,44 +1190,44 @@ export const TEMPLATE_DEMO_PRESETS = {
       description: 'Twilight Horizon Grand Ballroom, The Langham Jakarta, District 8, SCBD, Jakarta Selatan',
       dateTime: '2027-08-08T18:00:00.000Z',
     },
-    dressCode: 'Twilight Indigo, Sunset Crimson, Ribbon Orange & Elegant Formal',
+    dressCode: 'Twilight Indigo, Sunset Coral, dan Busana Formal Elegan',
     musicChoice: 'wedding-romantic-aisle.mp3',
     bankAccounts: [
-      { bankName: 'BCA', accountNumber: '8830192847', accountName: 'Taki Tachibana' },
-      { bankName: 'Bank Permata', accountNumber: '7720194821', accountName: 'Mitsuha Miyamizu' }
+      { bankName: 'BCA', accountNumber: '8830192847', accountName: 'Arya Pradipta' },
+      { bankName: 'Bank Permata', accountNumber: '7720194821', accountName: 'Kirana Maheswari' }
     ]
   },
 
   'naruto': {
-    title: 'Ikrar Bunga Sakura & Api Konoha: Naruto & Hinata',
-    slug: 'naruto-hinata',
-    coupleName: 'Naruto & Hinata',
-    groomName: 'Naruto Uzumaki (Hokage Ketujuh)',
-    brideName: 'Hinata Hyuga (Putri Byakugan)',
-    groomNickname: 'Naruto',
-    brideNickname: 'Hinata',
+    title: 'Desa Daun Senja: Raka & Senja',
+    slug: 'raka-senja',
+    coupleName: 'Raka & Senja',
+    groomName: 'Raka Pratama, S.T.',
+    brideName: 'Senja Ayuningtyas, S.Pd.',
+    groomNickname: 'Raka',
+    brideNickname: 'Senja',
     parents: {
-      groomParents: 'Minato Namikaze & Kushina Uzumaki',
-      brideParents: 'Hiashi Hyuga & Ibu Hyuga',
+      groomParents: 'Bpk. Hendra Pratama & Ibu Sari Rahmawati',
+      brideParents: 'Bpk. Wijaya Kusuma & Ibu Ratna Dewi',
     },
-    quoteText: 'Jalan ninjaku adalah tidak pernah menarik kembali kata-kataku. Dan janjiku padamu adalah menjagamu, menyayangimu, dan berjalan di sampingmu hingga akhir waktu.',
-    quoteSource: 'Shinobi Union Creed',
+    quoteText: 'Seperti dedaunan musim gugur yang jatuh tenang di lembah pegunungan, cinta kami tumbuh hangat dalam kesabaran, doa, dan janji untuk saling menjaga.',
+    quoteSource: 'QS. Ar-Rum: 21',
     dateTime: '2027-10-10T10:00:00.000Z',
     akadLocation: {
       mapUrl: 'https://maps.app.goo.gl/uXvG7T7uYxM2YxXz5',
-      description: 'Kuil Suci Konoha, Taman Hutan Pinus Gunung Pancar, Sentul, Bogor, Jawa Barat',
+      description: 'Paviliun Hutan Pinus Gunung Pancar, Sentul, Bogor, Jawa Barat',
       dateTime: '2027-10-10T10:00:00.000Z',
     },
     resepsiLocation: {
       mapUrl: 'https://maps.app.goo.gl/uXvG7T7uYxM2YxXz5',
-      description: 'Hokage Grand Hall, Sentul International Convention Center (SICC), Babakan Madang, Bogor',
+      description: 'Lembah Senja Grand Hall, Sentul International Convention Center (SICC), Babakan Madang, Bogor',
       dateTime: '2027-10-10T13:00:00.000Z',
     },
-    dressCode: 'Kimono Tradisional Hitam & Putih / Busana Formal Bernuansa Orange & Lavender',
+    dressCode: 'Busana Formal Bernuansa Terracotta, Krem, Hijau Zaitun, atau Oranye Senja',
     musicChoice: 'wedding-instrumental-garden.mp3',
     bankAccounts: [
-      { bankName: 'BCA', accountNumber: '7720194821', accountName: 'Naruto Uzumaki' },
-      { bankName: 'Bank Mandiri', accountNumber: '137001928471', accountName: 'Hinata Hyuga' }
+      { bankName: 'BCA', accountNumber: '7720194821', accountName: 'Raka Pratama' },
+      { bankName: 'Bank Mandiri', accountNumber: '137001928471', accountName: 'Senja Ayuningtyas' }
     ]
   },
 

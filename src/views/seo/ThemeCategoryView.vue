@@ -297,6 +297,36 @@
         </div>
       </section>
 
+      <!-- Related Guides & Tools Internal Links (SAT-158) -->
+      <section
+        v-if="currentTheme.relatedLinks && currentTheme.relatedLinks.length"
+        class="py-12 max-w-4xl mx-auto px-6"
+        data-testid="theme-related-links"
+      >
+        <div class="mb-6">
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-ink">
+            Panduan Artikel &amp; Alat Persiapan Terkait
+          </h2>
+          <p class="text-ink-muted text-xs sm:text-sm mt-1">
+            Lengkapi persiapan pernikahan tema {{ currentTheme.name }} dengan bacaan dan alat gratis berikut.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <router-link
+            v-for="link in currentTheme.relatedLinks"
+            :key="link.to"
+            :to="link.to"
+            class="min-h-[44px] p-4 rounded-xl bg-white border border-stone-200 hover:border-blue-600 transition-colors flex items-center justify-between gap-3 cursor-pointer"
+          >
+            <div>
+              <p v-if="link.tag" class="text-[11px] font-semibold text-blue-700">{{ link.tag }}</p>
+              <p class="text-sm font-bold text-ink leading-snug">{{ link.label }}</p>
+            </div>
+            <i class="fa-solid fa-chevron-right text-xs text-ink-muted shrink-0" aria-hidden="true"></i>
+          </router-link>
+        </div>
+      </section>
+
       <!-- FAQ Section with Schema.org FAQPage -->
       <section v-if="currentTheme.faqs && currentTheme.faqs.length" class="py-16 md:py-24 max-w-4xl mx-auto px-6">
         <div class="text-center mb-12">
@@ -454,10 +484,18 @@ const FALLBACK_TEMPLATE_META = {
   'royal-gold': { name: 'Royal Gold', category: 'Elegan', price: 0, isPremium: false },
   'dark-elegant': { name: 'Dark Elegant', category: 'Elegan', price: 0, isPremium: false },
   'modern-noir': { name: 'Modern Noir', category: 'Modern', price: 0, isPremium: false },
-  'kimi-no-na-wa': { name: 'Kimi no Na wa', category: 'Anime', price: 49000, isPremium: true },
-  'naruto': { name: 'Shinobi Romance', category: 'Anime', price: 49000, isPremium: true },
-  'one-piece': { name: 'Grand Line Romance', category: 'Anime', price: 49000, isPremium: true },
+  'kimi-no-na-wa': { name: 'Komet Senja', category: 'Ilustrasi Anime', price: 49000, isPremium: true },
+  'demon-slayer': { name: 'Lentera Wisteria', category: 'Ilustrasi Anime', price: 49000, isPremium: true },
+  'naruto': { name: 'Desa Daun Senja', category: 'Ilustrasi Anime', price: 49000, isPremium: true },
+  'one-piece': { name: 'Pelayaran Berdua', category: 'Ilustrasi Anime', price: 49000, isPremium: true },
   'pixel-quest': { name: 'Pixel Quest 8-Bit', category: 'Gaming', price: 0, isPremium: false },
+  'cyberpunk-neon': { name: 'Cyberpunk Neon', category: 'Gaming & Neon', price: 49000, isPremium: true },
+  'retro-nostalgia': { name: 'Retro Nostalgia', category: 'Retro', price: 49000, isPremium: true },
+  'meowly-married': { name: 'Meowly Married', category: 'Ilustrasi Kucing', price: 49000, isPremium: true },
+  'purrfect-match': { name: 'Purrfect Match', category: 'Ilustrasi Kucing', price: 49000, isPremium: true },
+  'doodle-sage-love': { name: 'Doodle Sage Love', category: 'Ilustrasi Pastel', price: 0, isPremium: false },
+  'celestial-sparkle': { name: 'Celestial Sparkle', category: 'Romantis', price: 49000, isPremium: true },
+  'elysian-parallax': { name: 'Elysian Parallax', category: 'Sinematik Modern', price: 49000, isPremium: true },
   'botanical-watercolor': { name: 'Botanical Watercolor', category: 'Rustic', price: 0, isPremium: false },
   'sakura-blossom': { name: 'Sakura Blossom', category: 'Floral', price: 0, isPremium: false },
   'strawberry-matcha': { name: 'Strawberry Matcha', category: 'Aesthetic', price: 0, isPremium: false },

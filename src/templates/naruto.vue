@@ -62,9 +62,9 @@
           </p>
 
           <h1 class="font-script text-5xl md:text-6xl text-[#2a1c0d] leading-tight my-4">
-            {{ data.groomName?.split(' ')[0] || 'Naruto' }}
+            {{ data.groomName?.split(' ')[0] || 'Raka' }}
             <span class="block text-2xl md:text-3xl font-scroll text-[#ff7800] my-1">&amp;</span>
-            {{ data.brideName?.split(' ')[0] || 'Hinata' }}
+            {{ data.brideName?.split(' ')[0] || 'Senja' }}
           </h1>
 
           <!-- Divider accent -->
@@ -117,9 +117,9 @@
                 Dengan penuh syukur, kami akan menikah
               </h2>
               <h1 class="font-shinobi text-4xl md:text-6xl text-[#2a1c0d] leading-tight my-3">
-                {{ data.groomName?.split(' ')[0] || 'Naruto' }}
+                {{ data.groomName?.split(' ')[0] || 'Raka' }}
                 <span class="text-[#ff7800]">&amp;</span>
-                {{ data.brideName?.split(' ')[0] || 'Hinata' }}
+                {{ data.brideName?.split(' ')[0] || 'Senja' }}
               </h1>
               <div class="flex items-center justify-center gap-3 my-4">
                 <span class="h-[2px] flex-1 max-w-[80px] bg-[#8a5a2b]"></span>
@@ -166,7 +166,7 @@
           </div>
         </section>
 
-        <!-- COUPLE — Shinobi Profile Cards -->
+        <!-- COUPLE: Profile Cards -->
         <section id="couple" v-if="isSectionEnabled('couple')" class="space-y-8">
           <div class="text-center" v-observe>
             <h2 class="font-shinobi text-3xl md:text-4xl text-[#e6c58a] drop-shadow-[0_2px_0_#1f2e17]">
@@ -187,9 +187,9 @@
                 />
                 <span v-else class="text-6xl">👤</span>
               </div>
-              <h3 class="font-shinobi text-2xl text-[#ff7800] mb-1">{{ data.groomName || 'Naruto Uzumaki' }}</h3>
+              <h3 class="font-shinobi text-2xl text-[#ff7800] mb-1">{{ data.groomName || 'Raka Pratama' }}</h3>
               <p class="text-sm text-[#4a331a] mb-4">
-                Putra dari {{ data.parents?.groomParents || 'Bapak Minato & Ibu Kushina' }}
+                Putra dari {{ data.parents?.groomParents || 'Bapak Hendra & Ibu Sari' }}
               </p>
               <div v-if="data.socialMediaGroom?.instagram" class="mt-4">
                 <a
@@ -213,9 +213,9 @@
                 />
                 <span v-else class="text-6xl">🌸</span>
               </div>
-              <h3 class="font-shinobi text-2xl text-[#ff7800] mb-1">{{ data.brideName || 'Hinata Hyuga' }}</h3>
+              <h3 class="font-shinobi text-2xl text-[#ff7800] mb-1">{{ data.brideName || 'Senja Ayuningtyas' }}</h3>
               <p class="text-sm text-[#4a331a] mb-4">
-                Putri dari {{ data.parents?.brideParents || 'Bapak Hiashi & Ibu Hyuga' }}
+                Putri dari {{ data.parents?.brideParents || 'Bapak Wijaya & Ibu Ratna' }}
               </p>
               <div v-if="data.socialMediaBrides?.instagram" class="mt-4">
                 <a
@@ -720,6 +720,7 @@ function initParticleEngine() {
   const canvas = fxCanvas.value
   if (!canvas) return
   const ctx = canvas.getContext('2d')
+  if (!ctx) return
 
   const resize = () => {
     canvas.width = window.innerWidth
@@ -802,6 +803,7 @@ function triggerPoof(x, y) {
   canvas.width = window.innerWidth
   canvas.height = window.innerHeight
   const ctx = canvas.getContext('2d')
+  if (!ctx) return
   for (let i = 0; i < 50; i++) {
     poofParticles.push(new SmokeParticle(x, y))
   }
@@ -1032,12 +1034,12 @@ watch(
   background: linear-gradient(180deg, #0f1a0a 0%, #1f2e17 30%, #2f4a24 55%, #3f7d3a 78%, #6ea85e 100%);
 }
 
-/* Village background image layer */
+/* Autumn twilight village background image layer (original SVG) */
 .konoha-bg {
-  background-image: url('/assets/images/naruto/naruto-bg.webp');
+  background-image: url('/assets/images/original/desa-daun-senja-bg.svg');
   background-size: cover;
   background-position: center;
-  opacity: 0.55;
+  opacity: 0.72;
 }
 
 /* Warm sunbeam glow sitting near the upper horizon */

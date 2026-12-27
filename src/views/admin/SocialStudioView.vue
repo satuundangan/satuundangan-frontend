@@ -1599,7 +1599,7 @@ const TEMPLATE_LIST = [
   { slug: 'jawa-truntum', name: 'Jawa Truntum' },
   { slug: 'sunda-sabilulungan', name: 'Sunda Sabilulungan' },
   { slug: 'bali-payas-agung', name: 'Bali Payas Agung' },
-  { slug: 'kimi-no-na-wa', name: 'Kimi no Na wa (Anime)' },
+  { slug: 'kimi-no-na-wa', name: 'Komet Senja (Ilustrasi Anime)' },
   { slug: 'dark-elegant', name: 'Dark Elegant' },
   { slug: 'botanical-watercolor', name: 'Botanical Watercolor' },
   { slug: 'old-money-monogram', name: 'Old Money Monogram' },

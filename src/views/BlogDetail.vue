@@ -194,6 +194,25 @@
               </button>
             </div>
 
+            <!-- Prominent Top Wedding Planner CTA for KUA / Lamaran / Budget / Rundown Articles (SAT-159) -->
+            <div
+              v-if="blogRec.plannerCallout.showProminentTopBanner"
+              class="mb-8 rounded-2xl border border-stone-200 bg-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              data-testid="blog-planner-top-cta"
+            >
+              <div class="space-y-1">
+                <p class="text-sm font-bold text-slate-900">{{ blogRec.plannerCallout.heading }}</p>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">{{ blogRec.plannerCallout.description }}</p>
+              </div>
+              <router-link
+                :to="sidebarPlannerLink"
+                @click="trackSidebarCta('planner_top')"
+                class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold transition-colors shrink-0 cursor-pointer"
+              >
+                {{ blogRec.plannerCallout.buttonLabel }}
+              </router-link>
+            </div>
+
             <!-- Article HTML Content -->
             <div
               ref="articleContentRef"
@@ -201,32 +220,8 @@
               v-html="processedContent"
             ></div>
 
-            <!-- In-Article Conversion CTA Banner -->
-            <div class="my-14 p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-[#F7F8FA] via-[#F7F8FA] to-[#F7F8FA] border border-[#2563EB]/40 shadow-sm relative overflow-hidden">
-              <div class="absolute -right-8 -bottom-8 w-40 h-40 bg-[#2563EB]/15 rounded-full blur-2xl pointer-events-none"></div>
-
-              <div class="relative z-10 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-6">
-                <div class="space-y-2">
-                  <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2563EB]/10 text-[#2563EB] text-xs font-semibold">
-                    <i class="pi pi-sparkles text-[10px]"></i>
-                    <span>Satu Undangan Digital</span>
-                  </div>
-                  <h3 class="font-display text-2xl font-bold text-ink leading-snug">
-                    Rencanakan Undangan Pernikahan Impianmu Tanpa Repot
-                  </h3>
-                  <p class="text-ink-muted text-sm max-w-lg leading-relaxed">
-                    Coba gratis seluruh desain template eksklusif SatuUndangan. Bebas edit sepuasnya, bayar hanya saat siap disebarkan ke tamu.
-                  </p>
-                </div>
-                <a
-                  href="/#templates"
-                  class="shrink-0 px-6 py-3.5 rounded-full bg-[#2563EB] hover:bg-cobalt-dark text-white font-semibold text-sm transition-all duration-200 shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
-                >
-                  <span>Pilih Desain Undangan</span>
-                  <i class="pi pi-arrow-right text-xs"></i>
-                </a>
-              </div>
-            </div>
+            <!-- Contextual Blog -> Theme / Demo / Wedding Planner CTA (SAT-121, SAT-159) -->
+            <BlogContextualCta :article="article" />
 
             <!-- Social Share Actions Footer -->
             <div class="py-6 border-t border-b border-border-subtle flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -262,7 +257,7 @@
                   <span class="px-2 py-0.5 rounded-full bg-[#2563EB]/10 text-[#2563EB] text-[10px] font-semibold">Editorial</span>
                 </div>
                 <p class="text-ink-muted text-xs sm:text-sm leading-relaxed">
-                  Ditulis oleh Tim Editorial SatuUndangan — Kurasi panduan, konsep, dan tren pernikahan digital terkini di Indonesia. Kami berdedikasi membantu calon pengantin menciptakan momen sakral yang berkesan dan praktis.
+                  Ditulis oleh Tim Editorial SatuUndangan, kurasi panduan, konsep, dan tren pernikahan digital terkini di Indonesia. Kami berdedikasi membantu calon pengantin menciptakan momen sakral yang berkesan dan praktis.
                 </p>
                 <div class="pt-2">
                   <router-link to="/blog" class="text-xs font-semibold text-[#2563EB] hover:underline inline-flex items-center gap-1">
@@ -342,21 +337,35 @@
               </div>
             </div>
 
-            <!-- Sidebar Promo Card -->
-            <div class="bg-gradient-to-br from-[#111315] to-[#111315] rounded-3xl p-6 text-white text-center border border-[#2563EB]/30 shadow-md">
-              <span class="inline-block p-2.5 rounded-full bg-[#2563EB]/20 text-[#e9cca4] mb-3">
-                <i class="pi pi-sparkles text-lg"></i>
-              </span>
-              <h4 class="font-display text-lg font-bold mb-2">Buat Undangan Sekarang</h4>
-              <p class="text-ink-dim text-xs mb-5 leading-relaxed">
-                Desain responsif, fitur amplop digital, RSVP instan & buku tamu QR code.
-              </p>
-              <a
-                href="/#templates"
-                class="block w-full py-2.5 px-4 rounded-full bg-[#2563EB] hover:bg-cobalt-dark text-white font-semibold text-xs transition-colors cursor-pointer"
-              >
-                Lihat Katalog Template →
-              </a>
+            <!-- Sidebar Contextual Promo Card (SAT-121, SAT-159) -->
+            <div class="bg-[#111315] rounded-2xl p-6 text-white border border-slate-800 space-y-4">
+              <div class="space-y-1.5">
+                <p class="text-xs font-bold uppercase tracking-wider text-blue-300">
+                  {{ blogRec.theme.label }}
+                </p>
+                <h4 class="font-display text-lg font-bold leading-snug">
+                  Coba Desain Sesuai Artikel Ini
+                </h4>
+                <p class="text-slate-300 text-xs leading-relaxed">
+                  {{ blogRec.theme.description }}
+                </p>
+              </div>
+              <div class="space-y-2">
+                <router-link
+                  :to="sidebarThemeLink"
+                  @click="trackSidebarCta('sidebar_theme')"
+                  class="flex items-center justify-center w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-colors cursor-pointer"
+                >
+                  Lihat Tema Terkait
+                </router-link>
+                <router-link
+                  :to="sidebarPlannerLink"
+                  @click="trackSidebarCta('sidebar_planner')"
+                  class="flex items-center justify-center w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs transition-colors cursor-pointer"
+                >
+                  Buka Wedding Planner Gratis
+                </router-link>
+              </div>
             </div>
           </aside>
         </div>
@@ -425,9 +434,12 @@ import { useToast } from 'vue-toastification'
 import DOMPurify from 'dompurify'
 import Navbar from '@/components/layout/NavbarSection.vue'
 import Footer from '@/components/layout/FooterSection.vue'
+import BlogContextualCta from '@/components/blog/BlogContextualCta.vue'
+import { analytics } from '@/api/analytics'
 import { fetchArticleBySlug, fetchArticles } from '@/api/article'
 import { getArticleCover } from '@/utils/blogUtils'
 import { buildArticleFaqSchema } from '@/utils/articleSeo'
+import { buildBlogUtmQuery, resolveBlogRecommendations } from '@/utils/blogTopicRecommendations'
 
 const route = useRoute()
 const toast = useToast()
@@ -444,6 +456,23 @@ const isMobileTocOpen = ref(false)
 const articleContentRef = ref(null)
 
 const defaultCover = 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80'
+
+const blogRec = computed(() => resolveBlogRecommendations(article.value || { slug: route.params.slug }))
+const sidebarThemeLink = computed(() => ({
+  path: `/tema/${blogRec.value.theme.slug}`,
+  query: buildBlogUtmQuery(blogRec.value.articleSlug, `sidebar_theme_${blogRec.value.theme.slug}`, 'blog_sidebar'),
+}))
+const sidebarPlannerLink = computed(() => ({
+  path: '/wedding-planner',
+  query: buildBlogUtmQuery(blogRec.value.articleSlug, 'wedding_planner', 'blog_sidebar'),
+}))
+const trackSidebarCta = (ctaTarget) => {
+  analytics.track('Blog CTA - Clicked', {
+    source: 'blog_article',
+    cta_target: ctaTarget,
+    theme_slug: blogRec.value.theme.slug,
+  })
+}
 
 // Smart Category derivation
 const getCategory = (art) => {

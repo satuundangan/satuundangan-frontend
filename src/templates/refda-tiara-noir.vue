@@ -420,7 +420,7 @@ const DEFAULT_EVENT_START = '08:30'
 const DEFAULT_EVENT_END = '12:00'
 const DEFAULT_VENUE = 'Lume Coffee'
 const VENUE_ROOM = 'Ballroom Lt. 2'
-const DEFAULT_MUSIC = '/audio/carpenters-i-wont-last-a-day-without-you.mp3'
+const DEFAULT_MUSIC = '/audio/wedding-elegant-firstdance.mp3'
 const SHOOT_US_URL =
   'https://docs.google.com/forms/d/1ABCzMvdLBBNT8-hqq_vkT1vfhuqp9ccBvAZBhzqSbN4/viewform'
 const DEFAULT_QUOTE = [

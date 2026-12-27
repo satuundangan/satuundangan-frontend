@@ -101,3 +101,81 @@ export function buildArticleFaqSchema(faqs = []) {
     })),
   }
 }
+
+const DUPLICATE_TOPIC_STOPWORDS = new Set([
+  'dan',
+  'di',
+  'ke',
+  'dari',
+  'untuk',
+  'yang',
+  'pada',
+  'dengan',
+  'atau',
+  'ini',
+  'itu',
+  'terbaru',
+  'update',
+  'panduan',
+  'lengkap',
+  'contoh',
+  'cara',
+  'tips',
+  '2024',
+  '2025',
+  '2026',
+  '2027',
+])
+
+const DUPLICATE_SUFFIX_RE = /-(?:terbaru-202\d|update-202\d|[2-9]|[1-9]\d)$/i
+
+function normalizeBaseTopicSlug(value) {
+  const baseSlug = slugify(String(value || ''), { lower: true, strict: true })
+  return baseSlug.replace(DUPLICATE_SUFFIX_RE, '').replace(/-+$/, '')
+}
+
+function topicTokenSet(value) {
+  const base = normalizeBaseTopicSlug(value)
+  if (!base) return new Set()
+  return new Set(
+    base
+      .split('-')
+      .filter((tok) => tok.length >= 2 && !DUPLICATE_TOPIC_STOPWORDS.has(tok)),
+  )
+}
+
+/**
+ * Detect whether a candidate article title or slug duplicates an existing article topic (SAT-157).
+ * Strips numeric/year duplicate suffixes and compares base slug + Jaccard token overlap.
+ */
+export function isDuplicateArticleTopic(candidate, existingArticles = [], threshold = 0.72) {
+  const candidateBase = normalizeBaseTopicSlug(
+    typeof candidate === 'string' ? candidate : candidate?.slug || candidate?.title || '',
+  )
+  const candidateTokens = topicTokenSet(
+    typeof candidate === 'string' ? candidate : candidate?.title || candidate?.slug || '',
+  )
+  if (!candidateBase && candidateTokens.size === 0) {
+    return { duplicate: false, match: null, score: 0 }
+  }
+
+  let best = { duplicate: false, match: null, score: 0 }
+  for (const existing of existingArticles || []) {
+    const existingBase = normalizeBaseTopicSlug(existing?.slug || existing?.title || '')
+    if (candidateBase && existingBase && candidateBase === existingBase) {
+      return { duplicate: true, match: existing, score: 1 }
+    }
+    const existingTokens = topicTokenSet(existing?.title || existing?.slug || '')
+    if (candidateTokens.size === 0 || existingTokens.size === 0) continue
+    let overlap = 0
+    for (const tok of candidateTokens) {
+      if (existingTokens.has(tok)) overlap += 1
+    }
+    const union = new Set([...candidateTokens, ...existingTokens]).size
+    const score = union > 0 ? overlap / union : 0
+    if (score > best.score) {
+      best = { duplicate: score >= threshold, match: existing, score }
+    }
+  }
+  return best
+}

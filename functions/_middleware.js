@@ -11,16 +11,26 @@ import {
   CANONICAL_ORIGIN,
   backendOriginFor,
   blogSlugFrom,
+  buildBlogCrawlerHtml,
+  buildBlogJsonLdHtml,
+  buildThemeCrawlerHtml,
+  buildThemeJsonLdHtml,
   demoSlugFrom,
   escapeHtml,
   resolveDemoSeo,
   resolveStaticSeo,
+  resolveThemeAliasRedirect,
   resolveThemeSeo,
   seoFromArticle,
   shouldNoIndex,
   shouldSkipSeo,
   themeSlugFrom,
 } from '../src/seo/seoRoutes.js'
+import {
+  applyArticleSeoOverrides,
+  resolveLegacyBlogRedirect,
+  stripDuplicateArticleSlugSuffix,
+} from '../src/seo/articleOverrides.js'
 
 const SECURITY_HEADERS = {
   'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
@@ -197,8 +207,8 @@ const CRAWLER_CONTENT = {
     </main>`,
 }
 
-function rewrite(response, seo, pathname) {
-  const crawlerContent = CRAWLER_CONTENT[pathname]
+function rewrite(response, seo, pathname, { crawlerHtml = '', extraHeadHtml = '' } = {}) {
+  const crawlerContent = crawlerHtml || CRAWLER_CONTENT[pathname]
   return new HTMLRewriter()
     .on('#app', {
       element: (el) => {
@@ -267,7 +277,9 @@ function rewrite(response, seo, pathname) {
     })
     .on('head', {
       element: (el) =>
-        el.append(`<link rel="canonical" href="${escapeHtml(seo.canonical)}">`, { html: true }),
+        el.append(`<link rel="canonical" href="${escapeHtml(seo.canonical)}">${extraHeadHtml}`, {
+          html: true,
+        }),
     })
     .transform(response)
 }
@@ -315,11 +327,33 @@ export async function onRequest(context) {
   const themeSlug = themeSlugFrom(url.pathname)
   const demoSlug = demoSlugFrom(url.pathname)
   let seo
+  let crawlerHtml = ''
+  let extraHeadHtml = ''
   if (slug) {
+    const decodedSlug = decodeSlug(slug)
+    const legacyTarget = resolveLegacyBlogRedirect(decodedSlug)
+    if (legacyTarget) {
+      return addSecurityHeaders(Response.redirect(`${CANONICAL_ORIGIN}${legacyTarget}`, 301))
+    }
+
     const { article, missing } = await fetchArticle(url, slug)
-    if (missing) return addSecurityHeaders(missingArticle(response))
+    if (missing) {
+      const baseSlug = stripDuplicateArticleSlugSuffix(decodedSlug)
+      if (baseSlug) {
+        const baseCheck = await fetchArticle(url, baseSlug)
+        if (baseCheck.article && !baseCheck.missing) {
+          return addSecurityHeaders(
+            Response.redirect(`${CANONICAL_ORIGIN}/blog/${encodeURIComponent(baseSlug)}`, 301),
+          )
+        }
+      }
+      return addSecurityHeaders(missingArticle(response))
+    }
     if (article) {
-      seo = seoFromArticle(article, url.pathname)
+      const hydrated = applyArticleSeoOverrides(article)
+      seo = seoFromArticle(hydrated, url.pathname)
+      crawlerHtml = buildBlogCrawlerHtml(hydrated)
+      extraHeadHtml = buildBlogJsonLdHtml(hydrated, url.pathname)
     } else {
       seo = resolveStaticSeo('/blog')
       seo = {
@@ -329,7 +363,15 @@ export async function onRequest(context) {
       }
     }
   } else if (themeSlug) {
+    const aliasTarget = resolveThemeAliasRedirect(url.pathname)
+    if (aliasTarget) {
+      return addSecurityHeaders(Response.redirect(`${CANONICAL_ORIGIN}${aliasTarget}`, 301))
+    }
     seo = resolveThemeSeo(url.pathname)
+    if (seo) {
+      crawlerHtml = buildThemeCrawlerHtml(themeSlug)
+      extraHeadHtml = buildThemeJsonLdHtml(themeSlug)
+    }
   } else if (demoSlug) {
     seo = resolveDemoSeo(url.pathname)
   } else {
@@ -343,5 +385,5 @@ export async function onRequest(context) {
     return addSecurityHeaders(seoPath === '/' ? response : stripPrerenderedApp(response))
   }
 
-  return addSecurityHeaders(rewrite(response, seo, seoPath))
+  return addSecurityHeaders(rewrite(response, seo, seoPath, { crawlerHtml, extraHeadHtml }))
 }

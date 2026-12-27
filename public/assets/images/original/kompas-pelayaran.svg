@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
+  <defs>
+    <radialGradient id="brassRing" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="55%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </radialGradient>
+    <radialGradient id="dialBg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#fffdf5"/>
+      <stop offset="100%" stop-color="#e7d3ad"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Outer Brass Bezel -->
+  <circle cx="160" cy="160" r="142" fill="url(#brassRing)" stroke="#451a03" stroke-width="5"/>
+  <circle cx="160" cy="160" r="122" fill="url(#dialBg)" stroke="#92400e" stroke-width="4"/>
+  <circle cx="160" cy="160" r="108" fill="none" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4 6"/>
+
+  <!-- Cardinal Letters -->
+  <g fill="#451a03" font-family="Georgia, serif" font-weight="700" font-size="22" text-anchor="middle">
+    <text x="160" y="70">U</text>
+    <text x="160" y="266">S</text>
+    <text x="255" y="168">T</text>
+    <text x="65" y="168">B</text>
+  </g>
+
+  <!-- Intercardinal Points -->
+  <polygon points="160,160 218,102 174,174" fill="#92400e" opacity="0.65"/>
+  <polygon points="160,160 102,102 146,174" fill="#d97706" opacity="0.65"/>
+  <polygon points="160,160 218,218 174,146" fill="#d97706" opacity="0.65"/>
+  <polygon points="160,160 102,218 146,146" fill="#92400e" opacity="0.65"/>
+
+  <!-- Main 4-Point Compass Needle -->
+  <polygon points="160,78 178,160 160,152" fill="#dc2626"/>
+  <polygon points="160,78 142,160 160,152" fill="#991b1b"/>
+  <polygon points="160,242 178,160 160,168" fill="#1e3a8a"/>
+  <polygon points="160,242 142,160 160,168" fill="#1e40af"/>
+  <polygon points="242,160 160,142 168,160" fill="#b45309"/>
+  <polygon points="242,160 160,178 168,160" fill="#78350f"/>
+  <polygon points="78,160 160,142 152,160" fill="#78350f"/>
+  <polygon points="78,160 160,178 152,160" fill="#b45309"/>
+
+  <!-- Center Jewel -->
+  <circle cx="160" cy="160" r="14" fill="#fef3c7" stroke="#451a03" stroke-width="4"/>
+  <circle cx="160" cy="160" r="5" fill="#d97706"/>
+</svg>
