@@ -8,7 +8,7 @@
             Galeri Foto Tamu (Memory Wall)
           </p>
           <h1 class="font-display text-lg sm:text-xl text-ink truncate">
-            {{ invitation?.coupleName || invitation?.title || 'Bagikan Foto Momen' }}
+            {{ coupleHeading }}
           </h1>
         </div>
         <router-link
@@ -221,6 +221,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { getSnapPortalInfo, uploadGuestPhoto } from '@/api/guestPhotos'
+import { formatCoupleDisplayName } from '@/utils/religionLabels'
 
 const route = useRoute()
 const slug = computed(() => String(route.params.slug || ''))
@@ -228,6 +229,7 @@ const slug = computed(() => String(route.params.slug || ''))
 const loading = ref(true)
 const loadError = ref('')
 const invitation = ref(null)
+const coupleHeading = computed(() => formatCoupleDisplayName(invitation.value, 'Bagikan Foto Momen'))
 const photos = ref([])
 const brokenPhotoIds = ref(new Set())
 const visiblePhotos = computed(() => photos.value.filter((p) => !brokenPhotoIds.value.has(p.id)))

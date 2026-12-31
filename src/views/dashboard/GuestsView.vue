@@ -1252,18 +1252,15 @@
               list="sessionSuggestions"
               type="text"
               class="w-full border border-gray-100 rounded-xl p-3 bg-gray-50 focus:ring-2 focus:ring-cobalt/20 outline-none text-sm"
-              placeholder="Contoh: Sesi 1, Sesi 2, Akad, Akad & Resepsi 1"
+              :placeholder="`Contoh: ${sessionSuggestions.join(', ')}`"
             />
             <datalist id="sessionSuggestions">
-              <option value="Sesi 1" />
-              <option value="Sesi 2" />
-              <option value="Akad" />
-              <option value="Akad & Resepsi 1" />
+              <option v-for="sug in sessionSuggestions" :key="sug" :value="sug" />
             </datalist>
             <div class="flex flex-wrap gap-1.5 mt-2">
               <button
                 type="button"
-                v-for="sug in ['Sesi 1', 'Sesi 2', 'Akad', 'Akad & Resepsi 1']"
+                v-for="sug in sessionSuggestions"
                 :key="sug"
                 @click="newGuest.sessionName = sug"
                 class="text-[11px] px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 font-medium transition cursor-pointer"
@@ -1674,9 +1671,14 @@ import {
 import {
   PRESET_TEMPLATES as PRESETS,
   buildWhatsAppUrl,
+  getDefaultPresetTemplate,
   getGuestUrl as utilGetGuestUrl,
   formatGuestMessage as utilFormatGuestMessage,
 } from '@/utils/whatsappDistribution'
+import {
+  extractInvitationReligion,
+  getSessionSuggestions,
+} from '@/utils/religionLabels'
 import { useDashboardSidebar } from '@/composables/useDashboardSidebar'
 
 const toast = useToast()
@@ -2072,8 +2074,13 @@ async function copyGuestIndividualLink(guest) {
 }
 
 // Template Editor Operations
+const sessionSuggestions = computed(() => {
+  return getSessionSuggestions(extractInvitationReligion(currentInvitation.value))
+})
+
 function openTemplateModal() {
-  templateText.value = currentInvitation.value?.whatsappMessageTemplate || PRESETS[0].content
+  const defaultPreset = getDefaultPresetTemplate(currentInvitation.value)
+  templateText.value = currentInvitation.value?.whatsappMessageTemplate || defaultPreset.content
   showTemplateModal.value = true
 }
 
@@ -2082,7 +2089,7 @@ function applyPreset(preset) {
 }
 
 function resetToDefaultTemplate() {
-  templateText.value = PRESETS[0].content
+  templateText.value = getDefaultPresetTemplate(currentInvitation.value).content
 }
 
 function insertPlaceholder(placeholder) {
