@@ -439,4 +439,112 @@ describe('LiveScreenView.vue (SAT-64)', () => {
     getItemSpy.mockRestore()
     wrapper.unmount()
   })
+
+  it('9. Unwrap invitation.content untuk undangan Katolik (our-wedding): badge, nama, tanggal, lokasi, foto mempelai, & recentWishes', async () => {
+    invitationApi.getLiveScreenFeed.mockResolvedValue({
+      invitation: {
+        id: 34,
+        title: 'JanuaryWedding',
+        slug: 'our-wedding',
+        package: 'premium',
+        show_branding: false,
+        content: {
+          coupleName: null,
+          groomName: 'Nelson Pereira',
+          brideName: 'Fransiska Tumbelaka',
+          religion: 'katolik',
+          photoCoupleUrl: 'https://cdn.satuundangan.id/couple.webp',
+          bridePhotoUrl: 'https://cdn.satuundangan.id/bride.webp',
+          groomPhotoUrl: 'https://cdn.satuundangan.id/groom.webp',
+          akadLocation: {
+            dateTime: '2027-01-02T04:00:00.000Z',
+            description: 'Gereja Katolik Santo Ambrosius',
+          },
+          resepsiLocation: {
+            dateTime: '2027-01-02T06:00:00.000Z',
+            description: 'Hotel Sol Marina Serpong',
+          },
+          galleryImages: [],
+        },
+      },
+      recentCheckIns: [],
+      recentWishes: [
+        {
+          id: 61,
+          guestName: 'Nunu Fernando',
+          message: '',
+          rsvpStatus: 'hadir',
+        },
+        {
+          id: 62,
+          guestName: 'Diah Kalpiko',
+          message: 'Selamat menempuh hidup baru buat Sisca dan Nelson!',
+          rsvpStatus: 'hadir',
+        },
+      ],
+    })
+
+    const wrapper = mount(LiveScreenView, {
+      props: { slug: 'our-wedding' },
+    })
+    await flushPromises()
+
+    // Badge harus Katolik (bukan Walimatul 'Ursy)
+    expect(wrapper.find('[data-testid="hero-badge"]').text()).toBe('Sakramen Perkawinan')
+    expect(wrapper.text()).not.toContain('Walimatul')
+
+    // Nama mempelai harus Nelson Pereira & Fransiska Tumbelaka (bukan JanuaryWedding)
+    expect(wrapper.find('[data-testid="couple-names"]').text()).toBe('Nelson Pereira & Fransiska Tumbelaka')
+
+    // Tanggal & lokasi terbaca dari content.resepsiLocation
+    expect(wrapper.find('[data-testid="event-date"]').text()).toContain('2 Januari 2027')
+    expect(wrapper.find('[data-testid="venue-info"]').text()).toContain('Hotel Sol Marina Serpong')
+
+    // Foto slideshow berasal dari foto mempelai, bukan thumbnail cover template lain
+    const slideImgs = wrapper.findAll('[data-testid="ambient-slideshow"] img')
+    expect(slideImgs.length).toBe(3)
+    expect(slideImgs.map((el) => el.attributes('src'))).toEqual([
+      'https://cdn.satuundangan.id/couple.webp',
+      'https://cdn.satuundangan.id/bride.webp',
+      'https://cdn.satuundangan.id/groom.webp',
+    ])
+
+    // Ticker ucapan memfilter RSVP tanpa pesan (message: "")
+    const wishMessage = wrapper.find('[data-testid="wish-message"]')
+    expect(wishMessage.exists()).toBe(true)
+    expect(wishMessage.text()).toContain('Diah Kalpiko')
+    expect(wishMessage.text()).not.toContain('Nunu Fernando')
+
+    // show_branding: false menyembunyikan Powered by satuundangan.id
+    expect(wrapper.find('[data-testid="powered-by"]').exists()).toBe(false)
+
+    wrapper.unmount()
+  })
+
+  it('10. Tidak merender thumbnail cover template orang lain jika undangan belum punya foto', async () => {
+    invitationApi.getLiveScreenFeed.mockResolvedValue({
+      invitation: {
+        title: 'MyWedding',
+        content: {
+          groomName: 'Budi',
+          brideName: 'Sari',
+          religion: 'islam',
+          galleryImages: [],
+        },
+      },
+      recentCheckIns: [],
+      recentWishes: [],
+    })
+
+    const wrapper = mount(LiveScreenView, {
+      props: { slug: 'budi-sari' },
+    })
+    await flushPromises()
+
+    expect(wrapper.find('[data-testid="hero-badge"]').text()).toBe("Walimatul 'Ursy")
+    const slideImgs = wrapper.findAll('[data-testid="ambient-slideshow"] img')
+    expect(slideImgs.length).toBe(0)
+
+    wrapper.unmount()
+  })
 })

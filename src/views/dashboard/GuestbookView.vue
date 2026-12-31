@@ -359,7 +359,7 @@
                       Buku Tamu Digital
                     </span>
                     <h4 class="font-display text-sm font-bold text-slate-900 leading-tight">
-                      {{ currentInvitation?.title || 'Romeo & Juliet' }}
+                      {{ standeeCoupleTitle }}
                     </h4>
                   </div>
 
@@ -575,7 +575,7 @@
                       v-model="customSessionName"
                       @input="activeSession = customSessionName"
                       type="text"
-                      placeholder="Ketik sesi (cth: Akad Nikah)..."
+                      :placeholder="`Ketik sesi (cth: ${defaultCeremonyLabel})...`"
                       class="flex-1 border border-amber-300 rounded-xl px-3 py-2 bg-white text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500/30"
                     />
                   </div>
@@ -1573,7 +1573,7 @@
                     Buku Tamu Digital
                   </span>
                   <h3 class="font-display text-base font-bold text-slate-900 mt-0.5">
-                    {{ currentInvitation?.title || 'Romeo & Juliet' }}
+                    {{ standeeCoupleTitle }}
                   </h3>
                 </div>
                 <div class="p-3 bg-white border border-slate-200 rounded-xl inline-block shadow-inner">
@@ -1874,6 +1874,12 @@ import { guestHeadcountCell } from "@/utils/guestHeadcount"
 import QRCode from "qrcode"
 import { trackAction } from "@/utils/telemetry.js"
 import { useDashboardSidebar } from "@/composables/useDashboardSidebar"
+import {
+  extractInvitationReligion,
+  formatCoupleDisplayName,
+  getCeremonyLabel,
+  getDefaultSessions,
+} from "@/utils/religionLabels"
 
 const toast = useToast()
 
@@ -1930,8 +1936,17 @@ const activeSession = ref('')
 const selectedSessionOption = ref('')
 const customSessionName = ref('')
 
+const standeeCoupleTitle = computed(() => {
+  return formatCoupleDisplayName(currentInvitation.value, 'Pernikahan Kami')
+})
+
+const defaultCeremonyLabel = computed(() => {
+  return getCeremonyLabel(extractInvitationReligion(currentInvitation.value))
+})
+
 const availableSessions = computed(() => {
-  const set = new Set(['Akad Nikah', 'Resepsi Sesi 1', 'Resepsi Sesi 2'])
+  const religion = extractInvitationReligion(currentInvitation.value)
+  const set = new Set(getDefaultSessions(religion))
   guests.value.forEach((g) => {
     const s = g.sessionName || g.session
     if (s && s.trim()) set.add(s.trim())
@@ -2089,7 +2104,7 @@ function printStandee() {
   })
   showStandeeModal.value = false
 
-  const title = currentInvitation.value?.title || 'Romeo & Juliet'
+  const title = standeeCoupleTitle.value
   const qrImg = standeeQrDataUrl.value
   const sizeMap = {
     'A4': { cardWidth: '380px', qrSize: '240px', padding: '40px', titleSize: '24px' },

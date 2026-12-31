@@ -207,8 +207,11 @@
         <!-- Subtitle badge -->
         <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full border backdrop-blur-md" :class="themeClasses.heroBadge">
           <span class="w-1.5 h-1.5 rounded-full animate-ping" :class="themeClasses.heroBadgePing"></span>
-          <span class="text-xs md:text-sm uppercase tracking-[0.35em] font-serif">
-            Walimatul 'Ursy
+          <span
+            class="text-xs md:text-sm uppercase tracking-[0.35em] font-serif"
+            data-testid="hero-badge"
+          >
+            {{ heroBadgeLabel }}
           </span>
         </div>
 
@@ -313,8 +316,8 @@
         <span>{{ wishesList.length }}</span>
       </div>
 
-      <!-- Powered by (NAD-114) -->
-      <div class="flex items-center gap-4 shrink-0" data-testid="powered-by">
+      <!-- Powered by (NAD-114, respects show_branding=false on paid tiers) -->
+      <div v-if="showBranding" class="flex items-center gap-4 shrink-0" data-testid="powered-by">
         <div class="w-px h-4" :class="themeClasses.poweredByDivider"></div>
         <span class="text-[10px] md:text-xs tracking-[0.2em] whitespace-nowrap font-light" :class="themeClasses.poweredBy">
           Powered by <span :class="themeClasses.poweredByHighlight">satuundangan.id</span>
@@ -462,6 +465,11 @@ import { useRoute } from 'vue-router'
 import QRCode from 'qrcode'
 import { getLiveScreenFeed } from '@/api/invitation'
 import { getLiveGuestPhotos } from '@/api/guestPhotos'
+import {
+  flattenInvitationData,
+  formatCoupleDisplayName,
+  getLiveScreenBadgeLabel,
+} from '@/utils/religionLabels'
 
 // Live Screen Themes
 const LIVE_SCREEN_THEMES = [
@@ -783,17 +791,12 @@ const currentGreeting = ref(null)
 const seenCheckInIds = new Set()
 let greetingTimer = null
 
-// Ambient Slideshow State
+// Ambient Slideshow State (never fall back to unrelated template cover thumbnails)
 const currentSlideIndex = ref(0)
 const brokenSlideUrls = ref(new Set())
-const defaultSlides = [
-  '/assets/templates/royal-emerald.webp',
-  '/assets/templates/editorial-magazine.webp',
-  '/assets/templates/bali-payas-agung.webp',
-]
 
 function markBrokenSlide(url) {
-  if (!url || defaultSlides.includes(url)) return
+  if (!url) return
   const next = new Set(brokenSlideUrls.value)
   next.add(url)
   brokenSlideUrls.value = next
@@ -814,21 +817,34 @@ let currentEtag = null
 let idleCount = 0
 let currentPollingDelay = 5000
 
+// Computed: Hero Badge Label (religion-aware)
+const heroBadgeLabel = computed(() => {
+  return getLiveScreenBadgeLabel(invitationData.value?.religion)
+})
+
+// Computed: Show Branding (respects show_branding === false on paid tiers)
+const showBranding = computed(() => {
+  const inv = invitationData.value
+  if (!inv) return true
+  if (inv.show_branding === false || inv.showBranding === false) return false
+  return true
+})
+
 // Computed: Couple Name
 const coupleDisplay = computed(() => {
-  const inv = invitationData.value
-  if (!inv) return 'Mempelai'
-  if (inv.coupleName) return inv.coupleName
-  const groom = inv.groomName || ''
-  const bride = inv.brideName || ''
-  if (groom && bride) return `${groom} & ${bride}`
-  return inv.title || 'Mempelai'
+  return formatCoupleDisplayName(invitationData.value, 'Mempelai')
 })
 
 // Computed: Formatted Event Date
 const formattedEventDate = computed(() => {
   const inv = invitationData.value
-  const rawDate = inv?.eventDate || inv?.dateTime || inv?.resepsiLocation?.date
+  const rawDate =
+    inv?.eventDate ||
+    inv?.dateTime ||
+    inv?.resepsiLocation?.dateTime ||
+    inv?.resepsiLocation?.date ||
+    inv?.akadLocation?.dateTime ||
+    inv?.akadLocation?.date
   if (!rawDate) return ''
   try {
     const d = new Date(rawDate)
@@ -838,6 +854,7 @@ const formattedEventDate = computed(() => {
       year: 'numeric',
       month: 'long',
       day: 'numeric',
+      timeZone: 'Asia/Jakarta',
     })
   } catch {
     return String(rawDate)
@@ -851,16 +868,28 @@ const venueDisplay = computed(() => {
   if (inv.venueName) return inv.venueName
   if (inv.resepsiLocation) {
     if (typeof inv.resepsiLocation === 'string') return inv.resepsiLocation
-    return inv.resepsiLocation.locationName || inv.resepsiLocation.address || ''
+    const loc =
+      inv.resepsiLocation.locationName ||
+      inv.resepsiLocation.name ||
+      inv.resepsiLocation.description ||
+      inv.resepsiLocation.address ||
+      ''
+    if (loc) return loc
   }
   if (inv.akadLocation) {
     if (typeof inv.akadLocation === 'string') return inv.akadLocation
-    return inv.akadLocation.locationName || inv.akadLocation.address || ''
+    return (
+      inv.akadLocation.locationName ||
+      inv.akadLocation.name ||
+      inv.akadLocation.description ||
+      inv.akadLocation.address ||
+      ''
+    )
   }
   return ''
 })
 
-// Computed: Slide Photos (Gallery + Approved Guest Memory Wall)
+// Computed: Slide Photos (Gallery + Approved Guest Memory Wall + Couple Photos)
 const slidePhotos = computed(() => {
   const inv = invitationData.value
   const list = []
@@ -892,13 +921,13 @@ const slidePhotos = computed(() => {
   if (inv?.bridePhotoUrl) addUrl(inv.bridePhotoUrl)
   if (inv?.groomPhotoUrl) addUrl(inv.groomPhotoUrl)
 
-  return list.length > 0 ? list : defaultSlides
+  return list
 })
 
 // Computed: Current Slide Photo
 const currentSlidePhoto = computed(() => {
   const photos = slidePhotos.value
-  return photos[currentSlideIndex.value] || photos[0] || defaultSlides[0]
+  return photos[currentSlideIndex.value] || photos[0] || ''
 })
 
 const currentSlideAttribution = computed(() => {
@@ -1166,8 +1195,8 @@ function updateClock() {
 async function generateQrCode(slug) {
   if (!slug) return
   try {
-    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://satuundangan.id'
-    const targetUrl = `${origin}/inv/${slug}`
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://www.satuundangan.id'
+    const targetUrl = `${origin}/${slug}`
     qrDataUrl.value = await QRCode.toDataURL(targetUrl, {
       width: 400,
       margin: 1,
@@ -1230,9 +1259,9 @@ async function fetchFeed() {
     const feed = res?.data || res || {}
 
     if (feed.invitation) {
-      invitationData.value = feed.invitation
-    } else if (feed.groomName || feed.coupleName || feed.title) {
-      invitationData.value = feed
+      invitationData.value = flattenInvitationData(feed.invitation)
+    } else if (feed.groomName || feed.coupleName || feed.title || feed.content) {
+      invitationData.value = flattenInvitationData(feed)
     }
 
     // Process new check-ins
@@ -1240,10 +1269,14 @@ async function fetchFeed() {
     recentCheckIns.value = checkIns
     processNewCheckIns(checkIns)
 
-    // Process wishes / guest messages
-    const wishes = feed.wishes || feed.guestMessages || feed.messages || []
-    if (Array.isArray(wishes) && wishes.length > 0) {
-      wishesList.value = wishes
+    // Process wishes / guest messages (API returns recentWishes; filter empty RSVP-only entries)
+    const rawWishes = feed.recentWishes || feed.wishes || feed.guestMessages || feed.messages
+    if (Array.isArray(rawWishes)) {
+      const nonEmptyWishes = rawWishes.filter((w) => Boolean(String(w?.message || '').trim()))
+      wishesList.value = nonEmptyWishes
+      if (currentWishIndex.value >= nonEmptyWishes.length) {
+        currentWishIndex.value = 0
+      }
     }
 
     syncStatus.value = 'connected'

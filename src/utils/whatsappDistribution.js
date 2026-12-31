@@ -1,3 +1,10 @@
+import {
+  extractInvitationReligion,
+  flattenInvitationData,
+  formatCoupleDisplayName,
+  getDefaultWhatsappPresetId,
+} from './religionLabels'
+
 /**
  * WhatsApp Distribution & Guest Blast Utilities for SatuUndangan
  */
@@ -124,17 +131,23 @@ export function buildWhatsAppUrl(phone, message = '') {
 }
 
 /**
+ * Returns the default WhatsApp preset template matching the invitation religion.
+ * Non-Muslim / general invitations default to 'adat-sopan' ("Salam sejahtera").
+ */
+export function getDefaultPresetTemplate(invitationOrReligion) {
+  const religion =
+    typeof invitationOrReligion === 'string'
+      ? invitationOrReligion
+      : extractInvitationReligion(invitationOrReligion)
+  const presetId = getDefaultWhatsappPresetId(religion)
+  return PRESET_TEMPLATES.find((p) => p.id === presetId) || PRESET_TEMPLATES[0]
+}
+
+/**
  * Resolves couple display name
  */
 export function getCoupleDisplayName(invitation) {
-  if (!invitation) return 'Mempelai'
-  if (invitation.coupleName && invitation.coupleName.trim()) {
-    return invitation.coupleName.trim()
-  }
-  const groom = invitation.groomName?.trim() || ''
-  const bride = invitation.brideName?.trim() || ''
-  if (groom && bride) return `${groom} & ${bride}`
-  return invitation.title || 'Mempelai'
+  return formatCoupleDisplayName(invitation, 'Mempelai')
 }
 
 /**
@@ -179,11 +192,13 @@ export function getGuestUrl(guest, invitation, baseUrl) {
  * Replaces placeholders [GuestName], [CoupleName], [GroomName], [BrideName], [Link], [TableNumber], [NomorMeja]
  */
 export function formatGuestMessage(rawTemplate, guest, invitation, baseUrl) {
+  const flatInv = flattenInvitationData(invitation)
+  const defaultPreset = getDefaultPresetTemplate(flatInv)
   const template =
-    rawTemplate || invitation?.whatsappMessageTemplate || PRESET_TEMPLATES[0].content
-  const coupleName = getCoupleDisplayName(invitation)
-  const groomName = invitation?.groomName || 'Mempelai Pria'
-  const brideName = invitation?.brideName || 'Mempelai Wanita'
+    rawTemplate || flatInv?.whatsappMessageTemplate || defaultPreset.content
+  const coupleName = getCoupleDisplayName(flatInv)
+  const groomName = flatInv?.groomName || 'Mempelai Pria'
+  const brideName = flatInv?.brideName || 'Mempelai Wanita'
   const guestName = guest?.name || 'Nama Tamu'
   const tableNumber = guest?.tableNumber || '-'
   const sessionName = guest?.sessionName || guest?.session || ''
