@@ -35,13 +35,22 @@ const canvasToBlob = (canvas, type, quality) => new Promise((resolve) => {
   canvas.toBlob(resolve, type, quality)
 })
 
-const getCompressedFileName = (fileName) => {
+const getCompressedFileName = (fileName, extension = 'webp') => {
   const dotIndex = fileName.lastIndexOf('.')
   const baseName = dotIndex > -1 ? fileName.slice(0, dotIndex) : fileName
-  return `${baseName}.webp`
+  return `${baseName}.${extension}`
 }
 
-export const compressImageForUpload = async (file) => {
+// Formats every browser can display. HEIC is not one of them (Safari only).
+const WEB_SAFE_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
+
+/**
+ * @param {File} file
+ * @param {{ webSafe?: boolean }} options webSafe: use JPEG when the browser cannot encode WebP,
+ *   and never return a file that other browsers cannot display. JPEG drops transparency, so
+ *   use this for photos only.
+ */
+export const compressImageForUpload = async (file, { webSafe = false } = {}) => {
   if (!isCompressibleImage(file)) {
     return file
   }
@@ -62,25 +71,41 @@ export const compressImageForUpload = async (file) => {
 
   canvas.width = width
   canvas.height = height
+  const canKeepOriginal = !webSafe || WEB_SAFE_IMAGE_TYPES.includes(file.type)
   if (!context) {
+    if (!canKeepOriginal) throw new Error('Unable to convert image file')
     return file
   }
   context.drawImage(image, 0, 0, width, height)
 
+  let outputType = 'image/webp'
   let quality = IMAGE_UPLOAD_QUALITY
-  let blob = await canvasToBlob(canvas, 'image/webp', quality)
+  let blob = await canvasToBlob(canvas, outputType, quality)
+
+  // Browsers without a WebP encoder silently return a (large) PNG instead
+  if (webSafe && blob?.type !== 'image/webp') {
+    context.globalCompositeOperation = 'destination-over'
+    context.fillStyle = '#ffffff'
+    context.fillRect(0, 0, width, height)
+    outputType = 'image/jpeg'
+    blob = await canvasToBlob(canvas, outputType, quality)
+  }
 
   while (blob && blob.size > IMAGE_UPLOAD_TARGET_BYTES && quality > 0.52) {
     quality -= 0.08
-    blob = await canvasToBlob(canvas, 'image/webp', quality)
+    blob = await canvasToBlob(canvas, outputType, quality)
   }
 
-  if (!blob || blob.size >= file.size) {
+  if (canKeepOriginal && (!blob || blob.size >= file.size)) {
     return file
   }
+  if (!blob) {
+    throw new Error('Unable to convert image file')
+  }
 
-  return new File([blob], getCompressedFileName(file.name), {
-    type: 'image/webp',
+  const extension = outputType === 'image/jpeg' ? 'jpg' : 'webp'
+  return new File([blob], getCompressedFileName(file.name, extension), {
+    type: outputType,
     lastModified: Date.now(),
   })
 }

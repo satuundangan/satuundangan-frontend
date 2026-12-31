@@ -36,6 +36,8 @@ vi.mock('@/api/invitation', () => ({
 }))
 
 vi.mock('@/api/guestPhotos', () => ({
+  GUEST_PHOTO_MAX_SOURCE_MB: 25,
+  GUEST_PHOTO_UNREADABLE_MESSAGE: 'Foto tidak bisa dibaca',
   getSnapPortalInfo: vi.fn(),
   uploadGuestPhoto: vi.fn(),
   getLiveGuestPhotos: vi.fn(),

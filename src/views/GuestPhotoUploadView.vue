@@ -101,7 +101,7 @@
                     Ambil Foto atau Pilih dari Galeri
                   </p>
                   <p class="text-xs text-stone-400 mt-0.5">
-                    JPG, PNG, WebP, atau HEIC (maksimal 5 MB)
+                    JPG, PNG, WebP, atau HEIC (maksimal {{ GUEST_PHOTO_MAX_SOURCE_MB }} MB, dikecilkan otomatis)
                   </p>
                 </div>
               </div>
@@ -110,6 +110,7 @@
                 <img
                   :src="previewUrl"
                   alt="Pratinjau foto tamu"
+                  @error="handlePreviewError"
                   class="w-full max-h-80 object-cover"
                 />
                 <button
@@ -220,7 +221,12 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
-import { getSnapPortalInfo, uploadGuestPhoto } from '@/api/guestPhotos'
+import {
+  GUEST_PHOTO_MAX_SOURCE_MB,
+  GUEST_PHOTO_UNREADABLE_MESSAGE,
+  getSnapPortalInfo,
+  uploadGuestPhoto,
+} from '@/api/guestPhotos'
 
 const route = useRoute()
 const slug = computed(() => String(route.params.slug || ''))
@@ -247,7 +253,7 @@ const caption = ref('')
 const uploading = ref(false)
 const statusBanner = ref(null)
 
-const MAX_FILE_BYTES = 5 * 1024 * 1024
+const MAX_FILE_BYTES = GUEST_PHOTO_MAX_SOURCE_MB * 1024 * 1024
 
 function revokePreview() {
   if (previewUrl.value) {
@@ -285,7 +291,7 @@ function handleFileChange(event) {
   if (file.size > MAX_FILE_BYTES) {
     statusBanner.value = {
       type: 'error',
-      text: 'Ukuran foto melebihi 5 MB. Silakan pilih foto dengan ukuran lebih kecil.',
+      text: `Ukuran foto melebihi ${GUEST_PHOTO_MAX_SOURCE_MB} MB. Silakan pilih foto dengan ukuran lebih kecil.`,
     }
     clearSelectedFile()
     return
@@ -294,6 +300,13 @@ function handleFileChange(event) {
   revokePreview()
   selectedFile.value = file
   previewUrl.value = URL.createObjectURL(file)
+}
+
+// Browser gagal membuka foto (mis. HEIC di Android/Chrome atau file rusak)
+function handlePreviewError() {
+  if (!selectedFile.value) return
+  clearSelectedFile()
+  statusBanner.value = { type: 'error', text: GUEST_PHOTO_UNREADABLE_MESSAGE }
 }
 
 async function fetchPortal() {
