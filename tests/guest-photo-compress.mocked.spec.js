@@ -1,6 +1,8 @@
+import { readFileSync } from 'node:fs'
 import { test, expect } from '@playwright/test'
 
 const MB = 1024 * 1024
+const HEIC_FIXTURE = new URL('./fixtures/portrait.heic', import.meta.url)
 
 async function openPortal(page) {
   const uploads = []
@@ -87,25 +89,47 @@ test.describe('Auto compress foto tamu', () => {
     expect(uploads[0].bytes).toBeLessThan(2 * MB)
   })
 
-  test('foto yang tidak bisa dibaca browser menampilkan pesan dan tidak terkirim', async ({
-    page,
-  }) => {
-    const uploads = await openPortal(page)
-    await choose(page, {
-      name: 'IMG_3.heic',
-      mimeType: 'image/heic',
-      buffer: Buffer.from('\0\0\0\x18ftypheic\0\0\0\0mif1heic'),
-    })
+  for (const [label, name, mimeType] of [
+    ['tipe HEIC', 'IMG_3.heic', 'image/heic'],
+    ['berakhiran .jpg', 'IMG_3.jpg', 'image/jpeg'],
+  ]) {
+    test(`foto HEIC (${label}) dikonversi otomatis lalu terkirim`, async ({ page }) => {
+      const uploads = await openPortal(page)
+      await choose(page, { name, mimeType, buffer: readFileSync(HEIC_FIXTURE) })
 
-    await expect(page.getByText('Foto ini tidak bisa dibaca browser Anda')).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Kirim ke Galeri Tamu' })).toBeDisabled()
-    expect(uploads).toHaveLength(0)
-  })
+      const preview = page.getByAltText('Pratinjau foto tamu')
+      await expect
+        .poll(() => preview.evaluate((img) => img.naturalWidth).catch(() => 0), { timeout: 30000 })
+        .toBeGreaterThan(0)
+      // Foto potret iPhone disimpan mendatar (400x300) plus info rotasi
+      expect(await preview.evaluate((img) => [img.naturalWidth, img.naturalHeight])).toEqual([
+        300, 400,
+      ])
+
+      await send(page)
+      await expect(page.getByText('Foto berhasil dikirim')).toBeVisible()
+      expect(uploads[0].type).toMatch(/^image\/(webp|jpeg)$/)
+    })
+  }
+
+  for (const [label, header, message] of [
+    ['HEIC rusak', '\0\0\0\x18ftypheic\0\0\0\0mif1heic', 'Foto HEIC gagal disiapkan'],
+    ['file rusak', 'bukan foto sama sekali', 'Foto ini tidak bisa dibaca browser Anda'],
+  ]) {
+    test(`${label} menampilkan pesan dan tidak terkirim`, async ({ page }) => {
+      const uploads = await openPortal(page)
+      await choose(page, { name: 'IMG_4.jpg', mimeType: 'image/jpeg', buffer: Buffer.from(header) })
+
+      await expect(page.getByText(message)).toBeVisible({ timeout: 30000 })
+      await expect(page.getByRole('button', { name: 'Kirim ke Galeri Tamu' })).toBeDisabled()
+      expect(uploads).toHaveLength(0)
+    })
+  }
 
   test('foto di atas 25 MB ditolak sebelum dikompres', async ({ page }) => {
     const uploads = await openPortal(page)
     await choose(page, {
-      name: 'IMG_4.jpg',
+      name: 'IMG_5.jpg',
       mimeType: 'image/jpeg',
       buffer: Buffer.alloc(25 * MB + 1),
     })

@@ -6,8 +6,43 @@ export const GUEST_PHOTO_MAX_SOURCE_MB = 25
 export const GUEST_PHOTO_UNREADABLE_MESSAGE =
   'Foto ini tidak bisa dibaca browser Anda. Coba pilih foto JPG atau PNG, atau ambil foto baru lewat kamera.'
 
+export const GUEST_PHOTO_HEIC_FAILED_MESSAGE =
+  'Foto HEIC gagal disiapkan. Periksa koneksi internet lalu coba lagi, atau pilih foto JPG.'
+
 // Batas upload di API Worker (guest-photos.service.ts)
 const GUEST_PHOTO_MAX_UPLOAD_BYTES = 15 * 1024 * 1024
+
+const HEIC_CONVERT_TIMEOUT_MS = 60000
+const HEIC_BRANDS = ['heic', 'heix', 'heim', 'heis', 'hevc', 'hevx', 'mif1', 'msf1']
+
+/** Cek isi file, bukan nama/tipe: Android sering mengirim HEIC tanpa tipe atau berakhiran .jpg */
+export async function isHeicPhoto(file) {
+  const header = new TextDecoder('latin1').decode(await file.slice(0, 12).arrayBuffer())
+  return header.slice(4, 8) === 'ftyp' && HEIC_BRANDS.includes(header.slice(8, 12))
+}
+
+/**
+ * Ubah HEIC ke JPEG untuk browser yang tidak bisa membukanya (selain Safari).
+ * Decoder-nya besar, jadi baru diunduh saat dibutuhkan.
+ */
+export async function convertHeicPhoto(file) {
+  let timer
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(
+      () => reject(new Error('HEIC conversion timed out')),
+      HEIC_CONVERT_TIMEOUT_MS,
+    )
+  })
+  try {
+    const convert = import('heic-to/csp').then(({ heicTo }) =>
+      heicTo({ blob: file, type: 'image/jpeg', quality: 0.9 }),
+    )
+    const blob = await Promise.race([convert, timeout])
+    return new File([blob], file.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' })
+  } finally {
+    clearTimeout(timer)
+  }
+}
 
 async function prepareGuestPhoto(file) {
   let prepared

@@ -79,7 +79,7 @@
               <input
                 ref="fileInputRef"
                 type="file"
-                accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
+                accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"
                 class="hidden"
                 @change="handleFileChange"
               />
@@ -94,11 +94,12 @@
                 class="border border-dashed border-stone-300 hover:border-stone-500 bg-surface/70 rounded-xl p-8 text-center cursor-pointer transition-colors space-y-2.5"
               >
                 <div class="w-11 h-11 rounded-full bg-white border border-border-subtle flex items-center justify-center mx-auto text-stone-700">
-                  <i class="fa-solid fa-camera text-base"></i>
+                  <i v-if="preparing" class="fa-solid fa-circle-notch animate-spin text-base"></i>
+                  <i v-else class="fa-solid fa-camera text-base"></i>
                 </div>
                 <div>
                   <p class="text-sm font-medium text-stone-800">
-                    Ambil Foto atau Pilih dari Galeri
+                    {{ preparing ? 'Menyiapkan foto HEIC...' : 'Ambil Foto atau Pilih dari Galeri' }}
                   </p>
                   <p class="text-xs text-stone-400 mt-0.5">
                     JPG, PNG, WebP, atau HEIC (maksimal {{ GUEST_PHOTO_MAX_SOURCE_MB }} MB, dikecilkan otomatis)
@@ -222,9 +223,12 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import {
+  GUEST_PHOTO_HEIC_FAILED_MESSAGE,
   GUEST_PHOTO_MAX_SOURCE_MB,
   GUEST_PHOTO_UNREADABLE_MESSAGE,
+  convertHeicPhoto,
   getSnapPortalInfo,
+  isHeicPhoto,
   uploadGuestPhoto,
 } from '@/api/guestPhotos'
 
@@ -251,6 +255,7 @@ const previewUrl = ref('')
 const guestName = ref('')
 const caption = ref('')
 const uploading = ref(false)
+const preparing = ref(false)
 const statusBanner = ref(null)
 
 const MAX_FILE_BYTES = GUEST_PHOTO_MAX_SOURCE_MB * 1024 * 1024
@@ -263,6 +268,7 @@ function revokePreview() {
 }
 
 function triggerFilePicker() {
+  if (preparing.value) return
   fileInputRef.value?.click()
 }
 
@@ -276,8 +282,13 @@ function clearSelectedFile() {
 
 function handleFileChange(event) {
   statusBanner.value = null
-  const file = event.target?.files?.[0]
+  let file = event.target?.files?.[0]
   if (!file) return
+
+  // Sebagian Android tidak mengisi tipe file HEIC
+  if (!file.type && /\.hei[cf]$/i.test(file.name)) {
+    file = new File([file], file.name, { type: 'image/heic' })
+  }
 
   if (!file.type?.startsWith('image/')) {
     statusBanner.value = {
@@ -297,16 +308,35 @@ function handleFileChange(event) {
     return
   }
 
+  selectPhoto(file)
+}
+
+function selectPhoto(file) {
   revokePreview()
   selectedFile.value = file
   previewUrl.value = URL.createObjectURL(file)
 }
 
-// Browser gagal membuka foto (mis. HEIC di Android/Chrome atau file rusak)
-function handlePreviewError() {
-  if (!selectedFile.value) return
+// Browser gagal membuka foto: konversi kalau HEIC (Android/Chrome), selain itu file rusak
+async function handlePreviewError() {
+  const file = selectedFile.value
+  if (!file || preparing.value) return
   clearSelectedFile()
-  statusBanner.value = { type: 'error', text: GUEST_PHOTO_UNREADABLE_MESSAGE }
+
+  preparing.value = true
+  let isHeic = false
+  try {
+    isHeic = await isHeicPhoto(file)
+    if (!isHeic) throw new Error('Unreadable photo')
+    selectPhoto(await convertHeicPhoto(file))
+  } catch {
+    statusBanner.value = {
+      type: 'error',
+      text: isHeic ? GUEST_PHOTO_HEIC_FAILED_MESSAGE : GUEST_PHOTO_UNREADABLE_MESSAGE,
+    }
+  } finally {
+    preparing.value = false
+  }
 }
 
 async function fetchPortal() {
