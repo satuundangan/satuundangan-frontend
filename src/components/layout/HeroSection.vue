@@ -1,7 +1,7 @@
 <template>
   <section
     ref="heroRef"
-    class="relative bg-white pt-24 sm:pt-28 pb-10 sm:pb-14 overflow-x-clip border-b border-[#EAECEF]"
+    class="relative bg-white pt-28 sm:pt-36 lg:pt-40 pb-12 sm:pb-16 overflow-x-clip border-b border-[#EAECEF]"
   >
     <!-- Centered Editorial Composition (Zero eyebrow pill / zero decorative status dots) -->
     <div class="relative z-20 max-w-[740px] mx-auto px-5 sm:px-6 text-center">
@@ -66,9 +66,9 @@
     <!-- 5-Card Real Invitation Fan-Out Stage (Signature GSAP Centerpiece) -->
     <div
       ref="stageRef"
-      class="relative z-10 max-w-[1160px] mx-auto px-4 sm:px-6 mt-10 sm:mt-14 [perspective:1200px]"
+      class="relative z-10 max-w-[1160px] mx-auto px-4 sm:px-6 mt-8 sm:mt-10 lg:mt-12 [perspective:1200px]"
     >
-      <div class="relative flex items-center justify-center h-[310px] sm:h-[370px] lg:h-[420px]">
+      <div class="relative flex items-center justify-center h-[300px] sm:h-[360px] lg:h-[400px]">
         <!-- Card 1 (Outer Left - Desktop/Tablet): Adat Jawa -->
         <div
           data-fan-parallax="outer-left"
